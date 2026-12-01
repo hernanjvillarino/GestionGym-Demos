@@ -1,0 +1,2200 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GestionGym — Panel Integral (Kiosco, Inventario & Débito Automático)</title>
+  <meta name="description" content="Primera versión del panel: kiosco, inventario con alertas de stock y débito automático de cuotas.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #0B0B0F; color: #E4E4E7; }
+    .font-display { font-family: 'Bebas Neue', cursive; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #16161A; }
+    ::-webkit-scrollbar-thumb { background: #2E2E38; border-radius: 3px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#C8F135] selection:text-[#0B0B0F]">
+
+  <!-- Top Demo Switcher Bar -->
+  <div class="bg-[#16161A] border-b border-white/[0.08] px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-50">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-[#C8F135] flex items-center justify-center text-[#0B0B0F] font-black text-sm">
+        🏋️
+      </div>
+      <div>
+        <span class="font-display text-lg tracking-wider text-white">GESTION<span class="text-[#C8F135]">GYM</span></span>
+        <span class="text-[10px] text-[#71717A] ml-2 px-2 py-0.5 rounded bg-[#24242E] uppercase tracking-wider font-semibold">Demo Completa</span>
+      </div>
+    </div>
+
+    <!-- View Switcher Tabs -->
+    <div class="flex flex-wrap items-center gap-1 bg-[#0B0B0F] p-1 rounded-xl border border-white/[0.08]">
+      <button onclick="switchView('dashboard')" id="btn-dashboard" class="view-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#C8F135] text-[#0B0B0F] transition-all">
+        📊 Dashboard
+      </button>
+      <button onclick="switchView('socios')" id="btn-socios" class="view-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-[#A1A1AA] hover:text-white transition-all">
+        👥 Socios
+      </button>
+      <button onclick="switchView('pos')" id="btn-pos" class="view-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-[#A1A1AA] hover:text-white transition-all">
+        🥤 Kiosco & Inventario
+      </button>
+      <button onclick="switchView('clases')" id="btn-clases" class="view-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-[#A1A1AA] hover:text-white transition-all">
+        📅 Clases & Espera
+      </button>
+      <button onclick="switchView('rutinas')" id="btn-rutinas" class="view-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-[#A1A1AA] hover:text-white transition-all">
+        🏋️ Rutinas
+      </button>
+      <button onclick="switchView('accesos')" id="btn-accesos" class="view-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-[#A1A1AA] hover:text-white transition-all">
+        🚪 Molinete
+      </button>
+      <button onclick="switchView('mobile')" id="btn-mobile" class="view-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-[#A1A1AA] hover:text-white transition-all">
+        📱 App Alumno
+      </button>
+    </div>
+
+    <div class="hidden xl:flex items-center gap-3 text-xs text-[#71717A]">
+      <span class="inline-block w-2 h-2 rounded-full bg-[#22C55E] animate-pulse"></span>
+      <span>Aforo en Vivo: <strong class="text-white font-mono" id="header-inside-count">28</strong> en sala</span>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto">
+
+    <!-- 1. DASHBOARD VIEW -->
+    <section id="view-dashboard" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 class="font-display text-4xl text-white tracking-wide">Dashboard General</h1>
+          <p class="text-xs text-[#71717A]">Sede Palermo Soho · Panel Integral Dueño y Profesores</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-[#71717A] bg-[#16161A] px-3 py-1.5 rounded-lg border border-white/[0.08]">Lunes, 23 de Noviembre</span>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-[#16161A] border border-white/[0.08] p-5 rounded-2xl flex flex-col gap-3">
+          <div class="flex justify-between items-center text-xs font-semibold tracking-wider text-[#71717A] uppercase">
+            <span>Socios Activos</span>
+            <span class="text-base">👥</span>
+          </div>
+          <span class="font-mono text-3xl font-bold text-white">342</span>
+          <span class="text-xs text-[#22C55E] font-medium">▲ +5 este mes</span>
+        </div>
+
+        <div class="bg-[#16161A] border border-white/[0.08] p-5 rounded-2xl flex flex-col gap-3">
+          <div class="flex justify-between items-center text-xs font-semibold tracking-wider text-[#71717A] uppercase">
+            <span>MRR Estimado</span>
+            <span class="text-base">💰</span>
+          </div>
+          <span class="font-mono text-3xl font-bold text-white">$1.480.000</span>
+          <span class="text-xs text-[#22C55E] font-medium">▲ +12% vs Octubre</span>
+        </div>
+
+        <div class="bg-[#16161A] border border-[#22C55E]/30 bg-[#14532D]/10 p-5 rounded-2xl flex flex-col gap-3">
+          <div class="flex justify-between items-center text-xs font-semibold tracking-wider text-[#22C55E] uppercase">
+            <span>Ocupación en Sala Ahora</span>
+            <span class="text-base">🟢</span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span id="dash-occupancy-count" class="font-mono text-3xl font-bold text-white">28</span>
+            <span class="text-xs text-[#71717A]">/ 80 aforo máx.</span>
+          </div>
+          <span class="text-xs text-[#22C55E] font-medium">Poco concurrido (35% capacidad)</span>
+        </div>
+
+        <div class="bg-[#16161A] border border-white/[0.08] p-5 rounded-2xl flex flex-col gap-3">
+          <div class="flex justify-between items-center text-xs font-semibold tracking-wider text-[#71717A] uppercase">
+            <span>Consumos a Debitar (Kiosco)</span>
+            <span class="text-base">🥤</span>
+          </div>
+          <span id="dash-kiosk-total" class="font-mono text-3xl font-bold text-[#C8F135]">$41.200</span>
+          <span class="text-xs text-[#71717A]">Se debitan con la cuota del 1°</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SOCIOS VIEW -->
+    <section id="view-socios" class="space-y-6 hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 class="font-display text-4xl text-white tracking-wide">Gestión de Socios</h1>
+          <p class="text-xs text-[#71717A]">Membresías, débitos automáticos y consumos agregados para liquidar con la cuota</p>
+        </div>
+        <button onclick="openModal('modal-nuevo-socio')" class="px-5 py-2.5 bg-[#C8F135] text-[#0B0B0F] font-bold text-xs rounded-xl hover:bg-[#A3C820] transition-all flex items-center gap-2">
+          <span>+</span> Nuevo Socio
+        </button>
+      </div>
+
+      <!-- Filter & Search Bar -->
+      <div class="bg-[#16161A] border border-white/[0.08] p-3 rounded-2xl flex flex-col sm:flex-row gap-3 items-center justify-between">
+        <div class="relative w-full sm:max-w-md">
+          <input id="socio-search" oninput="filterSocios()" type="text" placeholder="Buscar por DNI o nombre..." class="w-full h-10 bg-[#1E1E24] border border-white/[0.08] rounded-xl px-4 text-xs text-white placeholder:text-[#52525B] focus:outline-none focus:border-[#C8F135]">
+        </div>
+        <div class="flex gap-1.5 w-full sm:w-auto overflow-x-auto">
+          <button onclick="filterByTab('ALL')" class="tab-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#C8F135] text-[#0B0B0F]">Todos</button>
+          <button onclick="filterByTab('ACTIVE')" class="tab-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1E1E24] text-[#A1A1AA] hover:text-white">Al Día</button>
+          <button onclick="filterByTab('OVERDUE')" class="tab-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1E1E24] text-[#A1A1AA] hover:text-white">Morosos</button>
+        </div>
+      </div>
+
+      <!-- Socios Table -->
+      <div class="bg-[#16161A] border border-white/[0.08] rounded-2xl overflow-hidden">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-[#1E1E24] border-b border-white/[0.08] text-[10px] text-[#71717A] uppercase tracking-wider font-semibold">
+            <tr>
+              <th class="p-4">Socio</th>
+              <th class="p-4">DNI</th>
+              <th class="p-4">Membresía & Débito</th>
+              <th class="p-4">Consumos Kiosco a Debitar</th>
+              <th class="p-4">Próximo Cobro Cuota</th>
+              <th class="p-4 text-right">Acción</th>
+            </tr>
+          </thead>
+          <tbody id="socios-tbody" class="divide-y divide-white/[0.04]">
+            <!-- Injected by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. KIOSCO & INVENTARIO DE PRODUCTOS (UPGRADED) -->
+    <section id="view-pos" class="space-y-6 hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 class="font-display text-4xl text-white tracking-wide">Kiosco & Gestión de Inventario</h1>
+          <p class="text-xs text-[#71717A]">
+            Control de stock, alertas de stock mínimo y venta con cobro inmediato o <strong>agregado al próximo débito automático de la cuota</strong>
+          </p>
+        </div>
+
+        <!-- Mode Toggle Tabs (POS vs Inventario) -->
+        <div class="flex items-center gap-1.5 bg-[#16161A] p-1.5 rounded-xl border border-white/[0.08]">
+          <button onclick="switchPosSubTab('pos-sales')" id="subtab-btn-sales" class="px-4 py-2 rounded-lg text-xs font-bold bg-[#C8F135] text-[#0B0B0F] transition-all flex items-center gap-1.5">
+            🛒 Punto de Venta (Caja)
+          </button>
+          <button onclick="switchPosSubTab('pos-inventory')" id="subtab-btn-inventory" class="px-4 py-2 rounded-lg text-xs font-bold text-[#A1A1AA] hover:text-white transition-all flex items-center gap-1.5">
+            📦 Inventario & Stock del Dueño
+          </button>
+        </div>
+      </div>
+
+      <!-- SUBTAB 1: PUNTO DE VENTA (CAJA) -->
+      <div id="subtab-pos-sales" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Products Catalog (Left 2 cols) -->
+        <div class="lg:col-span-2 space-y-4">
+          <!-- Categories Filter Bar -->
+          <div class="bg-[#16161A] border border-white/[0.08] p-3 rounded-2xl flex items-center gap-2 overflow-x-auto text-xs">
+            <button onclick="filterPosCat('ALL')" class="pos-cat-btn px-3 py-1.5 rounded-lg font-bold bg-[#C8F135] text-[#0B0B0F]">Todos los Productos</button>
+            <button onclick="filterPosCat('BEBIDAS')" class="pos-cat-btn px-3 py-1.5 rounded-lg font-semibold bg-[#1E1E24] text-[#A1A1AA] hover:text-white">💧 Bebidas</button>
+            <button onclick="filterPosCat('SNACKS')" class="pos-cat-btn px-3 py-1.5 rounded-lg font-semibold bg-[#1E1E24] text-[#A1A1AA] hover:text-white">🍫 Barras & Snacks</button>
+            <button onclick="filterPosCat('SUPLEMENTOS')" class="pos-cat-btn px-3 py-1.5 rounded-lg font-semibold bg-[#1E1E24] text-[#A1A1AA] hover:text-white">⚡ Proteínas & Suples</button>
+            <button onclick="filterPosCat('ACCESORIOS')" class="pos-cat-btn px-3 py-1.5 rounded-lg font-semibold bg-[#1E1E24] text-[#A1A1AA] hover:text-white">🏋️ Straps & Accesorios</button>
+          </div>
+
+          <!-- Product Cards Grid -->
+          <div id="pos-products-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <!-- POS Cart / Ticket (Right 1 col) -->
+        <div class="bg-[#16161A] border border-white/[0.08] rounded-2xl p-5 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex justify-between items-center pb-3 border-b border-white/[0.08]">
+              <h3 class="font-display text-2xl text-white">Carrito de Venta</h3>
+              <button onclick="clearCart()" class="text-[11px] text-[#EF4444] hover:underline">Vaciar</button>
+            </div>
+
+            <!-- Student Selector -->
+            <div>
+              <label class="text-[11px] uppercase font-bold text-[#71717A] tracking-wider block mb-1">Cliente / Socio Titular:</label>
+              <select id="pos-student-select" onchange="updateSelectedStudentBillingInfo()" class="w-full h-10 bg-[#1E1E24] border border-white/[0.08] rounded-xl px-3 text-xs text-white font-semibold focus:outline-none focus:border-[#C8F135]">
+                <option value="carlos">Carlos Méndez (Pase Libre · Débito Automático Activo)</option>
+                <option value="ana">Ana Ruiz (3x Semana · Cobro en Mostrador)</option>
+                <option value="anonimo">Cliente Ocasional (Venta de Paso Mostrador)</option>
+              </select>
+
+              <!-- Monthly Billing Projection Card -->
+              <div id="student-billing-card" class="mt-3 p-3 rounded-xl bg-[#1E1E24] border border-[#C8F135]/30 space-y-2">
+                <div class="flex justify-between items-center text-[11px]">
+                  <span class="text-[#A1A1AA] font-medium">Modalidad Cuota:</span>
+                  <span id="billing-mode-badge" class="font-bold text-[#22C55E] bg-[#14532D]/40 px-2 py-0.5 rounded-full">
+                    💳 Débito Automático (Visa Débito)
+                  </span>
+                </div>
+                <div class="flex justify-between items-center text-[11px]">
+                  <span class="text-[#A1A1AA]">Consumos Kiosco a Debitar:</span>
+                  <span id="pending-charges-display" class="font-mono font-bold text-[#C8F135]">$0.00</span>
+                </div>
+                <div class="pt-2 border-t border-white/[0.06] flex justify-between items-center text-xs">
+                  <span class="text-[#71717A] text-[10px] uppercase font-bold">Total Próx. Débito (01/12):</span>
+                  <span id="total-next-debit-display" class="font-mono font-black text-white">$45.000</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="pos-cart-items" class="space-y-2 max-h-48 overflow-y-auto pr-1">
+              <!-- Cart lines injected by JS -->
+            </div>
+          </div>
+
+          <!-- Payment Options & Checkout -->
+          <div class="pt-4 border-t border-white/[0.08] space-y-3">
+            <div class="flex justify-between items-baseline">
+              <span class="text-xs uppercase font-bold text-[#71717A]">Total Venta Kiosco</span>
+              <span id="pos-cart-total" class="font-mono text-3xl font-black text-white">$0</span>
+            </div>
+
+            <label class="text-[11px] uppercase font-bold text-[#71717A] tracking-wider block">Modalidad de Cobro:</label>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <button onclick="selectPayMethod('CASH')" id="pay-cash" class="pay-method-btn p-2 rounded-xl border border-white/10 bg-[#1E1E24] text-white font-semibold flex items-center gap-1.5 hover:border-[#C8F135]">
+                💵 Efectivo
+              </button>
+              <button onclick="selectPayMethod('MERCADO_PAGO_QR')" id="pay-mp" class="pay-method-btn p-2 rounded-xl border border-white/10 bg-[#1E1E24] text-white font-semibold flex items-center gap-1.5 hover:border-[#C8F135]">
+                📱 MP QR
+              </button>
+              <button onclick="selectPayMethod('CARD')" id="pay-card" class="pay-method-btn p-2 rounded-xl border border-white/10 bg-[#1E1E24] text-white font-semibold flex items-center gap-1.5 hover:border-[#C8F135]">
+                💳 Débito/Créd.
+              </button>
+              <button onclick="selectPayMethod('BANK_TRANSFER')" id="pay-transf" class="pay-method-btn p-2 rounded-xl border border-white/10 bg-[#1E1E24] text-white font-semibold flex items-center gap-1.5 hover:border-[#C8F135]">
+                🏦 Transf. Alias
+              </button>
+            </div>
+
+            <!-- MAIN REQUEST BUTTON: AGREGAR AL DÉBITO AUTOMÁTICO DE LA CUOTA -->
+            <button onclick="selectPayMethod('CHARGE_TO_MEMBERSHIP_DEBIT')" id="pay-membership" class="pay-method-btn w-full p-3 rounded-xl border-2 border-dashed border-[#C8F135] bg-[#C8F135]/15 text-[#C8F135] font-black text-xs flex flex-col items-center justify-center gap-1 hover:bg-[#C8F135]/25 transition-all shadow-lg shadow-[#C8F135]/5">
+              <div class="flex items-center gap-2">
+                <span class="text-base">💳</span>
+                <span>AGREGAR AL PRÓXIMO DÉBITO DE LA CUOTA</span>
+              </div>
+              <span class="text-[10px] font-normal text-[#A1A1AA]">Se debita automáticamente el 01/12 en un solo cobro consolidado</span>
+            </button>
+
+            <!-- Complete Sale Button -->
+            <button onclick="executePosCheckout()" class="w-full py-3.5 rounded-xl bg-[#C8F135] text-[#0B0B0F] font-black text-sm tracking-wide hover:bg-[#A3C820] shadow-xl shadow-[#C8F135]/10 transition-all">
+              REGISTRAR CONSUMO
+            </button>
+
+            <!-- Auto-Debit Month Trigger Simulator -->
+            <button onclick="simulateMonthlyAutoDebit()" class="w-full text-center text-[11px] text-[#A1A1AA] hover:text-[#C8F135] transition-colors py-1 flex items-center justify-center gap-1">
+              <span>⚡ Simular Ejecución de Débito Automático (1° de Mes)</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SUBTAB 2: INVENTARIO & CONTROL DE STOCK MÍNIMO (DUEÑO) -->
+      <div id="subtab-pos-inventory" class="space-y-5 hidden">
+        <!-- Top Inventory Stats & Actions -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-[#16161A] border border-white/[0.08] p-4 rounded-2xl flex items-center justify-between">
+            <div>
+              <span class="text-[10px] uppercase font-bold text-[#71717A] tracking-wider block">Total de Productos</span>
+              <span id="inv-total-count" class="font-mono text-2xl font-bold text-white">8</span>
+            </div>
+            <span class="text-2xl">📦</span>
+          </div>
+
+          <div class="bg-[#16161A] border border-white/[0.08] p-4 rounded-2xl flex items-center justify-between">
+            <div>
+              <span class="text-[10px] uppercase font-bold text-[#71717A] tracking-wider block">Valor de Inventario (Venta)</span>
+              <span id="inv-total-value" class="font-mono text-2xl font-bold text-[#C8F135]">$268.000</span>
+            </div>
+            <span class="text-2xl">💵</span>
+          </div>
+
+          <div id="inv-alert-card" class="bg-[#16161A] border border-[#EF4444]/40 bg-[#7F1D1D]/10 p-4 rounded-2xl flex items-center justify-between">
+            <div>
+              <span class="text-[10px] uppercase font-bold text-[#EF4444] tracking-wider block">Alertas de Stock Mínimo</span>
+              <span id="inv-alerts-count" class="font-mono text-2xl font-bold text-[#EF4444]">1 Producto</span>
+            </div>
+            <span class="text-2xl">⚠️</span>
+          </div>
+        </div>
+
+        <!-- Inventory Table Controls -->
+        <div class="bg-[#16161A] border border-white/[0.08] p-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3 w-full sm:w-auto">
+            <input id="inv-search" oninput="renderInventoryTable()" type="text" placeholder="Buscar por producto o código..." class="h-10 bg-[#1E1E24] border border-white/[0.08] rounded-xl px-4 text-xs text-white placeholder:text-[#52525B] focus:outline-none focus:border-[#C8F135] w-full sm:w-72">
+          </div>
+          <button onclick="openModal('modal-nuevo-producto')" class="w-full sm:w-auto px-5 py-2.5 bg-[#C8F135] text-[#0B0B0F] font-black text-xs rounded-xl hover:bg-[#A3C820] transition-all flex items-center justify-center gap-2">
+            <span>+</span> Agregar Nuevo Producto
+          </button>
+        </div>
+
+        <!-- Inventory Table -->
+        <div class="bg-[#16161A] border border-white/[0.08] rounded-2xl overflow-hidden">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-[#1E1E24] border-b border-white/[0.08] text-[10px] text-[#71717A] uppercase tracking-wider font-semibold">
+              <tr>
+                <th class="p-4">Producto</th>
+                <th class="p-4">Categoría</th>
+                <th class="p-4">Precio Venta</th>
+                <th class="p-4">Costo / Margen</th>
+                <th class="p-4 text-center">Stock Actual</th>
+                <th class="p-4 text-center">Stock Mínimo</th>
+                <th class="p-4">Estado de Stock</th>
+                <th class="p-4 text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-tbody" class="divide-y divide-white/[0.04]">
+              <!-- Injected by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CLASES POR CUPO & LISTA DE ESPERA -->
+    <section id="view-clases" class="space-y-6 hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 class="font-display text-4xl text-white tracking-wide">Clases por Cupo & Lista de Espera</h1>
+          <p class="text-xs text-[#71717A]">
+            Salones por cupos limitados (CrossFit, Zumba, Spinning). Reservas programadas hasta 30 días hacia adelante y liberación automática a lista de espera.
+          </p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="openModal('modal-nueva-clase')" class="px-4 py-2.5 bg-[#C8F135] text-[#0B0B0F] font-bold text-xs rounded-xl hover:bg-[#A3C820] transition-all flex items-center gap-1.5">
+            <span>+</span> Programar Clase
+          </button>
+        </div>
+      </div>
+
+      <!-- Rule Notification Pill -->
+      <div class="bg-[#1E1E24] border border-white/[0.08] p-4 rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-3">
+          <span class="text-xl">ℹ️</span>
+          <div>
+            <strong class="text-white">Regla de Negocio:</strong>
+            <span class="text-[#A1A1AA]">
+              Los alumnos pueden reservar clases hasta <strong>1 mes máximo hacia adelante</strong>. Si el cupo está lleno, quedan en <strong>lista de espera</strong>. Al liberarse un lugar, se notifica y el primero que confirma se queda con el cupo.
+            </span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 self-end md:self-auto">
+          <button onclick="simulateCancelationAndSpotRelease()" class="px-3.5 py-2 bg-[#EF4444]/20 border border-[#EF4444]/40 text-[#EF4444] rounded-xl font-bold hover:bg-[#EF4444]/30 transition-all flex items-center gap-2">
+            <span>⚡ Simular Cancelación en CrossFit</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Simulated Push Notification Toast -->
+      <div id="waitlist-alert-toast" class="bg-gradient-to-r from-[#14532D] via-[#16161A] to-[#1E1E24] border-2 border-[#22C55E] p-4 rounded-2xl shadow-2xl flex flex-col sm:flex-row items-center justify-between gap-4 hidden transition-all animate-bounce">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-[#22C55E] text-[#0B0B0F] flex items-center justify-center font-black text-xl">
+            🔔
+          </div>
+          <div>
+            <span class="text-xs uppercase font-extrabold text-[#22C55E] tracking-wider">¡Alerta de Cupo Liberado! (Push & WhatsApp)</span>
+            <p class="text-sm font-bold text-white">Un socio canceló en <span class="text-[#C8F135]">CrossFit WOD (18:00 hs)</span>. Los alumnos en espera recibieron la notificación.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <button onclick="claimFreedSpot()" class="w-full sm:w-auto px-5 py-2.5 bg-[#C8F135] text-[#0B0B0F] font-black text-xs rounded-xl hover:bg-[#A3C820] shadow-lg shadow-[#C8F135]/20">
+            ⚡ Reclamar Lugar Liberado (Primero en Anotarse)
+          </button>
+        </div>
+      </div>
+
+      <!-- Classes Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- CrossFit (Full) -->
+        <div class="bg-[#16161A] border border-white/[0.08] rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex justify-between items-start">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-[#EF4444] bg-[#EF4444]/10 px-2 py-0.5 rounded-full border border-[#EF4444]/30">Salón Box A</span>
+                <h3 class="font-display text-2xl text-white mt-1">CrossFit WOD</h3>
+              </div>
+              <span class="font-mono text-sm font-bold text-[#C8F135] bg-[#1E1E24] px-2.5 py-1 rounded-lg">18:00 - 19:00</span>
+            </div>
+            <p class="text-xs text-[#71717A]">Coach: Marcos Díaz · Levantamiento olímpico & gimnásticos</p>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-semibold">
+              <span id="crossfit-status-text" class="text-[#EF4444]">¡CUPO COMPLETO!</span>
+              <span id="crossfit-count-text" class="font-mono text-white">20 / 20</span>
+            </div>
+            <div class="h-2 w-full bg-[#26262E] rounded-full overflow-hidden">
+              <div id="crossfit-bar" class="h-full bg-[#EF4444] rounded-full" style="width: 100%;"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-[#A1A1AA] pt-1">
+              <span>Lista de espera:</span>
+              <span id="crossfit-waitlist-count" class="font-bold text-[#F59E0B] font-mono">3 alumnos en fila</span>
+            </div>
+          </div>
+
+          <div id="crossfit-action-container">
+            <button id="btn-crossfit-waitlist" onclick="joinWaitlistCrossfit()" class="w-full py-2.5 rounded-xl bg-[#F59E0B]/20 border border-[#F59E0B]/40 text-[#F59E0B] font-bold text-xs hover:bg-[#F59E0B]/30 transition-all">
+              ⏳ Anotarme en Lista de Espera (Puesto #4)
+            </button>
+          </div>
+        </div>
+
+        <!-- Zumba -->
+        <div class="bg-[#16161A] border border-white/[0.08] rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex justify-between items-start">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-[#A855F7] bg-[#A855F7]/10 px-2 py-0.5 rounded-full border border-[#A855F7]/30">Salón B (Espejos)</span>
+                <h3 class="font-display text-2xl text-white mt-1">Zumba Fitness</h3>
+              </div>
+              <span class="font-mono text-sm font-bold text-[#C8F135] bg-[#1E1E24] px-2.5 py-1 rounded-lg">19:00 - 20:00</span>
+            </div>
+            <p class="text-xs text-[#71717A]">Coach: Laura Méndez · Ritmos latinos & cardio</p>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-semibold">
+              <span class="text-[#22C55E]">7 Lugares Libres</span>
+              <span class="font-mono text-white">18 / 25</span>
+            </div>
+            <div class="h-2 w-full bg-[#26262E] rounded-full overflow-hidden">
+              <div class="h-full bg-[#22C55E] rounded-full" style="width: 72%;"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-[#71717A] pt-1">
+              <span>Lista de espera:</span>
+              <span class="font-mono text-[#71717A]">Sin espera (acceso directo)</span>
+            </div>
+          </div>
+
+          <button onclick="bookZumbaDirect()" id="btn-book-zumba" class="w-full py-2.5 rounded-xl bg-[#C8F135] text-[#0B0B0F] font-bold text-xs hover:bg-[#A3C820] transition-all">
+            ✓ Reservar Cupo Directo
+          </button>
+        </div>
+
+        <!-- Spinning -->
+        <div class="bg-[#16161A] border border-white/[0.08] rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex justify-between items-start">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-[#38BDF8] bg-[#38BDF8]/10 px-2 py-0.5 rounded-full border border-[#38BDF8]/30">Sala Indoor Cycling</span>
+                <h3 class="font-display text-2xl text-white mt-1">Spinning Power</h3>
+              </div>
+              <span class="font-mono text-sm font-bold text-[#C8F135] bg-[#1E1E24] px-2.5 py-1 rounded-lg">20:00 - 21:00</span>
+            </div>
+            <p class="text-xs text-[#71717A]">Coach: Rodrigo García · Intervalos de alta cadencia</p>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-semibold">
+              <span class="text-[#F59E0B]">¡Último 1 lugar libre!</span>
+              <span class="font-mono text-white">14 / 15</span>
+            </div>
+            <div class="h-2 w-full bg-[#26262E] rounded-full overflow-hidden">
+              <div class="h-full bg-[#F59E0B] rounded-full" style="width: 93%;"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-[#71717A] pt-1">
+              <span>Lista de espera:</span>
+              <span class="font-mono text-[#71717A]">Vacía</span>
+            </div>
+          </div>
+
+          <button onclick="alert('✅ ¡Cupo reservado en Spinning!')" class="w-full py-2.5 rounded-xl bg-[#C8F135] text-[#0B0B0F] font-bold text-xs hover:bg-[#A3C820] transition-all">
+            ✓ Reservar Último Lugar
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RUTINAS (PANEL PROFESOR / DUEÑO) -->
+    <section id="view-rutinas" class="space-y-6 hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 class="font-display text-4xl text-white tracking-wide">Rutinas &amp; Progreso de Alumnos</h1>
+          <p class="text-xs text-[#71717A]">Planificación de entrenamientos por grupo muscular y supervisión de cargas</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="flex items-center bg-[#16161A] border border-white/[0.08] rounded-xl px-3 py-1.5 gap-2">
+            <span class="text-xs text-[#71717A]">Alumno:</span>
+            <select id="rutina-socio-select" onchange="changeRutinaStudent(this.value)" class="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer">
+              <option value="carlos" class="bg-[#16161A] text-white">Carlos Méndez (35.123.456) — Activo</option>
+              <option value="ana" class="bg-[#16161A] text-white">Ana Ruiz (38.999.111) — Activa</option>
+            </select>
+          </div>
+          <button onclick="openModal('modal-nueva-rutina-ex')" class="px-4 py-2 bg-[#C8F135] text-[#0B0B0F] font-bold text-xs rounded-xl hover:bg-[#A3C820] transition-all flex items-center gap-1.5 shadow-lg shadow-[#C8F135]/10">
+            <span>+</span> Agregar Ejercicio
+          </button>
+        </div>
+      </div>
+
+      <!-- Rutina Header Info Card -->
+      <div class="bg-[#16161A] border border-white/[0.08] p-5 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#C8F135]/20 text-[#C8F135] uppercase tracking-wider">Plan Activo</span>
+            <h2 id="rutina-title" class="font-display text-3xl text-white">Rutina Gimnasio de 3 Días</h2>
+          </div>
+          <p class="text-xs text-[#A1A1AA]">
+            Asignada por: <strong class="text-white">Prof. Rodrigo García</strong> · Actualizada: 15/11/2026 · 3 sesiones semanales
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Config badge: auto-fill -->
+          <div class="bg-[#1E1E24] border border-white/[0.08] px-3.5 py-2 rounded-xl flex items-center gap-2 text-xs">
+            <span class="text-base">⚙️</span>
+            <div>
+              <span class="block text-[10px] text-[#71717A] uppercase font-bold tracking-wider">Regla de Autocompletado</span>
+              <span class="text-[#22C55E] font-semibold flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#22C55E]"></span>
+                Copiar último peso si no carga
+              </span>
+            </div>
+          </div>
+          <!-- Action save -->
+          <button onclick="saveCoachRoutineEdits()" class="px-4 py-2 bg-white/10 hover:bg-white/20 text-white font-bold text-xs rounded-xl transition-all">
+            💾 Guardar Cambios
+          </button>
+        </div>
+      </div>
+
+      <!-- Selector de Días de la Rutina (Lunes / Miércoles / Viernes) -->
+      <div class="flex items-center gap-2 border-b border-white/[0.08] pb-3 overflow-x-auto">
+        <button id="coach-tab-lunes" onclick="switchCoachDay('lunes')" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-[#C8F135] text-[#0B0B0F] transition-all flex items-center gap-2">
+          <span>📅 LUNES</span>
+          <span class="text-[10px] bg-black/20 px-2 py-0.5 rounded-md font-mono">Pecho &amp; Tríceps</span>
+        </button>
+        <button id="coach-tab-miercoles" onclick="switchCoachDay('miercoles')" class="px-5 py-2.5 rounded-xl text-xs font-bold text-[#A1A1AA] hover:text-white bg-[#16161A] transition-all flex items-center gap-2">
+          <span>📅 MIÉRCOLES</span>
+          <span class="text-[10px] bg-[#1E1E24] px-2 py-0.5 rounded-md font-mono">Espalda, Bíceps &amp; Abdomen</span>
+        </button>
+        <button id="coach-tab-viernes" onclick="switchCoachDay('viernes')" class="px-5 py-2.5 rounded-xl text-xs font-bold text-[#A1A1AA] hover:text-white bg-[#16161A] transition-all flex items-center gap-2">
+          <span>📅 VIERNES</span>
+          <span class="text-[10px] bg-[#1E1E24] px-2 py-0.5 rounded-md font-mono">Piernas, Hombro &amp; Abdomen</span>
+        </button>
+      </div>
+
+      <!-- Contenedor dinámico de la tabla agrupada por Músculo -->
+      <div id="coach-routine-content" class="space-y-6">
+        <!-- Renderizado dinámico vía renderCoachRoutine() -->
+      </div>
+    </section>
+
+    <!-- 6. ACCESOS / MOLINETE VIEW -->
+    <section id="view-accesos" class="space-y-6 hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 class="font-display text-4xl text-white tracking-wide">Monitor de Molinete en Tiempo Real</h1>
+          <p class="text-xs text-[#71717A]">Molinete Biométrico conectado vía Edge Agent</p>
+        </div>
+        <button id="btn-unlock" onclick="triggerManualUnlock()" class="px-4 py-2 bg-[#EF4444]/20 border border-[#EF4444]/40 text-[#EF4444] rounded-xl text-xs font-bold">
+          🔓 Abrir Molinete Manual
+        </button>
+      </div>
+
+      <div id="hero-access" class="border border-[#22C55E]/40 bg-gradient-to-r from-[#14532D]/30 via-[#16161A] to-[#16161A] p-6 sm:p-8 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-6 transition-all">
+        <div class="flex items-center gap-5">
+          <div id="hero-avatar" class="w-20 h-20 rounded-2xl bg-[#14532D] border-2 border-[#22C55E] text-[#22C55E] flex items-center justify-center font-bold text-3xl">
+            CM
+          </div>
+          <div>
+            <span id="hero-badge" class="px-3 py-0.5 rounded-full text-xs font-bold bg-[#22C55E]/20 text-[#22C55E] uppercase tracking-wider">
+              ✅ Acceso Concedido
+            </span>
+            <h2 id="hero-name" class="font-display text-4xl text-white mt-1">Carlos Méndez</h2>
+            <p id="hero-dni" class="text-xs text-[#A1A1AA] font-mono">DNI: 35.123.456 · Plan Pase Libre (Débito Automático)</p>
+            <p id="hero-submsg" class="text-xs text-[#22C55E] mt-1 font-semibold">Molinete destrabado · Carga de pesos del día HABILITADA</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. APP ALUMNO (MOBILE PREVIEW SIMULATOR) -->
+    <section id="view-mobile" class="space-y-6 hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 class="font-display text-4xl text-white tracking-wide">App Móvil del Alumno</h1>
+          <p class="text-xs text-[#71717A]">Experiencia del socio: rutinas agrupadas por músculo, carga en vivo o diferida y autocompletado inteligente</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-[#71717A]">Vista interactiva para celular:</span>
+          <span class="px-2.5 py-1 rounded-lg bg-[#C8F135]/10 text-[#C8F135] text-xs font-bold border border-[#C8F135]/30">iPhone 16 Pro Frame</span>
+        </div>
+      </div>
+
+      <!-- Phone Simulator Frame -->
+      <div class="max-w-md mx-auto bg-[#0B0B0F] border-[8px] border-[#26262E] rounded-[48px] p-4 shadow-2xl space-y-4 shadow-black/80 relative">
+        <!-- Phone Speaker & Island -->
+        <div class="flex justify-between items-center text-[11px] text-[#71717A] px-3 pt-1">
+          <span class="font-mono font-bold text-white">10:45</span>
+          <div class="w-20 h-4 bg-[#16161A] rounded-full mx-auto flex items-center justify-center">
+            <span class="w-2 h-2 rounded-full bg-[#26262E]"></span>
+          </div>
+          <span class="text-[10px]">5G · 98% 🔋</span>
+        </div>
+
+        <!-- App Alumno Internal Navigation Header -->
+        <div class="flex items-center justify-between px-2 pt-1 pb-2 border-b border-white/[0.06]">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-full bg-[#C8F135] text-[#0B0B0F] font-bold flex items-center justify-center text-xs">
+              CM
+            </div>
+            <div>
+              <span class="text-xs font-bold text-white block leading-tight">Carlos Méndez</span>
+              <span class="text-[10px] text-[#C8F135]">Pase Libre Musculación</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-1">
+            <button onclick="toggleMobileConfigModal()" class="w-7 h-7 rounded-lg bg-[#16161A] hover:bg-[#1E1E24] text-[#A1A1AA] flex items-center justify-center text-xs" title="Configuración de Rutina">
+              ⚙️
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabs inside Mobile App: Rutina / Aforo / Consumos -->
+        <div class="grid grid-cols-3 gap-1 bg-[#16161A] p-1 rounded-xl border border-white/[0.06] text-center">
+          <button id="mobile-tab-btn-rutina" onclick="switchMobileSubTab('rutina')" class="py-1.5 rounded-lg text-xs font-bold bg-[#C8F135] text-[#0B0B0F] transition-all">
+            🏋️ Mi Rutina
+          </button>
+          <button id="mobile-tab-btn-aforo" onclick="switchMobileSubTab('aforo')" class="py-1.5 rounded-lg text-xs font-semibold text-[#A1A1AA] hover:text-white transition-all">
+            📊 Aforo Vivo
+          </button>
+          <button id="mobile-tab-btn-kiosco" onclick="switchMobileSubTab('kiosco')" class="py-1.5 rounded-lg text-xs font-semibold text-[#A1A1AA] hover:text-white transition-all">
+            🥤 Mis Pagos
+          </button>
+        </div>
+
+        <!-- SUBTAB 1: MI RUTINA (CORE FEATURE) -->
+        <div id="mobile-subtab-rutina" class="space-y-3.5">
+
+          <!-- Selector de Día en el Celular -->
+          <div class="flex items-center justify-between gap-1 bg-[#16161A] p-1 rounded-xl border border-white/[0.06]">
+            <button id="mob-day-lunes" onclick="switchMobileDay('lunes')" class="flex-1 py-1.5 rounded-lg text-[11px] font-bold bg-[#C8F135] text-[#0B0B0F] transition-all">
+              Lunes
+            </button>
+            <button id="mob-day-miercoles" onclick="switchMobileDay('miercoles')" class="flex-1 py-1.5 rounded-lg text-[11px] font-semibold text-[#A1A1AA] hover:text-white transition-all">
+              Miércoles
+            </button>
+            <button id="mob-day-viernes" onclick="switchMobileDay('viernes')" class="flex-1 py-1.5 rounded-lg text-[11px] font-semibold text-[#A1A1AA] hover:text-white transition-all">
+              Viernes
+            </button>
+          </div>
+
+          <!-- MODO DE CARGA: EN VIVO vs DIFERIDO (MÁS TARDE / AL OTRO DÍA) -->
+          <div class="bg-[#16161A] border border-white/[0.08] p-3 rounded-2xl space-y-2">
+            <div class="flex justify-between items-center text-[11px]">
+              <span class="text-[#71717A] uppercase font-bold tracking-wider text-[10px]">Modo de Carga de Pesos:</span>
+              <span id="mob-mode-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#22C55E]/20 text-[#22C55E]">
+                🟢 Modo En Vivo
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button id="btn-mode-live" onclick="setWorkoutMode('LIVE')" class="p-2 rounded-xl border border-[#22C55E]/40 bg-[#14532D]/30 text-white text-left transition-all">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-sm">🏋️</span>
+                  <span class="text-xs font-bold text-white">En Vivo</span>
+                </div>
+                <p class="text-[9px] text-[#A1A1AA] mt-0.5">Anotando set a set en el gym</p>
+              </button>
+
+              <button id="btn-mode-later" onclick="setWorkoutMode('LATER')" class="p-2 rounded-xl border border-white/[0.08] bg-[#1E1E24] text-white text-left hover:border-[#C8F135]/40 transition-all">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-sm">🌙</span>
+                  <span class="text-xs font-bold text-white">Más Tarde / Mañana</span>
+                </div>
+                <p class="text-[9px] text-[#A1A1AA] mt-0.5">Completás en casa sin celular</p>
+              </button>
+            </div>
+
+            <!-- Panel informativo de carga diferida -->
+            <div id="mob-later-panel" class="hidden pt-2 border-t border-white/[0.06] text-[11px] space-y-2">
+              <div class="flex items-center justify-between text-[#A1A1AA]">
+                <span>📅 Fecha de la sesión:</span>
+                <select id="mob-session-date" class="bg-[#1E1E24] border border-white/10 rounded-lg px-2 py-1 text-white text-[10px]">
+                  <option value="today">Hoy (Lunes)</option>
+                  <option value="yesterday">Ayer (Domingo)</option>
+                  <option value="past">Sesión anterior</option>
+                </select>
+              </div>
+              <p class="text-[10px] text-[#71717A]">
+                💡 <em>No necesitás estar pendiente del móvil mientras entrenás. Cargá o ajustá los pesos con tranquilidad cuando tengas un momento libre.</em>
+              </p>
+            </div>
+          </div>
+
+          <!-- CARD: AUTOCOMPLETAR CON LOS ÚLTIMOS PESOS (CONFIGURABLE) -->
+          <div class="bg-gradient-to-r from-[#1E1E24] to-[#16161A] border border-[#C8F135]/20 p-3 rounded-2xl space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-base">⚡</span>
+                <div>
+                  <h4 class="text-xs font-bold text-white">Autocompletado Automático</h4>
+                  <p class="text-[9px] text-[#71717A]">Si olvidás cargar, se registran los últimos pesos</p>
+                </div>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="mob-autofill-toggle" checked onchange="toggleAutoFillSetting(this.checked)" class="sr-only peer">
+                <div class="w-8 h-4 bg-[#26262E] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-[#C8F135]"></div>
+              </label>
+            </div>
+
+            <button onclick="applyLastWeightsNow()" class="w-full py-1.5 rounded-lg bg-[#C8F135]/10 hover:bg-[#C8F135]/20 border border-[#C8F135]/30 text-[#C8F135] text-[11px] font-bold flex items-center justify-center gap-1.5 transition-all">
+              <span>↻</span> Replicar Últimos Pesos en todos los ejercicios
+            </button>
+          </div>
+
+          <!-- LISTADO DE EJERCICIOS DEL DÍA SELECCIONADO AGRUPADOS POR MÚSCULO -->
+          <div id="mob-exercises-list" class="space-y-3 max-h-[380px] overflow-y-auto pr-1">
+            <!-- Renderizado dinámico de grupos musculares y ejercicios -->
+          </div>
+
+          <!-- BOTÓN GUARDAR ENTRENAMIENTO -->
+          <div class="pt-1">
+            <button onclick="saveStudentWorkout()" class="w-full py-3 rounded-xl bg-[#C8F135] text-[#0B0B0F] font-black text-xs hover:bg-[#A3C820] shadow-lg shadow-[#C8F135]/20 flex items-center justify-center gap-2 transition-all">
+              <span>💾</span>
+              <span id="mob-save-btn-text">GUARDAR ENTRENAMIENTO</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SUBTAB 2: AFORO EN VIVO EN EL GYM (EXISTING) -->
+        <div id="mobile-subtab-aforo" class="space-y-3 hidden">
+          <div class="bg-gradient-to-br from-[#16161A] to-[#1E1E24] border border-[#22C55E]/30 p-4 rounded-2xl space-y-3">
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-bold text-[#22C55E] flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse"></span>
+                Aforo en Tiempo Real
+              </span>
+              <span class="text-[#71717A] text-[10px]">Capacidad: 80 máx</span>
+            </div>
+            <div class="flex items-baseline justify-between">
+              <div>
+                <span id="live-phone-count" class="font-mono text-3xl font-bold text-white">28</span>
+                <span class="text-xs text-[#71717A] ml-1">alumnos en el gym</span>
+              </div>
+              <span class="text-xs font-bold text-[#22C55E] bg-[#14532D]/40 px-2.5 py-1 rounded-full">
+                Ideal para entrenar
+              </span>
+            </div>
+            <div class="h-2.5 w-full bg-[#26262E] rounded-full overflow-hidden">
+              <div id="live-phone-bar" class="h-full bg-[#22C55E] rounded-full" style="width: 35%;"></div>
+            </div>
+            <p class="text-[11px] text-[#A1A1AA] pt-1">
+              📊 <strong>Consejo:</strong> Se prevé pico de concurrencia a las 18:30 hs. El horario actual (10:45) tiene máquinas libres sin espera.
+            </p>
+          </div>
+        </div>
+
+        <!-- SUBTAB 3: MIS CONSUMOS Y PAGOS -->
+        <div id="mobile-subtab-kiosco" class="space-y-3 hidden">
+          <div class="bg-[#16161A] border border-white/[0.08] p-4 rounded-2xl space-y-3">
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-bold text-white">Mi Estado de Cuenta</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#22C55E]/20 text-[#22C55E]">Al Día</span>
+            </div>
+            <div class="space-y-1 font-mono">
+              <div class="flex justify-between text-xs text-[#A1A1AA]">
+                <span>Cuota Mensual (Pase Libre):</span>
+                <span>$45.000</span>
+              </div>
+              <div class="flex justify-between text-xs text-[#C8F135]">
+                <span>Consumos en Kiosco del Mes:</span>
+                <span id="mob-kiosk-pending">+$3.400</span>
+              </div>
+              <div class="border-t border-white/10 pt-2 flex justify-between text-sm font-bold text-white">
+                <span>Próximo Débito (01/12):</span>
+                <span id="mob-kiosk-total-debit" class="text-[#C8F135]">$48.400</span>
+              </div>
+            </div>
+            <p class="text-[10px] text-[#71717A]">
+              💳 Se debitará automáticamente de tu Visa Débito **** 4421 sin que tengas que hacer nada.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL: AGREGAR NUEVO PRODUCTO AL INVENTARIO -->
+  <div id="modal-nuevo-producto" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-[#16161A] border border-white/[0.08] rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4">
+      <div class="flex justify-between items-center pb-3 border-b border-white/[0.08]">
+        <h3 class="font-display text-2xl text-white">Nuevo Producto de Kiosco</h3>
+        <button onclick="closeModal('modal-nuevo-producto')" class="text-[#71717A] hover:text-white text-lg">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="text-[#71717A]">Nombre del Producto</label>
+          <input id="prod-new-name" type="text" placeholder="Ej: Bebida Isotónica 500ml" class="w-full h-9 mt-1 bg-[#1E1E24] border border-white/[0.08] rounded-lg px-3 text-white font-semibold">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-[#71717A]">Categoría</label>
+            <select id="prod-new-cat" class="w-full h-9 mt-1 bg-[#1E1E24] border border-white/[0.08] rounded-lg px-3 text-white">
+              <option value="BEBIDAS">💧 Bebidas</option>
+              <option value="SNACKS">🍫 Snacks</option>
+              <option value="SUPLEMENTOS">⚡ Suplementos</option>
+              <option value="ACCESORIOS">🏋️ Accesorios</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[#71717A]">Código de Barras</label>
+            <input id="prod-new-barcode" type="text" placeholder="779123456789" class="w-full h-9 mt-1 bg-[#1E1E24] border border-white/[0.08] rounded-lg px-3 text-white font-mono">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-[#71717A]">Precio de Venta ($ ARS)</label>
+            <input id="prod-new-price" type="number" placeholder="2500" class="w-full h-9 mt-1 bg-[#1E1E24] border border-white/[0.08] rounded-lg px-3 text-white font-mono font-bold">
+          </div>
+          <div>
+            <label class="text-[#71717A]">Precio de Costo ($ ARS)</label>
+            <input id="prod-new-cost" type="number" placeholder="1200" class="w-full h-9 mt-1 bg-[#1E1E24] border border-white/[0.08] rounded-lg px-3 text-white font-mono">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-[#71717A]">Stock Inicial</label>
+            <input id="prod-new-stock" type="number" value="20" class="w-full h-9 mt-1 bg-[#1E1E24] border border-white/[0.08] rounded-lg px-3 text-white font-mono">
+          </div>
+          <div>
+            <label class="text-[#71717A]">Stock Mínimo (Alerta)</label>
+            <input id="prod-new-minstock" type="number" value="5" class="w-full h-9 mt-1 bg-[#1E1E24] border border-white/[0.08] rounded-lg px-3 text-white font-mono text-[#F59E0B]">
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-white/[0.08] flex justify-end gap-2">
+        <button onclick="closeModal('modal-nuevo-producto')" class="px-4 py-2 rounded-lg text-xs font-semibold text-[#71717A]">Cancelar</button>
+        <button onclick="saveNewProduct()" class="px-5 py-2 rounded-lg text-xs font-bold bg-[#C8F135] text-[#0B0B0F] hover:bg-[#A3C820]">Guardar en Inventario</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDITAR PRODUCTO DEL INVENTARIO -->
+  <div id="modal-editar-producto" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-[#16161A] border border-white/[0.08] rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4">
+      <div class="flex justify-between items-center pb-3 border-b border-white/[0.08]">
+        <h3 class="font-display text-2xl text-white">Editar Producto</h3>
+        <button onclick="closeModal('modal-editar-producto')" class="text-[#71717A] hover:text-white text-lg">✕</button>
+      </div>
+
+      <input type="hidden" id="prod-edit-id">
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="text-[#71717A]">Nombre del Producto</label>
+          <input id="prod-edit-name" type="text" class="w-full h-9 mt-1 bg-[#1E1E24] border border-white/[0.08] rounded-lg px-3 text-white font-semibold">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-[#71717A]">Categoría</label>
+            <select id="prod-edit-cat" class="w-full h-9 mt-1 bg-[#1E1E24] border border-white/[0.08] rounded-lg px-3 text-white">
+              <option value="BEBIDAS">💧 Bebidas</option>
+              <option value="SNACKS">🍫 Snacks</option>
+              <option value="SUPLEMENTOS">⚡ Suplementos</option>
+              <option value="ACCESORIOS">🏋️ Accesorios</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[#71717A]">Código de Barras</label>
+            <input id="prod-edit-barcode" type="text" class="w-full h-9 mt-1 bg-[#1E1E24] border border-white/[0.08] rounded-lg px-3 text-white font-mono">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-[#71717A]">Precio de Venta ($ ARS)</label>
+            <input id="prod-edit-price" type="number" class="w-full h-9 mt-1 bg-[#1E1E24] border border-white/[0.08] rounded-lg px-3 text-white font-mono font-bold">
+          </div>
+          <div>
+            <label class="text-[#71717A]">Precio de Costo ($ ARS)</label>
+            <input id="prod-edit-cost" type="number" class="w-full h-9 mt-1 bg-[#1E1E24] border border-white/[0.08] rounded-lg px-3 text-white font-mono">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-[#71717A]">Stock Actual</label>
+            <input id="prod-edit-stock" type="number" class="w-full h-9 mt-1 bg-[#1E1E24] border border-white/[0.08] rounded-lg px-3 text-white font-mono">
+          </div>
+          <div>
+            <label class="text-[#71717A]">Stock Mínimo (Alerta de Reposición)</label>
+            <input id="prod-edit-minstock" type="number" class="w-full h-9 mt-1 bg-[#1E1E24] border border-white/[0.08] rounded-lg px-3 text-white font-mono text-[#F59E0B]">
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-white/[0.08] flex justify-end gap-2">
+        <button onclick="closeModal('modal-editar-producto')" class="px-4 py-2 rounded-lg text-xs font-semibold text-[#71717A]">Cancelar</button>
+        <button onclick="updateProductChanges()" class="px-5 py-2 rounded-lg text-xs font-bold bg-[#C8F135] text-[#0B0B0F] hover:bg-[#A3C820]">Guardar Cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: NUEVO SOCIO -->
+  <div id="modal-nuevo-socio" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-[#16161A] border border-white/[0.08] rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4">
+      <div class="flex justify-between items-center pb-3 border-b border-white/[0.08]">
+        <h3 class="font-display text-2xl text-white">Alta de Nuevo Socio</h3>
+        <button onclick="closeModal('modal-nuevo-socio')" class="text-[#71717A] hover:text-white text-lg">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-[#71717A]">Nombre</label>
+            <input id="new-name" type="text" placeholder="Ej: Lucas" class="w-full h-9 mt-1 bg-[#1E1E24] border border-white/[0.08] rounded-lg px-3 text-white">
+          </div>
+          <div>
+            <label class="text-[#71717A]">Apellido</label>
+            <input id="new-lastname" type="text" placeholder="Ej: Gómez" class="w-full h-9 mt-1 bg-[#1E1E24] border border-white/[0.08] rounded-lg px-3 text-white">
+          </div>
+        </div>
+
+        <div>
+          <label class="text-[#71717A]">DNI (sin puntos)</label>
+          <input id="new-dni" type="text" placeholder="Ej: 42123456" class="w-full h-9 mt-1 bg-[#1E1E24] border border-white/[0.08] rounded-lg px-3 text-white font-mono">
+        </div>
+
+        <div>
+          <label class="text-[#71717A]">Plan Inicial & Débito</label>
+          <select id="new-plan" class="w-full h-9 mt-1 bg-[#1E1E24] border border-white/[0.08] rounded-lg px-3 text-white">
+            <option value="Pase Libre Musculación|$45.000|true">Pase Libre Musculación ($45.000) — Débito Automático</option>
+            <option value="3 Veces por Semana|$38.000|false">3 Veces por Semana ($38.000) — Cobro Manual</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-white/[0.08] flex justify-end gap-2">
+        <button onclick="closeModal('modal-nuevo-socio')" class="px-4 py-2 rounded-lg text-xs font-semibold text-[#71717A]">Cancelar</button>
+        <button onclick="addNewSocio()" class="px-5 py-2 rounded-lg text-xs font-bold bg-[#C8F135] text-[#0B0B0F] hover:bg-[#A3C820]">Guardar Socio</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PROGRAMAR NUEVA CLASE -->
+  <div id="modal-nueva-clase" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-[#16161A] border border-white/[0.08] rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4">
+      <div class="flex justify-between items-center pb-3 border-b border-white/[0.08]">
+        <h3 class="font-display text-2xl text-white">Programar Clase por Cupo</h3>
+        <button onclick="closeModal('modal-nueva-clase')" class="text-[#71717A] hover:text-white text-lg">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="text-[#71717A]">Tipo de Clase / Disciplina</label>
+          <input id="sched-name" type="text" value="CrossFit WOD" class="w-full h-9 mt-1 bg-[#1E1E24] border border-white/[0.08] rounded-lg px-3 text-white font-semibold">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-[#71717A]">Cupo Máximo</label>
+            <input id="sched-capacity" type="number" value="20" class="w-full h-9 mt-1 bg-[#1E1E24] border border-white/[0.08] rounded-lg px-3 text-white font-mono">
+          </div>
+          <div>
+            <label class="text-[#71717A]">Fecha (Máx 30 días)</label>
+            <input id="sched-date" type="date" value="2026-11-25" class="w-full h-9 mt-1 bg-[#1E1E24] border border-white/[0.08] rounded-lg px-3 text-white">
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-white/[0.08] flex justify-end gap-2">
+        <button onclick="closeModal('modal-nueva-clase')" class="px-4 py-2 rounded-lg text-xs font-semibold text-[#71717A]">Cancelar</button>
+        <button onclick="saveScheduledClass()" class="px-5 py-2 rounded-lg text-xs font-bold bg-[#C8F135] text-[#0B0B0F]">Habilitar Clase</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT STATE & LOGIC -->
+  <script>
+    // State
+    let liveInsideCount = 28;
+    const maxCapacity = 80;
+
+    // Student Accounts with Pending Kiosk Charges for Next Auto-Debit
+    let studentAccounts = {
+      carlos: {
+        name: 'Carlos Méndez',
+        dni: '35.123.456',
+        plan: 'Pase Libre Musculación',
+        planPrice: 45000,
+        hasAutoDebit: true,
+        debitCard: 'Visa Débito **** 4421',
+        nextDebitDate: '01/12/2026',
+        pendingKioskCharges: 3400.00, // Consumos a debitar en el próximo pago
+        consumedItems: [
+          { name: 'Agua Villavicencio 500ml', qty: 1, price: 1200 },
+          { name: 'Powerade Mountain Blast', qty: 1, price: 2200 },
+        ]
+      },
+      ana: {
+        name: 'Ana Ruiz',
+        dni: '38.999.111',
+        plan: '3x por Semana',
+        planPrice: 38000,
+        hasAutoDebit: false,
+        debitCard: null,
+        nextDebitDate: '01/12/2026',
+        pendingKioskCharges: 0.00,
+        consumedItems: []
+      },
+    };
+
+    // Socios List
+    let socios = [
+      { id: '1', name: 'Carlos Méndez', dni: '35.123.456', plan: 'Pase Libre Musculación', status: 'ACTIVE', expire: '01/12/2026', accountKey: 'carlos' },
+      { id: '2', name: 'Ana Ruiz', dni: '38.999.111', plan: '3x por Semana', status: 'ACTIVE', expire: '01/12/2026', accountKey: 'ana' },
+    ];
+
+    // Products Inventory (with minStock threshold for owner)
+    let posProducts = [
+      { id: 'p1', name: 'Agua Villavicencio 500ml', cat: 'BEBIDAS', price: 1200, cost: 500, stock: 48, minStock: 15, barcode: '7791234001', icon: '💧' },
+      { id: 'p2', name: 'Powerade Mountain Blast 500ml', cat: 'BEBIDAS', price: 2200, cost: 1100, stock: 24, minStock: 10, barcode: '7791234002', icon: '⚡' },
+      { id: 'p3', name: 'Monster Energy Ultra White', cat: 'BEBIDAS', price: 2800, cost: 1600, stock: 15, minStock: 8, barcode: '7791234003', icon: '🥫' },
+      { id: 'p4', name: 'Barra Cereal Integra Proteica', cat: 'SNACKS', price: 1500, cost: 700, stock: 35, minStock: 10, barcode: '7791234004', icon: '🍫' },
+      { id: 'p5', name: 'Alfajor Proteico Rapanui 25g', cat: 'SNACKS', price: 2400, cost: 1200, stock: 20, minStock: 10, barcode: '7791234005', icon: '🍪' },
+      { id: 'p6', name: 'Scoop Whey Protein ENA + Shaker', cat: 'SUPLEMENTOS', price: 3500, cost: 1800, stock: 50, minStock: 15, barcode: '7791234006', icon: '🥛' },
+      { id: 'p7', name: 'Shot Creatina Creapure 5g', cat: 'SUPLEMENTOS', price: 2000, cost: 950, stock: 30, minStock: 10, barcode: '7791234007', icon: '🧪' },
+      { id: 'p8', name: 'Straps Levantamiento Heavy Duty', cat: 'ACCESORIOS', price: 4500, cost: 2200, stock: 3, minStock: 5, barcode: '7791234008', icon: '🏋️' }, // ALERTA: stock 3 <= minStock 5!
+    ];
+
+    // POS Cart
+    let cart = [];
+    let selectedPaymentMethod = 'CHARGE_TO_MEMBERSHIP_DEBIT';
+
+    // Classes / Waitlist
+    let crossfitWaitlist = ['Lucas Pezzella', 'Florencia Romero', 'Carlos Méndez'];
+    let crossfitConfirmedCount = 20;
+    let spotFreed = false;
+
+    // View Navigation
+    function switchView(viewName) {
+      document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById('view-' + viewName);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.view-btn').forEach(btn => {
+        btn.classList.remove('bg-[#C8F135]', 'text-[#0B0B0F]');
+        btn.classList.add('text-[#A1A1AA]');
+      });
+      const activeBtn = document.getElementById('btn-' + viewName);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-[#C8F135]', 'text-[#0B0B0F]');
+        activeBtn.classList.remove('text-[#A1A1AA]');
+      }
+    }
+
+    // POS Subtab Switcher (Sales vs Inventory)
+    function switchPosSubTab(tabName) {
+      document.getElementById('subtab-pos-sales').classList.add('hidden');
+      document.getElementById('subtab-pos-inventory').classList.add('hidden');
+      document.getElementById('subtab-' + tabName).classList.remove('hidden');
+
+      const btnSales = document.getElementById('subtab-btn-sales');
+      const btnInv = document.getElementById('subtab-btn-inventory');
+
+      if (tabName === 'pos-sales') {
+        btnSales.className = 'px-4 py-2 rounded-lg text-xs font-bold bg-[#C8F135] text-[#0B0B0F] transition-all flex items-center gap-1.5';
+        btnInv.className = 'px-4 py-2 rounded-lg text-xs font-bold text-[#A1A1AA] hover:text-white transition-all flex items-center gap-1.5';
+      } else {
+        btnInv.className = 'px-4 py-2 rounded-lg text-xs font-bold bg-[#C8F135] text-[#0B0B0F] transition-all flex items-center gap-1.5';
+        btnSales.className = 'px-4 py-2 rounded-lg text-xs font-bold text-[#A1A1AA] hover:text-white transition-all flex items-center gap-1.5';
+        renderInventoryTable();
+      }
+    }
+
+    // Modal Helpers
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    // Socios Render
+    function renderSocios(list = socios) {
+      const tbody = document.getElementById('socios-tbody');
+      tbody.innerHTML = list.map(s => {
+        const student = s.accountKey ? studentAccounts[s.accountKey] : null;
+        const pending = student ? student.pendingKioskCharges : 0;
+        const hasDebit = student ? student.hasAutoDebit : false;
+
+        return `
+          <tr class="hover:bg-white/[0.02] transition-colors">
+            <td class="p-4 flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full bg-[#26262E] text-[#C8F135] font-bold flex items-center justify-center text-xs">
+                ${s.name.split(' ').map(n=>n[0]).join('')}
+              </span>
+              <span class="font-semibold text-white">${s.name}</span>
+            </td>
+            <td class="p-4 font-mono text-[#A1A1AA]">${s.dni}</td>
+            <td class="p-4">
+              <span class="block text-white font-medium">${s.plan}</span>
+              <span class="text-[10px] ${hasDebit ? 'text-[#22C55E]' : 'text-[#71717A]'}">
+                ${hasDebit ? '💳 Débito Automático Activo' : '💵 Pago en mostrador'}
+              </span>
+            </td>
+            <td class="p-4 font-mono">
+              ${pending > 0 
+                ? `<span class="text-[#C8F135] font-bold">+$${pending.toLocaleString('es-AR')}</span><span class="text-[10px] text-[#71717A] block">a debitar en la cuota</span>`
+                : `<span class="text-[#71717A]">$0.00 (Sin consumos)</span>`
+              }
+            </td>
+            <td class="p-4 text-[#A1A1AA] font-mono">${s.expire}</td>
+            <td class="p-4 text-right">
+              <button onclick="alert('Detalle de cuenta de ${s.name}: Cuota $${student?.planPrice.toLocaleString('es-AR')} + Consumos Kiosco $${pending.toLocaleString('es-AR')}')" class="px-3 py-1 rounded-lg bg-[#C8F135]/10 border border-[#C8F135]/30 text-[#C8F135] font-bold hover:bg-[#C8F135] hover:text-[#0B0B0F]">
+                🔍 Ver Ficha
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function filterSocios() {
+      const query = document.getElementById('socio-search').value.toLowerCase();
+      const filtered = socios.filter(s => s.name.toLowerCase().includes(query) || s.dni.includes(query));
+      renderSocios(filtered);
+    }
+
+    function filterByTab(status) {
+      document.querySelectorAll('.tab-filter').forEach(t => {
+        t.classList.remove('bg-[#C8F135]', 'text-[#0B0B0F]');
+        t.classList.add('bg-[#1E1E24]', 'text-[#A1A1AA]');
+      });
+      event.target.classList.add('bg-[#C8F135]', 'text-[#0B0B0F]');
+      event.target.classList.remove('bg-[#1E1E24]', 'text-[#A1A1AA]');
+
+      if (status === 'ALL') renderSocios(socios);
+      else renderSocios(socios.filter(s => s.status === status));
+    }
+
+    // ─── INVENTORY MANAGEMENT (OWNER) ───
+    function renderInventoryTable() {
+      const tbody = document.getElementById('inventory-tbody');
+      const search = (document.getElementById('inv-search')?.value || '').toLowerCase();
+
+      const filtered = posProducts.filter(p => p.name.toLowerCase().includes(search) || p.barcode?.includes(search));
+
+      let totalVal = 0;
+      let alertCount = 0;
+
+      tbody.innerHTML = filtered.map(p => {
+        const val = p.price * p.stock;
+        totalVal += val;
+        const isLow = p.stock <= p.minStock;
+        if (isLow) alertCount++;
+        const marginPct = Math.round(((p.price - p.cost) / p.price) * 100);
+
+        return `
+          <tr class="hover:bg-white/[0.02] transition-colors">
+            <td class="p-4 flex items-center gap-3">
+              <span class="text-xl">${p.icon}</span>
+              <div>
+                <span class="font-bold text-white block">${p.name}</span>
+                <span class="font-mono text-[10px] text-[#71717A]">Cod: ${p.barcode}</span>
+              </div>
+            </td>
+            <td class="p-4">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#1E1E24] text-[#A1A1AA]">
+                ${p.cat}
+              </span>
+            </td>
+            <td class="p-4 font-mono font-bold text-[#C8F135]">$${p.price.toLocaleString('es-AR')}</td>
+            <td class="p-4">
+              <span class="font-mono text-white">$${p.cost.toLocaleString('es-AR')}</span>
+              <span class="text-[10px] text-[#22C55E] block font-semibold">+${marginPct}% ganancia</span>
+            </td>
+            <td class="p-4 text-center">
+              <div class="inline-flex items-center gap-1.5 bg-[#1E1E24] px-2 py-1 rounded-lg border border-white/10">
+                <button onclick="quickAdjustStock('${p.id}', -1)" class="w-5 h-5 rounded bg-[#26262E] hover:bg-[#EF4444] text-white flex items-center justify-center font-bold text-xs">-</button>
+                <span class="font-mono font-bold text-white w-7 text-center">${p.stock}</span>
+                <button onclick="quickAdjustStock('${p.id}', 1)" class="w-5 h-5 rounded bg-[#26262E] hover:bg-[#22C55E] text-white flex items-center justify-center font-bold text-xs">+</button>
+              </div>
+            </td>
+            <td class="p-4 text-center font-mono font-bold text-[#A1A1AA]">${p.minStock}</td>
+            <td class="p-4">
+              ${isLow 
+                ? `<span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-[#7F1D1D] text-[#EF4444] border border-[#EF4444]/40 animate-pulse flex items-center gap-1 w-max">
+                     ⚠️ ¡Stock Bajo! Reponer
+                   </span>`
+                : `<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#14532D]/40 text-[#22C55E] border border-[#22C55E]/30 flex items-center gap-1 w-max">
+                     ✅ Stock Óptimo
+                   </span>`
+              }
+            </td>
+            <td class="p-4 text-right">
+              <button onclick="openEditProductModal('${p.id}')" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-[#C8F135] text-white hover:text-[#0B0B0F] font-bold text-xs transition-all">
+                ✏️ Editar
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('inv-total-count').innerText = posProducts.length;
+      document.getElementById('inv-total-value').innerText = '$' + totalVal.toLocaleString('es-AR');
+      document.getElementById('inv-alerts-count').innerText = `${alertCount} Producto${alertCount !== 1 ? 's' : ''}`;
+    }
+
+    function quickAdjustStock(productId, delta) {
+      const prod = posProducts.find(p => p.id === productId);
+      if (!prod) return;
+      prod.stock = Math.max(0, prod.stock + delta);
+      renderInventoryTable();
+      renderPosProducts();
+    }
+
+    function openEditProductModal(productId) {
+      const prod = posProducts.find(p => p.id === productId);
+      if (!prod) return;
+
+      document.getElementById('prod-edit-id').value = prod.id;
+      document.getElementById('prod-edit-name').value = prod.name;
+      document.getElementById('prod-edit-cat').value = prod.cat;
+      document.getElementById('prod-edit-barcode').value = prod.barcode;
+      document.getElementById('prod-edit-price').value = prod.price;
+      document.getElementById('prod-edit-cost').value = prod.cost;
+      document.getElementById('prod-edit-stock').value = prod.stock;
+      document.getElementById('prod-edit-minstock').value = prod.minStock;
+
+      openModal('modal-editar-producto');
+    }
+
+    function updateProductChanges() {
+      const id = document.getElementById('prod-edit-id').value;
+      const prod = posProducts.find(p => p.id === id);
+      if (!prod) return;
+
+      prod.name = document.getElementById('prod-edit-name').value.trim();
+      prod.cat = document.getElementById('prod-edit-cat').value;
+      prod.barcode = document.getElementById('prod-edit-barcode').value.trim();
+      prod.price = parseFloat(document.getElementById('prod-edit-price').value) || prod.price;
+      prod.cost = parseFloat(document.getElementById('prod-edit-cost').value) || prod.cost;
+      prod.stock = parseInt(document.getElementById('prod-edit-stock').value) || 0;
+      prod.minStock = parseInt(document.getElementById('prod-edit-minstock').value) || 5;
+
+      closeModal('modal-editar-producto');
+      renderInventoryTable();
+      renderPosProducts();
+      alert(`✅ Producto "${prod.name}" actualizado con éxito.`);
+    }
+
+    function saveNewProduct() {
+      const name = document.getElementById('prod-new-name').value.trim();
+      const cat = document.getElementById('prod-new-cat').value;
+      const barcode = document.getElementById('prod-new-barcode').value.trim() || '779' + Math.floor(Math.random()*1000000);
+      const price = parseFloat(document.getElementById('prod-new-price').value);
+      const cost = parseFloat(document.getElementById('prod-new-cost').value) || (price * 0.5);
+      const stock = parseInt(document.getElementById('prod-new-stock').value) || 0;
+      const minStock = parseInt(document.getElementById('prod-new-minstock').value) || 5;
+
+      if (!name || isNaN(price)) {
+        alert('Por favor completá el nombre y el precio de venta.');
+        return;
+      }
+
+      posProducts.push({
+        id: 'p_' + Date.now(),
+        name,
+        cat,
+        price,
+        cost,
+        stock,
+        minStock,
+        barcode,
+        icon: cat === 'BEBIDAS' ? '💧' : cat === 'SNACKS' ? '🍫' : cat === 'SUPLEMENTOS' ? '⚡' : '🏋️'
+      });
+
+      closeModal('modal-nuevo-producto');
+      renderInventoryTable();
+      renderPosProducts();
+      alert(`✅ Producto "${name}" guardado en el inventario con control de stock mínimo (${minStock} u.).`);
+    }
+
+    // ─── POS & MONTHLY AUTO-DEBIT LOGIC ───
+    function renderPosProducts(category = 'ALL') {
+      const grid = document.getElementById('pos-products-grid');
+      const list = category === 'ALL' ? posProducts : posProducts.filter(p => p.cat === category);
+
+      grid.innerHTML = list.map(p => {
+        const isLow = p.stock <= p.minStock;
+        return `
+          <div class="bg-[#1E1E24] border ${isLow ? 'border-[#EF4444]/40 bg-[#7F1D1D]/10' : 'border-white/[0.08] hover:border-[#C8F135]/40'} rounded-xl p-3 flex flex-col justify-between transition-all">
+            <div class="space-y-1">
+              <div class="flex justify-between items-start">
+                <span class="text-2xl">${p.icon}</span>
+                ${isLow ? '<span class="text-[9px] font-bold text-[#EF4444] bg-[#7F1D1D] px-1.5 py-0.5 rounded">¡Bajo!</span>' : ''}
+              </div>
+              <h4 class="font-bold text-white text-xs leading-tight">${p.name}</h4>
+              <div class="flex items-center justify-between text-[10px]">
+                <span class="text-[#71717A]">${p.stock} en stock</span>
+                <span class="font-mono text-xs font-bold text-[#C8F135]">$${p.price.toLocaleString('es-AR')}</span>
+              </div>
+            </div>
+            <button onclick="addToCart('${p.id}')" class="mt-2.5 w-full py-1.5 rounded-lg bg-[#26262E] hover:bg-[#C8F135] text-white hover:text-[#0B0B0F] font-bold text-[11px] transition-all">
+              + Agregar
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterPosCat(cat) {
+      document.querySelectorAll('.pos-cat-btn').forEach(b => {
+        b.classList.remove('bg-[#C8F135]', 'text-[#0B0B0F]');
+        b.classList.add('bg-[#1E1E24]', 'text-[#A1A1AA]');
+      });
+      event.target.classList.add('bg-[#C8F135]', 'text-[#0B0B0F]');
+      event.target.classList.remove('bg-[#1E1E24]', 'text-[#A1A1AA]');
+      renderPosProducts(cat);
+    }
+
+    function addToCart(productId) {
+      const prod = posProducts.find(p => p.id === productId);
+      if (!prod) return;
+
+      const existing = cart.find(i => i.id === productId);
+      if (existing) {
+        if (existing.qty < prod.stock) existing.qty++;
+        else alert('No hay más stock disponible de ' + prod.name);
+      } else {
+        cart.push({ ...prod, qty: 1 });
+      }
+      renderCart();
+    }
+
+    function changeCartQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      }
+      renderCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('pos-cart-items');
+      const totalEl = document.getElementById('pos-cart-total');
+
+      if (cart.length === 0) {
+        container.innerHTML = `<p class="text-xs text-[#71717A] text-center py-5">El carrito está vacío.<br>Hacé clic en "+ Agregar" en los productos.</p>`;
+        totalEl.innerText = '$0';
+        return;
+      }
+
+      let total = 0;
+      container.innerHTML = cart.map(item => {
+        const subtotal = item.price * item.qty;
+        total += subtotal;
+        return `
+          <div class="bg-[#1E1E24] p-2.5 rounded-xl flex items-center justify-between text-xs">
+            <div class="flex-1 pr-2">
+              <span class="font-bold text-white block text-[11px] leading-tight">${item.name}</span>
+              <span class="text-[10px] text-[#71717A] font-mono">$${item.price.toLocaleString('es-AR')} c/u</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="changeCartQty('${item.id}', -1)" class="w-5 h-5 rounded bg-[#26262E] text-white flex items-center justify-center font-bold text-xs">-</button>
+              <span class="font-mono font-bold text-white w-4 text-center text-xs">${item.qty}</span>
+              <button onclick="changeCartQty('${item.id}', 1)" class="w-5 h-5 rounded bg-[#26262E] text-white flex items-center justify-center font-bold text-xs">+</button>
+            </div>
+            <span class="font-mono font-bold text-[#C8F135] text-xs w-16 text-right">$${subtotal.toLocaleString('es-AR')}</span>
+          </div>
+        `;
+      }).join('');
+
+      totalEl.innerText = '$' + total.toLocaleString('es-AR');
+    }
+
+    function updateSelectedStudentBillingInfo() {
+      const sel = document.getElementById('pos-student-select').value;
+      const card = document.getElementById('student-billing-card');
+      const badge = document.getElementById('billing-mode-badge');
+      const pendingEl = document.getElementById('pending-charges-display');
+      const totalDebitEl = document.getElementById('total-next-debit-display');
+      const payMembershipBtn = document.getElementById('pay-membership');
+
+      if (sel === 'anonimo') {
+        card.classList.add('hidden');
+        payMembershipBtn.disabled = true;
+        payMembershipBtn.classList.add('opacity-40');
+        selectPayMethod('CASH');
+      } else {
+        card.classList.remove('hidden');
+        payMembershipBtn.disabled = false;
+        payMembershipBtn.classList.remove('opacity-40');
+        const student = studentAccounts[sel];
+
+        if (student.hasAutoDebit) {
+          badge.className = 'font-bold text-[#22C55E] bg-[#14532D]/40 px-2 py-0.5 rounded-full';
+          badge.innerText = `💳 Débito Automático (${student.debitCard})`;
+        } else {
+          badge.className = 'font-bold text-[#F59E0B] bg-[#78350F]/40 px-2 py-0.5 rounded-full';
+          badge.innerText = `💵 Cobro en Mostrador`;
+        }
+
+        pendingEl.innerText = `+$${student.pendingKioskCharges.toLocaleString('es-AR')}`;
+        const totalProjected = student.planPrice + student.pendingKioskCharges;
+        totalDebitEl.innerText = `$${totalProjected.toLocaleString('es-AR')} (Cuota + Consumos)`;
+      }
+    }
+
+    function selectPayMethod(method) {
+      selectedPaymentMethod = method;
+      document.querySelectorAll('.pay-method-btn').forEach(b => {
+        b.classList.remove('border-[#C8F135]', 'bg-[#C8F135]/25');
+      });
+      const active = document.getElementById(
+        method === 'CASH' ? 'pay-cash' :
+        method === 'MERCADO_PAGO_QR' ? 'pay-mp' :
+        method === 'CARD' ? 'pay-card' :
+        method === 'BANK_TRANSFER' ? 'pay-transf' : 'pay-membership'
+      );
+      if (active) {
+        active.classList.add('border-[#C8F135]', 'bg-[#C8F135]/25');
+      }
+    }
+
+    function executePosCheckout() {
+      if (cart.length === 0) {
+        alert('El carrito está vacío. Agregá productos antes de confirmar.');
+        return;
+      }
+
+      const total = cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
+      const studentKey = document.getElementById('pos-student-select').value;
+
+      if (selectedPaymentMethod === 'CHARGE_TO_MEMBERSHIP_DEBIT') {
+        if (studentKey === 'anonimo') {
+          alert('❌ Para agregar el consumo a la cuota, debés seleccionar un socio titular registrado.');
+          return;
+        }
+
+        const student = studentAccounts[studentKey];
+        student.pendingKioskCharges += total;
+        student.consumedItems.push(...cart.map(c => ({ name: c.name, qty: c.qty, price: c.price })));
+
+        // Discount stock
+        cart.forEach(item => {
+          const prod = posProducts.find(p => p.id === item.id);
+          if (prod) prod.stock = Math.max(0, prod.stock - item.qty);
+        });
+
+        updateSelectedStudentBillingInfo();
+        renderSocios();
+        renderInventoryTable();
+        renderPosProducts();
+
+        alert(`✅ CONSUMO AGREGADO AL PRÓXIMO DÉBITO:\n\nSocio: ${student.name}\nMonto consumido: $${total.toLocaleString('es-AR')}\n\nSe sumó a su cuenta y se debitará automáticamente el ${student.nextDebitDate} junto a la cuota del Pase Libre ($${student.planPrice.toLocaleString('es-AR')}).\nTotal proyectado del próximo débito: $${(student.planPrice + student.pendingKioskCharges).toLocaleString('es-AR')}`);
+
+        clearCart();
+        return;
+      }
+
+      // Immediate payments (Cash, MP QR, Card, Transfer)
+      cart.forEach(item => {
+        const prod = posProducts.find(p => p.id === item.id);
+        if (prod) prod.stock = Math.max(0, prod.stock - item.qty);
+      });
+
+      renderInventoryTable();
+      renderPosProducts();
+      alert(`✅ VENTA COBRADA EN EL ACTO:\nMonto: $${total.toLocaleString('es-AR')}\nMétodo: ${selectedPaymentMethod}\nStock descontado.`);
+      clearCart();
+    }
+
+    function simulateMonthlyAutoDebit() {
+      const studentKey = document.getElementById('pos-student-select').value;
+      if (studentKey === 'anonimo') {
+        alert('Seleccioná un socio primero.');
+        return;
+      }
+
+      const student = studentAccounts[studentKey];
+      if (!student.hasAutoDebit) {
+        alert(`${student.name} no tiene débito automático activo.`);
+        return;
+      }
+
+      const totalDebit = student.planPrice + student.pendingKioskCharges;
+      const kioskAmount = student.pendingKioskCharges;
+
+      const confirmRun = confirm(
+        `⚡ SIMULACIÓN DE EJECUCIÓN DE DÉBITO MENSUAL (01/12/2026)\n\n` +
+        `Socio: ${student.name}\n` +
+        `Tarjeta: ${student.debitCard}\n` +
+        `• Cuota Mensual Pase Libre: $${student.planPrice.toLocaleString('es-AR')}\n` +
+        `• Consumos Kiosco Acumulados: $${kioskAmount.toLocaleString('es-AR')}\n` +
+        `-----------------------------------------\n` +
+        `TOTAL A DEBITAR CONSOLIDADO: $${totalDebit.toLocaleString('es-AR')}\n\n` +
+        `¿Desea ejecutar el débito automático ahora?`
+      );
+
+      if (confirmRun) {
+        student.pendingKioskCharges = 0;
+        student.consumedItems = [];
+        updateSelectedStudentBillingInfo();
+        renderSocios();
+
+        alert(
+          `💳 ¡DÉBITO AUTOMÁTICO APROBADO EXITOSAMENTE!\n\n` +
+          `Entidad Pagadora: Prisma / Mercado Pago\n` +
+          `Monto debitado: $${totalDebit.toLocaleString('es-AR')}\n` +
+          `Factura Electrónica AFIP Tipo B emitida con CAE.\n` +
+          `Consumos de kiosco liquidados. Saldo de consumos en $0.00.`
+        );
+      }
+    }
+
+    // ─── CLASES & WAITLIST ───
+    function simulateCancelationAndSpotRelease() {
+      if (crossfitConfirmedCount <= 0) return;
+      crossfitConfirmedCount = 19;
+      spotFreed = true;
+
+      document.getElementById('crossfit-status-text').className = 'text-[#22C55E]';
+      document.getElementById('crossfit-status-text').innerText = '¡1 CUPO LIBERADO!';
+      document.getElementById('crossfit-count-text').innerText = '19 / 20';
+      document.getElementById('crossfit-bar').style.width = '95%';
+      document.getElementById('crossfit-bar').className = 'h-full bg-[#22C55E] rounded-full';
+
+      const toast = document.getElementById('waitlist-alert-toast');
+      toast.classList.remove('hidden');
+
+      const action = document.getElementById('crossfit-action-container');
+      action.innerHTML = `
+        <button onclick="claimFreedSpot()" class="w-full py-2.5 rounded-xl bg-[#C8F135] text-[#0B0B0F] font-black text-xs hover:bg-[#A3C820] shadow-lg shadow-[#C8F135]/20 animate-pulse">
+          ⚡ Reclamar Lugar Liberado (¡El primero se lo queda!)
+        </button>
+      `;
+    }
+
+    function claimFreedSpot() {
+      if (!spotFreed) return;
+      spotFreed = false;
+      crossfitConfirmedCount = 20;
+
+      crossfitWaitlist = crossfitWaitlist.filter(n => n !== 'Carlos Méndez');
+
+      document.getElementById('crossfit-status-text').className = 'text-[#EF4444]';
+      document.getElementById('crossfit-status-text').innerText = '¡CUPO COMPLETO!';
+      document.getElementById('crossfit-count-text').innerText = '20 / 20';
+      document.getElementById('crossfit-bar').style.width = '100%';
+      document.getElementById('crossfit-bar').className = 'h-full bg-[#EF4444] rounded-full';
+      document.getElementById('crossfit-waitlist-count').innerText = `${crossfitWaitlist.length} alumnos en fila`;
+
+      document.getElementById('waitlist-alert-toast').classList.add('hidden');
+
+      const action = document.getElementById('crossfit-action-container');
+      action.innerHTML = `
+        <div class="p-2.5 rounded-xl bg-[#14532D]/40 border border-[#22C55E] text-center text-xs font-bold text-[#22C55E]">
+          ✅ ¡Felicitaciones Carlos! Cupo confirmado en CrossFit 18:00
+        </div>
+      `;
+
+      alert('🎉 ¡Felicitaciones! Fuiste el primero en responder. Tu cupo en CrossFit WOD está 100% CONFIRMADO.');
+    }
+
+    function joinWaitlistCrossfit() {
+      crossfitWaitlist.push('Carlos Méndez (Tú)');
+      document.getElementById('crossfit-waitlist-count').innerText = `${crossfitWaitlist.length} alumnos en fila`;
+
+      const action = document.getElementById('crossfit-action-container');
+      action.innerHTML = `
+        <div class="p-2.5 rounded-xl bg-[#F59E0B]/20 border border-[#F59E0B]/40 text-center text-xs font-bold text-[#F59E0B]">
+          ⏳ Estás en Lista de Espera (Puesto #${crossfitWaitlist.length}). Te avisaremos por Push cuando se libere un lugar.
+        </div>
+      `;
+    }
+
+    function bookZumbaDirect() {
+      const btn = document.getElementById('btn-book-zumba');
+      btn.className = 'w-full py-2.5 rounded-xl bg-[#14532D] text-[#22C55E] font-bold text-xs border border-[#22C55E]';
+      btn.innerText = '✅ Cupo Confirmado';
+      btn.disabled = true;
+    }
+
+    function saveScheduledClass() {
+      alert('✅ Clase programada con éxito.');
+      closeModal('modal-nueva-clase');
+    }
+
+    function triggerManualUnlock() {
+      const btn = document.getElementById('btn-unlock');
+      btn.innerText = '🔓 Destrabando...';
+      setTimeout(() => {
+        btn.innerText = '🔓 Abrir Molinete Manual';
+        alert('Pulso de apertura enviado al relé del molinete.');
+      }, 600);
+    }
+
+    function addNewSocio() {
+      const name = document.getElementById('new-name').value.trim();
+      const lastname = document.getElementById('new-lastname').value.trim();
+      const dni = document.getElementById('new-dni').value.trim();
+      const [planName, priceStr, hasDebitStr] = document.getElementById('new-plan').value.split('|');
+
+      if (!name || !dni) { alert('Completá nombre y DNI'); return; }
+
+      const newKey = 'socio_' + Date.now();
+      const hasDebit = hasDebitStr === 'true';
+
+      studentAccounts[newKey] = {
+        name: name + ' ' + lastname,
+        dni,
+        plan: planName,
+        planPrice: parseInt(priceStr.replace(/\D/g, '')),
+        hasAutoDebit: hasDebit,
+        debitCard: hasDebit ? 'CBU / Débito Bancario' : null,
+        nextDebitDate: '01/12/2026',
+        pendingKioskCharges: 0.00,
+        consumedItems: []
+      };
+
+      socios.unshift({
+        id: Date.now().toString(),
+        name: name + ' ' + lastname,
+        dni: dni.replace(/(\d{2})(\d{3})(\d{3})/, '$1.$2.$3'),
+        plan: planName,
+        status: 'ACTIVE',
+        expire: '01/12/2026',
+        accountKey: newKey
+      });
+
+      renderSocios();
+      closeModal('modal-nuevo-socio');
+      alert('Socio creado exitosamente.');
+    }
+
+    // ══════════════════════════════════════════════════════════════════
+    // ─── RUTINAS & ENTRENAMIENTO (PANEL PROFESOR & APP ALUMNO) ───
+    // ══════════════════════════════════════════════════════════════════
+
+    // Muscle Theme Definitions
+    const muscleStyles = {
+      'Pecho':   { badge: 'bg-red-500/15 text-red-400 border-red-500/30', border: 'border-red-500/20', bg: 'bg-red-500/[0.04]', icon: '🔴' },
+      'Tríceps': { badge: 'bg-pink-500/15 text-pink-400 border-pink-500/30', border: 'border-pink-500/20', bg: 'bg-pink-500/[0.04]', icon: '🟣' },
+      'Espalda': { badge: 'bg-purple-500/15 text-purple-400 border-purple-500/30', border: 'border-purple-500/20', bg: 'bg-purple-500/[0.04]', icon: '🔷' },
+      'Bíceps':  { badge: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30', border: 'border-cyan-500/20', bg: 'bg-cyan-500/[0.04]', icon: '🔵' },
+      'Piernas': { badge: 'bg-blue-500/15 text-blue-400 border-blue-500/30', border: 'border-blue-500/20', bg: 'bg-blue-500/[0.04]', icon: '🟢' },
+      'Abdomen': { badge: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30', border: 'border-emerald-500/20', bg: 'bg-emerald-500/[0.04]', icon: '🟩' },
+      'Hombro':  { badge: 'bg-amber-500/15 text-amber-400 border-amber-500/30', border: 'border-amber-500/20', bg: 'bg-amber-500/[0.04]', icon: '🟠' },
+    };
+
+    // Full 3-Day Routine Database matching user spreadsheet
+    let studentRoutines = {
+      carlos: {
+        routineName: 'Rutina Gimnasio de 3 días',
+        coachName: 'Prof. Rodrigo García',
+        autoFillIfSkipped: true, // Config: Si el alumno no registra, el sistema pone los pesos de la última vez
+        days: {
+          lunes: {
+            label: 'Lunes',
+            description: 'Pecho & Tríceps (Empuje)',
+            groups: [
+              {
+                muscle: 'Pecho',
+                exercises: [
+                  { id: 'ex_l1', name: 'Press de banca con barra', sets: 4, reps: '8-10', rest: '2 min', lastWeight: 80, currentWeight: 80, notes: 'Pausa de 1 segundo en el pecho' },
+                  { id: 'ex_l2', name: 'Press inclinado con mancuernas', sets: 4, reps: '10-12', rest: '1-2 min', lastWeight: 32, currentWeight: 32, notes: 'Banco a 30 grados' },
+                  { id: 'ex_l3', name: 'Fondos en paralelas', sets: 4, reps: '10-12', rest: '2-3 min', lastWeight: 10, currentWeight: 10, notes: 'Lastre con cinturón' },
+                ]
+              },
+              {
+                muscle: 'Tríceps',
+                exercises: [
+                  { id: 'ex_l4', name: 'Press Francés', sets: 3, reps: '8-10', rest: '2-3 min', lastWeight: 30, currentWeight: 30, notes: 'Con barra W, codos fijos' },
+                  { id: 'ex_l5', name: 'Extensiones de tríceps en polea', sets: 3, reps: '8-10', rest: '1-2 min', lastWeight: 25, currentWeight: 25, notes: 'Cuerda con apertura al final' },
+                  { id: 'ex_l6', name: 'Extensiones de tríceps inversa', sets: 3, reps: '12', rest: '1-2 min', lastWeight: 20, currentWeight: 20, notes: 'Agarre supino' },
+                ]
+              }
+            ]
+          },
+          miercoles: {
+            label: 'Miércoles',
+            description: 'Espalda, Bíceps & Abdomen (Tracción)',
+            groups: [
+              {
+                muscle: 'Espalda',
+                exercises: [
+                  { id: 'ex_m1', name: 'Remo en Máquina', sets: 4, reps: '8-10', rest: '2 min', lastWeight: 70, currentWeight: 70, notes: 'Contracción escapular 2 seg' },
+                  { id: 'ex_m2', name: 'Jalón al Pecho en polea', sets: 4, reps: '8-10', rest: '2-3 min', lastWeight: 60, currentWeight: 60, notes: 'Barra ancha prono' },
+                  { id: 'ex_m3', name: 'Remo en Máquina con agarre abierto', sets: 4, reps: '8-10', rest: '1-2 min', lastWeight: 65, currentWeight: 65, notes: 'Enfoque deltoides posterior' },
+                ]
+              },
+              {
+                muscle: 'Bíceps',
+                exercises: [
+                  { id: 'ex_m4', name: 'Curl con Barra', sets: 3, reps: '10-12', rest: '1-2 min', lastWeight: 40, currentWeight: 40, notes: 'Sin balanceo lumbar' },
+                  { id: 'ex_m5', name: 'Curl Martillo con Mancuernas', sets: 3, reps: '10-12', rest: '1 min', lastWeight: 16, currentWeight: 16, notes: 'Enfoque braquial' },
+                  { id: 'ex_m6', name: 'Curl predicador', sets: 3, reps: '10-12', rest: '1-2 min', lastWeight: 30, currentWeight: 30, notes: 'Extensión completa controlada' },
+                ]
+              },
+              {
+                muscle: 'Abdomen',
+                exercises: [
+                  { id: 'ex_m7', name: 'Abdominales cortos', sets: 4, reps: '20', rest: '1-2 min', lastWeight: 0, currentWeight: 0, notes: 'Pies elevados en banco' },
+                ]
+              }
+            ]
+          },
+          viernes: {
+            label: 'Viernes',
+            description: 'Piernas, Hombro & Abdomen',
+            groups: [
+              {
+                muscle: 'Piernas',
+                exercises: [
+                  { id: 'ex_v1', name: 'Sentadillas con barra', sets: 4, reps: '10', rest: '2-3 min', lastWeight: 90, currentWeight: 90, notes: 'Profundidad paralela' },
+                  { id: 'ex_v2', name: 'Extensiones de rodilla', sets: 4, reps: '8', rest: '2-3 min', lastWeight: 50, currentWeight: 50, notes: 'Máquina de cuadriceps' },
+                  { id: 'ex_v3', name: 'Hip thrust', sets: 3, reps: '8-10', rest: '2-3 min', lastWeight: 100, currentWeight: 100, notes: 'Pausa 2 seg arriba' },
+                ]
+              },
+              {
+                muscle: 'Abdomen',
+                exercises: [
+                  { id: 'ex_v4', name: 'Abdominales cortos', sets: 4, reps: '20', rest: '2-3 min', lastWeight: 0, currentWeight: 0, notes: 'Mantener tensión continua' },
+                ]
+              },
+              {
+                muscle: 'Hombro',
+                exercises: [
+                  { id: 'ex_v5', name: 'Press militar con barra', sets: 4, reps: '12', rest: '1-2 min', lastWeight: 50, currentWeight: 50, notes: 'De pie o banco 90 grados' },
+                  { id: 'ex_v6', name: 'Elevaciones laterales con mancuernas', sets: 4, reps: '8', rest: '3-4 min', lastWeight: 10, currentWeight: 10, notes: 'Control excéntrico' },
+                  { id: 'ex_v7', name: 'Pájaros (elevaciones posteriores)', sets: 4, reps: '10', rest: '1-2 min', lastWeight: 8, currentWeight: 8, notes: 'Torso inclinado a 45 grados' },
+                ]
+              }
+            ]
+          }
+        }
+      },
+      ana: {
+        routineName: 'Tonificación & Fuerza 3 Días',
+        coachName: 'Prof. Rodrigo García',
+        autoFillIfSkipped: true,
+        days: {
+          lunes: {
+            label: 'Lunes',
+            description: 'Tren Superior & Core',
+            groups: [
+              {
+                muscle: 'Pecho',
+                exercises: [
+                  { id: 'ex_al1', name: 'Press con mancuernas plano', sets: 4, reps: '10-12', rest: '1-2 min', lastWeight: 14, currentWeight: 14, notes: '' },
+                  { id: 'ex_al2', name: 'Aperturas en polea', sets: 3, reps: '12', rest: '1 min', lastWeight: 10, currentWeight: 10, notes: '' },
+                ]
+              },
+              {
+                muscle: 'Espalda',
+                exercises: [
+                  { id: 'ex_al3', name: 'Jalón al pecho agarre cerrado', sets: 4, reps: '10', rest: '1.5 min', lastWeight: 35, currentWeight: 35, notes: '' },
+                ]
+              }
+            ]
+          },
+          miercoles: {
+            label: 'Miércoles',
+            description: 'Glúteos & Isquios',
+            groups: [
+              {
+                muscle: 'Piernas',
+                exercises: [
+                  { id: 'ex_am1', name: 'Hip Thrust con barra', sets: 4, reps: '10-12', rest: '2 min', lastWeight: 75, currentWeight: 75, notes: '' },
+                  { id: 'ex_am2', name: 'Prensa 45 grados', sets: 4, reps: '12', rest: '1.5 min', lastWeight: 80, currentWeight: 80, notes: '' },
+                ]
+              }
+            ]
+          },
+          viernes: {
+            label: 'Viernes',
+            description: 'Full Body Funcional',
+            groups: [
+              {
+                muscle: 'Hombro',
+                exercises: [
+                  { id: 'ex_av1', name: 'Press militar mancuernas', sets: 3, reps: '12', rest: '1 min', lastWeight: 8, currentWeight: 8, notes: '' },
+                ]
+              }
+            ]
+          }
+        }
+      }
+    };
+
+    // State for Coach Routine Tab
+    let activeCoachStudent = 'carlos';
+    let activeCoachDay = 'lunes';
+
+    // State for Mobile App Routine
+    let activeMobileDay = 'lunes';
+    let workoutMode = 'LIVE'; // 'LIVE' | 'LATER'
+
+    // Switch Day in Coach View
+    function switchCoachDay(dayKey) {
+      activeCoachDay = dayKey;
+      ['lunes', 'miercoles', 'viernes'].forEach(d => {
+        const btn = document.getElementById('coach-tab-' + d);
+        if (!btn) return;
+        if (d === dayKey) {
+          btn.className = 'px-5 py-2.5 rounded-xl text-xs font-bold bg-[#C8F135] text-[#0B0B0F] transition-all flex items-center gap-2';
+        } else {
+          btn.className = 'px-5 py-2.5 rounded-xl text-xs font-bold text-[#A1A1AA] hover:text-white bg-[#16161A] transition-all flex items-center gap-2';
+        }
+      });
+      renderCoachRoutine();
+    }
+
+    // Switch Student in Coach View
+    function changeRutinaStudent(studentKey) {
+      activeCoachStudent = studentKey;
+      const data = studentRoutines[studentKey];
+      document.getElementById('rutina-title').innerText = data.routineName;
+      renderCoachRoutine();
+    }
+
+    // Render the Coach Routine table grouped by Muscle
+    function renderCoachRoutine() {
+      const container = document.getElementById('coach-routine-content');
+      const studentData = studentRoutines[activeCoachStudent];
+      const dayData = studentData.days[activeCoachDay];
+
+      if (!dayData) {
+        container.innerHTML = `<div class="p-8 text-center text-[#71717A]">No hay rutina configurada para este día.</div>`;
+        return;
+      }
+
+      container.innerHTML = dayData.groups.map(group => {
+        const st = muscleStyles[group.muscle] || { badge: 'bg-white/10 text-white', border: 'border-white/10', bg: 'bg-[#16161A]', icon: '⚡' };
+
+        const rowsHtml = group.exercises.map((ex, idx) => `
+          <tr class="hover:bg-white/[0.02] border-t border-white/[0.04] transition-colors">
+            <td class="p-4">
+              <span class="font-bold text-white text-sm block">${ex.name}</span>
+              ${ex.notes ? `<span class="text-[11px] text-[#71717A] mt-0.5 block">ℹ️ ${ex.notes}</span>` : ''}
+            </td>
+            <td class="p-4 font-mono font-bold text-center text-white text-sm">${ex.sets}</td>
+            <td class="p-4 font-mono text-center text-white text-sm">${ex.reps}</td>
+            <td class="p-4 font-mono text-center text-[#A1A1AA] text-xs">${ex.rest}</td>
+            <td class="p-4 text-center">
+              <span class="font-mono font-bold text-[#C8F135] bg-[#C8F135]/10 px-2.5 py-1 rounded-lg border border-[#C8F135]/30 text-xs">
+                ${ex.lastWeight > 0 ? ex.lastWeight + ' kg' : 'Corporal'}
+              </span>
+              <span class="text-[9px] text-[#71717A] block mt-0.5">Última sesión</span>
+            </td>
+            <td class="p-4 text-right">
+              <button onclick="editExerciseCoach('${ex.id}')" class="px-2.5 py-1 text-xs text-[#A1A1AA] hover:text-white bg-white/5 hover:bg-white/10 rounded-lg transition-all mr-1">
+                ✏️
+              </button>
+              <button onclick="deleteExerciseCoach('${ex.id}')" class="px-2.5 py-1 text-xs text-[#EF4444] hover:bg-[#EF4444]/20 rounded-lg transition-all">
+                🗑️
+              </button>
+            </td>
+          </tr>
+        `).join('');
+
+        return `
+          <div class="rounded-2xl border ${st.border} ${st.bg} overflow-hidden shadow-lg">
+            <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.06] bg-[#16161A]/80 backdrop-blur-sm">
+              <div class="flex items-center gap-2.5">
+                <span class="text-lg">${st.icon}</span>
+                <span class="font-display text-xl tracking-wider text-white uppercase">${group.muscle}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${st.badge}">
+                  ${group.exercises.length} Ejercicios
+                </span>
+              </div>
+              <button onclick="addExerciseToGroup('${group.muscle}')" class="text-xs text-[#C8F135] hover:underline font-semibold flex items-center gap-1">
+                + Agregar a ${group.muscle}
+              </button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead>
+                  <tr class="text-[10px] uppercase tracking-wider text-[#71717A] bg-black/20">
+                    <th class="p-4">Ejercicio</th>
+                    <th class="p-4 text-center">Series</th>
+                    <th class="p-4 text-center">Repeticiones</th>
+                    <th class="p-4 text-center">Descanso</th>
+                    <th class="p-4 text-center">Último Peso Alumno</th>
+                    <th class="p-4 text-right">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rowsHtml}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function saveCoachRoutineEdits() {
+      alert('✅ Planilla de rutinas actualizada para el alumno. Se sincronizó inmediatamente con su App Móvil.');
+    }
+
+    function deleteExerciseCoach(exId) {
+      if (!confirm('¿Deseás eliminar este ejercicio de la rutina del alumno?')) return;
+      const dayData = studentRoutines[activeCoachStudent].days[activeCoachDay];
+      dayData.groups.forEach(g => {
+        g.exercises = g.exercises.filter(e => e.id !== exId);
+      });
+      renderCoachRoutine();
+      renderMobileRoutine();
+    }
+
+    function editExerciseCoach(exId) {
+      const newWeight = prompt('Modificar peso objetivo de referencia (kg):', '80');
+      if (newWeight !== null) {
+        const dayData = studentRoutines[activeCoachStudent].days[activeCoachDay];
+        dayData.groups.forEach(g => {
+          const ex = g.exercises.find(e => e.id === exId);
+          if (ex) {
+            ex.lastWeight = parseFloat(newWeight) || ex.lastWeight;
+            ex.currentWeight = ex.lastWeight;
+          }
+        });
+        renderCoachRoutine();
+        renderMobileRoutine();
+      }
+    }
+
+    function addExerciseToGroup(muscle) {
+      const name = prompt(`Nombre del nuevo ejercicio de ${muscle}:`, '');
+      if (!name) return;
+      const dayData = studentRoutines[activeCoachStudent].days[activeCoachDay];
+      const group = dayData.groups.find(g => g.muscle === muscle);
+      if (group) {
+        group.exercises.push({
+          id: 'ex_' + Date.now(),
+          name,
+          sets: 4,
+          reps: '10-12',
+          rest: '1-2 min',
+          lastWeight: 0,
+          currentWeight: 0,
+          notes: ''
+        });
+        renderCoachRoutine();
+        renderMobileRoutine();
+      }
+    }
+
+    // ──────────────────────────────────────────────────────────────
+    // ─── MOBILE APP ROUTINE INTERACTIONS (EXPERIENCIA ALUMNO) ───
+    // ──────────────────────────────────────────────────────────────
+
+    function switchMobileSubTab(subTab) {
+      ['rutina', 'aforo', 'kiosco'].forEach(t => {
+        const el = document.getElementById('mobile-subtab-' + t);
+        const btn = document.getElementById('mobile-tab-btn-' + t);
+        if (!el || !btn) return;
+        if (t === subTab) {
+          el.classList.remove('hidden');
+          btn.className = 'py-1.5 rounded-lg text-xs font-bold bg-[#C8F135] text-[#0B0B0F] transition-all';
+        } else {
+          el.classList.add('hidden');
+          btn.className = 'py-1.5 rounded-lg text-xs font-semibold text-[#A1A1AA] hover:text-white transition-all';
+        }
+      });
+    }
+
+    function switchMobileDay(dayKey) {
+      activeMobileDay = dayKey;
+      ['lunes', 'miercoles', 'viernes'].forEach(d => {
+        const btn = document.getElementById('mob-day-' + d);
+        if (!btn) return;
+        if (d === dayKey) {
+          btn.className = 'flex-1 py-1.5 rounded-lg text-[11px] font-bold bg-[#C8F135] text-[#0B0B0F] transition-all';
+        } else {
+          btn.className = 'flex-1 py-1.5 rounded-lg text-[11px] font-semibold text-[#A1A1AA] hover:text-white transition-all';
+        }
+      });
+      renderMobileRoutine();
+    }
+
+    function setWorkoutMode(mode) {
+      workoutMode = mode;
+      const btnLive = document.getElementById('btn-mode-live');
+      const btnLater = document.getElementById('btn-mode-later');
+      const badge = document.getElementById('mob-mode-badge');
+      const laterPanel = document.getElementById('mob-later-panel');
+      const saveBtnText = document.getElementById('mob-save-btn-text');
+
+      if (mode === 'LIVE') {
+        btnLive.className = 'p-2 rounded-xl border border-[#22C55E]/40 bg-[#14532D]/30 text-white text-left transition-all';
+        btnLater.className = 'p-2 rounded-xl border border-white/[0.08] bg-[#1E1E24] text-white text-left hover:border-[#C8F135]/40 transition-all';
+        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#22C55E]/20 text-[#22C55E]';
+        badge.innerText = '🟢 Modo En Vivo';
+        laterPanel.classList.add('hidden');
+        saveBtnText.innerText = 'GUARDAR ENTRENAMIENTO DEL DÍA';
+      } else {
+        btnLater.className = 'p-2 rounded-xl border border-[#C8F135]/40 bg-[#C8F135]/15 text-white text-left transition-all';
+        btnLive.className = 'p-2 rounded-xl border border-white/[0.08] bg-[#1E1E24] text-white text-left hover:border-[#C8F135]/40 transition-all';
+        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#F59E0B]/20 text-[#F59E0B]';
+        badge.innerText = '🌙 Carga Diferida (Más tarde)';
+        laterPanel.classList.remove('hidden');
+        saveBtnText.innerText = 'GUARDAR PESOS DE LA SESIÓN';
+      }
+    }
+
+    function toggleAutoFillSetting(checked) {
+      studentRoutines.carlos.autoFillIfSkipped = checked;
+      if (checked) {
+        alert('⚙️ CONFIGURACIÓN GUARDADA:\n\nSi no ingresás tus pesos en el gimnasio o al otro día, el sistema replicará automáticamente las cargas de la última vez que entrenaste.');
+      } else {
+        alert('⚙️ Autocompletado desactivado. Solo se registrarán los entrenamientos que confirmes manualmente.');
+      }
+    }
+
+    // "Replicar últimos pesos ahora" con 1 click
+    function applyLastWeightsNow() {
+      const studentData = studentRoutines.carlos;
+      const dayData = studentData.days[activeMobileDay];
+      dayData.groups.forEach(g => {
+        g.exercises.forEach(ex => {
+          ex.currentWeight = ex.lastWeight;
+        });
+      });
+      renderMobileRoutine();
+      alert(`⚡ ¡Listo! Se copiaron todos tus pesos de la última sesión para el ${dayData.label}.\nPodés ajustar manualmente solo aquellos en los que hayas subido de carga.`);
+    }
+
+    // Render mobile routine with exercises grouped by muscle
+    function renderMobileRoutine() {
+      const container = document.getElementById('mob-exercises-list');
+      const studentData = studentRoutines.carlos;
+      const dayData = studentData.days[activeMobileDay];
+
+      if (!dayData) {
+        container.innerHTML = `<div class="p-6 text-center text-[#71717A] text-xs">Sin rutina programada</div>`;
+        return;
+      }
+
+      container.innerHTML = dayData.groups.map(group => {
+        const st = muscleStyles[group.muscle] || { badge: 'bg-white/10 text-white', border: 'border-white/10', bg: 'bg-[#16161A]', icon: '⚡' };
+
+        const exercisesCards = group.exercises.map(ex => `
+          <div class="bg-[#1E1E24] border border-white/[0.06] rounded-xl p-3 space-y-2">
+            <div class="flex justify-between items-start gap-2">
+              <div>
+                <span class="font-bold text-white text-xs block leading-tight">${ex.name}</span>
+                <span class="text-[10px] text-[#A1A1AA] font-mono block mt-0.5">
+                  ${ex.sets} series × ${ex.reps} reps · Descanso ${ex.rest}
+                </span>
+              </div>
+              <span class="text-[9px] px-1.5 py-0.5 rounded font-mono font-bold ${ex.lastWeight > 0 ? 'bg-[#C8F135]/15 text-[#C8F135]' : 'bg-white/10 text-[#71717A]'}">
+                ${ex.lastWeight > 0 ? 'Último: ' + ex.lastWeight + ' kg' : 'Sin peso prev.'}
+              </span>
+            </div>
+
+            <!-- Interacción de peso por ejercicio -->
+            <div class="flex items-center justify-between pt-1 border-t border-white/[0.04]">
+              <span class="text-[10px] text-[#71717A]">Peso usado hoy:</span>
+              <div class="flex items-center gap-2">
+                <button onclick="adjustMobWeight('${ex.id}', -2.5)" class="w-6 h-6 rounded bg-[#26262E] hover:bg-[#EF4444] text-white flex items-center justify-center font-bold text-xs">-</button>
+                <div class="flex items-center bg-[#0B0B0F] border border-white/10 rounded px-2 py-0.5">
+                  <input type="number" step="0.5" id="mob-weight-${ex.id}" value="${ex.currentWeight}" onchange="updateMobWeightVal('${ex.id}', this.value)" class="w-12 bg-transparent text-center font-mono font-bold text-white text-xs focus:outline-none">
+                  <span class="text-[10px] text-[#71717A] font-mono">kg</span>
+                </div>
+                <button onclick="adjustMobWeight('${ex.id}', 2.5)" class="w-6 h-6 rounded bg-[#26262E] hover:bg-[#22C55E] text-white flex items-center justify-center font-bold text-xs">+</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        return `
+          <div class="rounded-2xl border ${st.border} ${st.bg} p-2.5 space-y-2">
+            <div class="flex items-center justify-between px-1">
+              <span class="font-display text-base tracking-wider text-white uppercase flex items-center gap-1.5">
+                <span>${st.icon}</span> ${group.muscle}
+              </span>
+              <span class="text-[9px] font-bold px-2 py-0.5 rounded-full ${st.badge}">
+                ${group.exercises.length} ejer.
+              </span>
+            </div>
+            <div class="space-y-2">
+              ${exercisesCards}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function adjustMobWeight(exId, delta) {
+      const studentData = studentRoutines.carlos;
+      const dayData = studentData.days[activeMobileDay];
+      dayData.groups.forEach(g => {
+        const ex = g.exercises.find(e => e.id === exId);
+        if (ex) {
+          ex.currentWeight = Math.max(0, (parseFloat(ex.currentWeight) || 0) + delta);
+        }
+      });
+      renderMobileRoutine();
+    }
+
+    function updateMobWeightVal(exId, val) {
+      const studentData = studentRoutines.carlos;
+      const dayData = studentData.days[activeMobileDay];
+      dayData.groups.forEach(g => {
+        const ex = g.exercises.find(e => e.id === exId);
+        if (ex) {
+          ex.currentWeight = Math.max(0, parseFloat(val) || 0);
+        }
+      });
+    }
+
+    function saveStudentWorkout() {
+      const studentData = studentRoutines.carlos;
+      const dayData = studentData.days[activeMobileDay];
+
+      // Update lastWeight with currentWeight
+      let summary = [];
+      dayData.groups.forEach(g => {
+        g.exercises.forEach(ex => {
+          if (ex.currentWeight > 0) {
+            ex.lastWeight = ex.currentWeight;
+            summary.push(`• ${ex.name}: ${ex.currentWeight} kg`);
+          }
+        });
+      });
+
+      renderCoachRoutine();
+      renderMobileRoutine();
+
+      const modeText = workoutMode === 'LIVE' ? 'Sesión en vivo registrada' : 'Sesión diferida guardada';
+      alert(`✅ ¡ENTRENAMIENTO GUARDADO CON ÉXITO!\n\n${modeText} (${dayData.label}):\n${summary.slice(0, 4).join('\n')}\n...\n\nTus pesos quedaron sincronizados para que tu profesor vea tu evolución y para tu próxima sesión.`);
+    }
+
+    function toggleMobileConfigModal() {
+      const cur = studentRoutines.carlos.autoFillIfSkipped;
+      const resp = confirm(`⚙️ CONFIGURACIÓN DE RUTINAS DEL ALUMNO\n\n¿Deseás que el sistema complete automáticamente los ejercicios con los pesos de la última vez si olvidás registrar tu sesión?\n\nEstado actual: ${cur ? 'ACTIVADO' : 'DESACTIVADO'}`);
+      studentRoutines.carlos.autoFillIfSkipped = resp;
+      document.getElementById('mob-autofill-toggle').checked = resp;
+    }
+
+    // Initialize all views
+    renderSocios();
+    renderPosProducts();
+    renderInventoryTable();
+    updateSelectedStudentBillingInfo();
+    selectPayMethod('CHARGE_TO_MEMBERSHIP_DEBIT');
+    renderCoachRoutine();
+    renderMobileRoutine();
+  </script>
+</body>
+</html>
