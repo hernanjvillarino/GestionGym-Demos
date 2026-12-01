@@ -482,7 +482,25 @@ select.fld option{background:#16161A}
  .tabbar{padding-bottom:6px;height:64px}
 }
 @media(max-width:380px){.g4{grid-template-columns:1fr}}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start}
+.wdg{min-width:0;border-radius:18px;transition:transform .15s}
+.wdg.edit{outline:1px dashed var(--line2);outline-offset:6px;cursor:grab;background:rgba(255,255,255,.01)}
+.wdg.edit .wbody{pointer-events:none;opacity:.85}
+.wdg.dragging{opacity:.35}.wdg.over{outline:2px solid var(--primary)}
+.wbar{display:flex;align-items:center;gap:6px;margin-bottom:8px;font-size:12px;color:var(--fg2)}
+.wbar b{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.wbar .grip{color:var(--muted);display:grid;place-items:center}
+.wbar button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;color:var(--fg2);background:var(--surface)}
+.wbar button:hover{color:var(--fg);border-color:var(--line2)}.wbar button:disabled{opacity:.35}
+.wbar button.rm:hover{color:var(--danger);border-color:rgba(239,68,68,.4)}
+.addw{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--field);color:var(--fg)}
+.addw:hover{border-color:var(--primary)}.addw div{flex:1}.addw small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+@media(max-width:1000px){.board{grid-template-columns:minmax(0,1fr)}.wdg{grid-column:span 1!important}}
 /* v3: WOD */
+.dwod{border-left:3px solid var(--c);background:var(--field);border-radius:10px;padding:10px 14px;margin-bottom:8px}
+.dwh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.dwh b{font-size:14px}
+.dwex{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:13px;color:var(--fg2)}.dwex small{color:var(--muted);margin-left:4px}
+.dwcls{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .wodcell{width:100%;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid var(--line);border-radius:10px;padding:8px 6px;background:var(--field);font-size:12px;color:var(--fg)}
 .wodcell:hover{border-color:var(--line2)}.wodcell.on{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary) inset}
 .wodcell.empty{border-style:dashed;background:none;color:var(--muted)}.wodcell small{color:var(--muted);font-size:10.5px;font-family:var(--mono)}
@@ -848,35 +866,17 @@ clase(){
  <div class="cgrid">${cards}</div></div></div>`;
 },
 dashboard(){
- const days=[['Mié',109],['Jue',97],['Vie',104],['Sáb',52],['Dom',21],['Lun',118],['Hoy',87]];const acc=has('ACCESS');
- const max=130;
- const venc=SOCIOS.filter(s=>s.status==='soon');
- const risk=SOCIOS.filter(s=>s.risk||(s.status==='bad'&&s.visitas===0)).slice(0,3);
- return `<div class="page">${ph('DASHBOARD',acc?'Cómo viene tu gimnasio hoy: socios, ingresos y movimiento en el molinete.':'Cómo viene tu negocio hoy: alumnos, ingresos y asistencia a clases.',`${acc?`<a class="btn" href="#dueno-accesos">${ic('activity')}Accesos en vivo</a>`:`<a class="btn" href="#dueno-clases">${ic('cal')}Clases de hoy</a>`}<button class="btn pri" onclick="newSocio()">${ic('userplus')}Nuevo socio</button>`)}
- <div class="grid g4">
-  <div class="card stat"><div class="lbl">Socios activos</div><div class="ic">${ic('users',16)}</div><div class="val">342</div><div class="delta"><span class="up">▲ +5</span>este mes</div></div>
-  ${state.role==='dueno'?`<div class="card stat"><div class="lbl">MRR (ARS)</div><div class="ic">${ic('dollar',16)}</div><div class="val">$1,4 M</div><div class="delta"><span class="up">▲ +12%</span>vs. octubre</div></div>
-  <div class="card stat alert" style="cursor:pointer" onclick="go('#dueno-cobros')"><div class="lbl">Cobros pendientes</div><div class="ic">${ic('alert',16)}</div><div class="val">$284 K</div><div class="delta"><span class="down">▼ 23 socios</span>en mora</div></div>`
-  :`<div class="card stat"><div class="lbl">Cobrado hoy en caja</div><div class="ic">${ic('dollar',16)}</div><div class="val">$186 K</div><div class="delta"><span class="up">7 cobros</span>efectivo y MP</div></div>
-  <div class="card stat"><div class="lbl">Vencen esta semana</div><div class="ic">${ic('alert',16)}</div><div class="val">${venc.length+9}</div><div class="delta">avisá en el mostrador</div></div>`}
-  <div class="card stat"><div class="lbl">${acc?'Check-ins hoy':'Asistencias hoy'}</div><div class="ic">${ic('activity',16)}</div><div class="val" id="ckToday">87</div><div class="delta"><span class="pill ok" style="padding:1px 7px"><span class="dot pulse"></span>${acc?'28 entrenando ahora':'3 clases en curso'}</span></div></div>
- </div>
- <div class="grid g21" style="margin-top:18px">
-  <div class="card"><div class="ch"><div><h3>ÚLTIMOS 7 DÍAS</h3><div class="sub">${acc?'Ingresos por día en el molinete':'Presentes por día en las clases'}</div></div><div class="r" style="text-align:right"><div class="mono" style="font-size:24px">588</div><div class="sub" style="letter-spacing:.12em">CHECK-INS</div></div></div>
-   <div class="bars">${days.map(([d,v],i)=>`<div class="b ${i===6?'on':''}" title="${v} ingresos"><span>${v}</span><i style="height:${v/max*100}%"></i></div>`).join('')}</div>
-   <div class="blabels">${days.map(d=>`<span>${d[0]}</span>`).join('')}</div>
-  </div>
-  <div class="card"><div class="ch"><div><h3>${acc?'ÚLTIMOS INGRESOS':'ÚLTIMOS PRESENTES'}</h3><div class="sub">${acc?'En tiempo real desde el molinete':'Marcados por el profe en cada clase'}</div></div><a class="r btn ghost sm" href="#dueno-${acc?'accesos':'clases'}">Ver todo ${ic('chevr',14)}</a></div>
-   <div class="list" id="lastIn">${CHECKINS.slice(0,5).map(checkRow).join('')}</div></div>
- </div>
- <div class="grid g2" style="margin-top:18px">
-  <div class="card"><div class="ch"><div><h3>VENCEN ESTA SEMANA</h3><div class="sub">${venc.length} cuotas por renovar</div></div><button class="r btn wa sm" onclick="toast('Recordatorio enviado por WhatsApp a ${venc.length} socios')">${ic('msg',14)}Recordar a todos</button></div>
-   <div class="list">${venc.map(s=>`<div class="row"><div class="av">${ini(s.name)}</div><div><b>${s.name}</b><small>${PLANS[s.plan].name}</small></div><div class="r"><span class="pill gray mono">${s.vence.slice(0,5)}</span></div></div>`).join('')}</div></div>
-  <div class="card"><div class="ch"><div><h3>SOCIOS EN RIESGO</h3><div class="sub">Sin ingresos en los últimos 14 días</div></div><a class="r btn ghost sm" href="#dueno-socios">Ver socios ${ic('chevr',14)}</a></div>
-   <div class="list">${risk.map(s=>`<div class="row"><div class="av">${ini(s.name)}</div><div><b>${s.name}</b><small>Último ingreso: ${s.ult.toLowerCase()}</small></div><div class="r"><span class="pill lime">Pre-churn</span></div></div>`).join('')}</div></div>
- </div>
- ${has('CLASSES')?`<div class="card" style="margin-top:18px"><div class="ch"><div><h3>CLASES DE HOY</h3><div class="sub">Cupo, lista de espera y asistencia</div></div><a class="r btn ghost sm" href="#dueno-clases">Ver semana ${ic('chevr',14)}</a></div>
-  <div class="list">${CLASSES.map((c,ci)=>ci).filter(ci=>CLASSES[ci][0]===TODAY_I).map(ci=>{const c=cls(ci);const pct=Math.round(c.b/c.cap*100);return `<div class="row" style="cursor:pointer" onclick="openClass(${ci})"><span class="mono" style="width:52px;font-weight:600">${c.h}</span><div style="flex:1;min-width:0"><b><span class="dot" style="display:inline-block;background:${CTYPES[c.t]};margin-right:6px"></span>${c.name}</b><small>${c.coach}${c.w?` · ${c.w} en espera`:''}</small><div class="prog" style="max-width:260px"><i style="width:${Math.min(100,pct)}%;background:${pct>=100?'var(--danger)':pct>=80?'var(--warning)':'var(--primary)'}"></i></div></div><div class="r mono">${c.b}/${c.cap}</div></div>`}).join('')}</div></div>`:''}
+ const acc=has('ACCESS'),ed=state.dashEdit,lay=dashLayout(),av=dashAvailable();
+ const shown=lay.filter(w=>av.some(a=>a.id===w.id));
+ const free=av.filter(a=>!lay.some(w=>w.id===a.id));
+ const acts=ed?`<button class="btn" onclick="dashAddModal()" ${free.length?'':'disabled'}>${ic('plus',15)}Agregar visor${free.length?` (${free.length})`:''}</button><button class="btn ghost" onclick="dashReset()">Restablecer</button><button class="btn pri" onclick="state.dashEdit=false;render();toast('Listo: el Dashboard quedó guardado así para vos')">${ic('check',15)}Listo</button>`
+  :`<button class="btn" onclick="state.dashEdit=true;render()">${ic('edit',15)}Personalizar</button>${acc?`<a class="btn" href="#dueno-accesos">${ic('activity')}Accesos en vivo</a>`:''}<button class="btn pri" onclick="newSocio()">${ic('userplus')}Nuevo socio</button>`;
+ const board=shown.map((w,i)=>{const d=DASH_W[w.id];const span=w.full?4:2;
+  return `<div class="wdg ${ed?'edit':''}" style="grid-column:span ${span}" ${ed?`draggable="true" ondragstart="dashDrag(event,'${w.id}')" ondragend="this.classList.remove('dragging')" ondragover="dashOver(event,this)" ondragleave="this.classList.remove('over')" ondrop="dashDrop(event,'${w.id}')"`:''}>
+   ${ed?`<div class="wbar"><span class="grip" title="Arrastrá para mover">${ic('menu',15)}</span><b>${d.n}</b><span style="flex:1"></span><button title="Mover antes" onclick="dashMove('${w.id}',-1)" ${i?'':'disabled'}>${ic('chevl',14)}</button><button title="Mover después" onclick="dashMove('${w.id}',1)" ${i<shown.length-1?'':'disabled'}>${ic('chevr',14)}</button><button title="${w.full?'Achicar a media columna':'Agrandar a todo el ancho'}" onclick="dashSize('${w.id}')">${ic('maximize',14)}</button><button title="Sacar del pizarrón" class="rm" onclick="dashRemove('${w.id}')">${ic('x',14)}</button></div>`:''}
+   <div class="wbody">${d.r()}</div></div>`}).join('');
+ return `<div class="page">${ph('DASHBOARD',ed?'Arrastrá los visores para ordenarlos, agrandalos o sacalos, y sumá los que quieras. Queda guardado para cada dueño.':acc?'Cómo viene tu gimnasio hoy: socios, ingresos y movimiento en el molinete.':'Cómo viene tu negocio hoy: alumnos, ingresos y asistencia a clases.',acts)}
+ <div class="board ${ed?'editing':''}">${board||`<div class="empty" style="grid-column:span 4">${ic('layout',28)}<h3 style="margin:10px 0 6px">El pizarrón está vacío</h3><p>Tocá “Agregar visor” para sumar lo que quieras ver.</p></div>`}</div>
  </div>`;
 },
 socios(){
@@ -1091,6 +1091,66 @@ function openClass(ci){const c=cls(ci);const ppl=NAMES.slice(ci%5,ci%5+c.b);cons
  ${has('CLASS_ROUTINES')&&state.role!=='recepcion'?`<div class="sect"><button class="btn sm" style="width:100%;justify-content:center;color:var(--primary);border-color:rgba(200,241,53,.35)" onclick="closeLayer();state.clsView=${ci};go('#dueno-clase')">${ic('flame',14)}Vista del coach: WOD, marcas y avisos de lesión</button></div>`:''}
  <div class="sect" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri sm" onclick="toast(${c.b>=c.cap?"'Quedó en lista de espera'":"'Anotado en la clase: se descontó 1 clase de su pack'"})">${ic('userplus',14)}Anotar alumno</button><button class="btn sm danger" onclick="closeLayer();toast('Clase cancelada: se avisó a los anotados y se devolvieron las clases a sus packs')">Cancelar clase</button></div>
  <p style="color:var(--muted);font-size:12px;margin-top:12px">Pueden cancelar sin cargo hasta ${state.cancelH} h antes. Después, la clase no se devuelve al pack y cuenta para las penalizaciones.</p>`)}
+/* ===== v3: Dashboard editable (pizarrón con visores) ===== */
+const DASH_W={
+ kpis:{n:'Indicadores del día',d:'Socios activos, ingresos, cobros pendientes y asistencias.',r(){const acc=has('ACCESS'),venc=SOCIOS.filter(s=>s.status==='soon');return `<div class="grid g4">
+  <div class="card stat"><div class="lbl">Socios activos</div><div class="ic">${ic('users',16)}</div><div class="val">342</div><div class="delta"><span class="up">▲ +5</span>este mes</div></div>
+  ${state.role==='dueno'?`<div class="card stat"><div class="lbl">MRR (ARS)</div><div class="ic">${ic('dollar',16)}</div><div class="val">$1,4 M</div><div class="delta"><span class="up">▲ +12%</span>vs. octubre</div></div>
+  <div class="card stat alert" style="cursor:pointer" onclick="go('#dueno-cobros')"><div class="lbl">Cobros pendientes</div><div class="ic">${ic('alert',16)}</div><div class="val">$284 K</div><div class="delta"><span class="down">▼ 23 socios</span>en mora</div></div>`
+  :`<div class="card stat"><div class="lbl">Cobrado hoy en caja</div><div class="ic">${ic('dollar',16)}</div><div class="val">$186 K</div><div class="delta"><span class="up">7 cobros</span>efectivo y MP</div></div>
+  <div class="card stat"><div class="lbl">Vencen esta semana</div><div class="ic">${ic('alert',16)}</div><div class="val">${venc.length+9}</div><div class="delta">avisá en el mostrador</div></div>`}
+  <div class="card stat"><div class="lbl">${acc?'Check-ins hoy':'Asistencias hoy'}</div><div class="ic">${ic('activity',16)}</div><div class="val" id="ckToday">87</div><div class="delta"><span class="pill ok" style="padding:1px 7px"><span class="dot pulse"></span>${acc?'28 entrenando ahora':'3 clases en curso'}</span></div></div></div>`}},
+ wod:{n:'WOD de hoy',d:'Lo que entrena cada clase hoy, con acceso a la vista del coach.',mod:'CLASS_ROUTINES',hide:['recepcion'],r:()=>dashWod()},
+ clases:{n:'Clases de hoy',d:'Cupo, lista de espera y asistencia de cada clase.',mod:'CLASSES',r(){return `<div class="card"><div class="ch"><div><h3>CLASES DE HOY</h3><div class="sub">Cupo, lista de espera y asistencia</div></div><a class="r btn ghost sm" href="#dueno-clases">Ver semana ${ic('chevr',14)}</a></div>
+  <div class="list">${CLASSES.map((c,ci)=>ci).filter(ci=>CLASSES[ci][0]===TODAY_I).map(ci=>{const c=cls(ci);const pct=Math.round(c.b/c.cap*100);return `<div class="row" style="cursor:pointer" onclick="openClass(${ci})"><span class="mono" style="width:52px;font-weight:600">${c.h}</span><div style="flex:1;min-width:0"><b><span class="dot" style="display:inline-block;background:${CTYPES[c.t]};margin-right:6px"></span>${c.name}</b><small>${c.coach}${c.w?` · ${c.w} en espera`:''}</small><div class="prog" style="max-width:260px"><i style="width:${Math.min(100,pct)}%;background:${pct>=100?'var(--danger)':pct>=80?'var(--warning)':'var(--primary)'}"></i></div></div><div class="r mono">${c.b}/${c.cap}</div></div>`}).join('')}</div></div>`}},
+ semana:{n:'Últimos 7 días',d:'Ingresos o presentes por día.',r(){const acc=has('ACCESS'),days=[['Mié',109],['Jue',97],['Vie',104],['Sáb',52],['Dom',21],['Lun',118],['Hoy',87]],max=130;return `<div class="card"><div class="ch"><div><h3>ÚLTIMOS 7 DÍAS</h3><div class="sub">${acc?'Ingresos por día en el molinete':'Presentes por día en las clases'}</div></div><div class="r" style="text-align:right"><div class="mono" style="font-size:24px">588</div><div class="sub" style="letter-spacing:.12em">${acc?'CHECK-INS':'PRESENTES'}</div></div></div>
+  <div class="bars">${days.map(([d,v],i)=>`<div class="b ${i===6?'on':''}" title="${v}"><span>${v}</span><i style="height:${v/max*100}%"></i></div>`).join('')}</div><div class="blabels">${days.map(d=>`<span>${d[0]}</span>`).join('')}</div></div>`}},
+ ingresos:{n:'Últimos ingresos',d:'En tiempo real desde el molinete o la asistencia.',r(){const acc=has('ACCESS');return `<div class="card"><div class="ch"><div><h3>${acc?'ÚLTIMOS INGRESOS':'ÚLTIMOS PRESENTES'}</h3><div class="sub">${acc?'En tiempo real desde el molinete':'Marcados por el profe en cada clase'}</div></div><a class="r btn ghost sm" href="#dueno-${acc?'accesos':'clases'}">Ver todo ${ic('chevr',14)}</a></div><div class="list" id="lastIn">${CHECKINS.slice(0,5).map(checkRow).join('')}</div></div>`}},
+ vencen:{n:'Vencen esta semana',d:'Cuotas por renovar, con recordatorio por WhatsApp.',r(){const venc=SOCIOS.filter(s=>s.status==='soon');return `<div class="card"><div class="ch"><div><h3>VENCEN ESTA SEMANA</h3><div class="sub">${venc.length} cuotas por renovar</div></div><button class="r btn wa sm" onclick="toast('Recordatorio enviado por WhatsApp a ${venc.length} socios')">${ic('msg',14)}Recordar a todos</button></div>
+  <div class="list">${venc.map(s=>`<div class="row"><div class="av">${ini(s.name)}</div><div><b>${s.name}</b><small>${PLANS[s.plan].name}</small></div><div class="r"><span class="pill gray mono">${s.vence.slice(0,5)}</span></div></div>`).join('')}</div></div>`}},
+ riesgo:{n:'Socios en riesgo',d:'Sin ingresos en los últimos 14 días.',r(){const risk=SOCIOS.filter(s=>s.risk||(s.status==='bad'&&s.visitas===0)).slice(0,3);return `<div class="card"><div class="ch"><div><h3>SOCIOS EN RIESGO</h3><div class="sub">Sin ingresos en los últimos 14 días</div></div><a class="r btn ghost sm" href="#dueno-socios">Ver socios ${ic('chevr',14)}</a></div>
+  <div class="list">${risk.map(s=>`<div class="row"><div class="av">${ini(s.name)}</div><div><b>${s.name}</b><small>Último ingreso: ${s.ult.toLowerCase()}</small></div><div class="r"><span class="pill lime">Pre-churn</span></div></div>`).join('')}</div></div>`}},
+ packs:{n:'Packs por vencer',d:'Alumnos con clases que vencen pronto o sin saldo.',mod:'CLASS_PACKS',r(){return `<div class="card"><div class="ch"><div><h3>PACKS POR VENCER</h3><div class="sub">Avisales antes de que pierdan clases</div></div><button class="r btn wa sm" onclick="toast('Aviso enviado por WhatsApp')">${ic('msg',14)}Avisar</button></div>
+  <div class="list">${BALANCES.slice(0,4).map(([i,pk,cr,txt])=>`<div class="row"><div class="av">${ini(NAMES[i])}</div><div><b>${NAMES[i]}</b><small>${pk} · ${txt}</small></div><div class="r"><span class="pill ${cr?'gray':'bad'} mono">${cr} clases</span></div></div>`).join('')}</div></div>`}},
+ penal:{n:'Penalizaciones pendientes',d:'Ausencias y cancelaciones tardías que sumaron una penalización.',mod:'PENALTIES',hide:['recepcion'],r(){const l=PENS.filter(p=>p.st==='Pendiente');return `<div class="card"><div class="ch"><div><h3>PENALIZACIONES</h3><div class="sub">${l.length} pendientes</div></div><a class="r btn ghost sm" href="#dueno-clases" onclick="state.clsTab='reglas'">Ver reglas ${ic('chevr',14)}</a></div>
+  <div class="list">${l.map(p=>`<div class="row"><div class="av">${ini(p.who)}</div><div><b>${p.who}</b><small>${p.why}</small></div><div class="r"><span class="pill warn">${p.pen}</span></div></div>`).join('')}</div></div>`}},
+ lesiones:{n:'Lesiones sin revisar',d:'Lesiones que cargaron los alumnos y todavía no vio un profe.',hide:['recepcion'],r(){return `<div class="card"><div class="ch"><div><h3>LESIONES SIN REVISAR</h3><div class="sub">Cargadas desde la app</div></div></div>
+  <div class="list">${[['Ana Ruiz','Rodilla izquierda · dolor 4/10','hace 2 h'],['Bruno Castro','Zona lumbar · dolor 6/10','ayer']].map(([n,t,w])=>`<div class="row"><div class="av">${ini(n)}</div><div><b>${n}</b><small>${t}</small></div><div class="r"><span class="pill warn">${w}</span></div></div>`).join('')}</div></div>`}},
+ kiosco:{n:'Kiosco hoy',d:'Ventas del día y productos con poco stock.',mod:'POS',hide:['recepcion'],r(){return `<div class="card"><div class="ch"><div><h3>KIOSCO HOY</h3><div class="sub">18 ventas · efectivo y Mercado Pago</div></div><div class="r mono" style="font-size:24px">$ 64.300</div></div>
+  <div class="note">${ic('alert',16)}<div>Poco stock: <b style="color:var(--fg)">Agua 500 ml</b> (6) y <b style="color:var(--fg)">Barra de proteína</b> (4).</div></div></div>`}},
+};
+const DASH_DEF={GYM:['kpis','semana','ingresos','vencen','riesgo','clases'],BOX:['kpis','wod','clases','ingresos','penal','packs','vencen'],STUDIO:['kpis','clases','packs','penal','ingresos','vencen'],PT:['kpis','clases','packs','vencen','riesgo']};
+const DASH_FULL=['kpis','wod'];
+function dashKey(){return `gg-dash-${state.biz}-${state.role}`}
+function dashLayout(){if(!state.dash)state.dash={};const k=dashKey();if(!state.dash[k]){let saved=null;try{saved=JSON.parse(localStorage.getItem(k))}catch(e){}state.dash[k]=saved||DASH_DEF[state.biz].map(id=>({id,full:DASH_FULL.includes(id)}))}return state.dash[k]}
+function dashAvailable(){return Object.entries(DASH_W).filter(([,w])=>(!w.mod||has(w.mod))&&!(w.hide||[]).includes(state.role)).map(([id,w])=>({id,...w}))}
+function dashSave(){try{localStorage.setItem(dashKey(),JSON.stringify(state.dash[dashKey()]))}catch(e){}render()}
+function dashMove(id,d){const l=dashLayout(),i=l.findIndex(w=>w.id===id),j=i+d;if(j<0||j>=l.length)return;[l[i],l[j]]=[l[j],l[i]];dashSave()}
+function dashSize(id){const w=dashLayout().find(x=>x.id===id);w.full=!w.full;dashSave()}
+function dashRemove(id){const l=dashLayout();l.splice(l.findIndex(w=>w.id===id),1);dashSave();toast(`Sacaste “${DASH_W[id].n}”. Lo volvés a sumar con “Agregar visor”.`)}
+function dashAdd(id){dashLayout().push({id,full:DASH_FULL.includes(id)});closeLayer();dashSave();toast(`Agregaste “${DASH_W[id].n}” al final: arrastralo adonde quieras`)}
+function dashReset(){const k=dashKey();delete state.dash[k];try{localStorage.removeItem(k)}catch(e){}render();toast('Volvió el Dashboard de fábrica para un '+BIZ[state.biz].label.toLowerCase())}
+let dashDragId=null;
+function dashDrag(e,id){dashDragId=id;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',id)}catch(x){}e.currentTarget.classList.add('dragging')}
+function dashOver(e,el){e.preventDefault();el.classList.add('over')}
+function dashDrop(e,target){e.preventDefault();const id=dashDragId;dashDragId=null;if(!id||id===target){render();return}const l=dashLayout(),from=l.findIndex(w=>w.id===id);const [w]=l.splice(from,1);const to=l.findIndex(x=>x.id===target);l.splice(from<=to?to+1:to,0,w);dashSave()}
+function dashAddModal(){const free=dashAvailable().filter(a=>!dashLayout().some(w=>w.id===a.id));openLayer(`<h3 class="disp" style="font-size:28px">AGREGAR VISOR</h3><p style="color:var(--fg2);margin:4px 0 16px">Elegí qué sumar al pizarrón. Aparecen solo los de los módulos que tenés prendidos.</p>
+ <div style="display:grid;gap:8px">${free.map(w=>`<button class="addw" onclick="dashAdd('${w.id}')"><div><b>${w.n}</b><small>${w.d}</small></div>${ic('plus',16)}</button>`).join('')}</div>`)}
+/* Dashboard: WOD de hoy (box) */
+function dashWod(){
+ const W=wodSet(),pub=state.wodPub;
+ const today=CLASSES.map((c,ci)=>[c,ci]).filter(([c])=>c[0]===TODAY_I);
+ const types=[...new Set(today.map(([c])=>c[2]))];
+ const tomorrow=[...new Set(CLASSES.filter(c=>c[0]===TODAY_I+1).map(c=>c[2]))];
+ const missing=tomorrow.filter(t=>!W[t]);
+ const rows=types.map(t=>{const w=W[t],cs=today.filter(([c])=>c[2]===t);
+  return `<div class="dwod" style="--c:${CTYPES[t]}"><div class="dwh"><span class="pill" style="color:${CTYPES[t]};border-color:${CTYPES[t]}55;background:${CTYPES[t]}18">${dn(t)}</span>${w?`<b>${esc(w.t)}</b><span class="pill ok" style="font-size:10px;padding:1px 7px">Publicado</span>`:`<span style="color:var(--warning);font-size:12.5px">Sin WOD cargado</span>`}</div>
+  ${w?`<div class="dwex">${w.ex.map(k=>`<span>${EXS[k].n} <small class="mono">${exTarget(EXS[k])}</small></span>`).join('')}</div>`:''}
+  <div class="dwcls">${cs.map(([c,ci])=>{const x=cls(ci);const past=x.h<'17:20';return `<button class="btn sm" onclick="state.clsView=${ci};go('#dueno-clase')">${x.h} · ${x.b}/${x.cap}${past?' · terminó':''} ${ic('chevr',13)}</button>`}).join('')}</div></div>`}).join('');
+ return `<div class="card" style="border-color:rgba(200,241,53,.3)"><div class="ch"><div><h3 style="display:flex;gap:8px;align-items:center">${ic('flame',18)}WOD DE HOY</h3><div class="sub">Lo que entrena cada clase. Tocá un horario para ver anotados, marcas y avisos de lesión.</div></div><a class="r btn ghost sm" href="#dueno-wod">Ver la semana ${ic('chevr',14)}</a></div>
+  ${rows||'<p style="color:var(--muted)">Hoy no hay clases.</p>'}
+  <div class="note" style="margin-top:12px">${ic('clock',16)}<div><b style="color:var(--fg)">Mañana:</b> ${tomorrow.length-missing.length} de ${tomorrow.length} clases con WOD, se publican hoy a las ${pub.time}.${missing.length?` <a href="#dueno-wod" style="color:var(--warning)">Falta cargar ${missing.map(dn).join(', ')}.</a>`:''}</div></div></div>`;
+}
 function wodPubModal(){const p=state.wodPub;openLayer(`<h3 class="disp" style="font-size:28px">PUBLICACIÓN DEL WOD</h3><p style="color:var(--fg2);margin:4px 0 18px">Cuándo lo ven los alumnos anotados. Cada negocio elige su hora; se puede publicar antes a mano.</p>
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><label>Cuándo<select id="wpd" class="inp">${[[0,'El mismo día'],[1,'El día anterior'],[2,'Dos días antes']].map(([v,l])=>`<option value="${v}" ${p.days===v?'selected':''}>${l}</option>`).join('')}</select></label><label>Hora<input id="wpt" class="inp" type="time" value="${p.time}"></label></div>
  <button class="btn pri" style="margin-top:18px;width:100%" onclick="state.wodPub={days:+$('#wpd').value,time:$('#wpt').value||'20:00'};closeLayer();render();toast('Listo: los WOD se publican '+(state.wodPub.days?'el día anterior':'el mismo día')+' a las '+state.wodPub.time)">Guardar</button>`)}
