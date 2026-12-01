@@ -482,6 +482,23 @@ select.fld option{background:#16161A}
  .tabbar{padding-bottom:6px;height:64px}
 }
 @media(max-width:380px){.g4{grid-template-columns:1fr}}
+/* v3: WOD */
+.wodcell{width:100%;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid var(--line);border-radius:10px;padding:8px 6px;background:var(--field);font-size:12px;color:var(--fg)}
+.wodcell:hover{border-color:var(--line2)}.wodcell.on{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary) inset}
+.wodcell.empty{border-style:dashed;background:none;color:var(--muted)}.wodcell small{color:var(--muted);font-size:10.5px;font-family:var(--mono)}
+.wodg td,.wodg th{padding:10px 8px}.wodg td:first-child,.wodg th:first-child{padding-left:20px}
+.cview{display:grid;grid-template-columns:320px 1fr;gap:18px;align-items:start}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.coachc{padding:14px}.coachc.inj{border-color:rgba(245,158,11,.45)}.coachc.gone{opacity:.5}
+.coachc .who{display:flex;gap:10px;align-items:center}.coachc .who small{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}
+.coachc .tg button{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--muted);border:1px solid var(--line)}
+.coachc .tg button.ok{color:var(--primary);background:rgba(200,241,53,.12);border-color:rgba(200,241,53,.35)}.coachc .tg button.bad{color:var(--danger);background:var(--danger-s);border-color:rgba(239,68,68,.35)}
+.injbox{border:1px solid rgba(245,158,11,.25);background:rgba(245,158,11,.06);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--fg2);display:grid;gap:2px}
+.injbox b{color:var(--warning);display:flex;gap:5px;align-items:center}
+.marks{width:100%;margin-top:10px;font-size:12px;border-collapse:collapse}.marks td{padding:5px 0;border-top:1px solid var(--line);color:var(--fg2)}.marks td:last-child{text-align:right;font-family:var(--mono);color:var(--fg)}
+.wodex{background:var(--field);border-radius:10px;padding:8px 10px;margin-bottom:6px;font-size:13px}
+.inp{display:block;width:100%;height:40px;margin-top:6px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--fg);padding:0 12px}
+@media(max-width:1000px){.cview{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -665,17 +682,51 @@ const ROUTINE={name:'Fuerza e hipertrofia · 3 días',coach:'Prof. Laura Gómez'
  {id:'C',label:'Día C',focus:'Tirón',warm:['bici'],ex:['dominadas','remo','jalon','curl'],cool:['plancha']},
 ]};
 
+/* ===== v3: WOD del día (módulo Box) ===== */
+Object.assign(EXS,{
+ w_remo:{n:'Remo ergómetro',m:'Entrada en calor',type:'DIST',sets:1,dist:1000,dur:240,rest:0},
+ w_thr:{n:'Thruster',m:'Full body',sets:5,r:'3',kg:40,reps:3,rest:120,step:2.5,caution:true,lv:{RX:'50 kg',SC:'35 kg',BG:'Mancuernas de 10 kg'}},
+ w_pull:{n:'Pull-ups',m:'Espalda',sets:3,r:'10',kg:0,reps:10,rest:60,step:2.5,bw:true,caution:true,lv:{RX:'Estrictas',SC:'Con banda',BG:'Remo en anillas'}},
+ w_wb:{n:'Wall ball',m:'Piernas',sets:3,r:'15',kg:9,reps:15,rest:60,step:1,lv:{RX:'9 kg a 3 m',SC:'6 kg',BG:'4 kg a blanco bajo'}},
+ w_bur:{n:'Burpees',m:'Full body',sets:3,r:'10',kg:0,reps:10,rest:60,step:1,bw:true,lv:{RX:'Con salto al cajón',SC:'Burpee común',BG:'Sin flexión de brazos'}},
+ w_mov:{n:'Movilidad de hombros',m:'Vuelta a la calma',type:'TIME',sets:1,dur:300,rest:0},
+ h_ski:{n:'SkiErg',m:'Cardio',type:'DIST',sets:4,dist:500,dur:120,rest:60,lv:{RX:'500 m',SC:'400 m',BG:'300 m'}},
+ h_lun:{n:'Estocadas con bolsa',m:'Piernas',sets:4,r:'20',kg:20,reps:20,rest:60,step:5,lv:{RX:'20 kg',SC:'10 kg',BG:'Sin peso'}},
+ l_sn:{n:'Arranque',m:'Halterofilia',sets:6,r:'2',kg:40,reps:2,rest:120,step:2.5,caution:true,lv:{RX:'75% de tu máximo',SC:'60%',BG:'Con palo de PVC'}},
+ l_cj:{n:'Envión',m:'Halterofilia',sets:5,r:'2',kg:50,reps:2,rest:120,step:2.5,lv:{RX:'80% de tu máximo',SC:'65%',BG:'Técnica con barra vacía'}},
+ l_fs:{n:'Sentadilla frontal',m:'Piernas',sets:4,r:'3',kg:60,reps:3,rest:150,step:2.5},
+ c_dip:{n:'Fondos en paralelas',m:'Tríceps',sets:4,r:'8',kg:0,reps:8,rest:90,step:2.5,bw:true,caution:true,lv:{RX:'Con 5 kg de lastre',SC:'Sin lastre',BG:'Con banda'}},
+ c_hl:{n:'Elevación de piernas colgado',m:'Core',sets:3,r:'12',kg:0,reps:12,rest:60,step:1,bw:true,lv:{RX:'Toes to bar',SC:'Rodillas al pecho',BG:'En banco'}},
+ y_flow:{n:'Secuencia de movilidad',m:'Movilidad',type:'TIME',sets:3,dur:180,rest:30},
+ s_warm:{n:'Bici: entrada en calor',m:'Entrada en calor',type:'TIME',sets:1,dur:300,rest:0},
+ s_int:{n:'Intervalos en bici',m:'Cardio',type:'TIME',sets:6,dur:60,rest:60,lv:{RX:'Resistencia 8-9, de pie',SC:'Resistencia 6',BG:'Resistencia 4, sentado'}},
+ s_up:{n:'Subida sostenida',m:'Cardio',type:'TIME',sets:2,dur:240,rest:90,lv:{RX:'Resistencia 7',SC:'Resistencia 5',BG:'Resistencia 3'}},
+ s_cool:{n:'Estiramientos',m:'Vuelta a la calma',type:'TIME',sets:1,dur:300,rest:0},
+});
+const LV=[['RX','RX'],['SC','Escalado'],['BG','Principiante']];
+const LVN=Object.fromEntries(LV);
+const WOD_CF={t:'Fuerza + metcon',note:'Metcon: 3 rondas por tiempo (tope 15 min)',warm:['w_remo'],ex:['w_thr','w_pull','w_wb','w_bur'],cool:['w_mov']};
+const WOD_FUN={t:'Circuito',note:'4 rondas, 40 s de trabajo y 20 s de pausa',warm:['bici'],ex:['w_wb','w_bur','h_lun'],cool:['plancha']};
+const WODS_BOX={Crossfit:WOD_CF,Funcional:WOD_FUN,
+ Zumba:{t:'Estaciones Hyrox',note:'Simulación: 4 estaciones seguidas',warm:['w_remo'],ex:['h_ski','h_lun','w_wb','w_bur'],cool:['w_mov']},
+ Spinning:{t:'Técnica de arranque',note:'Subí de a 2,5 kg si la técnica sale limpia',warm:['w_mov'],ex:['l_sn','l_cj','l_fs'],cool:[]},
+ Pilates:{t:'Empuje y core',note:'Pausa de 90 s entre series',warm:['movi'],ex:['w_pull','c_dip','c_hl'],cool:['plancha']},
+ Yoga:{t:'Movilidad general',note:'',warm:[],ex:['y_flow','movi'],cool:[]}};
+const WODS_GYM={Crossfit:WOD_CF,Funcional:WOD_FUN,Spinning:{t:'Intervalos',note:'Cadencia alta en los intervalos',warm:['s_warm'],ex:['s_int','s_up'],cool:['s_cool']}};
+const wodSet=()=>state.biz==='GYM'?WODS_GYM:WODS_BOX;
+const wodKeys=w=>[...w.warm,...w.ex,...w.cool];
+const lvLine=(e,col)=>e.lv?LV.filter(([k])=>e.lv[k]).map(([k,l])=>`<b style="color:${col||'var(--fg)'}">${l}</b> ${esc(e.lv[k])}`).join(' · '):'';
 const timed=e=>e.type==='TIME'||e.type==='DIST';
 function exTarget(e){if(e.type==='TIME')return e.sets>1?`${e.sets} × ${e.dur} s`:`${fmtRest(e.dur)} min`;if(e.type==='DIST')return `${nf.format(e.dist)} m · ~${Math.round(e.dur/60)} min`;return `${e.sets} × ${e.r}`}
 const BLOCKS=d=>[['Entrada en calor',d.warm||[]],['Principal',d.ex],['Vuelta a la calma',d.cool||[]]].filter(b=>b[1].length);
-const vivoKeys=()=>{const d=ROUTINE.days.find(x=>x.id==='B');return [...d.warm,...d.ex,...d.cool]};
+const vivoKeys=()=>{if(state.a.wod)return wodKeys(WODS_GYM[state.a.wod.t]);const d=ROUTINE.days.find(x=>x.id==='B');return [...d.warm,...d.ex,...d.cool]};
 // Historial e1RM (12 semanas) para Progreso
 function series(start,end,seed){let s=seed;const r=()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296};return Array.from({length:12},(_,i)=>+(start+(end-start)*(i/11)+(r()-.5)*(end-start)*.12).toFixed(1))}
 const E1RM={pplano:series(78,90.5,7),sentadilla:series(102,118,3),rumano:series(84,95,11),jalon:series(66,74,5)};
 
 /* ============ Router ============ */
-let state={biz:'GYM',mods:null,navCollapsed:false,navOpen:false,clsTab:'semana',att:{},cancelH:2,role:'dueno',socioFilter:'todos',socioQ:'',cart:{},pay:'efectivo',rutSel:1,rutTab:'rutina',rutDay:'B',camFocus:null,
- a:{tab:'inicio',screen:null,rir:true,day:'B',reserved:{},cday:'hoy',bk:{'hoy-18:00':'C','jue-18:00':'C'},credits:5,late:1,pen:null,paid:false,qr:false,live:null,progEx:'pplano'}};
+let state={biz:'GYM',mods:null,navCollapsed:false,navOpen:false,clsTab:'semana',att:{},cancelH:2,role:'dueno',socioFilter:'todos',socioQ:'',cart:{},pay:'efectivo',rutSel:1,rutTab:'rutina',rutDay:'B',camFocus:null,wodSel:null,wodPub:{days:1,time:'20:00'},wodLoaded:{},clsView:null,
+ a:{tab:'inicio',screen:null,rir:true,day:'B',reserved:{},cday:'hoy',bk:{'hoy-18:00':'C','jue-18:00':'C'},credits:5,late:1,pen:null,paid:false,qr:false,live:null,progEx:'pplano',wod:null,shareInj:false}};
 function go(h){if(location.hash===h)render();else location.hash=h}
 window.addEventListener('hashchange',render);
 function route(){const h=location.hash.replace(/^#/,'');const i=h.indexOf('-');const mode=i<0?h:h.slice(0,i);return{mode:mode==='portada'?'':mode,sub:i<0?'':h.slice(i+1)}}
@@ -711,7 +762,7 @@ function renderCover(){return `<div class="cover">
 /* ============ Panel del dueño ============ */
 const NAV=[
  {g:'Operación',items:[['dashboard','Dashboard','layout'],['socios','Socios','users'],['accesos','Control de acceso','door',{mod:'ACCESS'}],['kiosco','Kiosco y POS','cart',{mod:'POS'}]]},
- {g:'Entrenamiento',items:[['clases','Clases y reservas','cal',{mod:'CLASSES',isNew:true}],['rutinas','Rutinas y progreso','dumbbell',{hideFor:['recepcion'],mod:'ROUTINES'}]]},
+ {g:'Entrenamiento',items:[['clases','Clases y reservas','cal',{mod:'CLASSES'}],['wod','WOD del día','flame',{hideFor:['recepcion'],mod:'CLASS_ROUTINES',isNew:true}],['rutinas','Rutinas y progreso','dumbbell',{hideFor:['recepcion'],mod:'ROUTINES'}]]},
  {g:'Administración',items:[['cobros','Cobranzas','card',{hideFor:['recepcion']}],['camaras','Cámaras en vivo','video',{hideFor:['recepcion'],mod:'CAMERAS'}],['negocio','Tipo de negocio','gear',{hideFor:['recepcion'],isNew:true}],['caja','Caja y AFIP','receipt',{soon:true}],['personal','Personal','brief',{soon:true}],['mensajes','Mensajes','msg',{soon:true}],['reportes','Reportes','chart',{soon:true}]]},
 ];
 const ROLE={dueno:{name:GYM.owner,label:'Dueño · Admin'},recepcion:{name:'Brenda Quiroga',label:'Recepción'}};
@@ -759,6 +810,43 @@ function setRole(r){state.role=r;render();toast(r==='recepcion'?'Ahora ves el pa
 function ph(title,desc,acts=''){return `<div class="ph"><div><h1>${title}</h1><p>${desc}</p></div><div class="acts">${acts}</div></div>`}
 
 const OWNER={
+wod(){
+ const W=wodSet(),pub=state.wodPub;
+ const types=[...new Set(CLASSES.map(c=>c[2]))].filter(t=>W[t]);
+ const clsOf=(t,d)=>CLASSES.map((c,i)=>[c,i]).filter(([c])=>c[2]===t&&c[0]===d);
+ const loaded=(t,d)=>!!W[t]&&(d<=TODAY_I+2||t==='Crossfit'||state.wodLoaded[t+d]);
+ const status=d=>d<=TODAY_I?['ok','Publicado']:d===TODAY_I+pub.days?['info',`Se publica hoy ${pub.time}`]:['gray',`Se publica ${WEEK[d-pub.days]?.d.toLowerCase()} ${pub.time}`];
+ if(!state.wodSel){const t=types.find(x=>clsOf(x,TODAY_I).length)||types[0];state.wodSel={t,d:TODAY_I}}
+ const sel=state.wodSel,w=W[sel.t],selCls=clsOf(sel.t,sel.d),isLoaded=loaded(sel.t,sel.d);
+ const grid=`<div class="card np"><table class="tbl wodg"><thead><tr><th>Clase</th>${WEEK.map(x=>`<th style="text-align:center${x.today?';color:var(--primary)':''}">${x.d} ${x.n}</th>`).join('')}</tr></thead><tbody>${types.map(t=>`<tr><td><span class="pill" style="color:${CTYPES[t]};border-color:${CTYPES[t]}55;background:${CTYPES[t]}18">${dn(t)}</span></td>${WEEK.map((x,d)=>{const cs=clsOf(t,d);if(!cs.length)return `<td style="text-align:center;color:var(--line2)">·</td>`;const on=sel.t===t&&sel.d===d,l=loaded(t,d),st=status(d);return `<td style="text-align:center;padding:8px"><button class="wodcell ${on?'on':''} ${l?'':'empty'}" onclick="state.wodSel={t:'${t}',d:${d}};render()">${l?`<b>${esc(W[t].t)}</b><span class="pill ${st[0]}" style="font-size:10px;padding:1px 7px">${st[1]}</span>`:`${ic('plus',14)}<span>Cargar</span>`}<small>${cs.map(([c])=>c[1]).join(' · ')}</small></button></td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;
+ const st=status(sel.d);
+ const detail=!isLoaded?`<div class="card" style="margin-top:18px"><div class="empty" style="padding:32px">${ic('flame',28)}<h3 style="margin:10px 0 6px">${dn(sel.t)} · ${WEEK[sel.d].d} ${WEEK[sel.d].n}: sin WOD</h3><p style="margin-bottom:16px">Se carga con el mismo editor de rutinas, o copiando uno de otro día.</p><button class="btn pri" onclick="state.wodLoaded['${sel.t}${sel.d}']=true;render();toast('WOD copiado del martes. Editalo y se publica el día anterior a las ${pub.time}')">${ic('plus',15)}Copiar el del martes</button></div></div>`
+ :`<div class="card" style="margin-top:18px"><div class="ch"><div><h3>${dn(sel.t).toUpperCase()} · ${WEEK[sel.d].d} ${WEEK[sel.d].n} · ${esc(w.t).toUpperCase()}</h3><div class="sub">${w.note?esc(w.note)+' · ':''}todas las clases del día hacen este WOD, salvo un horario con el suyo</div></div><div class="r" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><span class="pill ${st[0]}">${st[1]}</span>${sel.d>TODAY_I?`<button class="btn sm" onclick="toast('Publicado: ya lo ven los alumnos anotados')">${ic('play',14)}Publicar ahora</button>`:''}<button class="btn sm" onclick="toast('Copiado al mismo día de la semana que viene')">Copiar a otro día</button><button class="btn sm" onclick="toast('En el panel se edita con el mismo editor de rutinas, con variantes por nivel')">${ic('edit',14)}Editar</button></div></div>
+  <table class="tbl"><thead><tr><th>Ejercicio</th><th>Series</th>${LV.map(([,l])=>`<th>${l}</th>`).join('')}</tr></thead><tbody>${BLOCKS(w).map(([bn,ks])=>`<tr><td colspan="5" style="padding:10px 20px 4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">${bn}</td></tr>`+ks.map(k=>{const e=EXS[k];return `<tr><td><b>${e.n}</b></td><td class="mono">${exTarget(e)}</td>${LV.map(([lk])=>`<td style="color:var(--fg2)">${e.lv?.[lk]?esc(e.lv[lk]):'—'}</td>`).join('')}</tr>`}).join('')).join('')}</tbody></table>
+  <div class="sect"><h4>Horarios de este día · vista de la clase para el coach</h4><div style="display:flex;gap:8px;flex-wrap:wrap">${selCls.map(([c,ci])=>`<button class="btn sm" onclick="state.clsView=${ci};go('#dueno-clase')">${c[1]} · ${c[3]}${sel.t==='Crossfit'&&sel.d===5?' · <span style="color:var(--info)">WOD propio (team)</span>':''} ${ic('chevr',14)}</button>`).join('')}</div></div></div>`;
+ return `<div class="page">${ph('WOD DEL DÍA','El entrenamiento de cada clase. Los alumnos anotados lo ven en la app cuando se publica y lo cargan con su nivel.',`<button class="btn" onclick="wodPubModal()">${ic('clock',15)}Publicación: ${pub.days?'día anterior':'mismo día'} ${pub.time}</button>`)}${grid}${detail}
+ <div class="note" style="margin-top:18px">${ic('info',16)}<div>Cada ejercicio puede tener una variante por nivel (RX, Escalado, Principiante). El alumno marca con qué nivel lo hizo al terminar, y el progreso compara siempre el mismo nivel.</div></div></div>`;
+},
+clase(){
+ if(state.role==='recepcion')return `<div class="page"><div class="empty">${ic('lock',28)}<h3 style="margin:10px 0 6px">Sin acceso con el rol Recepción</h3><p>La vista de la clase muestra avisos de lesión.</p></div></div>`;
+ const ci=state.clsView??CLASSES.findIndex(c=>c[0]===TODAY_I),c=cls(ci),W=wodSet(),w=W[c.t];
+ const ppl=NAMES.slice(ci%5,ci%5+c.b);const past=c.d<TODAY_I||(c.d===TODAY_I&&c.h<'17:20');const att=state.att[ci]||(state.att[ci]={});
+ if(past&&!Object.keys(att).length)ppl.forEach((n,i)=>att[i]=i===2&&ppl.length>3?'bad':'ok');
+ const main=w?w.ex:[];
+ const mark=(k,i)=>{const e=EXS[k];if(i%6===5)return '<span style="color:var(--muted)">primera vez</span>';if(e.type==='TIME')return fmtClock(e.dur+(i%3)*5);if(e.type==='DIST')return `${nf.format(e.dist)} m · ${fmtClock(e.dur+(i%4)*4)}`;if(e.kg)return `${fmtKg(Math.max(e.step,e.kg+((i*7)%5-2)*e.step))} kg × ${e.reps}`;return `${Math.max(3,e.reps-(i%4))} reps`};
+ const lvl=i=>past&&att[i]!=='bad'?[ 'RX','Escalado','Principiante',null][i%4]:null;
+ const present=Object.values(att).filter(v=>v==='ok').length,logged=ppl.filter((n,i)=>lvl(i)).length;
+ const cards=ppl.map((n,i)=>{const inj=i===1?{reg:'Hombro der.',aff:main.filter(k=>EXS[k].caution),shared:false}:i===4?{reg:'Rodilla izq.',aff:main.filter(k=>['w_wb','w_bur','h_lun','l_fs','w_thr'].includes(k)),shared:true,det:'Dolor 3/10 · condromalacia rotuliana · le duele: saltar y estocadas'}:null;
+  const avoid=inj&&inj.aff.length,lv=lvl(i),extra=n==='Sofía Benítez'?'50 burpees al inicio de la clase':null;
+  return `<div class="card coachc ${inj?'inj':''} ${att[i]==='bad'?'gone':''}"><div class="ch" style="margin-bottom:10px"><div class="who"><div class="av" style="width:34px;height:34px;font-size:11px">${ini(n)}</div><div><b>${n}</b><small>${att[i]==='ok'?'<span style="color:var(--primary)">Presente</span>':att[i]==='bad'?'<span style="color:var(--danger)">Ausente</span>':'Anotado'}${lv?` · <span style="color:var(--info)">lo anotó en ${lv}</span>`:''}</small></div></div><div class="r tg" style="display:flex;gap:4px"><button class="${att[i]==='ok'?'ok':''}" onclick="state.att[${ci}][${i}]='ok';render()">${ic('check',14)}</button><button class="${att[i]==='bad'?'bad':''}" onclick="state.att[${ci}][${i}]='bad';render();${has('PENALTIES')?`toast('${n}: ausente. Cuenta para las penalizaciones.')`:''}">${ic('x',14)}</button></div></div>
+   ${inj?`<div class="injbox"><b>${ic('alert',13)} Precaución: ${inj.reg}</b>${avoid?`<div>En este WOD: ${inj.aff.map(k=>EXS[k].n).join(', ')}</div>`:''}<div style="color:var(--muted)">${inj.shared?inj.det:`${ic('lock',11)} El detalle lo ve solo si el alumno lo comparte desde la app`}</div></div>`:''}
+   ${extra?`<div style="color:var(--warning);font-size:12px;margin-top:6px">Debe ejercicios extra: ${extra}</div>`:''}
+   ${main.length?`<table class="marks">${main.map(k=>`<tr><td>${EXS[k].n}</td><td>${mark(k,i)}</td></tr>`).join('')}</table>`:''}</div>`}).join('');
+ return `<div class="page"><a class="btn ghost sm" style="margin-bottom:10px" href="#dueno-wod">${ic('chevl',14)}WOD del día</a>
+ <div class="ph"><div><span class="pill" style="color:${CTYPES[c.t]};border-color:${CTYPES[c.t]}55;background:${CTYPES[c.t]}18">${c.name}</span><h1 style="margin-top:8px">${WEEK[c.d].d} ${WEEK[c.d].n} · ${c.h}</h1><p>${c.coach} · ${c.min} minutos · vista para tener en una tablet durante la clase</p></div><div class="acts">${[[`${c.b}/${c.cap}`,'Anotados'],[present,'Presentes'],[logged,'Lo anotaron']].map(([v,l])=>`<div class="card" style="padding:10px 16px;text-align:center"><b class="mono" style="font-size:20px">${v}</b><div style="font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase">${l}</div></div>`).join('')}</div></div>
+ <div class="cview"><div class="card" style="height:fit-content"><h3 style="display:flex;gap:8px;align-items:center">${ic('flame',18)}WOD</h3>${w?`<div class="sub" style="margin-bottom:12px">${esc(w.t)}${w.note?' · '+esc(w.note):''}</div>${BLOCKS(w).map(([bn,ks])=>`<div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:10px 0 6px">${bn}</div>`+ks.map(k=>{const e=EXS[k];return `<div class="wodex"><div style="display:flex;justify-content:space-between;gap:8px"><b>${e.n}</b><span class="mono" style="color:var(--fg2);font-size:12px">${exTarget(e)}</span></div>${e.lv?`<div style="font-size:11.5px;color:var(--fg2);margin-top:3px">${lvLine(e)}</div>`:''}</div>`}).join('')).join('')}`:'<p style="color:var(--muted)">Esta clase no tiene WOD cargado.</p>'}</div>
+ <div class="cgrid">${cards}</div></div></div>`;
+},
 dashboard(){
  const days=[['Mié',109],['Jue',97],['Vie',104],['Sáb',52],['Dom',21],['Lun',118],['Hoy',87]];const acc=has('ACCESS');
  const max=130;
@@ -1000,8 +1088,12 @@ function openClass(ci){const c=cls(ci);const ppl=NAMES.slice(ci%5,ci%5+c.b);cons
  openLayer(`<span class="pill" style="color:${CTYPES[c.t]};border-color:${CTYPES[c.t]}55;background:${CTYPES[c.t]}18">${c.name}</span><h3 class="disp" style="font-size:30px;margin-top:10px">${WEEK[c.d].d} ${WEEK[c.d].n} · ${c.h}</h3><p style="color:var(--fg2)">${c.coach} · ${c.min} minutos · ${c.b} de ${c.cap} lugares</p>
  <div class="sect"><h4>Anotados (${c.b}) · ${past?'marcá el presente':'la asistencia se marca al empezar'}</h4><div id="attList">${attHTML(ci,ppl,past)}</div></div>
  ${c.w?`<div class="sect"><h4>Lista de espera (${c.w})</h4>${NAMES.slice(14,14+c.w).map((n,i)=>`<div class="att"><span class="mono" style="color:var(--muted)">#${i+1}</span>${n}</div>`).join('')}<div class="note" style="margin-top:8px">${ic('bell',16)}<div>Si alguien cancela, la app le avisa al primero de la lista y tiene 15 minutos para confirmar.</div></div></div>`:''}
+ ${has('CLASS_ROUTINES')&&state.role!=='recepcion'?`<div class="sect"><button class="btn sm" style="width:100%;justify-content:center;color:var(--primary);border-color:rgba(200,241,53,.35)" onclick="closeLayer();state.clsView=${ci};go('#dueno-clase')">${ic('flame',14)}Vista del coach: WOD, marcas y avisos de lesión</button></div>`:''}
  <div class="sect" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri sm" onclick="toast(${c.b>=c.cap?"'Quedó en lista de espera'":"'Anotado en la clase: se descontó 1 clase de su pack'"})">${ic('userplus',14)}Anotar alumno</button><button class="btn sm danger" onclick="closeLayer();toast('Clase cancelada: se avisó a los anotados y se devolvieron las clases a sus packs')">Cancelar clase</button></div>
  <p style="color:var(--muted);font-size:12px;margin-top:12px">Pueden cancelar sin cargo hasta ${state.cancelH} h antes. Después, la clase no se devuelve al pack y cuenta para las penalizaciones.</p>`)}
+function wodPubModal(){const p=state.wodPub;openLayer(`<h3 class="disp" style="font-size:28px">PUBLICACIÓN DEL WOD</h3><p style="color:var(--fg2);margin:4px 0 18px">Cuándo lo ven los alumnos anotados. Cada negocio elige su hora; se puede publicar antes a mano.</p>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><label>Cuándo<select id="wpd" class="inp">${[[0,'El mismo día'],[1,'El día anterior'],[2,'Dos días antes']].map(([v,l])=>`<option value="${v}" ${p.days===v?'selected':''}>${l}</option>`).join('')}</select></label><label>Hora<input id="wpt" class="inp" type="time" value="${p.time}"></label></div>
+ <button class="btn pri" style="margin-top:18px;width:100%" onclick="state.wodPub={days:+$('#wpd').value,time:$('#wpt').value||'20:00'};closeLayer();render();toast('Listo: los WOD se publican '+(state.wodPub.days?'el día anterior':'el mismo día')+' a las '+state.wodPub.time)">Guardar</button>`)}
 function attHTML(ci,ppl,past){const att=state.att[ci]||{};return ppl.map((n,i)=>`<div class="att"><div class="av" style="width:28px;height:28px;font-size:10px">${ini(n)}</div><span>${n}</span>${i%3===0?'<span class="chip rehab">Turno fijo</span>':''}${has('CLASS_PACKS')&&i%3===1?'<span class="chip">Pack</span>':''}<div class="tg"><button class="${att[i]==='ok'?'ok':''}" onclick="markAtt(${ci},${i},'ok')">Presente</button><button class="${att[i]==='bad'?'bad':''}" onclick="markAtt(${ci},${i},'bad')">Ausente</button></div></div>`).join('')}
 function markAtt(ci,i,v){const att=state.att[ci]||(state.att[ci]={});att[i]=v;const c=cls(ci);const ppl=NAMES.slice(ci%5,ci%5+c.b);const el=$('#attList');if(el)el.innerHTML=attHTML(ci,ppl,true);if(v==='bad'&&has('PENALTIES'))toast(`${ppl[i]}: ausente. Si suma 3 en 30 días, no puede reservar por 3 días.`);else if(v==='ok')toast(`${ppl[i]}: presente. Ya puede cargar su rutina en la app.`)}
 function addRule(){const r={id:Date.now(),name:'Regla nueva',on:true,trig:$('#rt').value,n:+$('#rn').value,days:+$('#rd').value,pen:$('#rp').value};RULES.push(r);render();toast('Regla creada: se aplica desde ahora')}
@@ -1061,7 +1153,7 @@ const A_SCREENS={
  rutina:{t:'Mi Rutina',k:'Rutina armada por el profe',h:'LA RUTINA QUE ARMÓ SU PROFE',p:'Cada día con sus ejercicios, series, repeticiones y carga sugerida. Si tiene una lesión cargada, la rutina se adapta sola.',li:['Bloques de entrada en calor y vuelta a la calma, con ejercicios por tiempo (bici, plancha) o distancia (cinta).','Si una máquina está fuera de servicio, propone el reemplazo.','Ejercicios marcados “con precaución” y bloque de recuperación por lesión.']},
  vivo:{t:'Modo Vivo',k:'Registro en la sala',h:'CARGAR UNA SERIE EN 2 SEGUNDOS',p:'Pantalla completa pensada para usar con las manos cansadas: un ejercicio por pantalla, botones grandes y “SERIE HECHA”. Funciona sin señal y sincroniza después.',li:['Arranca con la entrada en calor: bici o plancha se cargan con un cronómetro, la cinta con metros y tiempo.','Por defecto registra solo kilos y repeticiones. Si el alumno activa el modo RIR (en Perfil), aparece “¿cuántas te quedaban?”.','Cronómetro corrido y descanso sugerido; avisa cuando bate un récord.']},
  progreso:{t:'Progreso',k:'Mi progreso',h:'VE CÓMO VA MEJORANDO',p:'Con cada serie que carga, la app estima su fuerza máxima (1RM) por ejercicio y le muestra la evolución, su constancia y sus récords.',li:['Gráfico de fuerza estimada por ejercicio.','Racha de semanas entrenando y asistencia.','Récords personales con fecha.']},
- clases:{t:'Clases',k:'Reservas y pack',h:'RESERVA SU LUGAR Y VE SU PACK',p:'Ve las clases de los próximos días con el cupo en tiempo real y reserva con un toque. Cada reserva descuenta una clase de su pack.',li:['Turno fijo: queda anotado todas las semanas sin reservar.','Si está lleno, se anota en la lista de espera y le avisa si se libera un lugar.','Cancelar a tiempo devuelve la clase; tarde (menos de 2 h) no, y puede sumar una penalización. Probá cancelar la de las 18:00.']},
+ clases:{t:'Clases',k:'Reservas y pack',h:'RESERVA SU LUGAR Y VE SU PACK',p:'Ve las clases de los próximos días con el cupo en tiempo real y reserva con un toque. Cada reserva descuenta una clase de su pack.',li:['Turno fijo: queda anotado todas las semanas sin reservar.','Si está lleno, se anota en la lista de espera y le avisa si se libera un lugar.','Cancelar a tiempo devuelve la clase; tarde (menos de 2 h) no, y puede sumar una penalización. Probá cancelar la de las 18:00.','Arriba ve el WOD de su clase con la variante de cada nivel, lo anota en Modo Vivo y al terminar marca si lo hizo RX, Escalado o Principiante.']},
  perfil:{t:'Perfil',k:'Perfil y cuota',h:'SU CUOTA, SU ACCESO Y SUS AJUSTES',p:'Estado de la cuota con pago por Mercado Pago, QR para entrar por el molinete, lesiones y el interruptor del modo RIR.',li:['Paga la cuota desde la app y el molinete lo deja pasar al instante.','El modo RIR es opcional: pensado para avanzados o quienes buscan progresar.','Sus lesiones solo las ven él, sus profes y el dueño.']},
  cuota:{t:'Mi cuota',k:'Pago de la cuota',h:'PAGA LA CUOTA SIN IR AL MOSTRADOR',p:'Ve cuándo vence, el historial de pagos y paga con Mercado Pago. Puede adherirse al débito automático.',li:['El pago impacta en el panel del dueño en el momento.','Recibe la factura por WhatsApp.']},
  lesiones:{t:'Mis lesiones',k:'Salud',h:'LESIONES: DATO PRIVADO',p:'El alumno carga sus lesiones y el profe las revisa. La rutina evita los movimientos que duelen y suma ejercicios de recuperación.',li:['Recepción no ve esta información.','Puede registrar dolor durante un ejercicio desde el Modo Vivo.']},
@@ -1101,7 +1193,7 @@ inicio(){
  <div class="a-card" style="border-color:rgba(200,241,53,.25);background:linear-gradient(160deg,rgba(200,241,53,.08),#16161A 60%)"><div class="a-lbl" style="color:${C.lime}">Tu entrenamiento de hoy</div>
   <div style="font-size:21px;font-weight:800;color:#FAFAFA;margin-top:6px">${day.label} · ${day.focus}</div>
   <div style="display:flex;gap:14px;color:${C.muted};font-size:12.5px;margin:6px 0 14px"><span style="display:flex;gap:5px;align-items:center">${ic('clip',14)}${day.ex.length} ejercicios + recuperación</span><span style="display:flex;gap:5px;align-items:center">${ic('clock',14)}~55 min</span></div>
-  <button class="a-btn" onclick="state.a.live=null;aGo('vivo')">${ic('play',16)}EMPEZAR EN MODO VIVO</button>
+  <button class="a-btn" onclick="state.a.live=null;state.a.wod=null;aGo('vivo')">${ic('play',16)}EMPEZAR EN MODO VIVO</button>
   <button class="a-btn out" style="margin-top:8px;height:44px" onclick="aSheet(laterSheet())">Ya entrené, cargar después</button>
   <div style="color:${C.dim};font-size:11.5px;margin-top:10px;text-align:center">La última vez que hiciste el Día B fue hace 5 días</div></div>
  ${(()=>{const nx=A_CLS.find(c=>a.bk[c.key]==='C'&&!(c.day==='hoy'&&c.h<'17:20'));return `<div class="a-card"><div class="a-row" style="justify-content:space-between"><span class="a-lbl">Tu próxima clase</span><button style="color:${C.lime};font-size:12.5px;font-weight:600" onclick="aGo('clases')">Ver clases</button></div>
@@ -1115,7 +1207,7 @@ rutina(){
  ${a.day==='B'?`<div class="a-card" style="padding:12px 14px;border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.06);display:flex;gap:10px;font-size:12.5px;color:#E4E4E7;line-height:1.45"><span style="color:${C.amber}">${ic('shield',18)}</span><div>Adaptada por tu lesión de hombro: evitamos press por encima de la cabeza y sumamos 2 ejercicios de recuperación.</div></div>`:''}
  ${BLOCKS(day).map(([bn,ks])=>`<div class="blk">${bn}</div><div class="a-card">${ks.map((k,i)=>{const e=EXS[k];return `<div class="ex"><div class="num" ${timed(e)?`style="color:${C.sky}"`:''}>${timed(e)?ic('timer',15):i+1}</div><div style="flex:1;min-width:0"><b>${e.n}</b><small>${timed(e)?exTarget(e):`${e.sets} × ${e.r} reps · ${e.bw?'peso corporal':e.assist?e.kg+' kg de ayuda':e.kg+' kg'}`}${e.eq?` · <span class="mono">${e.eq}</span>`:''}</small>${e.caution&&a.day==='B'?`<div style="color:${C.amber};font-size:11.5px;margin-top:3px">⚠ Con precaución por tu hombro</div>`:''}${e.swapped?`<div style="color:${C.sky};font-size:11.5px;margin-top:3px">↺ Reemplaza al remo en polea (máquina en arreglo)</div>`:''}</div><span style="color:${C.dim}">${ic('chevr',16)}</span></div>`}).join('')}</div>`).join('')}
  ${a.day==='B'?`<div class="a-card"><div class="a-lbl" style="color:${C.sky};margin-bottom:4px">Bloque de recuperación · 8 de 12 sesiones</div>${day.rehab.map((k,i)=>{const e=EXS[k];return `<div class="ex"><div class="num" style="color:${C.sky}">${ic('heart',14)}</div><div style="flex:1"><b>${e.n}</b><small>${e.sets} × ${e.r} reps · ${e.band?'banda elástica':e.kg+' kg'}</small></div></div>`}).join('')}</div>`:''}
- <button class="a-btn" style="margin-top:14px" onclick="state.a.live=null;aGo('vivo')">${ic('play',16)}EMPEZAR ${day.label.toUpperCase()}</button>
+ <button class="a-btn" style="margin-top:14px" onclick="state.a.live=null;state.a.wod=null;aGo('vivo')">${ic('play',16)}EMPEZAR ${day.label.toUpperCase()}</button>
  <button class="a-btn sec" style="margin-top:8px;height:44px" onclick="aSheet(qrSheet())">${ic('qr',16)}Escanear QR de una máquina</button>`;
 },
 vivo(){
@@ -1123,20 +1215,22 @@ vivo(){
  if(!a.live)a.live={i:0,start:Date.now(),last:null,done:{},kg:null,reps:null,rir:null,rec:false,finished:false};
  const L=a.live,keys=vivoKeys(),k=keys[L.i],e=EXS[k];
  if(L.finished){const tot=Object.values(L.done).reduce((x,s)=>x+s.length,0);const vol=Object.entries(L.done).reduce((x,[kk,s])=>x+s.reduce((y,z)=>y+z.kg*z.reps,0),0);
-  return `<div style="text-align:center;padding-top:30px"><div style="width:84px;height:84px;border-radius:50%;background:rgba(200,241,53,.12);color:${C.lime};display:grid;place-items:center;margin:0 auto">${ic('trophy',40)}</div><div class="a-h1" style="margin-top:18px">¡Entrenamiento terminado!</div><div class="a-sub">Día B · Empuje</div></div>
+  return `<div style="text-align:center;padding-top:30px"><div style="width:84px;height:84px;border-radius:50%;background:rgba(200,241,53,.12);color:${C.lime};display:grid;place-items:center;margin:0 auto">${ic('trophy',40)}</div><div class="a-h1" style="margin-top:18px">¡Entrenamiento terminado!</div><div class="a-sub">${a.wod?`${a.wod.t} ${a.wod.h} · ${WODS_GYM[a.wod.t].t}`:'Día B · Empuje'}</div></div>
+  ${a.wod?(L.level?`<div class="a-card" style="text-align:center;border-color:rgba(200,241,53,.35);margin-top:18px;font-size:13px;color:#E4E4E7">Guardado como <b style="color:${C.lime}">${L.level}</b>: tu progreso compara siempre el mismo nivel.</div>`:`<div class="a-card" style="margin-top:18px"><b style="color:#FAFAFA;font-size:15px">¿Cómo lo hiciste?</b><div style="color:${C.muted};font-size:12px;margin:2px 0 10px">Así tu coach y tu historial comparan el WOD con el mismo nivel.</div>${LV.map(([k,l])=>`<button class="a-btn ${k==='RX'?'':'sec'}" style="margin-top:6px" onclick="state.a.live.level='${l}';aRefresh();toast('Nivel guardado: ${l}')">${l}</button>`).join('')}</div>`):''}
   <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:22px">${[[fmtClock(Math.floor((Date.now()-L.start)/1000)),'Duración'],[tot,'Series'],[nf.format(Math.round(vol))+' kg','Volumen']].map(([v,l])=>`<div class="a-card" style="margin:0;text-align:center;padding:12px 6px"><b class="mono" style="font-size:17px;color:#FAFAFA">${v}</b><div style="color:${C.dim};font-size:11px">${l}</div></div>`).join('')}</div>
   ${L.rec?`<div class="a-card" style="display:flex;gap:10px;align-items:center;border-color:rgba(200,241,53,.35)"><span style="color:${C.lime}">${ic('trophy',20)}</span><div style="font-size:13px;color:#E4E4E7"><b>Nuevo récord en Press plano</b><br><span style="color:${C.muted}">1RM estimado 91,8 kg (+1,3 kg)</span></div></div>`:''}
   <div class="a-card" style="font-size:12.5px;color:${C.muted};display:flex;gap:8px">${ic('refresh',16)}<div>Tus series se guardaron en el teléfono y se sincronizan con tu profe cuando haya señal.</div></div>
-  <button class="a-btn" style="margin-top:16px" onclick="state.a.live=null;aGo('progreso')">VER MI PROGRESO</button><button class="a-btn out" style="margin-top:8px" onclick="state.a.live=null;aGo('inicio')">Volver al inicio</button>`}
+  <button class="a-btn" style="margin-top:16px" onclick="state.a.live=null;aGo('progreso')">VER MI PROGRESO</button><button class="a-btn out" style="margin-top:8px" onclick="const w=state.a.wod;state.a.live=null;state.a.wod=null;aGo(w?'clases':'inicio')">${a.wod?'Volver a Clases':'Volver al inicio'}</button>`}
  const done=L.done[k]||[];const setNo=Math.min(done.length+1,e.sets);const exDone=done.length>=e.sets;
  if(L.kg===null){if(timed(e)){L.kg=0;L.reps=0;L.secs=0;L.tStart=null;L.meters=e.dist||0}else{L.kg=done.length?done[done.length-1].kg:e.kg;L.reps=done.length?done[done.length-1].reps:e.reps}}
  const prev=[[e.kg-e.step,e.reps],[e.kg-e.step,e.reps-1],[e.kg-e.step,e.reps-1]][setNo-1]||[e.kg,e.reps];
- return `<div class="live-top"><button class="x2" onclick="aSheet(exitSheet())">${ic('x',18)}</button><span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:${C.lime};display:flex;gap:6px;align-items:center"><span class="dot pulse" style="color:${C.lime};background:${C.lime}"></span>MODO VIVO · DÍA B</span><button class="x2" style="font-size:11px;font-weight:700;width:auto;padding:0 12px;border-radius:18px" onclick="state.a.live.finished=true;aRefresh()">Terminar</button></div>
+ return `<div class="live-top"><button class="x2" onclick="aSheet(exitSheet())">${ic('x',18)}</button><span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:${C.lime};display:flex;gap:6px;align-items:center"><span class="dot pulse" style="color:${C.lime};background:${C.lime}"></span>${a.wod?'WOD · '+a.wod.t.toUpperCase():'MODO VIVO · DÍA B'}</span><button class="x2" style="font-size:11px;font-weight:700;width:auto;padding:0 12px;border-radius:18px" onclick="state.a.live.finished=true;aRefresh()">Terminar</button></div>
  <div class="clock" id="lclock">${clockHTML(L)}</div>
  <div class="since" id="lsince">${sinceHTML(L,e)}</div>
  <div class="dots">${keys.map((kk,i)=>`<i class="${(L.done[kk]||[]).length>=EXS[kk].sets?'d':i===L.i?'c':''}"></i>`).join('')}</div>
  <div class="exname">${e.n}</div>
  <div class="exmeta">Ejercicio ${L.i+1} de ${keys.length} · ${exDone?'<b style="color:'+C.lime+'">completo ✓</b>':`Serie <b style="color:#FAFAFA">${setNo} de ${e.sets}</b>`} · objetivo ${timed(e)?exTarget(e):e.r+' reps'}${e.eq?` · <span class="mono">${e.eq}</span>`:''}</div>
+ ${a.wod&&e.lv?`<div style="text-align:center;color:${C.muted};font-size:11.5px;margin-top:4px;line-height:1.5">${lvLine(e,'#E4E4E7')}</div>`:''}
  ${e.caution?`<div style="text-align:center;color:${C.amber};font-size:11.5px;margin-top:4px">⚠ Con precaución por tu hombro: pará si duele</div>`:''}
  ${timed(e)?`<div class="steprow" style="${e.type==='TIME'?'grid-template-columns:1fr':''}">
   <div class="stepper"><div class="lab">${L.tStart?'CORRIENDO…':'TIEMPO'}</div><div class="v" id="ltimer">${fmtClock(curSecs(L))}</div><div class="ctl"><button style="width:auto;padding:0 18px;font-size:15px;${L.tStart?'background:#EF4444':''}" onclick="tToggle()">${L.tStart?'Frenar':'Iniciar'}</button>${e.type==='TIME'?`<button style="width:auto;padding:0 12px;font-size:13px" onclick="tAdj(-5)">−5 s</button><button style="width:auto;padding:0 12px;font-size:13px" onclick="tAdj(5)">+5 s</button>`:''}</div></div>
@@ -1168,7 +1262,16 @@ progreso(){
 },
 clases(){
  const a=state.a,list=A_CLS.filter(c=>c.day===a.cday);
+ const mine=A_CLS.filter(c=>(c.day==='hoy'||c.day==='mie')&&a.bk[c.key]==='C');
+ const wodCards=mine.map(c=>{const w=WODS_GYM[c.t],col=CTYPES[c.t];const head=`<div class="a-row" style="gap:8px"><span style="color:${col}">${ic('flame',18)}</span><b style="color:#FAFAFA;font-size:15px;flex:1">WOD · ${c.day==='hoy'?'Hoy':'Mañana'} ${c.h} · ${c.t}</b></div>`;
+  if(c.day!=='hoy')return `<div class="a-card" style="border-color:${col}66">${head}<div style="color:${C.muted};font-size:12.5px;margin-top:6px">${w?`Tu coach ya lo cargó: se publica hoy a las ${state.wodPub.time}.`:'Tu coach todavía no cargó el WOD de esta clase.'}</div></div>`;
+  if(!w)return `<div class="a-card" style="border-color:${col}66">${head}<div style="color:${C.muted};font-size:12.5px;margin-top:6px">Tu coach todavía no cargó el WOD de esta clase.</div></div>`;
+  return `<div class="a-card" style="border-color:${col}88">${head}<div style="color:${C.muted};font-size:12px;margin:2px 0 4px">${esc(w.t)}${w.note?' · '+esc(w.note):''}</div>
+  ${a.pen?`<div style="color:${C.amber};font-size:12.5px;display:flex;gap:6px;margin:6px 0">${ic('alert',14)}<span>Sumá al principio: ${a.pen.replace(' al inicio de tu próxima clase','')}</span></div>`:''}
+  ${wodKeys(w).map(k=>{const e=EXS[k];return `<div style="border-top:1px solid rgba(255,255,255,.06);padding:7px 0"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13.5px"><b style="color:#E4E4E7">${e.n}</b><span class="mono" style="color:${C.muted};font-size:12px">${exTarget(e)}</span></div>${e.lv?`<div style="color:${C.muted};font-size:11.5px;margin-top:2px">${lvLine(e,'#E4E4E7')}</div>`:''}${e.caution?`<div style="color:${C.amber};font-size:11.5px">Con precaución por tu hombro</div>`:''}</div>`}).join('')}
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><button class="a-btn" onclick="state.a.wod={t:'${c.t}',h:'${c.h}'};state.a.live=null;aGo('vivo')">${ic('play',15)}MODO VIVO</button><button class="a-btn sec" onclick="toast('Queda pendiente: lo cargás hasta 48 h después de la clase y elegís tu nivel')">Lo cargo después</button></div></div>`}).join('');
  return `<div class="a-h1">Clases</div><div class="a-sub">Reservá tu lugar · cupos en tiempo real</div>
+ ${wodCards}
  ${a.pen?`<div class="a-card" style="border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.07);display:flex;gap:10px;padding:12px 14px;font-size:12.5px;color:#E4E4E7;line-height:1.45"><span style="color:${C.amber}">${ic('alert',18)}</span><div><b>Tenés una penalización pendiente</b><br>${a.pen}. Sumaste ${a.late} cancelaciones tardías en 30 días.</div></div>`:''}
  <div class="a-card" style="padding:12px 14px"><div class="a-row"><span style="color:${C.lime}">${ic('ticket',20)}</span><div style="flex:1"><b style="color:#FAFAFA;font-size:14px">Pack 8 clases · te quedan ${a.credits}</b><div style="color:${C.muted};font-size:12px">3 vencen el 05/12 · el resto el 28/12</div></div></div><div class="prog" style="height:6px;margin-top:10px"><i style="width:${a.credits/8*100}%;background:${C.lime}"></i></div></div>
  <div class="daystrip">${A_DAYS.map(d=>`<button class="${a.cday===d.k?'on':''}" onclick="state.a.cday='${d.k}';aRefresh()"><small>${d.d}</small><b>${d.n}</b></button>`).join('')}</div>
@@ -1201,6 +1304,7 @@ lesiones(){
   <div style="margin-top:12px;font-size:12.5px;color:#E4E4E7;line-height:1.6">🚫 Evitar: press por encima de la cabeza<br>⚠ Con precaución: fondos, vuelos laterales<br>💙 Recuperación: 8 de 12 sesiones</div>
   <div class="prog" style="height:6px;margin-top:8px"><i style="width:66%;background:${C.sky}"></i></div>
   <div style="font-size:11.5px;color:${C.dim};margin-top:10px">Revisada por Prof. Laura Gómez · 14/09/2026 · con estudio adjunto</div></div>
+ <div class="a-card" style="display:flex;gap:12px;align-items:center"><div style="flex:1"><b style="color:#FAFAFA;font-size:14px">Que los coaches de mis clases vean el detalle</b><div style="color:${C.muted};font-size:12px;line-height:1.4;margin-top:2px">${state.a.shareInj?'Ven la zona, el dolor y lo que te molesta, para adaptarte el WOD.':'Ahora solo ven un aviso de precaución en la zona y qué ejercicios del WOD te afectan.'}</div></div><button class="toggle ${state.a.shareInj?'on':''}" onclick="state.a.shareInj=!state.a.shareInj;aRefresh();toast(state.a.shareInj?'Listo: tus coaches ven el detalle':'Tus coaches vuelven a ver solo el aviso')"></button></div>
  <div class="a-card" style="opacity:.7"><div class="a-lbl">Resuelta</div><div style="font-size:15px;font-weight:700;color:#FAFAFA;margin-top:4px">Tobillo izquierdo · esguince</div><div style="color:${C.muted};font-size:12px">may – jun 2025</div></div>
  <button class="a-btn out" style="margin-top:14px" onclick="toast('Formulario: zona, lado, qué movimientos duelen y nivel de dolor')">${ic('plus',16)}Cargar una lesión</button>`;
 },
@@ -1248,7 +1352,7 @@ window.addEventListener('resize',fitPhone);
 function aAfter(){fitPhone();clearInterval(liveClockT);liveClockT=setInterval(()=>{const L=state.a.live,c=$('#lclock');if(!c||!L||L.finished)return;c.innerHTML=clockHTML(L);
  const e=EXS[vivoKeys()[L.i]];const s=$('#lsince');if(s)s.innerHTML=sinceHTML(L,e);const t=$('#ltimer');if(t&&L.tStart)t.textContent=fmtClock(curSecs(L))},47)}
 function laterSheet(){return `<div style="font-size:18px;font-weight:800;color:#FAFAFA">Cargar después</div><div style="color:${C.muted};font-size:13px;margin:4px 0 14px">Tenés hasta 48 horas para cargar un entrenamiento que ya hiciste.</div>
- ${['Hoy, después de las 19:00','Ayer, jueves 26'].map((t,i)=>`<button class="a-btn ${i?'sec':''}" style="margin-top:8px" onclick="aClose();state.a.live=null;aGo('vivo')">${t}</button>`).join('')}`}
+ ${['Hoy, después de las 19:00','Ayer, jueves 26'].map((t,i)=>`<button class="a-btn ${i?'sec':''}" style="margin-top:8px" onclick="aClose();state.a.live=null;state.a.wod=null;aGo('vivo')">${t}</button>`).join('')}`}
 function exitSheet(){return `<div style="font-size:18px;font-weight:800;color:#FAFAFA">¿Salir del Modo Vivo?</div><div style="color:${C.muted};font-size:13px;margin:4px 0 14px">Las series que cargaste quedan guardadas. Podés retomar desde el inicio.</div><button class="a-btn" onclick="aClose();aGo('inicio')">Salir y retomar después</button><button class="a-btn sec" style="margin-top:8px" onclick="aClose()">Seguir entrenando</button>`}
 function painSheet(){return `<div style="font-size:18px;font-weight:800;color:#FAFAFA">¿Dónde te duele?</div><div style="color:${C.muted};font-size:13px;margin:4px 0 14px">Le avisamos a tu profe y te proponemos una alternativa.</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${['Hombro','Codo','Rodilla','Espalda baja'].map(z=>`<button class="a-btn sec" style="height:44px" onclick="aClose();toast('Registrado: tu profe lo va a ver. Probá con press en máquina.')">${z}</button>`).join('')}</div>`}
 function qrSheet(){return `<div style="font-size:18px;font-weight:800;color:#FAFAFA">PP-01 · Press de pecho en máquina</div><div style="color:${C.muted};font-size:13px;margin:4px 0 12px">Zona Máquinas · funcionando</div><div class="a-card" style="margin-top:0;font-size:13px;color:#E4E4E7;line-height:1.5"><b style="color:${C.lime}">Cómo regularla</b><br>Asiento en 5: las manijas a la altura del pecho.</div><div class="a-card" style="font-size:13px;color:#E4E4E7">Tu última vez: <b class="mono">50 kg × 10</b> (hace 5 días)</div><button class="a-btn" style="margin-top:12px" onclick="aClose()">Listo</button>`}
