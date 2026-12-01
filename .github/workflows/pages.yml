@@ -1,6 +1,6 @@
 name: Muestras en GitHub Pages
 
-# Publica todas las muestras en GitHub Pages, con un índice que las lista.
+# Publica la única muestra vigente (index.html de la raíz) en GitHub Pages.
 # Se dispara en cada push a main (o a mano desde Actions).
 on:
   workflow_dispatch:
@@ -24,13 +24,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0 # para tomar la fecha de última actualización de cada muestra
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
       - name: Armar sitio
-        run: node build-index.mjs _site
+        run: mkdir _site && cp index.html _site/ && touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

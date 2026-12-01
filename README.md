@@ -1,19 +1,15 @@
-# Muestras (demos)
+# Muestra de GestionGym
 
-Cada carpeta es una muestra navegable que se publica sola en GitHub Pages:
+Hay **un solo link** con la última muestra:
 
-- Índice: `https://hernanjvillarino.github.io/GestionGym-Demos/`
-- Cada muestra: `https://hernanjvillarino.github.io/GestionGym-Demos/<carpeta>/`
+**https://hernanjvillarino.github.io/GestionGym-Demos/**
 
-## Agregar una muestra nueva
+## Publicar una muestra nueva
 
-1. Crear `<nombre-corto>/index.html` (HTML autocontenido; puede tener más archivos al lado).
-2. Ponerle un `<title>` y, si se quiere, `<meta name="description" content="...">`: son el título y la descripción de la tarjeta en el índice.
-3. Mergear a `main`. El workflow `Muestras en GitHub Pages` arma el índice y publica en un par de minutos.
+Reemplazar `index.html` (HTML autocontenido) con la versión nueva y pushear a `main`.
+La muestra nueva **pisa a la anterior**: el link no cambia y no quedan versiones viejas publicadas
+(las anteriores solo quedan en el historial de git).
 
-Para actualizar una muestra existente, reemplazar su `index.html` y mergear.
-Las carpetas que empiezan con `_` o `.` no se publican.
-
-Probar el índice en local: `node build-index.mjs _site` y abrir `_site/index.html`.
+El workflow `Muestras en GitHub Pages` publica en un par de minutos.
 
 Ojo: todo lo que está acá queda **público** en internet. Solo datos ficticios.
