@@ -647,22 +647,25 @@ const CLASSES_BASE=[
  [4,'07:00','Zumba','Valentina Gómez',60,9,20],[4,'10:00','Pilates','Lucía Fernández',50,12,15],[4,'18:00','Spinning','Martín Suárez',45,14,15],[4,'19:30','Funcional','Diego Morales',45,17,18],
  [5,'10:00','Crossfit','Rodrigo Pérez',60,20,20,4],[5,'11:15','Yoga','Lucía Fernández',60,6,12],
 ];
-/* Box: 2 salones, solo CrossFit (Crossfit), Funcional e Hyrox (Zumba se muestra como Hyrox) */
-const CLASSES_BOX=(()=>{const out=[];const R1='Salón 1',R2='Salón 2';
+/* Box: arranca con 1 salón; si agrega otro, suma clases en paralelo. Solo CrossFit (Crossfit), Funcional e Hyrox (Zumba se muestra como Hyrox) */
+const boxClasses=rooms=>{const out=[];const R1=rooms>1?'Salón 1':'Salón principal',R2='Salón 2';
  const add=(days,h,t,coach,min,cap,room,fill)=>days.forEach(d=>{const b=Math.min(cap,Math.round(cap*fill[d%fill.length]));out.push([d,h,t,coach,min,b,cap,b>=cap&&d<=2?(d+1)%3:0,room])});
  add([0,1,2,3,4],'07:00','Crossfit','Rodrigo Pérez',60,16,R1,[.9,.75,1,.8,.7]);
- add([0,2,4],'08:00','Funcional','Diego Morales',50,14,R2,[.6,.7,.5]);
+ add([0,2,4],'08:00','Funcional','Diego Morales',50,14,R1,[.6,.7,.5]);
  add([0,1,2,3,4],'12:30','Crossfit','Martín Suárez',60,16,R1,[.5,.6,.45,.55,.4]);
  add([0,1,2,3,4],'18:00','Crossfit','Rodrigo Pérez',60,16,R1,[1,.88,.94,.81,.75]);
- add([1,3],'18:00','Funcional','Diego Morales',50,14,R2,[.0,.79,.0,.64]);
- add([0,1,2,3,4],'19:00','Crossfit','Valentina Gómez',60,16,R1,[.94,1,.88,.9,.69]);
- add([0,2,4],'19:00','Zumba','Martín Suárez',60,12,R2,[.83,.0,.75,.0,.58]);
- add([1,3],'20:00','Zumba','Martín Suárez',60,12,R2,[.0,.67,.0,.5]);
+ add([0,2,4],'19:00','Crossfit','Valentina Gómez',60,16,R1,[.94,1,.88,.9,.69]);
+ add([1,3],'19:00','Zumba','Martín Suárez',60,14,R1,[.0,.86,.0,.71]);
  add([5],'10:00','Crossfit','Rodrigo Pérez',75,16,R1,[.0,.0,.0,.0,.0,1]);
- add([5],'10:00','Zumba','Valentina Gómez',60,12,R2,[.0,.0,.0,.0,.0,.75]);
- add([5],'11:30','Funcional','Diego Morales',50,14,R2,[.0,.0,.0,.0,.0,.5]);
+ add([5],'11:30','Funcional','Diego Morales',50,14,R1,[.0,.0,.0,.0,.0,.5]);
+ if(rooms>1){
+  add([1,3],'18:00','Funcional','Diego Morales',50,14,R2,[.0,.79,.0,.64]);
+  add([0,2,4],'19:00','Zumba','Martín Suárez',60,12,R2,[.83,.0,.75,.0,.58]);
+  add([5],'10:00','Zumba','Valentina Gómez',60,12,R2,[.0,.0,.0,.0,.0,.75]);
+ }
  out.sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1])||a[8].localeCompare(b[8]));
- const sat=out.find(c=>c[0]===5&&c[1]==='10:00'&&c[2]==='Crossfit');sat[7]=4;return out})();
+ const sat=out.find(c=>c[0]===5&&c[1]==='10:00'&&c[2]==='Crossfit');sat[7]=4;return out};
+function setBoxRooms(n){state.boxRooms=n;CLASSES=boxClasses(n);state.wodSel=null;state.clsView=null;render();toast(n>1?'Agregaste el Salón 2: ya podés poner clases en paralelo':'El box vuelve a un solo salón')}
 let CLASSES=CLASSES_BASE;
 const NAMES=['Carlos Méndez','Ana Ruiz','María Fernández','Diego Morales','Sofía Benítez','Joaquín Herrera','Camila Ríos','Lucía Giménez','Tomás Vera','Paula Ledesma','Bruno Castro','Julieta Romero','Agustín Molina','Rocío Ibarra','Matías Luna','Florencia Ortiz','Santiago Díaz','Micaela Suárez','Lautaro Rojas','Abril Medina'];
 
@@ -846,7 +849,7 @@ function renderPanel(sub){
  </section></div><div id="layer"></div>`;
 }
 function toggleNav(){const p=document.querySelector('.panel');if(!p)return;if(innerWidth<=760){state.navOpen=!state.navOpen;p.classList.toggle('navopen',state.navOpen)}else{state.navCollapsed=!state.navCollapsed;p.classList.toggle('collapsed',state.navCollapsed)}}
-function setBiz(k){state.biz=k;state.mods=null;CLASSES=k==='BOX'?CLASSES_BOX:CLASSES_BASE;state.wodSel=null;state.clsView=null;render();toast(`Ahora el panel es de un ${BIZ[k].label.toLowerCase()}: el menú muestra solo sus módulos`)}
+function setBiz(k){state.biz=k;state.mods=null;CLASSES=k==='BOX'?boxClasses(state.boxRooms||1):CLASSES_BASE;state.wodSel=null;state.clsView=null;render();toast(`Ahora el panel es de un ${BIZ[k].label.toLowerCase()}: el menú muestra solo sus módulos`)}
 function toggleMod(m){const cur=[...mods()];const i=cur.indexOf(m);i>=0?cur.splice(i,1):cur.push(m);state.mods=cur;render();toast(i>=0?'Módulo apagado: sale del menú':'Módulo prendido: ya aparece en el menú')}
 function setRole(r){state.role=r;render();toast(r==='recepcion'?'Ahora ves el panel como Recepción':'Ahora ves el panel como Dueño')}
 function ph(title,desc,acts=''){return `<div class="ph"><div><h1>${title}</h1><p>${desc}</p></div><div class="acts">${acts}</div></div>`}
@@ -862,14 +865,14 @@ wod(){
  const sel=state.wodSel,w=W[sel.t],selCls=clsOf(sel.t,sel.d),isLoaded=loaded(sel.t,sel.d);
  const days=WEEK.map((x,d)=>d).filter(d=>CLASSES.some(c=>c[0]===d&&W[c[2]]));
  const times=[...new Set(CLASSES.filter(c=>W[c[2]]).map(c=>c[1]))].sort();
- const chip=(c,ci)=>{const t=c[2],d=c[0],on=sel.t===t&&sel.d===d,l=loaded(t,d),st=status(d);return `<button class="wodchip ${on?'on':''} ${l?'':'empty'}" style="--c:${CTYPES[t]}" onclick="state.wodSel={t:'${t}',d:${d}};render()" title="${dn(t)} ${c[1]} · ${c[3]}"><span class="wn">${dn(t)}</span><span class="wm">${c[8]?c[8]+' · ':''}${c[3].split(' ')[0]} · ${c[5]}/${c[6]}</span>${l?`<span class="wt">${esc(W[t].t)}</span><span class="pill ${st[0]}" style="font-size:9.5px;padding:0 6px;margin-top:2px">${st[1]}</span>`:`<span class="wt" style="color:var(--muted)">${ic('plus',11)} Cargar WOD</span>`}</button>`};
+ const chip=(c,ci)=>{const t=c[2],d=c[0],on=sel.t===t&&sel.d===d,l=loaded(t,d),st=status(d);return `<button class="wodchip ${on?'on':''} ${l?'':'empty'}" style="--c:${CTYPES[t]}" onclick="state.wodSel={t:'${t}',d:${d}};render()" title="${dn(t)} ${c[1]} · ${c[3]}"><span class="wn">${dn(t)}</span><span class="wm">${c[8]&&(state.boxRooms||1)>1?c[8]+' · ':''}${c[3].split(' ')[0]} · ${c[5]}/${c[6]}</span>${l?`<span class="wt">${esc(W[t].t)}</span><span class="pill ${st[0]}" style="font-size:9.5px;padding:0 6px;margin-top:2px">${st[1]}</span>`:`<span class="wt" style="color:var(--muted)">${ic('plus',11)} Cargar WOD</span>`}</button>`};
  const grid=`<div class="card np" style="overflow-x:auto"><table class="tbl wodg wodag"><thead><tr><th style="width:70px">Horario</th>${days.map(d=>`<th style="text-align:center${WEEK[d].today?';color:var(--primary)':''}">${WEEK[d].d} ${WEEK[d].n}</th>`).join('')}</tr></thead><tbody>${times.map(h=>`<tr><td class="mono" style="font-weight:700;vertical-align:top;padding-top:14px">${h}</td>${days.map(d=>{const cs=CLASSES.map((c,ci)=>[c,ci]).filter(([c])=>c[0]===d&&c[1]===h&&W[c[2]]);return `<td style="vertical-align:top;padding:6px">${cs.length?cs.map(([c,ci])=>chip(c,ci)).join(''):'<div class="wodnone"></div>'}</td>`}).join('')}</tr>`).join('')}</tbody></table><div class="sub" style="padding:10px 20px 14px">Cada rectángulo es un horario y adentro están sus clases. El WOD es uno por tipo de clase y día: al elegir una clase se marcan todas las que hacen el mismo WOD.</div></div>`;
  const st=status(sel.d);
  const detail=!isLoaded?`<div class="card" style="margin-top:18px"><div class="empty" style="padding:32px">${ic('flame',28)}<h3 style="margin:10px 0 6px">${dn(sel.t)} · ${WEEK[sel.d].d} ${WEEK[sel.d].n}: sin WOD</h3><p style="margin-bottom:16px">Se carga con el mismo editor de rutinas, o copiando uno de otro día.</p><button class="btn pri" onclick="state.wodLoaded['${sel.t}${sel.d}']=true;render();toast('WOD copiado del martes. Editalo y se publica el día anterior a las ${pub.time}')">${ic('plus',15)}Copiar el del martes</button></div></div>`
  :`<div class="card" style="margin-top:18px"><div class="ch"><div><h3>${dn(sel.t).toUpperCase()} · ${WEEK[sel.d].d} ${WEEK[sel.d].n} · ${esc(w.t).toUpperCase()}</h3><div class="sub">${w.note?esc(w.note)+' · ':''}todas las clases del día hacen este WOD, salvo un horario con el suyo</div></div><div class="r" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><span class="pill ${st[0]}">${st[1]}</span>${sel.d>TODAY_I?`<button class="btn sm" onclick="toast('Publicado: ya lo ven los alumnos anotados')">${ic('play',14)}Publicar ahora</button>`:''}<button class="btn sm" onclick="toast('Copiado al mismo día de la semana que viene')">Copiar a otro día</button><button class="btn sm" onclick="toast('En el panel se edita con el mismo editor de rutinas, con variantes por nivel')">${ic('edit',14)}Editar</button></div></div>
   <table class="tbl"><thead><tr><th>Ejercicio</th><th>Series</th>${LV.map(([,l])=>`<th>${l}</th>`).join('')}</tr></thead><tbody>${BLOCKS(w).map(([bn,ks])=>`<tr><td colspan="5" style="padding:10px 20px 4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">${bn}</td></tr>`+ks.map(k=>{const e=EXS[k];return `<tr><td><b>${e.n}</b></td><td class="mono">${exTarget(e)}</td>${LV.map(([lk])=>`<td style="color:var(--fg2)">${e.lv?.[lk]?esc(e.lv[lk]):'—'}</td>`).join('')}</tr>`}).join('')).join('')}</tbody></table>
   <div class="sect"><h4>Horarios de este día · vista de la clase para el coach</h4><div style="display:flex;gap:8px;flex-wrap:wrap">${selCls.map(([c,ci])=>`<button class="btn sm" onclick="state.clsView=${ci};go('#dueno-clase')">${c[1]} · ${c[3]}${sel.t==='Crossfit'&&sel.d===5?' · <span style="color:var(--info)">WOD propio (team)</span>':''} ${ic('chevr',14)}</button>`).join('')}</div></div></div>`;
- return `<div class="page">${ph('WOD DEL DÍA','El entrenamiento de cada clase. Los alumnos anotados lo ven en la app cuando se publica y lo cargan con su nivel.',`<button class="btn" onclick="wodPubModal()">${ic('clock',15)}Publicación: ${pub.days?'día anterior':'mismo día'} ${pub.time}</button>`)}${grid}${detail}
+ return `<div class="page">${ph('WOD DEL DÍA','El entrenamiento de cada clase. Los alumnos anotados lo ven en la app cuando se publica y lo cargan con su nivel.',`${state.biz==='BOX'?`<button class="btn" onclick="setBoxRooms(${(state.boxRooms||1)>1?1:2})" title="Cada box arranca con un salón; si tiene más, los agrega para dar clases en paralelo">${ic('plus',15)}${(state.boxRooms||1)>1?'2 salones · quitar el Salón 2':'1 salón · agregar otro'}</button>`:''}<button class="btn" onclick="wodPubModal()">${ic('clock',15)}Publicación: ${pub.days?'día anterior':'mismo día'} ${pub.time}</button>`)}${grid}${detail}
  <div class="note" style="margin-top:18px">${ic('info',16)}<div>Cada ejercicio puede tener una variante por nivel (RX, Escalado, Principiante). El alumno marca con qué nivel lo hizo al terminar, y el progreso compara siempre el mismo nivel.</div></div></div>`;
 },
 clase(){
@@ -1405,9 +1408,9 @@ const A_CLS_BASE=[
  {day:'sab',h:'10:00',t:'Crossfit',c:'Rodrigo Pérez',b:20,cap:20,w:4},{day:'sab',h:'11:15',t:'Yoga',c:'Lucía Fernández',b:5,cap:12,w:0},
 ].map(c=>({...c,key:c.day+'-'+c.h}));
 const A_CLS_BOX=[
- {day:'hoy',h:'07:00',t:'Crossfit',c:'Rodrigo Pérez',b:12,cap:16,w:0},{day:'hoy',h:'12:30',t:'Crossfit',c:'Martín Suárez',b:10,cap:16,w:0},{day:'hoy',h:'18:00',t:'Crossfit',c:'Rodrigo Pérez',b:14,cap:16,w:0,fijo:true},{day:'hoy',h:'19:00',t:'Crossfit',c:'Valentina Gómez',b:16,cap:16,w:2},{day:'hoy',h:'20:00',t:'Zumba',c:'Martín Suárez',b:8,cap:12,w:0},
- {day:'mie',h:'07:00',t:'Crossfit',c:'Rodrigo Pérez',b:16,cap:16,w:1},{day:'mie',h:'08:00',t:'Funcional',c:'Diego Morales',b:7,cap:14,w:0},{day:'mie',h:'18:00',t:'Crossfit',c:'Rodrigo Pérez',b:15,cap:16,w:0},{day:'mie',h:'19:00',t:'Zumba',c:'Martín Suárez',b:9,cap:12,w:0},
- {day:'jue',h:'07:00',t:'Crossfit',c:'Rodrigo Pérez',b:13,cap:16,w:0},{day:'jue',h:'18:00',t:'Crossfit',c:'Rodrigo Pérez',b:13,cap:16,w:0,fijo:true},{day:'jue',h:'20:00',t:'Zumba',c:'Martín Suárez',b:6,cap:12,w:0},
+ {day:'hoy',h:'07:00',t:'Crossfit',c:'Rodrigo Pérez',b:12,cap:16,w:0},{day:'hoy',h:'12:30',t:'Crossfit',c:'Martín Suárez',b:10,cap:16,w:0},{day:'hoy',h:'18:00',t:'Crossfit',c:'Rodrigo Pérez',b:14,cap:16,w:0,fijo:true},{day:'hoy',h:'19:00',t:'Zumba',c:'Martín Suárez',b:14,cap:14,w:2},
+ {day:'mie',h:'07:00',t:'Crossfit',c:'Rodrigo Pérez',b:16,cap:16,w:1},{day:'mie',h:'08:00',t:'Funcional',c:'Diego Morales',b:7,cap:14,w:0},{day:'mie',h:'18:00',t:'Crossfit',c:'Rodrigo Pérez',b:15,cap:16,w:0},{day:'mie',h:'19:00',t:'Crossfit',c:'Valentina Gómez',b:14,cap:16,w:0},
+ {day:'jue',h:'07:00',t:'Crossfit',c:'Rodrigo Pérez',b:13,cap:16,w:0},{day:'jue',h:'18:00',t:'Crossfit',c:'Rodrigo Pérez',b:13,cap:16,w:0,fijo:true},{day:'jue',h:'19:00',t:'Zumba',c:'Martín Suárez',b:10,cap:14,w:0},
  {day:'vie',h:'07:00',t:'Crossfit',c:'Rodrigo Pérez',b:11,cap:16,w:0},{day:'vie',h:'19:00',t:'Crossfit',c:'Valentina Gómez',b:11,cap:16,w:0},
  {day:'sab',h:'10:00',t:'Crossfit',c:'Rodrigo Pérez',b:16,cap:16,w:4},{day:'sab',h:'11:30',t:'Funcional',c:'Diego Morales',b:7,cap:14,w:0},
 ].map(c=>({...c,key:c.day+'-'+c.h}));
