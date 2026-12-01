@@ -501,6 +501,13 @@ select.fld option{background:#16161A}
 .dwh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.dwh b{font-size:14px}
 .dwex{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:13px;color:var(--fg2)}.dwex small{color:var(--muted);margin-left:4px}
 .dwcls{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.wodag td{min-width:120px}
+.wodchip{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;text-align:left;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:8px;padding:6px 8px;background:var(--field);font-size:12px;color:var(--fg);margin-bottom:6px}
+.wodchip:last-child{margin-bottom:0}.wodchip:hover{border-color:var(--line2);border-left-color:var(--c)}
+.wodchip.on{border-color:var(--primary);border-left-color:var(--c);box-shadow:0 0 0 1px var(--primary) inset}
+.wodchip.empty{border-style:dashed;border-left-style:solid;background:none}
+.wodchip .wn{font-weight:700;color:var(--c)}.wodchip .wm{font-size:10.5px;color:var(--muted);font-family:var(--mono)}.wodchip .wt{font-size:11.5px;color:var(--fg2);display:flex;gap:4px;align-items:center}
+.wodnone{min-height:40px;border-radius:8px;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(255,255,255,.015) 6px 12px)}
 .wodcell{width:100%;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid var(--line);border-radius:10px;padding:8px 6px;background:var(--field);font-size:12px;color:var(--fg)}
 .wodcell:hover{border-color:var(--line2)}.wodcell.on{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary) inset}
 .wodcell.empty{border-style:dashed;background:none;color:var(--muted)}.wodcell small{color:var(--muted);font-size:10.5px;font-family:var(--mono)}
@@ -632,7 +639,7 @@ const PRODUCTS=[
 const CTYPES={Crossfit:'#F97316',Zumba:'#EC4899',Yoga:'#22C55E',Spinning:'#06B6D4',Pilates:'#A855F7',Funcional:'#EAB308'};
 const WEEK=[{d:'LUN',n:30},{d:'MAR',n:1,today:true},{d:'MIÉ',n:2},{d:'JUE',n:3},{d:'VIE',n:4},{d:'SÁB',n:5},{d:'DOM',n:6}];
 const TODAY_I=1;
-const CLASSES=[
+const CLASSES_BASE=[
  [0,'07:00','Crossfit','Rodrigo Pérez',60,18,20],[0,'18:00','Zumba','Valentina Gómez',60,20,20,2],[0,'19:30','Funcional','Diego Morales',45,14,18],
  [1,'06:30','Spinning','Martín Suárez',45,12,15],[1,'10:00','Yoga','Lucía Fernández',60,8,12],[1,'19:00','Pilates','Diego Morales',60,15,15,1],
  [2,'07:00','Crossfit','Rodrigo Pérez',60,20,20],[2,'20:00','Zumba','Valentina Gómez',60,5,20],
@@ -640,6 +647,23 @@ const CLASSES=[
  [4,'07:00','Zumba','Valentina Gómez',60,9,20],[4,'10:00','Pilates','Lucía Fernández',50,12,15],[4,'18:00','Spinning','Martín Suárez',45,14,15],[4,'19:30','Funcional','Diego Morales',45,17,18],
  [5,'10:00','Crossfit','Rodrigo Pérez',60,20,20,4],[5,'11:15','Yoga','Lucía Fernández',60,6,12],
 ];
+/* Box: 2 salones, solo CrossFit (Crossfit), Funcional e Hyrox (Zumba se muestra como Hyrox) */
+const CLASSES_BOX=(()=>{const out=[];const R1='Salón 1',R2='Salón 2';
+ const add=(days,h,t,coach,min,cap,room,fill)=>days.forEach(d=>{const b=Math.min(cap,Math.round(cap*fill[d%fill.length]));out.push([d,h,t,coach,min,b,cap,b>=cap&&d<=2?(d+1)%3:0,room])});
+ add([0,1,2,3,4],'07:00','Crossfit','Rodrigo Pérez',60,16,R1,[.9,.75,1,.8,.7]);
+ add([0,2,4],'08:00','Funcional','Diego Morales',50,14,R2,[.6,.7,.5]);
+ add([0,1,2,3,4],'12:30','Crossfit','Martín Suárez',60,16,R1,[.5,.6,.45,.55,.4]);
+ add([0,1,2,3,4],'18:00','Crossfit','Rodrigo Pérez',60,16,R1,[1,.88,.94,.81,.75]);
+ add([1,3],'18:00','Funcional','Diego Morales',50,14,R2,[.0,.79,.0,.64]);
+ add([0,1,2,3,4],'19:00','Crossfit','Valentina Gómez',60,16,R1,[.94,1,.88,.9,.69]);
+ add([0,2,4],'19:00','Zumba','Martín Suárez',60,12,R2,[.83,.0,.75,.0,.58]);
+ add([1,3],'20:00','Zumba','Martín Suárez',60,12,R2,[.0,.67,.0,.5]);
+ add([5],'10:00','Crossfit','Rodrigo Pérez',75,16,R1,[.0,.0,.0,.0,.0,1]);
+ add([5],'10:00','Zumba','Valentina Gómez',60,12,R2,[.0,.0,.0,.0,.0,.75]);
+ add([5],'11:30','Funcional','Diego Morales',50,14,R2,[.0,.0,.0,.0,.0,.5]);
+ out.sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1])||a[8].localeCompare(b[8]));
+ const sat=out.find(c=>c[0]===5&&c[1]==='10:00'&&c[2]==='Crossfit');sat[7]=4;return out})();
+let CLASSES=CLASSES_BASE;
 const NAMES=['Carlos Méndez','Ana Ruiz','María Fernández','Diego Morales','Sofía Benítez','Joaquín Herrera','Camila Ríos','Lucía Giménez','Tomás Vera','Paula Ledesma','Bruno Castro','Julieta Romero','Agustín Molina','Rocío Ibarra','Matías Luna','Florencia Ortiz','Santiago Díaz','Micaela Suárez','Lautaro Rojas','Abril Medina'];
 
 
@@ -655,7 +679,7 @@ function mods(){return state.mods||BIZ[state.biz].mods}
 function has(m){return mods().includes(m)}
 const DNAME={GYM:{},BOX:{Crossfit:'CrossFit',Zumba:'Hyrox',Yoga:'Movilidad',Spinning:'Halterofilia',Pilates:'Calistenia',Funcional:'Funcional'},STUDIO:{Crossfit:'Reformer',Zumba:'Barre',Yoga:'Yoga',Spinning:'Spinning',Pilates:'Pilates mat',Funcional:'Stretching'},PT:{Crossfit:'Sesión personal',Zumba:'Grupo reducido',Yoga:'Sesión personal',Spinning:'Grupo reducido',Pilates:'Sesión personal',Funcional:'Grupo reducido'}};
 const dn=t=>DNAME[state.biz][t]||t;
-function cls(ci){const [d,h,t,coach,min,b,cap,w]=CLASSES[ci];if(state.biz==='PT'){const c=dn(t)==='Sesión personal'?1:4;return{d,h,t,name:dn(t),coach:'Laura Gómez',min:60,b:Math.min(b,c),cap:c,w:0}}return{d,h,t,name:dn(t),coach,min,b,cap,w:w||0}}
+function cls(ci){const [d,h,t,coach,min,b,cap,w]=CLASSES[ci];if(state.biz==='PT'){const c=dn(t)==='Sesión personal'?1:4;return{d,h,t,name:dn(t),coach:'Laura Gómez',min:60,b:Math.min(b,c),cap:c,w:0}}return{d,h,t,name:dn(t),coach,min,b,cap,w:w||0,room:CLASSES[ci][8]||''}}
 const PACKS=[{n:'Clase suelta',cr:1,p:6500,d:7},{n:'Pack 4 clases',cr:4,p:19000,d:30},{n:'Pack 8 clases',cr:8,p:34000,d:30},{n:'Pack 12 clases',cr:12,p:45000,d:45},{n:'Pack 20 clases',cr:20,p:68000,d:null}];
 const BALANCES=[[6,'Pack 8 clases',5,'3 vencen el 05/12 · 2 el 28/12'],[10,'Pack 12 clases',9,'vencen el 14/01'],[2,'Pack 4 clases',1,'vence el 03/12'],[4,'Pack 8 clases',0,'sin saldo desde el 29/11'],[12,'Pack 20 clases',14,'no vencen'],[9,'Pack 8 clases',7,'vencen el 30/12']];
 let RULES=[
@@ -737,7 +761,7 @@ const lvLine=(e,col)=>e.lv?LV.filter(([k])=>e.lv[k]).map(([k,l])=>`<b style="col
 const timed=e=>e.type==='TIME'||e.type==='DIST';
 function exTarget(e){if(e.type==='TIME')return e.sets>1?`${e.sets} × ${e.dur} s`:`${fmtRest(e.dur)} min`;if(e.type==='DIST')return `${nf.format(e.dist)} m · ~${Math.round(e.dur/60)} min`;return `${e.sets} × ${e.r}`}
 const BLOCKS=d=>[['Entrada en calor',d.warm||[]],['Principal',d.ex],['Vuelta a la calma',d.cool||[]]].filter(b=>b[1].length);
-const vivoKeys=()=>{if(state.a.wod)return wodKeys(WODS_GYM[state.a.wod.t]);const d=ROUTINE.days.find(x=>x.id==='B');return [...d.warm,...d.ex,...d.cool]};
+const vivoKeys=()=>{if(state.a.wod)return wodKeys(wodSet()[state.a.wod.t]);const d=ROUTINE.days.find(x=>x.id==='B');return [...d.warm,...d.ex,...d.cool]};
 // Historial e1RM (12 semanas) para Progreso
 function series(start,end,seed){let s=seed;const r=()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296};return Array.from({length:12},(_,i)=>+(start+(end-start)*(i/11)+(r()-.5)*(end-start)*.12).toFixed(1))}
 const E1RM={pplano:series(78,90.5,7),sentadilla:series(102,118,3),rumano:series(84,95,11),jalon:series(66,74,5)};
@@ -822,7 +846,7 @@ function renderPanel(sub){
  </section></div><div id="layer"></div>`;
 }
 function toggleNav(){const p=document.querySelector('.panel');if(!p)return;if(innerWidth<=760){state.navOpen=!state.navOpen;p.classList.toggle('navopen',state.navOpen)}else{state.navCollapsed=!state.navCollapsed;p.classList.toggle('collapsed',state.navCollapsed)}}
-function setBiz(k){state.biz=k;state.mods=null;render();toast(`Ahora el panel es de un ${BIZ[k].label.toLowerCase()}: el menú muestra solo sus módulos`)}
+function setBiz(k){state.biz=k;state.mods=null;CLASSES=k==='BOX'?CLASSES_BOX:CLASSES_BASE;state.wodSel=null;state.clsView=null;render();toast(`Ahora el panel es de un ${BIZ[k].label.toLowerCase()}: el menú muestra solo sus módulos`)}
 function toggleMod(m){const cur=[...mods()];const i=cur.indexOf(m);i>=0?cur.splice(i,1):cur.push(m);state.mods=cur;render();toast(i>=0?'Módulo apagado: sale del menú':'Módulo prendido: ya aparece en el menú')}
 function setRole(r){state.role=r;render();toast(r==='recepcion'?'Ahora ves el panel como Recepción':'Ahora ves el panel como Dueño')}
 function ph(title,desc,acts=''){return `<div class="ph"><div><h1>${title}</h1><p>${desc}</p></div><div class="acts">${acts}</div></div>`}
@@ -836,7 +860,10 @@ wod(){
  const status=d=>d<=TODAY_I?['ok','Publicado']:d===TODAY_I+pub.days?['info',`Se publica hoy ${pub.time}`]:['gray',`Se publica ${WEEK[d-pub.days]?.d.toLowerCase()} ${pub.time}`];
  if(!state.wodSel){const t=types.find(x=>clsOf(x,TODAY_I).length)||types[0];state.wodSel={t,d:TODAY_I}}
  const sel=state.wodSel,w=W[sel.t],selCls=clsOf(sel.t,sel.d),isLoaded=loaded(sel.t,sel.d);
- const grid=`<div class="card np"><table class="tbl wodg"><thead><tr><th>Clase</th>${WEEK.map(x=>`<th style="text-align:center${x.today?';color:var(--primary)':''}">${x.d} ${x.n}</th>`).join('')}</tr></thead><tbody>${types.map(t=>`<tr><td><span class="pill" style="color:${CTYPES[t]};border-color:${CTYPES[t]}55;background:${CTYPES[t]}18">${dn(t)}</span></td>${WEEK.map((x,d)=>{const cs=clsOf(t,d);if(!cs.length)return `<td style="text-align:center;color:var(--line2)">·</td>`;const on=sel.t===t&&sel.d===d,l=loaded(t,d),st=status(d);return `<td style="text-align:center;padding:8px"><button class="wodcell ${on?'on':''} ${l?'':'empty'}" onclick="state.wodSel={t:'${t}',d:${d}};render()">${l?`<b>${esc(W[t].t)}</b><span class="pill ${st[0]}" style="font-size:10px;padding:1px 7px">${st[1]}</span>`:`${ic('plus',14)}<span>Cargar</span>`}<small>${cs.map(([c])=>c[1]).join(' · ')}</small></button></td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;
+ const days=WEEK.map((x,d)=>d).filter(d=>CLASSES.some(c=>c[0]===d&&W[c[2]]));
+ const times=[...new Set(CLASSES.filter(c=>W[c[2]]).map(c=>c[1]))].sort();
+ const chip=(c,ci)=>{const t=c[2],d=c[0],on=sel.t===t&&sel.d===d,l=loaded(t,d),st=status(d);return `<button class="wodchip ${on?'on':''} ${l?'':'empty'}" style="--c:${CTYPES[t]}" onclick="state.wodSel={t:'${t}',d:${d}};render()" title="${dn(t)} ${c[1]} · ${c[3]}"><span class="wn">${dn(t)}</span><span class="wm">${c[8]?c[8]+' · ':''}${c[3].split(' ')[0]} · ${c[5]}/${c[6]}</span>${l?`<span class="wt">${esc(W[t].t)}</span><span class="pill ${st[0]}" style="font-size:9.5px;padding:0 6px;margin-top:2px">${st[1]}</span>`:`<span class="wt" style="color:var(--muted)">${ic('plus',11)} Cargar WOD</span>`}</button>`};
+ const grid=`<div class="card np" style="overflow-x:auto"><table class="tbl wodg wodag"><thead><tr><th style="width:70px">Horario</th>${days.map(d=>`<th style="text-align:center${WEEK[d].today?';color:var(--primary)':''}">${WEEK[d].d} ${WEEK[d].n}</th>`).join('')}</tr></thead><tbody>${times.map(h=>`<tr><td class="mono" style="font-weight:700;vertical-align:top;padding-top:14px">${h}</td>${days.map(d=>{const cs=CLASSES.map((c,ci)=>[c,ci]).filter(([c])=>c[0]===d&&c[1]===h&&W[c[2]]);return `<td style="vertical-align:top;padding:6px">${cs.length?cs.map(([c,ci])=>chip(c,ci)).join(''):'<div class="wodnone"></div>'}</td>`}).join('')}</tr>`).join('')}</tbody></table><div class="sub" style="padding:10px 20px 14px">Cada rectángulo es un horario y adentro están sus clases. El WOD es uno por tipo de clase y día: al elegir una clase se marcan todas las que hacen el mismo WOD.</div></div>`;
  const st=status(sel.d);
  const detail=!isLoaded?`<div class="card" style="margin-top:18px"><div class="empty" style="padding:32px">${ic('flame',28)}<h3 style="margin:10px 0 6px">${dn(sel.t)} · ${WEEK[sel.d].d} ${WEEK[sel.d].n}: sin WOD</h3><p style="margin-bottom:16px">Se carga con el mismo editor de rutinas, o copiando uno de otro día.</p><button class="btn pri" onclick="state.wodLoaded['${sel.t}${sel.d}']=true;render();toast('WOD copiado del martes. Editalo y se publica el día anterior a las ${pub.time}')">${ic('plus',15)}Copiar el del martes</button></div></div>`
  :`<div class="card" style="margin-top:18px"><div class="ch"><div><h3>${dn(sel.t).toUpperCase()} · ${WEEK[sel.d].d} ${WEEK[sel.d].n} · ${esc(w.t).toUpperCase()}</h3><div class="sub">${w.note?esc(w.note)+' · ':''}todas las clases del día hacen este WOD, salvo un horario con el suyo</div></div><div class="r" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><span class="pill ${st[0]}">${st[1]}</span>${sel.d>TODAY_I?`<button class="btn sm" onclick="toast('Publicado: ya lo ven los alumnos anotados')">${ic('play',14)}Publicar ahora</button>`:''}<button class="btn sm" onclick="toast('Copiado al mismo día de la semana que viene')">Copiar a otro día</button><button class="btn sm" onclick="toast('En el panel se edita con el mismo editor de rutinas, con variantes por nivel')">${ic('edit',14)}Editar</button></div></div>
@@ -1256,7 +1283,7 @@ inicio(){
   <button class="a-btn" onclick="state.a.live=null;state.a.wod=null;aGo('vivo')">${ic('play',16)}EMPEZAR EN MODO VIVO</button>
   <button class="a-btn out" style="margin-top:8px;height:44px" onclick="aSheet(laterSheet())">Ya entrené, cargar después</button>
   <div style="color:${C.dim};font-size:11.5px;margin-top:10px;text-align:center">La última vez que hiciste el Día B fue hace 5 días</div></div>
- ${(()=>{const nx=A_CLS.find(c=>a.bk[c.key]==='C'&&!(c.day==='hoy'&&c.h<'17:20'));return `<div class="a-card"><div class="a-row" style="justify-content:space-between"><span class="a-lbl">Tu próxima clase</span><button style="color:${C.lime};font-size:12.5px;font-weight:600" onclick="aGo('clases')">Ver clases</button></div>
+ ${(()=>{const nx=aCls().find(c=>a.bk[c.key]==='C'&&!(c.day==='hoy'&&c.h<'17:20'));return `<div class="a-card"><div class="a-row" style="justify-content:space-between"><span class="a-lbl">Tu próxima clase</span><button style="color:${C.lime};font-size:12.5px;font-weight:600" onclick="aGo('clases')">Ver clases</button></div>
   ${nx?`<div class="acls" style="--c:${CTYPES[nx.t]}"><span class="hh">${nx.h}</span><div style="min-width:0"><b>${nx.t}</b><small>${A_DAYS.find(d=>d.k===nx.day).label} · ${nx.c}</small><small style="color:${C.green}">Anotado${nx.fijo?' · turno fijo':''}</small></div></div>`:`<div style="color:${C.muted};font-size:13px;margin-top:10px">No tenés clases reservadas.</div>`}
   <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:12.5px;color:${C.muted}"><span>${ic('ticket',14)} Pack: te quedan <b style="color:#FAFAFA">${a.credits}</b> clases</span><span>3 vencen el 05/12</span></div></div>`})()}`;
 },
@@ -1321,9 +1348,9 @@ progreso(){
  <div class="a-card a-list"><div class="a-lbl" style="margin-bottom:4px">Récords personales</div>${[['Sentadilla con barra','105 kg × 6','20 nov'],['Press plano con barra','75 kg × 6','14 nov'],['Peso muerto rumano','80 kg × 9','19 nov'],['Jalón al pecho','62,5 kg × 9','8 nov']].map(r=>`<div class="it"><div class="ic2" style="color:${C.lime}">${ic('trophy',17)}</div><div><b>${r[0]}</b><small>${r[2]}</small></div><b class="r mono" style="color:#FAFAFA;font-size:13px">${r[1]}</b></div>`).join('')}</div>`;
 },
 clases(){
- const a=state.a,list=A_CLS.filter(c=>c.day===a.cday);
- const mine=A_CLS.filter(c=>(c.day==='hoy'||c.day==='mie')&&a.bk[c.key]==='C');
- const wodCards=mine.map(c=>{const w=WODS_GYM[c.t],col=CTYPES[c.t];const head=`<div class="a-row" style="gap:8px"><span style="color:${col}">${ic('flame',18)}</span><b style="color:#FAFAFA;font-size:15px;flex:1">WOD · ${c.day==='hoy'?'Hoy':'Mañana'} ${c.h} · ${c.t}</b></div>`;
+ const a=state.a,list=aCls().filter(c=>c.day===a.cday);
+ const mine=aCls().filter(c=>(c.day==='hoy'||c.day==='mie')&&a.bk[c.key]==='C');
+ const wodCards=mine.map(c=>{const w=wodSet()[c.t],col=CTYPES[c.t];const head=`<div class="a-row" style="gap:8px"><span style="color:${col}">${ic('flame',18)}</span><b style="color:#FAFAFA;font-size:15px;flex:1">WOD · ${c.day==='hoy'?'Hoy':'Mañana'} ${c.h} · ${dn(c.t)}</b></div>`;
   if(c.day!=='hoy')return `<div class="a-card" style="border-color:${col}66">${head}<div style="color:${C.muted};font-size:12.5px;margin-top:6px">${w?`Tu coach ya lo cargó: se publica hoy a las ${state.wodPub.time}.`:'Tu coach todavía no cargó el WOD de esta clase.'}</div></div>`;
   if(!w)return `<div class="a-card" style="border-color:${col}66">${head}<div style="color:${C.muted};font-size:12.5px;margin-top:6px">Tu coach todavía no cargó el WOD de esta clase.</div></div>`;
   return `<div class="a-card" style="border-color:${col}88">${head}<div style="color:${C.muted};font-size:12px;margin:2px 0 4px">${esc(w.t)}${w.note?' · '+esc(w.note):''}</div>
@@ -1370,13 +1397,21 @@ lesiones(){
 },
 };
 const A_DAYS=[{k:'hoy',d:'HOY',n:1,label:'Hoy'},{k:'mie',d:'MIÉ',n:2,label:'Mié 2'},{k:'jue',d:'JUE',n:3,label:'Jue 3'},{k:'vie',d:'VIE',n:4,label:'Vie 4'},{k:'sab',d:'SÁB',n:5,label:'Sáb 5'}];
-const A_CLS=[
+const A_CLS_BASE=[
  {day:'hoy',h:'07:00',t:'Funcional',c:'Diego Morales',b:14,cap:18,w:0},{day:'hoy',h:'12:30',t:'Yoga',c:'Lucía Fernández',b:6,cap:12,w:0},{day:'hoy',h:'18:00',t:'Spinning',c:'Martín Suárez',b:14,cap:15,w:0,fijo:true},{day:'hoy',h:'19:30',t:'Crossfit',c:'Rodrigo Pérez',b:20,cap:20,w:2},{day:'hoy',h:'20:30',t:'Funcional',c:'Diego Morales',b:12,cap:18,w:0},
  {day:'mie',h:'07:00',t:'Crossfit',c:'Rodrigo Pérez',b:16,cap:20,w:0},{day:'mie',h:'18:00',t:'Pilates',c:'Lucía Fernández',b:13,cap:15,w:0},{day:'mie',h:'19:00',t:'Spinning',c:'Martín Suárez',b:15,cap:15,w:1},
  {day:'jue',h:'18:00',t:'Spinning',c:'Martín Suárez',b:11,cap:15,w:0,fijo:true},{day:'jue',h:'19:30',t:'Funcional',c:'Diego Morales',b:9,cap:18,w:0},
  {day:'vie',h:'07:00',t:'Zumba',c:'Valentina Gómez',b:8,cap:20,w:0},{day:'vie',h:'19:00',t:'Crossfit',c:'Diego Morales',b:17,cap:20,w:0},
  {day:'sab',h:'10:00',t:'Crossfit',c:'Rodrigo Pérez',b:20,cap:20,w:4},{day:'sab',h:'11:15',t:'Yoga',c:'Lucía Fernández',b:5,cap:12,w:0},
 ].map(c=>({...c,key:c.day+'-'+c.h}));
+const A_CLS_BOX=[
+ {day:'hoy',h:'07:00',t:'Crossfit',c:'Rodrigo Pérez',b:12,cap:16,w:0},{day:'hoy',h:'12:30',t:'Crossfit',c:'Martín Suárez',b:10,cap:16,w:0},{day:'hoy',h:'18:00',t:'Crossfit',c:'Rodrigo Pérez',b:14,cap:16,w:0,fijo:true},{day:'hoy',h:'19:00',t:'Crossfit',c:'Valentina Gómez',b:16,cap:16,w:2},{day:'hoy',h:'20:00',t:'Zumba',c:'Martín Suárez',b:8,cap:12,w:0},
+ {day:'mie',h:'07:00',t:'Crossfit',c:'Rodrigo Pérez',b:16,cap:16,w:1},{day:'mie',h:'08:00',t:'Funcional',c:'Diego Morales',b:7,cap:14,w:0},{day:'mie',h:'18:00',t:'Crossfit',c:'Rodrigo Pérez',b:15,cap:16,w:0},{day:'mie',h:'19:00',t:'Zumba',c:'Martín Suárez',b:9,cap:12,w:0},
+ {day:'jue',h:'07:00',t:'Crossfit',c:'Rodrigo Pérez',b:13,cap:16,w:0},{day:'jue',h:'18:00',t:'Crossfit',c:'Rodrigo Pérez',b:13,cap:16,w:0,fijo:true},{day:'jue',h:'20:00',t:'Zumba',c:'Martín Suárez',b:6,cap:12,w:0},
+ {day:'vie',h:'07:00',t:'Crossfit',c:'Rodrigo Pérez',b:11,cap:16,w:0},{day:'vie',h:'19:00',t:'Crossfit',c:'Valentina Gómez',b:11,cap:16,w:0},
+ {day:'sab',h:'10:00',t:'Crossfit',c:'Rodrigo Pérez',b:16,cap:16,w:4},{day:'sab',h:'11:30',t:'Funcional',c:'Diego Morales',b:7,cap:14,w:0},
+].map(c=>({...c,key:c.day+'-'+c.h}));
+const aCls=()=>state.biz==='BOX'?A_CLS_BOX:A_CLS_BASE;
 const NOW='17:20';
 const minus=(h,n)=>{const [x,y]=h.split(':').map(Number);return pad(x-n)+':'+pad(y)};
 function aClsRow(c){const a=state.a,st=a.bk[c.key],past=c.day==='hoy'&&c.h<NOW,dl=minus(c.h,state.cancelH),late=c.day==='hoy'&&NOW>=dl;
@@ -1387,10 +1422,10 @@ function aClsRow(c){const a=state.a,st=a.bk[c.key],past=c.day==='hoy'&&c.h<NOW,d
  else if(st==='W'){sub=`<span style="color:${C.amber}">En lista de espera (#${c.w+1})</span>`;act=`<button class="abtn ghost" onclick="delete state.a.bk['${c.key}'];aRefresh();toast('Salís de la lista de espera')">Salir</button>`}
  else if(full){sub=`${c.c} · completa · ${c.w} en espera`;act=`<button class="abtn ghost" style="color:${C.amber};border-color:rgba(245,158,11,.5)" onclick="state.a.bk['${c.key}']='W';aRefresh();toast('Te anotamos en la lista de espera: sos el ${c.w+1}.º')">Esperar</button>`}
  else{sub=`${c.c} · ${left} de ${c.cap} lugares`;act=`<button class="abtn go" onclick="aBook('${c.key}')">Reservar</button>`}
- return `<div class="acls ${past?'past':''}" style="--c:${CTYPES[c.t]}"><span class="hh">${c.h}</span><div style="min-width:0"><b>${c.t}</b><small>${sub}</small></div><div class="act">${act}</div></div>`}
+ return `<div class="acls ${past?'past':''}" style="--c:${CTYPES[c.t]}"><span class="hh">${c.h}</span><div style="min-width:0"><b>${dn(c.t)}</b><small>${sub}</small></div><div class="act">${act}</div></div>`}
 function aBook(k){const a=state.a;if(a.credits<=0){toast('No te quedan clases en el pack: comprá uno nuevo en Perfil');return}a.bk[k]='C';a.credits--;aRefresh();toast(`Reservado. Te quedan ${a.credits} clases en el pack`)}
-function aCancel(k){const c=A_CLS.find(x=>x.key===k),late=c.day==='hoy'&&NOW>=minus(c.h,state.cancelH);
- aSheet(`<div style="font-size:18px;font-weight:800;color:#FAFAFA">¿Cancelar ${c.t} ${c.h}?</div><div style="color:${late?C.amber:C.muted};font-size:13px;margin:6px 0 16px;line-height:1.5">${late?`Faltan menos de ${state.cancelH} h: si cancelás ahora la clase no se devuelve al pack y puede contar para una penalización.`:`Cancelás a tiempo: se te devuelve la clase al pack.`}${c.fijo?' Tu turno fijo sigue para las próximas semanas.':''}</div>
+function aCancel(k){const c=aCls().find(x=>x.key===k),late=c.day==='hoy'&&NOW>=minus(c.h,state.cancelH);
+ aSheet(`<div style="font-size:18px;font-weight:800;color:#FAFAFA">¿Cancelar ${dn(c.t)} ${c.h}?</div><div style="color:${late?C.amber:C.muted};font-size:13px;margin:6px 0 16px;line-height:1.5">${late?`Faltan menos de ${state.cancelH} h: si cancelás ahora la clase no se devuelve al pack y puede contar para una penalización.`:`Cancelás a tiempo: se te devuelve la clase al pack.`}${c.fijo?' Tu turno fijo sigue para las próximas semanas.':''}</div>
  <button class="a-btn" style="${late?'background:#EF4444;color:#fff':''}" onclick="aDoCancel('${k}',${late})">Cancelar reserva</button><button class="a-btn sec" style="margin-top:8px" onclick="aClose()">Mantener</button>`)}
 function aDoCancel(k,late){const a=state.a;delete a.bk[k];aClose();if(late){a.late++;if(a.late>=2&&!a.pen){a.pen='50 burpees al inicio de tu próxima clase';toast('Reserva cancelada. Penalización: 50 burpees al inicio de tu próxima clase')}else toast('Reserva cancelada fuera de plazo: la clase no se devuelve')}else{a.credits++;toast(`Reserva cancelada: se te devolvió la clase (te quedan ${a.credits})`)}aRefresh()}
 function fmtKg(v){return (Math.round(v*10)/10).toString().replace('.',',')}
