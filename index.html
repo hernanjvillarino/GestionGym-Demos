@@ -577,6 +577,59 @@ button.libre{cursor:pointer} button.libre em{display:none;font-style:normal} but
 .agwrap table{border-collapse:separate;border-spacing:0} .agwrap thead th{position:sticky;top:0;z-index:3;background:var(--surface)}
 .agwrap td:first-child,.agwrap th:first-child{position:sticky;left:0;z-index:2;background:var(--surface)} .agwrap thead th:first-child{z-index:4}
 .agwrap td{border-bottom:1px solid var(--line)} .cellbox{height:112px;overflow-y:auto} .cellbox>.cls,.cellbox>.blk,.cellbox>.wodchip{height:100%;margin-bottom:0;box-sizing:border-box} .cellbox>.cls{display:flex;flex-direction:column} .cellbox>.cls .cap{margin-top:auto} .cellbox .libre{height:100%}
+/* App del profe */
+.pday{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#71717A;font-weight:700;margin:16px 0 2px}
+.pseg{display:flex;gap:4px;padding:4px;border-radius:12px;background:#0B0B0F;border:1px solid #27272A;margin-top:14px}
+.pseg button{flex:1;height:34px;border-radius:9px;color:#A1A1AA;font-size:13px;font-weight:700}
+.pseg button.on{background:var(--primary);color:#0B0B0F}
+.pcls{display:flex;align-items:center;gap:10px;padding:12px 14px;margin-top:8px;cursor:pointer;color:#71717A}
+.pcls .hh{width:46px;font-family:var(--mono);font-weight:700;color:#FAFAFA;font-size:14px}
+.pcls b{color:#FAFAFA;font-size:14.5px;display:block}.pcls small{display:block;color:#71717A;font-size:11.5px;margin-top:1px}
+.pcls.now{border-color:var(--primary)}.pcls.now .hh{color:var(--primary)}.pcls.past{opacity:.55}
+.pback{display:flex;align-items:center;gap:4px;color:#A1A1AA;font-size:13px;padding:4px 0 8px}
+.pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.pstats div{background:#16161A;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px;text-align:center}
+.pstats b{display:block;font-family:var(--mono);font-size:19px;color:#FAFAFA}.pstats small{color:#71717A;font-size:11px}
+.pstu{padding:12px 14px;margin-top:8px}.pstu.inj{border-color:rgba(245,158,11,.45)}
+.pm{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;border:1px solid;flex:none;margin-left:6px}
+.pm.ok{color:#22C55E;border-color:#22C55E}.pm.bad{color:#EF4444;border-color:#EF4444}
+.pm.ok.on{background:#22C55E;color:#0B0B0F}.pm.bad.on{background:#EF4444;color:#0B0B0F}
+.pinj{background:rgba(245,158,11,.08);border-radius:10px;padding:9px 10px;margin-top:9px;font-size:12px;color:#FDBA74;line-height:1.5}
+.pinj b{color:#F59E0B;display:flex;gap:5px;align-items:center}
+.psearch{display:flex;align-items:center;gap:8px;background:#16161A;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:0 12px;margin-top:14px;color:#71717A}
+.psearch input{flex:1;background:none;border:0;outline:0;color:#FAFAFA;font-size:14px;height:44px}
+/* Alumno en la web */
+.wstage{height:100%;overflow:auto;padding:24px;background:radial-gradient(800px 500px at 50% 0%,rgba(200,241,53,.06),transparent 70%)}
+.wexp{max-width:1100px;margin:0 auto 18px}.wexp h2{font-family:var(--display);font-weight:400;font-size:38px;line-height:1;margin-top:12px}
+.wexp p{color:var(--fg2);max-width:760px;margin-top:10px;line-height:1.6;font-size:14.5px}
+.browser{max-width:1100px;margin:0 auto;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--canvas,#0B0B0F);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.bbar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#16161A;border-bottom:1px solid var(--line)}
+.bbar i{width:11px;height:11px;border-radius:50%;background:#3F3F46}
+.bbar .url{margin-left:12px;flex:1;max-width:420px;background:#0B0B0F;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.wapp{background:#0B0B0F;min-height:560px}
+.whdr{display:flex;align-items:center;gap:22px;padding:0 24px;height:56px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0B0B0F}
+.wbrand{font-family:var(--display);font-weight:400;font-size:22px;letter-spacing:.03em}.wbrand span{color:var(--primary)}
+.whdr nav{display:flex;gap:4px;flex:1}.whdr nav a{padding:6px 12px;border-radius:8px;color:var(--fg2);font-size:13.5px;font-weight:500}
+.whdr nav a.on{background:rgba(200,241,53,.1);color:var(--primary)}
+.wme{text-align:right;line-height:1.2}.wme b{font-size:13px;display:block}.wme small{color:var(--muted);font-size:11px}
+.wbody{padding:26px 28px 34px;max-width:980px;margin:0 auto}
+.wh1{font-family:var(--display);font-weight:400;font-size:40px;letter-spacing:.02em;line-height:1}
+.wsub{color:var(--muted);margin-top:6px;font-size:13.5px}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.wgrid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.wrow{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);color:var(--muted)}
+.wrow:first-of-type{margin-top:8px}.wrow b{color:var(--fg);display:block;font-size:13.5px}.wrow small{font-size:12px}
+.wlink{display:flex;gap:14px;align-items:center;margin-top:16px;color:var(--primary)}.wlink b{color:var(--fg);display:block}.wlink small{color:var(--muted);font-size:12px}
+.wnote{display:flex;gap:12px;margin-top:16px;color:var(--muted)}.wnote p{color:var(--fg2);font-size:13.5px;line-height:1.5}
+.wblk{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:10px 20px 6px}
+.wex{display:flex;gap:14px;align-items:center;padding:12px 20px;border-top:1px solid var(--line)}.wex b{display:block}.wex small{color:var(--fg2);font-size:12.5px}
+.wex .mono:first-child{width:18px;color:var(--muted);font-size:12px}
+.wcls{display:flex;gap:12px;align-items:center;padding:12px 18px;border-top:1px solid var(--line)}.wcls:first-child{border-top:0}
+.wcls b{display:block}.wcls small{color:var(--muted);font-size:12px}
+.wdl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin-top:10px;font-size:13.5px}.wdl dt{color:var(--muted)}
+.wfld{display:block;margin-top:10px}.wfld span{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.wfld input{width:100%;height:38px;background:var(--field);border:1px solid var(--line2);border-radius:10px;padding:0 12px;color:var(--fg)}
+@media(max-width:860px){.wgrid,.wgrid3{grid-template-columns:1fr}.whdr nav{overflow-x:auto}.wme{display:none}}
 </style>
 </head>
 <body>
@@ -585,6 +638,8 @@ button.libre{cursor:pointer} button.libre em{display:none;font-style:normal} but
   <div class="seg" id="modeSeg">
     <button data-m="dueno" onclick="go('#dueno-dashboard')"><span data-ic="layout"></span><span>Dueño<span class="long"> del gimnasio</span></span></button>
     <button data-m="alumno" onclick="go('#alumno-inicio')"><span data-ic="phone"></span><span>Alumno<span class="long"> · App</span></span></button>
+    <button data-m="web" onclick="go('#web-inicio')"><span data-ic="laptop"></span><span>Alumno<span class="long"> · Web</span></span></button>
+    <button data-m="profe" onclick="go('#profe-clases')"><span data-ic="phone"></span><span>Profe<span class="long"> · App</span></span></button>
   </div>
   <div class="sp"></div>
   <span class="tag">Muestra · datos ficticios · nada de lo que toques se guarda</span>
@@ -595,6 +650,9 @@ button.libre{cursor:pointer} button.libre em{display:none;font-style:normal} but
 <script>
 /* ============ Íconos (trazos estilo Lucide) ============ */
 const IC={
+copy:'<rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
+laptop:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/>',
 dumbbell:'<path d="M14.4 14.4 9.6 9.6"/><path d="M18.66 21.51a2 2 0 1 1-2.83-2.83l-1.77 1.77a2 2 0 1 1-2.83-2.83l6.37-6.37a2 2 0 1 1 2.83 2.83l-1.77 1.77a2 2 0 1 1 2.83 2.83z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.4 12.77a2 2 0 1 1-2.83-2.83l1.77-1.77a2 2 0 1 1-2.83-2.83l2.83-2.83a2 2 0 1 1 2.83 2.83l1.77-1.77a2 2 0 1 1 2.83 2.83z"/>',
 layout:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
 phone:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
@@ -864,6 +922,7 @@ const E1RM={pplano:series(78,90.5,7),sentadilla:series(102,118,3),rumano:series(
 
 /* ============ Router ============ */
 let state={biz:'GYM',mods:null,navCollapsed:false,navOpen:false,clsTab:'semana',att:{},cancelH:2,role:'dueno',socioFilter:'todos',socioQ:'',cart:{},pay:'efectivo',rutSel:1,rutTab:'rutina',rutDay:'B',camFocus:null,wodSel:null,wodPub:{days:1,time:'20:00'},wodLoaded:{},clsView:null,
+ p:{onlyMine:true,cls:null,stu:null,adv:{},q:'',day:'A'},
  a:{tab:'inicio',screen:null,rir:true,day:'B',reserved:{},cday:'hoy',bk:{'hoy-18:00':'C','jue-18:00':'C'},credits:5,late:1,pen:null,paid:false,qr:false,live:null,progEx:'pplano',wod:null,shareInj:false}};
 function go(h){if(location.hash===h)render();else location.hash=h}
 window.addEventListener('hashchange',render);
@@ -877,6 +936,8 @@ function render(){
  state.navOpen=false;
  if(mode==='dueno')app.innerHTML=renderPanel(sub||'dashboard');
  else if(mode==='alumno'){if(sub&&A_SCREENS[sub]){if(['inicio','rutina','clases','progreso','perfil'].includes(sub)){state.a.tab=sub;state.a.screen=null}else state.a.screen=sub}app.innerHTML=renderStage()}
+ else if(mode==='profe')app.innerHTML=renderProfeStage(sub||'clases');
+ else if(mode==='web')app.innerHTML=renderWeb(sub||'inicio');
  else app.innerHTML=renderCover();
  hydrateIcons(app);
  afterRender(mode,sub||'dashboard');
@@ -886,8 +947,8 @@ function render(){
 function renderCover(){return `<div class="cover">
  <span class="pill lime" style="margin-bottom:22px"><span class="dot"></span>Gimnasios, boxes, estudios y personal trainers</span>
  <h1>TU GIMNASIO,<br><span>ORDENADO Y EN VIVO</span></h1>
- <p class="lead">Socios, cuotas, clases con cupo, packs de clases, molinete, kiosco, rutinas y cámaras en un solo panel. Y una app para que cada alumno reserve sus clases, entrene con su rutina y vea cómo progresa.</p>
- <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:-16px 0 30px">${['Tipo de negocio','Horario fijo y turnos fijos','Packs que vencen','Cancelaciones y penalizaciones','Ejercicios por tiempo','Menú colapsable'].map(t=>`<span class="pill gray">${ic('sparkle',12)}${t}</span>`).join('')}</div>
+ <p class="lead">Socios, cuotas, clases con cupo, packs de clases, molinete, kiosco, rutinas y cámaras en un solo panel. Y una app para que cada alumno reserve sus clases, entrene con su rutina y vea cómo progresa, y para que cada profe tome asistencia y vea a sus alumnos.</p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:-16px 0 30px">${['Profe en la app y la web','Alumno también en la web','Tipo de negocio','Horario fijo y turnos fijos','Packs que vencen','Cancelaciones y penalizaciones','Ejercicios por tiempo','Menú colapsable'].map(t=>`<span class="pill gray">${ic('sparkle',12)}${t}</span>`).join('')}</div>
  <h2 class="step">Elegí tu tipo de negocio para entrar</h2>
  <div class="bizpick">${Object.entries(BIZ).map(([k,b])=>`<div class="bizc"><div class="ico" data-ic="${{GYM:'dumbbell',BOX:'flame',STUDIO:'cal',PT:'user'}[k]}"></div><h3>${b.label.toUpperCase()}</h3><p>${b.desc}</p><small>Ejemplo: “${b.name}”</small><div class="bb"><button class="p" onclick="enterBiz('${k}','#dueno-dashboard')">${ic('layout',15)}Panel</button><button onclick="enterBiz('${k}','#alumno-inicio')">${ic('phone',15)}App</button></div></div>`).join('')}</div>
  <div class="foot">Adentro podés cambiar de tipo de negocio cuando quieras. Todos los nombres, DNI y montos son inventados.</div>
@@ -895,20 +956,20 @@ function renderCover(){return `<div class="cover">
 
 /* ============ Panel del dueño ============ */
 const NAV=[
- {g:'Operación',items:[['dashboard','Dashboard','layout'],['socios','Socios','users'],['accesos','Control de acceso','door',{mod:'ACCESS'}],['kiosco','Kiosco y POS','cart',{mod:'POS'}]]},
+ {g:'Operación',items:[['dashboard','Dashboard','layout',{hideFor:['profe']}],['socios','Socios','users'],['accesos','Control de acceso','door',{mod:'ACCESS',hideFor:['profe']}],['kiosco','Kiosco y POS','cart',{mod:'POS',hideFor:['profe']}]]},
  {g:'Entrenamiento',items:[['clases','Clases y reservas','cal',{mod:'CLASSES'}],['wod','WOD del día','flame',{hideFor:['recepcion'],mod:'CLASS_ROUTINES',isNew:true}],['rutinas','Rutinas y progreso','dumbbell',{hideFor:['recepcion'],mod:'ROUTINES'}]]},
- {g:'Administración',items:[['cobros','Cobranzas','card',{hideFor:['recepcion']}],['camaras','Cámaras en vivo','video',{hideFor:['recepcion'],mod:'CAMERAS'}],['negocio','Tipo de negocio','gear',{hideFor:['recepcion'],isNew:true}],['caja','Caja y AFIP','receipt',{soon:true}],['personal','Personal','brief',{soon:true}],['mensajes','Mensajes','msg',{soon:true}],['reportes','Reportes','chart',{soon:true}]]},
+ {g:'Administración',items:[['cobros','Cobranzas','card',{hideFor:['recepcion','profe']}],['camaras','Cámaras en vivo','video',{hideFor:['recepcion','profe'],mod:'CAMERAS'}],['negocio','Tipo de negocio','gear',{hideFor:['recepcion','profe'],isNew:true}],['caja','Caja y AFIP','receipt',{soon:true}],['personal','Profes y personal','brief',{hideFor:['recepcion','profe'],isNew:true}],['mensajes','Mensajes','msg',{soon:true}],['reportes','Reportes','chart',{soon:true}]]},
 ];
-const ROLE={dueno:{name:GYM.owner,label:'Dueño · Admin'},recepcion:{name:'Brenda Quiroga',label:'Recepción'}};
+const ROLE={dueno:{name:GYM.owner,label:'Dueño · Admin'},recepcion:{name:'Brenda Quiroga',label:'Recepción'},profe:{get name(){return profeName()},label:'Profe'}};
 function renderPanel(sub){
  const r=state.role,B=BIZ[state.biz];
  const item=NAV.flatMap(g=>g.items).find(i=>i[0]===sub);
  const hidden=item&&item[3]?.hideFor?.includes(r);
  const off=item&&item[3]?.mod&&!has(item[3].mod);
  const nav=NAV.map(g=>{const its=g.items.filter(([,, ,o={}])=>!o.mod||has(o.mod));if(!its.length)return '';return `<h6>${g.g}</h6>`+its.map(([k,n,i,o={}])=>{
-   if(o.hideFor?.includes(r))return `<a class="locked" title="${n}: Recepción no tiene acceso">${ic(i)}<span class="lbl">${n}</span><span class="soon">${ic('lock',11)}</span></a>`;
+   if(o.hideFor?.includes(r))return `<a class="locked" title="${n}: ${ROLE[r].label} no tiene acceso">${ic(i)}<span class="lbl">${n}</span><span class="soon">${ic('lock',11)}</span></a>`;
    return `<a class="${k===sub?'on':''}" title="${n}" ${o.soon?`onclick="toast('Módulo en desarrollo: llega en una próxima versión')"`:`href="#dueno-${k}"`}>${ic(i)}<span class="lbl">${n}</span>${o.soon?'<span class="soon">PRONTO</span>':''}${o.isNew?'<span class="new">NUEVO</span><i class="ndot"></i>':''}</a>`}).join('')}).join('');
- const body=hidden?`<div class="page"><div class="empty">${ic('lock',28)}<h3 style="margin:10px 0 6px">Sin acceso con el rol Recepción</h3><p>Este módulo tiene datos sensibles. Cambiá a “Dueño” en el menú.</p></div></div>`
+ const body=hidden?`<div class="page"><div class="empty">${ic('lock',28)}<h3 style="margin:10px 0 6px">Sin acceso con el rol ${ROLE[r].label}</h3><p>${r==='profe'?'El profe no ve cobros, caja, kiosco, accesos ni cámaras.':'Este módulo tiene datos sensibles.'} Cambiá a “Dueño” en el menú.</p></div></div>`
   :off?`<div class="page"><div class="empty">${ic('info',28)}<h3 style="margin:10px 0 6px">Este módulo está apagado para un ${B.label.toLowerCase()}</h3><p style="margin-bottom:16px">Lo podés prender cuando quieras desde Tipo de negocio.</p><button class="btn pri" onclick="toggleMod('${item[3].mod}')">Prender el módulo</button></div></div>`
   :(OWNER[sub]||OWNER.dashboard)();
  return `<div class="panel ${state.navCollapsed?'collapsed':''}">
@@ -919,8 +980,8 @@ function renderPanel(sub){
   <div class="rolebox">Tipo de negocio:
    <div class="biz">${Object.entries(BIZ).map(([k,b])=>`<button class="${state.biz===k?'on':''}" onclick="setBiz('${k}')">${b.label}</button>`).join('')}</div>
    Ver el panel como:
-   <div class="seg"><button class="${r==='dueno'?'on':''}" onclick="setRole('dueno')">Dueño</button><button class="${r==='recepcion'?'on':''}" onclick="setRole('recepcion')">Recepción</button></div>
-   <div style="margin-top:8px;color:var(--muted);font-size:11px;line-height:1.4">Recepción no ve lesiones, rutinas, cobranzas ni cámaras.</div>
+   <div class="seg"><button class="${r==='dueno'?'on':''}" onclick="setRole('dueno')">Dueño</button><button class="${r==='recepcion'?'on':''}" onclick="setRole('recepcion')">Recepción</button><button class="${r==='profe'?'on':''}" onclick="setRole('profe')">Profe</button></div>
+   <div style="margin-top:8px;color:var(--muted);font-size:11px;line-height:1.4">${r==='profe'?'El profe entra desde la compu con su DNI y su clave: ve socios, clases, WOD y rutinas.':'Recepción no ve lesiones, rutinas, cobranzas ni cámaras.'}</div>
   </div>
   <button class="collapse" onclick="toggleNav()" title="Colapsar o expandir el menú">${ic('chevsl')}<span class="lbl">Colapsar menú</span></button>
  </aside>
@@ -938,10 +999,10 @@ function renderPanel(sub){
  </section></div><div id="layer"></div>`;
 }
 function toggleNav(){const p=document.querySelector('.panel');if(!p)return;if(innerWidth<=760){state.navOpen=!state.navOpen;p.classList.toggle('navopen',state.navOpen)}else{state.navCollapsed=!state.navCollapsed;p.classList.toggle('collapsed',state.navCollapsed)}}
-function enterBiz(k,h){if(state.biz!==k){state.biz=k;state.mods=null;CLASSES=k==='BOX'?boxClasses(state.boxRooms||1):CLASSES_BASE;state.wodSel=null;state.clsView=null}go(h)}
-function setBiz(k){state.biz=k;state.mods=null;CLASSES=k==='BOX'?boxClasses(state.boxRooms||1):CLASSES_BASE;state.wodSel=null;state.clsView=null;render();toast(`Ahora el panel es de un ${BIZ[k].label.toLowerCase()}: el menú muestra solo sus módulos`)}
+function enterBiz(k,h){if(state.biz!==k){state.biz=k;state.mods=null;CLASSES=k==='BOX'?boxClasses(state.boxRooms||1):CLASSES_BASE;state.wodSel=null;state.clsView=null;state.p.cls=null}go(h)}
+function setBiz(k){state.biz=k;state.mods=null;CLASSES=k==='BOX'?boxClasses(state.boxRooms||1):CLASSES_BASE;state.wodSel=null;state.clsView=null;state.p.cls=null;render();toast(`Ahora el panel es de un ${BIZ[k].label.toLowerCase()}: el menú muestra solo sus módulos`)}
 function toggleMod(m){const cur=[...mods()];const i=cur.indexOf(m);i>=0?cur.splice(i,1):cur.push(m);state.mods=cur;render();toast(i>=0?'Módulo apagado: sale del menú':'Módulo prendido: ya aparece en el menú')}
-function setRole(r){state.role=r;render();toast(r==='recepcion'?'Ahora ves el panel como Recepción':'Ahora ves el panel como Dueño')}
+function setRole(r){state.role=r;const {sub}=route();const it=NAV.flatMap(g=>g.items).find(i=>i[0]===(sub||'dashboard'));if(r==='profe'&&it&&it[3]?.hideFor?.includes('profe'))go('#dueno-clases');else render();toast(r==='recepcion'?'Ahora ves el panel como Recepción':r==='profe'?'Ahora ves el panel como Profe, desde la compu':'Ahora ves el panel como Dueño')}
 function ph(title,desc,acts='',bar=''){return `<div class="ph"><div><h1>${title}</h1><p>${desc}</p></div><div class="acts">${acts}</div>${bar?`<div style="flex-basis:100%">${bar}</div>`:''}</div>`}
 
 const OWNER={
@@ -984,6 +1045,13 @@ clase(){
  <div class="ph"><div><span class="pill" style="color:${CTYPES[c.t]};border-color:${CTYPES[c.t]}55;background:${CTYPES[c.t]}18">${c.name}</span><h1 style="margin-top:8px">${WEEK[c.d].d} ${WEEK[c.d].n} · ${c.h}</h1><p>${c.coach} · ${c.min} minutos · vista para tener en una tablet durante la clase</p></div><div class="acts">${[[`${c.b}/${c.cap}`,'Anotados'],[present,'Presentes'],[logged,'Lo anotaron']].map(([v,l])=>`<div class="card" style="padding:10px 16px;text-align:center"><b class="mono" style="font-size:20px">${v}</b><div style="font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase">${l}</div></div>`).join('')}</div></div>
  <div class="cview"><div class="card" style="height:fit-content"><h3 style="display:flex;gap:8px;align-items:center">${ic('flame',18)}WOD</h3>${w?`<div class="sub" style="margin-bottom:12px">${esc(w.t)}${w.note?' · '+esc(w.note):''}</div>${BLOCKS(w).map(([bn,ks])=>`<div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:10px 0 6px">${bn}</div>`+ks.map(k=>{const e=EXS[k];return `<div class="wodex"><div style="display:flex;justify-content:space-between;gap:8px"><b>${e.n}</b><span class="mono" style="color:var(--fg2);font-size:12px">${exTarget(e)}</span></div>${e.lv?`<div style="font-size:11.5px;color:var(--fg2);margin-top:3px">${lvLine(e)}</div>`:''}</div>`}).join('')).join('')}`:'<p style="color:var(--muted)">Esta clase no tiene WOD cargado.</p>'}</div>
  <div class="cgrid">${cards}</div></div></div>`;
+},
+personal(){
+ const keys=state.staffKeys||{},rows=staffList();
+ return `<div class="page">${ph('PROFES Y PERSONAL','Dá de alta a los profes y a recepción, y generá su clave para entrar desde el celular o desde una compu.',`<button class="btn pri" onclick="newStaff()">${ic('userplus')}Nuevo profe o recepción</button>`)}
+ <div class="wgrid" style="margin-bottom:16px"><div class="card" style="display:flex;gap:12px">${ic('phone',20)}<p style="color:var(--fg2);font-size:13.5px;line-height:1.5"><b style="color:var(--fg)">Profe en el celular:</b> entra a la misma app que los alumnos con su DNI y su clave. Ve sus clases del día, toma asistencia, ve el WOD y los avisos de lesión. <a href="#profe-clases" style="color:var(--primary)">Ver la app del profe</a></p></div>
+ <div class="card" style="display:flex;gap:12px">${ic('laptop',20)}<p style="color:var(--fg2);font-size:13.5px;line-height:1.5"><b style="color:var(--fg)">Profe en la compu:</b> entra a esta web y ve Socios, Clases, WOD y Rutinas. No ve cobros, caja, kiosco, accesos ni cámaras. <a style="color:var(--primary);cursor:pointer" onclick="setRole('profe')">Ver como profe</a></p></div></div>
+ <div class="card np"><table class="tbl"><thead><tr><th>Nombre</th><th>Rol</th><th>Teléfono</th><th>Clases (7 días)</th><th>Acceso</th><th></th></tr></thead><tbody>${rows.map(x=>{const k=x.key||keys[x.n];return `<tr><td><div class="who"><div class="av">${ini(x.n)}</div><b>${x.n}</b></div></td><td><span class="pill ${x.r==='Profe'?'lime':'gray'}">${x.r}</span></td><td class="mono">${x.tel}</td><td class="mono">${x.cl==null?'—':x.cl}</td><td>${k?'<span class="pill ok"><span class="dot"></span>Tiene clave</span>':'<span class="pill warn">Sin clave</span>'}</td><td style="text-align:right;white-space:nowrap"><button class="btn ghost sm" onclick="staffKey('${x.n}')">${ic('lock',14)}${k?'Clave nueva':'Dar acceso'}</button><button class="btn ghost sm" onclick="toast('${x.n} ya no puede entrar. Lo podés volver a activar cuando quieras')">Desactivar</button></td></tr>`}).join('')}</tbody></table></div></div>`;
 },
 dashboard(){
  const acc=has('ACCESS'),ed=state.dashEdit,lay=dashLayout(),av=dashAvailable();
@@ -1390,6 +1458,154 @@ function afterRender(mode,sub){
  if(mode==='dueno'){if(sub==='camaras'&&state.role==='dueno')startCams();if(sub==='accesos'||sub==='dashboard')startLiveFeed()}
  if(mode==='alumno')aAfter();
 }
+
+/* ============ App del profe ============ */
+const P_SCREENS={
+ clases:{t:'Mis clases',k:'App del profe',h:'SUS CLASES DE HOY, EN EL CELULAR',p:'El profe entra a la misma app que los alumnos, con el código del gimnasio, su DNI y su clave. La app lo reconoce y le muestra su parte: sus clases de hoy y de los próximos días.',li:['La clase que está por empezar se resalta como “Ahora”.','Con “Todas” ve también las de sus compañeros, por si tiene que cubrir a alguien.','Recepción no usa la app: trabaja desde el panel en la compu.']},
+ clase:{t:'Una clase',k:'Asistencia, WOD y avisos',h:'TOMA ASISTENCIA CON UN TOQUE',p:'La lista de anotados con Presente o Ausente, el WOD de la clase y, al lado de cada alumno, su última marca y el aviso si tiene una lesión.',li:['“Marcar todos presentes” y después corrige a los que faltaron. Una ausencia cuenta para las penalizaciones.','Aviso de lesión: zona y qué ejercicios del WOD cuidar. El detalle solo si el alumno lo compartió desde su app.','Ve si cada alumno ya anotó el WOD y en qué nivel.']},
+ alumnos:{t:'Alumnos',k:'Buscador de alumnos',h:'CUALQUIER ALUMNO, EN DOS SEGUNDOS',p:'Busca por nombre o DNI y entra a la ficha de entrenamiento del alumno.',li:['Ve si la cuota está vencida, sin ver montos ni cobros.','Los datos de cobro y caja quedan solo para el dueño y recepción.']},
+ alumno:{t:'Ficha del alumno',k:'Rutina y progreso',h:'SU RUTINA Y CÓMO VIENE',p:'La rutina asignada, los últimos entrenamientos y el interruptor de “alumno avanzado”.',li:['Avanzado: el alumno puede cambiar ejercicios, series y repeticiones de su rutina. Si no, solo anota pesos y esfuerzo.','Las rutinas y los WODs se arman desde la web, más cómodo en la compu.']},
+ perfil:{t:'Perfil',k:'Perfil del profe',h:'LA MISMA CLAVE, APP Y COMPU',p:'Con el mismo DNI y la misma clave entra a la web desde una compu: ahí arma rutinas y WODs, bloquea horarios y ve la agenda completa.',li:['El dueño le da el alta y le genera la clave desde “Profes y personal”.','Cambia la clave desde la app o desde la web.']},
+};
+const P_JUMPS=['clases','clase','alumnos','alumno','perfil'];
+const profeName=()=>state.biz==='BOX'?'Rodrigo Pérez':state.biz==='PT'?'Laura Gómez':'Diego Morales';
+function pClasses(){return CLASSES.map((c,ci)=>[c,ci]).filter(([c])=>c[0]>=TODAY_I&&c[0]<=TODAY_I+2).map(([c,ci])=>({ci,...cls(ci)}))}
+function pDefaultCls(){const mine=pClasses().filter(x=>x.coach===profeName());const live=mine.find(x=>x.d===TODAY_I&&x.h>=NOW);return (live||mine[0]||pClasses()[0]||{ci:0}).ci}
+function renderProfeStage(sub){
+ const p=state.p,cur=P_SCREENS[sub]?sub:'clases',sc=P_SCREENS[cur];
+ if(cur==='clase'&&p.cls==null)p.cls=pDefaultCls();
+ if(cur==='alumno'&&p.stu==null)p.stu=1;
+ const tab=['clase'].includes(cur)?'clases':cur==='alumno'?'alumnos':cur;
+ return `<div class="stage">
+ <div class="explain"><div class="kicker">${sc.k}</div><h2>${sc.h}</h2><p>${sc.p}</p><ul>${sc.li.map(l=>`<li>${ic('checkc')}${l}</li>`).join('')}</ul></div>
+ <div class="phone"><div class="scr"><div class="island"></div><div class="sbar"><span>17:20</span><span class="icons">${ic('wifi',15)}<span class="bat"><i></i></span></span></div>
+  <div class="view" id="aview">${(PSCR[cur])()}</div>
+  <nav class="tabbar">${[['clases','Mis clases','cal'],['alumnos','Alumnos','users'],['perfil','Perfil','user']].map(([k,l,i])=>`<button class="${tab===k?'on':''}" onclick="go('#profe-${k}')">${ic(i)}${l}</button>`).join('')}</nav>
+  <div class="homebar"></div><div id="alayer"></div></div></div>
+ <div class="jump"><h6>Recorrido de la app del profe</h6>${P_JUMPS.map((k,i)=>`<button class="${cur===k?'on':''}" onclick="go('#profe-${k}')"><span class="n">${pad(i+1)}</span>${P_SCREENS[k].t}</button>`).join('')}
+  <div class="note" style="margin-top:10px">${ic('info',16)}<div>Probá tomar asistencia: lo que marques acá también aparece en la vista del coach del panel.</div></div></div>
+ </div>`;
+}
+function pRefresh(){const v=$('#aview');if(!v)return;const st=v.scrollTop;const {sub}=route();v.innerHTML=PSCR[P_SCREENS[sub]?sub:'clases']();hydrateIcons(v);v.scrollTop=st}
+function pMark(ci,i,v){const att=state.att[ci]||(state.att[ci]={});att[i]=v;pRefresh();if(v==='bad'&&has('PENALTIES'))toast('Ausente: cuenta para las penalizaciones')}
+function pAllOk(ci,n){const att=state.att[ci]||(state.att[ci]={});for(let i=0;i<n;i++)if(!att[i])att[i]='ok';pRefresh();toast('Listo: todos presentes. Corregí a los que faltaron')}
+const PINJ={1:{reg:'Hombro der.',shared:false},4:{reg:'Rodilla izq.',shared:true,det:'Dolor 3/10 · condromalacia rotuliana · le duele saltar y hacer estocadas',keys:['w_wb','w_bur','h_lun','l_fs','w_thr']}};
+const PSCR={
+clases(){
+ const p=state.p,me=profeName(),all=pClasses(),list=all.filter(x=>!p.onlyMine||x.coach===me);
+ const days=[...new Set(list.map(x=>x.d))];
+ return `<div class="a-h1">Hola, ${me.split(' ')[0]} 👋</div><div class="a-sub">${BIZ[state.biz].name} · Profe</div>
+ <div class="pseg"><button class="${p.onlyMine?'on':''}" onclick="state.p.onlyMine=true;pRefresh()">Mis clases</button><button class="${p.onlyMine?'':'on'}" onclick="state.p.onlyMine=false;pRefresh()">Todas</button></div>
+ ${days.length?days.map(d=>`<div class="pday">${d===TODAY_I?'Hoy':d===TODAY_I+1?'Mañana':WEEK[d].d+' '+WEEK[d].n}</div>${list.filter(x=>x.d===d).map(x=>{const past=d===TODAY_I&&x.h<'16:30',now=d===TODAY_I&&!past&&x.h<='18:30';const att=state.att[x.ci]||{};const pres=Object.values(att).filter(v=>v==='ok').length;
+  return `<div class="a-card pcls ${now?'now':''} ${past?'past':''}" onclick="state.p.cls=${x.ci};go('#profe-clase')"><span class="hh">${x.h}</span><div style="flex:1;min-width:0"><b>${x.name}</b><small>${[x.room,!p.onlyMine&&x.coach!==me?x.coach:null,now?'<span style="color:'+C.lime+'">Ahora</span>':null,past?'terminó':null].filter(Boolean).join(' · ')||'&nbsp;'}</small></div><div style="text-align:right"><b class="mono" style="color:#E4E4E7;font-size:13px">${ic('users',13)} ${x.b}/${x.cap}</b>${pres?`<small style="color:${C.green}">${pres} presentes</small>`:''}</div>${ic('chevr',16)}</div>`}).join('')}`).join('')
+ :`<div class="a-card" style="color:${C.muted};font-size:13px">No tenés clases asignadas en los próximos días. El dueño o recepción te asignan como profe de cada clase en la agenda.</div>`}`;
+},
+clase(){
+ const ci=state.p.cls,c=cls(ci),w=wodSet()[c.t],ppl=NAMES.slice(ci%5,ci%5+Math.min(c.b,15));
+ const att=state.att[ci]||(state.att[ci]={}),main=w?w.ex:[];
+ const present=Object.values(att).filter(v=>v==='ok').length,pend=ppl.filter((n,i)=>!att[i]).length;
+ const day=c.d===TODAY_I?'Hoy':c.d===TODAY_I+1?'Mañana':WEEK[c.d].d+' '+WEEK[c.d].n;
+ const warn=ppl.filter((n,i)=>PINJ[i]).length;
+ return `<button class="pback" onclick="go('#profe-clases')">${ic('chevl',16)}Mis clases</button>
+ <div class="a-h1">${c.name}</div><div class="a-sub">${day} · ${c.h} · ${c.min} min${c.room?' · '+c.room:''}</div>
+ <div class="pstats">${[[`${c.b}/${c.cap}`,'Anotados'],[present,'Presentes'],[warn,'Avisos']].map(([v,l],i)=>`<div><b style="${i===2&&warn?'color:'+C.amber:''}">${v}</b><small>${l}</small></div>`).join('')}</div>
+ <div class="a-card" style="border-color:rgba(200,241,53,.3)"><div class="a-row" style="gap:8px"><span style="color:${C.lime}">${ic('flame',17)}</span><b style="color:#FAFAFA;font-size:15px;flex:1">${w?esc(w.t):'Sin WOD cargado'}</b></div>
+  ${w?`${w.note?`<div style="color:${C.muted};font-size:12px;margin-top:2px">${esc(w.note)}</div>`:''}${BLOCKS(w).map(([bn,ks])=>`<div class="pday" style="margin:10px 0 2px">${bn}</div>`+ks.map(k=>{const e=EXS[k];return `<div style="padding:5px 0;font-size:13px"><div style="display:flex;justify-content:space-between;gap:8px"><b style="color:#E4E4E7">${e.n}</b><span class="mono" style="color:${C.muted};font-size:11.5px">${exTarget(e)}</span></div>${e.lv?`<div style="color:${C.muted};font-size:11px;margin-top:2px">${lvLine(e,'#E4E4E7')}</div>`:''}</div>`}).join('')).join('')}`:`<div style="color:${C.muted};font-size:12.5px;margin-top:6px">Lo podés cargar desde la web, en WOD del día.</div>`}</div>
+ <div class="a-row" style="justify-content:space-between;margin-top:16px"><span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#71717A;font-weight:700">Asistencia</span>${pend?`<button style="color:${C.lime};font-size:12.5px;font-weight:700" onclick="pAllOk(${ci},${ppl.length})">Marcar todos presentes</button>`:''}</div>
+ ${ppl.map((n,i)=>{const inj=PINJ[i],aff=inj?(inj.keys?main.filter(k=>inj.keys.includes(k)):main.filter(k=>EXS[k].caution)):[];const st=att[i];const e0=main[0]&&EXS[main[0]];
+  return `<div class="a-card pstu ${inj?'inj':''}"><div class="a-row"><div style="flex:1;min-width:0" onclick="state.p.stu=${NAMES.indexOf(n)};go('#profe-alumno')"><b style="color:#FAFAFA;font-size:14.5px">${n}</b><small style="display:block;color:${C.dim};font-size:11.5px">${st==='ok'?`<span style="color:${C.green}">Presente</span>`:st==='bad'?`<span style="color:${C.red}">Ausente</span>`:'Anotado'}${i%4===1&&st==='ok'?' · anotó el WOD en RX':''}</small></div>
+   <button class="pm ok ${st==='ok'?'on':''}" onclick="pMark(${ci},${i},'ok')" aria-label="Presente">${ic('check',16)}</button><button class="pm bad ${st==='bad'?'on':''}" onclick="pMark(${ci},${i},'bad')" aria-label="Ausente">${ic('x',16)}</button></div>
+   ${inj?`<div class="pinj"><b>${ic('alert',13)} Precaución: ${inj.reg}</b>${aff.length?`<div>Cuidar: ${aff.map(k=>EXS[k].n).join(', ')}</div>`:''}<div style="color:${C.muted}">${inj.shared?inj.det:`${ic('lock',11)} No compartió el detalle de su lesión`}</div></div>`:''}
+   ${e0&&e0.kg&&i%6!==5?`<div style="color:${C.dim};font-size:11.5px;margin-top:6px">Última marca: ${e0.n} ${fmtKg(Math.max(e0.step,e0.kg+((i*7)%5-2)*e0.step))} kg × ${e0.reps}</div>`:''}</div>`}).join('')}`;
+},
+alumnos(){
+ const q=(state.p.q||'').toLowerCase(),list=NAMES.map((n,i)=>({n,i})).filter(x=>!q||x.n.toLowerCase().includes(q));
+ return `<div class="a-h1">Alumnos</div><div class="a-sub">Buscá por nombre o DNI</div>
+ <label class="psearch">${ic('search',16)}<input placeholder="Nombre, apellido o DNI" value="${esc(state.p.q||'')}" oninput="state.p.q=this.value;const s=this.selectionStart;pRefresh();const el=document.querySelector('.psearch input');el.focus();el.setSelectionRange(s,s)"></label>
+ <div class="a-card a-list">${list.map(x=>`<div class="it" style="cursor:pointer" onclick="state.p.stu=${x.i};go('#profe-alumno')"><div class="av lime" style="width:36px;height:36px;font-size:12px">${ini(x.n)}</div><div><b>${x.n}</b><small>DNI ${35+x.i%9}.${pad(100+x.i*37%900).slice(-3)}.${pad(200+x.i*53%800).slice(-3)}${x.i%7===3?' · <span style="color:'+C.amber+'">cuota vencida</span>':''}</small></div><span class="r" style="color:${C.dim}">${ic('chevr',16)}</span></div>`).join('')||`<div style="color:${C.muted};font-size:13px">Nadie coincide con “${esc(state.p.q)}”.</div>`}</div>`;
+},
+alumno(){
+ const i=state.p.stu,n=NAMES[i],adv=!!state.p.adv[i],day=ROUTINE.days.find(d=>d.id===(state.p.day||'A'));
+ return `<button class="pback" onclick="go('#profe-alumnos')">${ic('chevl',16)}Alumnos</button>
+ <div style="display:flex;gap:12px;align-items:center;margin-top:4px"><div class="av lime" style="width:50px;height:50px;font-size:17px">${ini(n)}</div><div><div style="font-size:19px;font-weight:800;color:#FAFAFA">${n}</div><div class="a-sub" style="margin:0">Entrena hace 8 meses · 3 veces por semana</div></div></div>
+ <div class="a-card"><div class="a-row"><div style="flex:1"><b style="color:#FAFAFA;font-size:14px">Alumno avanzado</b><div style="color:${C.muted};font-size:12px;line-height:1.4;margin-top:2px">Puede cambiar ejercicios, series y repeticiones de su rutina. Si no, solo anota pesos y esfuerzo.</div></div><button class="toggle ${adv?'on':''}" onclick="state.p.adv[${i}]=!state.p.adv[${i}];pRefresh();toast(state.p.adv[${i}]?'${n} ahora puede editar su rutina':'${n} vuelve a la rutina cerrada')"></button></div></div>
+ <div class="pday">Rutina · ${ROUTINE.name}</div>
+ <div class="daypick">${ROUTINE.days.map(d=>`<button class="${d.id===day.id?'on':''}" onclick="state.p.day='${d.id}';pRefresh()"><small>${d.label}</small><b>${d.focus}</b></button>`).join('')}</div>
+ <div class="a-card">${day.ex.map((k,j)=>{const e=EXS[k];return `<div class="ex"><div class="num">${j+1}</div><div style="flex:1;min-width:0"><b>${e.n}</b><small>${timed(e)?exTarget(e):`${e.sets} × ${e.r} reps · ${e.bw?'peso corporal':e.assist?e.kg+' kg de ayuda':e.kg+' kg'}`}</small></div></div>`}).join('')}</div>
+ <div class="pday">Últimos entrenamientos</div>
+ <div class="a-card a-list">${[['Ayer','Día B · Espalda y bíceps','18 series · 5.420 kg'],['Sáb 28','Día A · Pecho y tríceps','16 series · 4.980 kg'],['Jue 26','Clase de Funcional','anotó el WOD en Escalado'],['Mar 24','Día C · Piernas','20 series · 8.300 kg']].map(([d,t,s])=>`<div class="it"><div class="ic2" style="font-size:11px;font-weight:700;width:46px">${d}</div><div><b>${t}</b><small>${s}</small></div></div>`).join('')}</div>`;
+},
+perfil(){
+ const me=profeName();
+ return `<div style="display:flex;gap:14px;align-items:center;margin-top:6px"><div class="av lime" style="width:58px;height:58px;font-size:20px">${ini(me)}</div><div><div style="font-size:20px;font-weight:800;color:#FAFAFA">${me}</div><div class="a-sub" style="margin:0">Profe · DNI 30.111.222</div><div style="color:${C.lime};font-size:12px;font-weight:600">${BIZ[state.biz].name}</div></div></div>
+ <div class="a-card a-list">${[['lock','Cambiar clave','La misma para la app y la web',"toast('Acá se cambia la clave de acceso')"],['layout','Entrar desde la compu','Rutinas, WODs y agenda completa',"go('#dueno-clases');setTimeout(()=>setRole('profe'),0)"]].map(([i,t,s,f])=>`<div class="it" onclick="${f}" style="cursor:pointer"><div class="ic2">${ic(i,17)}</div><div><b>${t}</b><small>${s}</small></div><span class="r" style="color:${C.dim}">${ic('chevr',16)}</span></div>`).join('')}</div>
+ <button class="a-btn out" style="margin-top:14px;color:${C.red};border-color:rgba(239,68,68,.4)" onclick="toast('En la muestra no se cierra la sesión')">${ic('logout',16)}Cerrar sesión</button>`;
+},
+};
+
+/* ============ Alumno en la web ============ */
+const W_TABS=[['inicio','Inicio','home'],['rutina','Mi rutina','clip'],['clases','Clases','cal'],['progreso','Progreso','trend'],['cuenta','Mi cuenta','user']];
+function renderWeb(sub){
+ const cur=W_TABS.some(t=>t[0]===sub)?sub:'inicio';
+ return `<div class="wstage"><div class="wexp"><span class="pill lime"><span class="dot"></span>Nuevo</span><h2>EL ALUMNO TAMBIÉN ENTRA DESDE LA WEB</h2><p>Con el mismo DNI y la misma clave de la app entra a la web del gimnasio, desde la compu o desde el navegador del celular. Ve su rutina, reserva clases, sigue su progreso y ve sus pagos. Las series las sigue anotando en la app mientras entrena.</p></div>
+ <div class="browser"><div class="bbar"><i></i><i></i><i></i><span class="url">${ic('lock',12)} gestiongym.app/mi${cur==='inicio'?'':'/'+cur}</span></div>
+ <div class="wapp"><header class="whdr"><b class="wbrand">GESTION<span>GYM</span></b><nav>${W_TABS.map(([k,l])=>`<a class="${k===cur?'on':''}" href="#web-${k}">${l}</a>`).join('')}</nav><div class="wme"><b>Carlos Méndez</b><small>${BIZ[state.biz].name}</small></div></header>
+ <div class="wbody">${WSCR[cur]()}</div></div></div></div>`;
+}
+function wBook(k){aBook(k);render()}
+function wCancel(k){const c=aCls().find(x=>x.key===k),late=c.day==='hoy'&&NOW>=minus(c.h,state.cancelH);
+ openLayer(`<h3 class="disp" style="font-size:26px">¿CANCELAR ${dn(c.t).toUpperCase()} ${c.h}?</h3><p style="color:${late?'var(--warning)':'var(--fg2)'};margin:8px 0 18px;line-height:1.5">${late?`Faltan menos de ${state.cancelH} h: la clase no se devuelve al pack y puede contar para una penalización.`:'Cancelás a tiempo: se te devuelve la clase al pack.'}</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeLayer()">Mantener</button><button class="btn ${late?'danger':'pri'}" onclick="closeLayer();aDoCancel('${k}',${late});render()">Cancelar reserva</button></div>`)}
+const WSCR={
+inicio(){
+ const a=state.a,nx=aCls().filter(c=>a.bk[c.key]==='C'&&!(c.day==='hoy'&&c.h<NOW)).slice(0,4),w=wodSet()[(aCls().find(c=>c.day==='hoy'&&a.bk[c.key]==='C')||{}).t];
+ return `<h1 class="wh1">HOLA, CARLOS</h1><p class="wsub">${TODAY.label}</p>
+ <div class="wgrid"><div class="card"><div class="glbl">Mi membresía</div><div style="display:flex;gap:8px;align-items:center;margin-top:10px"><b style="font-size:17px">${PLANS.libre.name}</b><span class="pill ok"><span class="dot"></span>Al día</span></div><p style="color:var(--fg2);margin-top:6px;font-size:13.5px">Vence el ${a.paid?'15/01/2027':'15/12/2026'}</p><p style="color:var(--fg2);margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13.5px">Te quedan <b style="color:var(--fg)">${a.credits} clases</b> del pack (3 vencen el 05/12).</p></div>
+ <div class="card"><div style="display:flex;justify-content:space-between"><div class="glbl">Mis próximas clases</div><a href="#web-clases" style="color:var(--primary);font-size:12px;font-weight:600">Reservar</a></div>${nx.length?nx.map(c=>`<div class="wrow">${ic('cal',15)}<div><b>${dn(c.t)}</b><small>${A_DAYS.find(d=>d.k===c.day).label} · ${c.h}${c.fijo?' · turno fijo':''}</small></div></div>`).join(''):`<p style="color:var(--fg2);margin-top:10px">No tenés clases reservadas.</p>`}</div></div>
+ ${w?`<div class="card" style="margin-top:16px;border-color:rgba(200,241,53,.3)"><div style="display:flex;gap:8px;align-items:center">${ic('flame',16)}<b>WOD de hoy · ${esc(w.t)}</b></div><div style="margin-top:8px;color:var(--fg2);font-size:13.5px;line-height:1.7">${wodKeys(w).map(k=>`<b style="color:var(--fg)">${EXS[k].n}</b> · ${exTarget(EXS[k])}`).join('<br>')}</div></div>`:''}
+ <a class="card wlink" href="#web-rutina">${ic('clip',22)}<div style="flex:1"><b>${ROUTINE.name}</b><small>Ver la rutina · armada por ${ROUTINE.coach}</small></div>${ic('chevr',16)}</a>
+ <div class="card wnote">${ic('phone',18)}<p>Desde la web ves tu rutina, reservás clases y seguís tu progreso. Para anotar las series mientras entrenás, usá la app del celular: entrás con el mismo DNI y la misma clave.</p></div>`;
+},
+rutina(){
+ const day=ROUTINE.days.find(d=>d.id===state.a.day);
+ return `<h1 class="wh1">${ROUTINE.name.toUpperCase()}</h1><p class="wsub">Armada por ${ROUTINE.coach}</p>
+ <div class="tabs" style="margin:16px 0">${ROUTINE.days.map(d=>`<button class="${d.id===day.id?'on':''}" onclick="state.a.day='${d.id}';render()">${d.label} · ${d.focus}</button>`).join('')}</div>
+ <div class="card np">${BLOCKS(day).map(([bn,ks])=>`<div class="wblk">${bn}</div>`+ks.map((k,i)=>{const e=EXS[k];return `<div class="wex"><span class="mono">${i+1}</span><div style="flex:1"><b>${e.n}</b><small>${timed(e)?exTarget(e):`${e.sets} × ${e.r} reps · ${e.bw?'peso corporal':e.assist?e.kg+' kg de ayuda':e.kg+' kg'}`}</small></div>${e.eq?`<span class="mono" style="color:var(--muted);font-size:12px">${e.eq}</span>`:''}</div>`}).join('')).join('')}</div>
+ <p style="color:var(--muted);font-size:12px;margin-top:10px">Los pesos de cada serie los anotás desde la app mientras entrenás.</p>`;
+},
+clases(){
+ const a=state.a;
+ return `<h1 class="wh1">CLASES</h1><p class="wsub">Reservá o cancelá tu lugar en los próximos días. Te quedan ${a.credits} clases en el pack.</p>
+ ${A_DAYS.map(d=>{const list=aCls().filter(c=>c.day===d.k&&!(c.day==='hoy'&&c.h<NOW));if(!list.length)return '';return `<div class="wblk" style="padding:18px 0 8px">${d.k==='hoy'?'Hoy':d.label}</div><div class="card np">${list.map(c=>{const st=a.bk[c.key],b=c.b+(st==='C'&&!c.fijo?1:0),left=c.cap-b,full=left<=0;
+  return `<div class="wcls"><span class="mono" style="width:56px">${c.h}</span><div style="flex:1"><b>${dn(c.t)}</b><small>${c.c}</small></div><span style="color:var(--muted);font-size:12px">${full?`Completa · ${c.w} en espera`:`${left} ${left===1?'lugar':'lugares'}`}</span>${st==='C'?`<span class="pill ok"><span class="dot"></span>Reservada${c.fijo?' · fijo':''}</span><button class="btn ghost sm" onclick="wCancel('${c.key}')">Cancelar</button>`:st==='W'?`<span class="pill warn">En espera</span><button class="btn ghost sm" onclick="delete state.a.bk['${c.key}'];render()">Salir</button>`:full?`<button class="btn sm" onclick="state.a.bk['${c.key}']='W';render();toast('Te anotamos en la lista de espera')">Lista de espera</button>`:`<button class="btn pri sm" onclick="wBook('${c.key}')">Reservar</button>`}</div>`}).join('')}</div>`}).join('')}`;
+},
+progreso(){
+ const ex=[['pplano','Press plano'],['sentadilla','Sentadilla'],['rumano','Peso muerto rumano'],['jalon','Jalón al pecho']];
+ return `<h1 class="wh1">PROGRESO</h1>
+ <div class="wgrid3">${[['Entrenamientos','64','En total'],['Últimos 30 días','11','Entrenamientos'],['Racha','9 semanas','Entrenando seguido']].map(([l,v,h])=>`<div class="card stat"><div class="glbl">${l}</div><div class="val">${v}</div><div class="delta">${h}</div></div>`).join('')}</div>
+ <div class="wgrid" style="margin-top:16px"><div class="card"><div class="glbl">Fuerza estimada (1RM) · 12 semanas</div>${ex.map(([k,n])=>{const s=E1RM[k];return `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line)"><span>${n}</span><span class="mono" style="color:var(--fg2)">${fmtKg(s[0])} → <b style="color:var(--primary)">${fmtKg(s[11])} kg</b></span></div>`}).join('')}</div>
+ <div class="card"><div class="glbl">Últimos entrenamientos</div>${[['Ayer','Día B · Espalda y bíceps','18 series · 5.420 kg'],['Sáb 28','Día A · Pecho y tríceps','16 series · 4.980 kg'],['Jue 26','Clase de Funcional','WOD en Escalado'],['Mar 24','Día C · Piernas','20 series · 8.300 kg']].map(([d,t,s])=>`<div style="display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)"><span class="mono" style="width:56px;color:var(--muted)">${d}</span><div><b>${t}</b><div style="color:var(--muted);font-size:12px">${s}</div></div></div>`).join('')}</div></div>`;
+},
+cuenta(){
+ const pays=[['01/11/2026','Pase Libre Musculación','Mercado Pago',38000],['01/10/2026','Pase Libre Musculación','Efectivo',38000],['18/09/2026','Pack 8 clases','Transferencia',34000],['01/09/2026','Pase Libre Musculación','Mercado Pago',36000]];
+ return `<h1 class="wh1">MI CUENTA</h1>
+ <div class="wgrid" style="margin-top:16px"><div class="card"><div class="glbl">Mis datos</div><dl class="wdl"><dt>Nombre</dt><dd>Carlos Méndez</dd><dt>DNI</dt><dd class="mono">35.123.456</dd><dt>Gimnasio</dt><dd>${BIZ[state.biz].name}</dd><dt>Plan</dt><dd>${PLANS.libre.name} · vence ${state.a.paid?'15/01/2027':'15/12/2026'}</dd></dl><p style="color:var(--muted);font-size:12px;margin-top:12px">Para cambiar tus datos o tu plan, hablá con recepción.</p></div>
+ <div class="card"><div class="glbl">Cambiar clave</div>${['Clave actual','Clave nueva','Repetir clave nueva'].map(l=>`<label class="wfld"><span>${l}</span><input type="password" placeholder="••••••••"></label>`).join('')}<div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn pri" onclick="toast('Listo, cambiaste tu clave. Usala también en la app')">Cambiar clave</button></div></div></div>
+ <div class="wblk" style="padding:18px 0 8px">Mis pagos</div><div class="card np"><table class="tbl"><thead><tr><th>Fecha</th><th>Concepto</th><th>Medio</th><th style="text-align:right">Monto</th></tr></thead><tbody>${pays.map(([d,c,m,v])=>`<tr><td class="mono">${d}</td><td>${c}</td><td>${m}</td><td class="mono" style="text-align:right">${money(v)}</td></tr>`).join('')}</tbody></table></div>`;
+},
+};
+
+/* ============ Profes y personal (panel) ============ */
+function staffList(){const coaches=[...new Set(CLASSES.map(c=>c[3]))];const n=c=>CLASSES.filter(x=>x[3]===c&&x[0]>=TODAY_I).length;
+ const base=state.biz==='PT'?[{n:'Laura Gómez',r:'Profe',cl:CLASSES.filter(x=>x[0]>=TODAY_I).length}]:coaches.map(c=>({n:c,r:'Profe',cl:n(c)}));
+ return [...base.map((s,i)=>({...s,key:i===2?false:true,tel:'11 5'+pad(100+i*37).slice(-3)+'-'+pad(1000+i*911).slice(-4)})),{n:'Brenda Quiroga',r:'Recepción',cl:null,key:true,tel:'11 5390-2210'},...(state.staffNew||[])]}
+function newStaff(){openLayer(`<h3 class="disp" style="font-size:28px">NUEVO PROFE O RECEPCIÓN</h3><p style="color:var(--fg2);margin:4px 0 16px">Después le generás la clave para entrar desde el celular o la compu.</p>
+ <div class="tabs" style="margin-bottom:10px" id="nsr"><button class="on" onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));this.classList.add('on')">Profe</button><button onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));this.classList.add('on')">Recepción</button></div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="wfld"><span>Nombre</span><input id="nsn" value="Julieta"></label><label class="wfld"><span>Apellido</span><input id="nsa" value="Paz"></label><label class="wfld"><span>DNI</span><input value="33444555"></label><label class="wfld"><span>Teléfono</span><input value="11 5123-4567"></label></div>
+ <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px"><button class="btn ghost" onclick="closeLayer()">Cancelar</button><button class="btn pri" onclick="const r=document.querySelector('#nsr .on').textContent;const n=document.getElementById('nsn').value+' '+document.getElementById('nsa').value;(state.staffNew=state.staffNew||[]).push({n,r,cl:r==='Profe'?0:null,key:false,tel:'11 5123-4567'});closeLayer();render();staffKey(n)">Dar de alta</button></div>`)}
+function staffKey(n){const s=staffList().find(x=>x.n===n);if(s)s.key=true;(state.staffKeys=state.staffKeys||{})[n]=true;
+ openLayer(`<h3 class="disp" style="font-size:28px">ACCESO A LA APP Y LA WEB</h3><p style="color:var(--fg2);margin:4px 0 16px">${n}: la clave se muestra una sola vez. Sirve para la app del celular y para la web desde la compu.</p>
+ <div class="card" style="border-color:rgba(200,241,53,.35);background:rgba(200,241,53,.05)"><dl class="wdl"><dt>Gimnasio</dt><dd class="mono">${BIZ[state.biz].name.toLowerCase().replace(/[^a-z]+/g,'-')}</dd><dt>DNI</dt><dd class="mono">33444555</dd><dt>Clave</dt><dd class="mono" style="color:var(--primary);font-size:18px;font-weight:700;letter-spacing:.08em">k7m2xq9p</dd></dl></div>
+ <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px"><button class="btn ghost" onclick="toast('Copiado')">${ic('copy',14)}Copiar</button><button class="btn" style="color:var(--success);border-color:rgba(34,197,94,.35)" onclick="toast('Se abre WhatsApp con el mensaje listo')">${ic('msg',14)}Enviar por WhatsApp</button><button class="btn pri" onclick="closeLayer();render()">Listo</button></div>`)}
 
 /* ============ App del alumno ============ */
 const A_SCREENS={
