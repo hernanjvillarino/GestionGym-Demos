@@ -657,6 +657,11 @@ button.libre{cursor:pointer} button.libre em{display:none;font-style:normal} but
 .wrow:first-of-type{margin-top:8px}.wrow b{color:var(--fg);display:block;font-size:13.5px}.wrow small{font-size:12px}
 .wlink{display:flex;gap:14px;align-items:center;margin-top:16px;color:var(--primary)}.wlink b{color:var(--fg);display:block}.wlink small{color:var(--muted);font-size:12px}
 .wnote{display:flex;gap:12px;margin-top:16px;color:var(--muted)}.wnote p{color:var(--fg2);font-size:13.5px;line-height:1.5}
+.wex.tap{cursor:pointer}.wex.tap:hover{background:rgba(255,255,255,.02)}.wchev{color:var(--muted);display:inline-flex;transition:transform .15s}.wex.on .wchev{transform:rotate(180deg);color:var(--primary)}
+.winfo{padding:4px 20px 16px 52px;border-top:1px solid var(--line);background:rgba(0,0,0,.15);scroll-margin-top:70px}
+.wback{display:inline-flex;align-items:center;gap:4px;margin:12px 0 6px;background:none;border:0;color:var(--primary);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;padding:0}
+.wlbl{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+@media(max-width:860px){.winfo{padding:4px 14px 14px}}
 .wblk{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:10px 20px 6px}
 .wex{display:flex;gap:14px;align-items:center;padding:12px 20px;border-top:1px solid var(--line)}.wex b{display:block}.wex small{color:var(--fg2);font-size:12.5px}
 .wex .mono:first-child{width:18px;color:var(--muted);font-size:12px}
@@ -725,6 +730,7 @@ lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0
 unlock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
 qr:'<rect x="3" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3M21 21v.01M12 7v3a2 2 0 0 1-2 2H7M3 12h.01M12 3h.01M12 16v.01M16 12h1M21 12v.01M12 21v-1"/>',
 chevr:'<path d="m9 18 6-6-6-6"/>',
+chevd:'<path d="m6 9 6 6 6-6"/>',
 chevl:'<path d="m15 18-6-6 6-6"/>',
 shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
 flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
@@ -1027,6 +1033,23 @@ function exDetail(e){if(!e)return `<div class="empty">${ic('book',28)}<h3 style=
  ${e.er.length?`<div class="exsec"><h6>Errores comunes</h6><ul style="padding:0;margin:0">${e.er.map(c=>`<li style="color:var(--fg2)"><span style="color:var(--warning)">${ic('alert',15)}</span>${esc(c)}</li>`).join('')}</ul></div>`:''}
  ${rel}
  <div style="display:flex;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);flex-wrap:wrap">${e.own?`<button class="btn pri" onclick="toast('En la versión real se abre el formulario para editar la ficha')">${ic('edit',15)}Editar</button><button class="btn" onclick="toast('Archivado: deja de aparecer en el buscador, las rutinas siguen igual')">Archivar</button>`:`<button class="btn" onclick="toast('Se crea una copia propia de tu negocio para adaptarla. El catálogo general no se toca.')">${ic('copy',15)}Duplicar y adaptar</button>`}</div>`}
+/* Rutina del alumno (web): ficha del catálogo debajo del ejercicio + alternativas aprobadas por el profe.
+   La ficha de una alternativa no muestra más alternativas (no se navega de una a otra). */
+const W_CAT={pplano:'Press de banca',vuelos:'Elevaciones laterales en polea',fondos:'Fondos en paralelas'};
+const W_ALTS={sentadilla:['Sentadilla en Smith','Sentadilla goblet'],pplano:['Press de pecho en máquina','Press de banca con mancuernas'],remo:['Remo sentado en polea','Remo en máquina'],jalon:['Dominadas asistidas en máquina'],dominadas:['Dominadas asistidas en máquina','Jalón al pecho'],rumano:['Peso muerto rumano con mancuernas'],curl:['Curl martillo'],tric:['Press francés'],hip:['Puente de glúteos'],prensa:['Sentadilla en Smith']};
+function exFind(n){const all=EXALL(),t=normTxt(n);return all.find(x=>normTxt(x.n)===t||x.a.some(a=>normTxt(a)===t))}
+function exStu(e,inline){if(!e)return `<p style="color:var(--muted);font-size:13px;margin:10px 0 0">Tu profe todavía no cargó la ficha de este ejercicio.</p>`;
+ return `${inline?'':`<h2 style="font-family:var(--display);font-size:26px;line-height:1;letter-spacing:.02em;text-transform:uppercase;margin:4px 0 0">${esc(e.n)}</h2>${e.a.length?`<div style="color:var(--muted);font-size:12px;margin-top:4px">También: ${e.a.map(esc).join(' · ')}</div>`:''}`}
+ <p style="color:var(--fg2);font-size:14px;margin-top:10px">${esc(e.de)}</p>
+ <div class="exinfo"><div><span>Músculo principal</span>${e.p.join(', ')}</div><div><span>Secundarios</span>${e.sc.join(', ')||'—'}</div><div><span>Equipamiento</span>${e.q.join(', ')}</div><div><span>Nivel</span>${e.d}</div></div>
+ ${e.c.length?`<div class="exsec"><h6>Claves técnicas</h6><ul style="padding:0;margin:0">${e.c.map(c=>`<li><span style="color:var(--primary)">${ic('check',15)}</span>${esc(c)}</li>`).join('')}</ul></div>`:''}
+ ${e.er.length?`<div class="exsec"><h6>Errores comunes</h6><ul style="padding:0;margin:0">${e.er.map(c=>`<li style="color:var(--fg2)"><span style="color:var(--warning)">${ic('alert',15)}</span>${esc(c)}</li>`).join('')}</ul></div>`:''}`}
+function wInfo(k){const a=state.a,e=EXS[k],alts=(W_ALTS[k]||[]).map(exFind).filter(Boolean);
+ if(a.wAlt){const x=exFind(a.wAlt);return `<button class="wback" onclick="state.a.wAlt=null;wRefresh('${k}')">${ic('chevl',14)}Volver a ${esc(e.n)}</button><div class="wlbl">Alternativa</div>${exStu(x,false)}`}
+ return `${exStu(exFind(W_CAT[k]||e.n),true)}<div class="exsec"><h6>Alternativas</h6>${alts.length?`<div style="display:flex;flex-wrap:wrap;gap:6px">${alts.map(x=>`<button class="pill gray" style="cursor:pointer" onclick="state.a.wAlt='${esc(x.n)}';wRefresh('${k}')">${esc(x.n)}</button>`).join('')}</div>`:`<p style="color:var(--muted);font-size:12.5px;margin:0">Tu profe no cargó alternativas para este ejercicio.</p>`}</div>`}
+function wTap(k){const a=state.a,row=()=>document.querySelector(`[data-wex="${k}"]`),y=row()?.getBoundingClientRect().top;
+ a.wOpen=a.wOpen===k?null:k;a.wAlt=null;render();const r=row(),sc=document.querySelector('.content')||document.scrollingElement;if(r&&y!=null)sc.scrollTop+=r.getBoundingClientRect().top-y}
+function wRefresh(k){const box=document.querySelector(`[data-winfo="${k}"]`);if(!box)return;box.innerHTML=wInfo(k);hydrateIcons(box);if(box.getBoundingClientRect().top<70)box.scrollIntoView({block:'start'})}
 const EXKEYS=[['z','Todo el cuerpo'],['q2','Cualquier equipamiento'],['ds','Todas las disciplinas'],['d','Cualquier nivel']];
 function exOpts(k){const all=EXALL(),uniq=f=>[...new Set(all.flatMap(f))].sort((a,b)=>a.localeCompare(b,'es'));return k==='z'?['Pecho','Espalda','Hombros','Brazos','Core','Glúteos','Piernas','Full body','Cardio']:k==='q2'?uniq(e=>e.q):k==='ds'?uniq(e=>e.ds):['Principiante','Intermedio','Avanzado']}
 function exSet(k,v){state.ex[k]=v;exRender();exPop()}
@@ -1676,10 +1699,10 @@ inicio(){
 },
 rutina(){
  const day=ROUTINE.days.find(d=>d.id===state.a.day);
- return `<h1 class="wh1">${ROUTINE.name.toUpperCase()}</h1><p class="wsub">Armada por ${ROUTINE.coach}</p>
- <div class="tabs" style="margin:16px 0">${ROUTINE.days.map(d=>`<button class="${d.id===day.id?'on':''}" onclick="state.a.day='${d.id}';render()">${d.label} · ${d.focus}</button>`).join('')}</div>
- <div class="card np">${BLOCKS(day).map(([bn,ks])=>`<div class="wblk">${bn}</div>`+ks.map((k,i)=>{const e=EXS[k];return `<div class="wex"><span class="mono">${i+1}</span><div style="flex:1"><b>${e.n}</b><small>${timed(e)?exTarget(e):`${e.sets} × ${e.r} reps · ${e.bw?'peso corporal':e.assist?e.kg+' kg de ayuda':e.kg+' kg'}`}</small></div>${e.eq?`<span class="mono" style="color:var(--muted);font-size:12px">${e.eq}</span>`:''}</div>`}).join('')).join('')}</div>
- <p style="color:var(--muted);font-size:12px;margin-top:10px">Los pesos de cada serie los anotás desde la app mientras entrenás.</p>`;
+ return `<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px"><h1 class="wh1" style="font-size:32px">${ROUTINE.name.toUpperCase()}</h1><p class="wsub" style="margin:0">Armada por ${ROUTINE.coach}</p></div>
+ <div class="tabs" style="margin:10px 0">${ROUTINE.days.map(d=>`<button class="${d.id===day.id?'on':''}" onclick="state.a.day='${d.id}';state.a.wOpen=null;render()">${d.label} · ${d.focus}</button>`).join('')}</div>
+ <div class="card np">${BLOCKS(day).map(([bn,ks])=>`<div class="wblk">${bn}</div>`+ks.map((k,i)=>{const e=EXS[k],on=state.a.wOpen===k;return `<div class="wex tap ${on?'on':''}" data-wex="${k}" onclick="wTap('${k}')"><span class="mono">${i+1}</span><div style="flex:1"><b>${e.n}</b><small>${timed(e)?exTarget(e):`${e.sets} × ${e.r} reps · ${e.bw?'peso corporal':e.assist?e.kg+' kg de ayuda':e.kg+' kg'}`}</small></div>${e.eq?`<span class="mono" style="color:var(--muted);font-size:12px">${e.eq}</span>`:''}<span class="wchev">${ic('chevd',16)}</span></div>${on?`<div class="winfo" data-winfo="${k}">${wInfo(k)}</div>`:''}`}).join('')).join('')}</div>
+ <p style="color:var(--muted);font-size:12px;margin-top:10px">Tocá un ejercicio para ver cómo se hace y sus alternativas. Los pesos los anotás desde la app.</p>`;
 },
 clases(){
  const a=state.a;
