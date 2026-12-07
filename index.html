@@ -102,17 +102,18 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .exg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
 .exf{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .exf select{height:36px;border-radius:9px;border:1px solid var(--line);background:var(--field);color:var(--fg);padding:0 10px;font-size:13.5px}
-.exrow{display:block;width:100%;text-align:left;padding:10px 14px;border-radius:12px;border:1px solid transparent;cursor:pointer}
+.exrow{display:block;width:100%;text-align:left;padding:10px 14px;border-radius:12px;border:1px solid transparent;cursor:pointer;scroll-margin-top:120px}
 .exrow:hover{background:rgba(255,255,255,.03);border-color:var(--line)}
 .exrow.on{border-color:var(--primary);background:rgba(200,241,53,.06)}
 .exrow b{font-size:14px}.exrow small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
-.exdet{position:sticky;top:96px;max-height:calc(100vh - 120px);overflow:auto}
+.exdet{position:sticky;top:96px;max-height:calc(100dvh - 276px);overflow:auto;overscroll-behavior:contain}
 .exanim{height:140px;border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(135deg,rgba(255,255,255,.04),transparent)}
 .exinfo{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px;font-size:13.5px}
 .exinfo span{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .exsec{margin-top:14px}.exsec h6{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
 .exsec li{list-style:none;display:flex;gap:8px;font-size:13.5px;margin-bottom:5px}
-@media(max-width:900px){.exg{grid-template-columns:1fr}.exdet{position:static;max-height:none}}
+@media(max-width:900px){.exg{grid-template-columns:1fr}.exdet{display:none}.exanim{display:none!important}}
+.exinl{margin:4px 0 8px;padding:14px}
 .libg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px}
 .libsearch{display:flex;align-items:center;gap:10px;height:44px;border:1px solid var(--line2);border-radius:12px;background:var(--field);padding:0 14px}
 .libsearch input{flex:1;background:transparent;border:0;color:var(--fg);font-size:15px;outline:none}
@@ -1017,7 +1018,7 @@ function exList(){const E=state.ex,t=normTxt(E.q).split(/\s+/).filter(Boolean);
 function exAlias(e){const t=normTxt(state.ex.q).split(/\s+/).filter(Boolean);if(!t.length||t.every(w=>normTxt(e.n).includes(w)))return '';const a=e.a.find(x=>t.some(w=>normTxt(x).includes(w)));return a?`<span style="color:var(--primary)">“${esc(a)}” · </span>`:''}
 function exDetail(e){if(!e)return `<div class="empty">${ic('book',28)}<h3 style="margin:10px 0 6px">No encontramos ejercicios</h3><p>Probá con otro nombre o sacá algún filtro.</p></div>`;
  const byS=s=>EXALL().find(x=>x.s===s);
- const rel=Object.entries(e.r||{}).filter(([,v])=>v.length).map(([k,v])=>`<div class="exsec"><h6>${k}</h6><div style="display:flex;flex-wrap:wrap;gap:6px">${v.map(s=>{const x=byS(s);return x?`<button class="pill gray" style="cursor:pointer" onclick="state.ex.sel='${s}';exRender()">${esc(x.n)}</button>`:''}).join('')}</div></div>`).join('');
+ const rel=Object.entries(e.r||{}).filter(([,v])=>v.length).map(([k,v])=>`<div class="exsec"><h6>${k}</h6><div style="display:flex;flex-wrap:wrap;gap:6px">${v.map(s=>{const x=byS(s);return x?`<button class="pill gray" style="cursor:pointer" onclick="state.ex.sel='${s}';state.ex.open=true;exRender();if(innerWidth<900)document.querySelector('[data-ex=&quot;${s}&quot;]')?.scrollIntoView({block:'start'})">${esc(x.n)}</button>`:''}).join('')}</div></div>`).join('');
  return `<div class="exanim">${ic('dumbbell',34)}<b style="font-family:var(--display);font-size:20px;letter-spacing:.04em;text-transform:uppercase;color:var(--fg2)">${e.z}</b><small style="color:var(--muted);font-size:11px">Animación próximamente</small></div>
  <div style="display:flex;justify-content:space-between;gap:10px;margin-top:14px;align-items:flex-start"><div><h2 style="font-family:var(--display);font-size:30px;line-height:1;letter-spacing:.02em;text-transform:uppercase;margin:0">${esc(e.n)}</h2>${e.a.length?`<div style="color:var(--muted);font-size:12px;margin-top:4px">También: ${e.a.map(esc).join(' · ')}</div>`:''}</div><span class="pill ${e.own?'lime':'gray'}">${e.own?'Propio':'Catálogo general'}</span></div>
  <p style="color:var(--fg2);font-size:14px;margin-top:10px">${esc(e.de)}</p>
@@ -1040,11 +1041,15 @@ function exChips(){const E=state.ex,c=$('#exchips'),b=$('#exfbtn');if(!c)return;
  const act=[...EXKEYS.filter(([k])=>E[k]).map(([k])=>[k,E[k]]),...(E.scope?[['scope',E.scope==='own'?'Propios':'Catálogo general']]:[])];
  c.innerHTML=act.map(([k,v])=>`<button class="exchip" onclick="exSet('${k}','')">${esc(v)} ${ic('x',12)}</button>`).join('');hydrateIcons(c);
  if(b){const n=b.querySelector('.n');n&&n.remove();b.classList.toggle('on',act.length>0);if(act.length)b.insertAdjacentHTML('beforeend',`<span class="n">${act.length}</span>`)}}
-function exRender(){const L=exList(),E=state.ex;const sel=L.find(e=>e.s===E.sel)||L[0];
+/* En celular la ficha se despliega debajo del ejercicio tocado y la fila queda en el mismo lugar de la pantalla. */
+function exTap(id){const E=state.ex,row=()=>document.querySelector(`[data-ex="${id}"]`),y=row()?.getBoundingClientRect().top;
+ E.open=!(E.open&&E.sel===id);E.sel=id;exRender();
+ const r=row(),sc=document.querySelector('.content');if(innerWidth<900&&r&&sc&&y!=null)sc.scrollTop+=r.getBoundingClientRect().top-y}
+function exRender(){const L=exList(),E=state.ex;const sel=L.find(e=>e.s===E.sel)||L[0];const mob=innerWidth<900;
  const l=$('#exlist');if(!l)return;
  const hid=state.eq&&E.mine?(()=>{E.mine=false;const n=exList().length;E.mine=true;return n-L.length})():0;
  exChips();const ow=L.filter(e=>e.own).length;$('#excount').innerHTML=`${L.length} ejercicio${L.length===1?'':'s'}${ow?` · ${ow} propios`:''}${hid?` · ${hid} piden equipo que no tenés`:''}${state.eq?'':` · <a href="#" style="color:var(--primary)" onclick="eqOpen();return false">Cargá tu equipamiento</a>`}`;
- l.innerHTML=L.map(e=>`<div class="exrow ${sel&&e.s===sel.s?'on':''}" onclick="state.ex.sel='${e.s}';exRender();if(innerWidth<900)$('#exdet').scrollIntoView({behavior:'smooth'})"><b>${esc(e.n)}</b>${e.own?' <span class="pill lime" style="padding:1px 7px;font-size:10px">Propio</span>':''}<small>${exAlias(e)}${e.z} · ${e.q.slice(0,2).join(', ')} · ${e.d}</small></div>`).join('');
+ l.innerHTML=L.map(e=>`<div class="exrow ${sel&&e.s===sel.s?'on':''}" data-ex="${e.s}" onclick="exTap('${e.s}')"><b>${esc(e.n)}</b>${e.own?' <span class="pill lime" style="padding:1px 7px;font-size:10px">Propio</span>':''}<small>${exAlias(e)}${e.z} · ${e.q.slice(0,2).join(', ')} · ${e.d}</small></div>${mob&&E.open&&sel&&e.s===sel.s?`<div class="card exinl">${exDetail(sel)}</div>`:''}`).join('');
  const d=$('#exdet');d.innerHTML=exDetail(sel);hydrateIcons(l);hydrateIcons(d)}
 /* ============ Panel del dueño ============ */
 const NAV=[
