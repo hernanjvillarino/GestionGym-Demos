@@ -512,6 +512,8 @@ select.fld option{background:#16161A}
  #topbar .tag,.brand b{display:none}
  .seg button{padding:6px 10px;font-size:12.5px}
  .seg .long{display:none}
+ #modeSeg{min-width:0;overflow-x:auto;scrollbar-width:none}#modeSeg::-webkit-scrollbar{display:none}
+ #modeSeg button{padding:6px 8px;gap:5px;flex:none}
  .panel,.panel.collapsed{grid-template-columns:minmax(0,1fr);position:relative}
  .panel.collapsed .side .gym>div:last-child,.panel.collapsed .nav a .lbl,.panel.collapsed .nav a .soon,.panel.collapsed .nav a .new,.panel.collapsed .rolebox{display:revert}
  .side{position:absolute;left:0;top:0;bottom:0;width:280px;z-index:45;transform:translateX(-102%);transition:transform .22s ease;box-shadow:20px 0 60px rgba(0,0,0,.5)}
@@ -690,9 +692,10 @@ button.libre{cursor:pointer} button.libre em{display:none;font-style:normal} but
 <div id="topbar">
   <div class="brand" onclick="go('#portada')"><div class="logo" data-ic="dumbbell"></div><b>GESTION<span>GYM</span></b></div>
   <div class="seg" id="modeSeg">
-    <button data-m="dueno" onclick="go('#dueno-dashboard')"><span data-ic="layout"></span><span>Dueño<span class="long"> del gimnasio</span></span></button>
+    <button data-m="dueno" onclick="state.role='dueno';go('#dueno-dashboard')"><span data-ic="layout"></span><span>Dueño<span class="long"> del gimnasio</span></span></button>
     <button data-m="alumno" onclick="go('#alumno-inicio')"><span data-ic="phone"></span><span>Alumno<span class="long"> · App</span></span></button>
     <button data-m="web" onclick="go('#web-inicio')"><span data-ic="laptop"></span><span>Alumno<span class="long"> · Web</span></span></button>
+    <button data-m="profeweb" onclick="state.role='profe';go('#dueno-alumnos')"><span data-ic="laptop"></span><span>Profe<span class="long"> · Web</span></span></button>
     <button data-m="profe" onclick="go('#profe-clases')"><span data-ic="phone"></span><span>Profe<span class="long"> · App</span></span></button>
   </div>
   <div class="sp"></div>
@@ -988,7 +991,7 @@ function route(){const h=location.hash.replace(/^#/,'');const i=h.indexOf('-');c
 function render(){
  stopCams();
  const {mode,sub}=route();
- document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
+ const segM=mode==='dueno'&&state.role==='profe'?'profeweb':mode;document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===segM));{const ob=document.querySelector('#modeSeg button.on');if(ob)ob.scrollIntoView({block:'nearest',inline:'nearest'})}
  const app=$('#app');
  state.navOpen=false;
  if(mode==='dueno')app.innerHTML=renderPanel(sub||'dashboard');
@@ -1352,7 +1355,7 @@ function adOther(){const me=profeName();return AD_COACHES().find(c=>c!==me)||'Ro
 function adStudents(){
  if(!state.adStu){const me=profeName(),other=adOther();let seed=7;const rnd=()=>((seed=(seed*1103515245+12345)%2147483648)/2147483648);
   const RUT=['Fuerza e hipertrofia · 3 días','Tren superior / inferior · 4 días','Cuerpo completo · 2 días','Hipertrofia · 5 días'];
-  state.adStu=NAMES.slice(0,26).map((n,i)=>{const per=[3,2,4,1,3,2,0,3][i%8],stop=i%5===3?3:0;
+  state.adStu=NAMES.filter(x=>x!==me).slice(0,26).map((n,i)=>{const per=[3,2,4,1,3,2,0,3][i%8],stop=i%5===3?3:0;
    const weekly=Array.from({length:8},(_,w)=>w>=8-stop?0:Math.max(0,Math.round(per+(rnd()-.5)*2)));
    const w30=weekly.slice(4).reduce((a,b)=>a+b,0),c30=i%3===0?Math.round(rnd()*6):0;
    const days=stop?16+i%9:per===0?(i%2?5:12):Math.floor(rnd()*4);
