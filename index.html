@@ -304,6 +304,7 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke
 @keyframes fadein{from{opacity:0}}
 .drawer{position:absolute;right:0;top:0;bottom:0;width:min(520px,100%);background:var(--surface);border-left:1px solid var(--line2);z-index:51;overflow:auto;animation:slide .25s ease;padding:24px}
 @keyframes slide{from{transform:translateX(30px);opacity:0}}
+.eqh{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}.eqban{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 16px;margin-bottom:14px;border:1px dashed var(--line2);border-radius:12px;background:none;color:var(--fg2);font:inherit;font-size:13px;cursor:pointer}.eqban b{color:var(--fg)}.eqban svg{color:var(--primary);flex-shrink:0}.modal.wide{width:min(680px,94%)}
 .modal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(480px,92%);max-height:88%;overflow:auto;background:var(--surface);border:1px solid var(--line2);border-radius:18px;z-index:51;padding:24px;animation:pop .2s ease}
 @keyframes pop{from{opacity:0;transform:translate(-50%,-48%) scale(.98)}}
 .x{position:absolute;right:16px;top:16px;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:var(--fg2)}
@@ -936,7 +937,7 @@ function series(start,end,seed){let s=seed;const r=()=>{s=(s*1664525+1013904223)
 const E1RM={pplano:series(78,90.5,7),sentadilla:series(102,118,3),rumano:series(84,95,11),jalon:series(66,74,5)};
 
 /* ============ Router ============ */
-let state={ex:{q:'',z:'',ds:'',d:'',q2:'',scope:'',sel:null},biz:'GYM',mods:null,navCollapsed:false,navOpen:false,clsTab:'semana',att:{},cancelH:2,role:'dueno',socioFilter:'todos',socioQ:'',cart:{},pay:'efectivo',rutSel:1,rutTab:'rutina',rutDay:'B',camFocus:null,wodSel:null,wodPub:{days:1,time:'20:00'},wodLoaded:{},clsView:null,
+let state={ex:{q:'',z:'',ds:'',d:'',q2:'',scope:'',sel:null,mine:true},eq:null,biz:'GYM',mods:null,navCollapsed:false,navOpen:false,clsTab:'semana',att:{},cancelH:2,role:'dueno',socioFilter:'todos',socioQ:'',cart:{},pay:'efectivo',rutSel:1,rutTab:'rutina',rutDay:'B',camFocus:null,wodSel:null,wodPub:{days:1,time:'20:00'},wodLoaded:{},clsView:null,
  p:{onlyMine:true,cls:null,stu:null,adv:{},q:'',day:'A'},
  a:{tab:'inicio',screen:null,rir:true,day:'B',reserved:{},cday:'hoy',bk:{'hoy-18:00':'C','jue-18:00':'C'},credits:5,late:1,pen:null,paid:false,qr:false,live:null,progEx:'pplano',wod:null,shareInj:false}};
 function go(h){if(location.hash===h)render();else location.hash=h}
@@ -976,9 +977,22 @@ const EXOWN=[
  {s:'own-sandbag-clean',own:1,n:'Sandbag clean',a:['Cargada con bolsa'],z:'Full body',p:['Cuerpo completo'],sc:['Glúteos','Trapecio'],q:['Sandbag'],d:'Intermedio',ds:['Hyrox','Funcional'],de:'Levantar la sandbag del piso al hombro en un solo movimiento.',c:['Bolsa pegada al cuerpo','Cadera explosiva','Recibí con el hombro, no con el cuello'],er:['Tirar con la espalda redondeada'],r:{}},
  {s:'own-core-box',own:1,n:'Circuito de core del box',a:['Core FTB'],z:'Core',p:['Abdominales'],sc:['Oblicuos'],q:['Colchoneta'],d:'Principiante',ds:['Funcional'],de:'Plancha, hollow y giros rusos encadenados, 30 segundos cada uno.',c:['Sin pausa entre ejercicios','Zona lumbar pegada en el hollow'],er:[],r:{}}
 ];
+const EQGROUPS=[["Peso libre",["Barra","Barra W","Barra hexagonal","Mancuernas","Kettlebell","Disco","Banco","Rack"]],["Máquinas",["Smith","Máquina guiada","Polea"]],["Box y funcional",["Barra de dominadas","Anillas","Cajón","Wall ball","Balón medicinal","Slam ball","Sandbag","Soga","Cuerda de batalla","Trineo","GHD","TRX","Banda elástica"]],["Cardio",["Remo ergómetro","SkiErg","Bici de aire","Bici de spinning","Cinta"]],["Calistenia, pilates y accesorios",["Paralelas","Paralelas bajas","Reformer","Colchoneta","Fitball","Rolo de espuma","Rueda abdominal"]]];
+const EQPRESETS=[["Gimnasio",["Barra","Barra W","Mancuernas","Kettlebell","Disco","Banco","Rack","Smith","Máquina guiada","Polea","Barra de dominadas","Paralelas","Banda elástica","Cinta","Remo ergómetro","Colchoneta","Fitball","Rolo de espuma","Rueda abdominal"]],["Box",["Barra","Mancuernas","Kettlebell","Disco","Banco","Rack","Barra de dominadas","Anillas","Cajón","Wall ball","Balón medicinal","Slam ball","Sandbag","Soga","Banda elástica","Remo ergómetro","SkiErg","Bici de aire","GHD","Colchoneta","Rueda abdominal"]],["Estudio de pilates",["Reformer","Colchoneta","Fitball","Banda elástica","Rolo de espuma","Mancuernas"]],["Calistenia",["Barra de dominadas","Paralelas","Anillas","Paralelas bajas","Banda elástica","Colchoneta","Cajón"]],["Personal trainer (a domicilio o al aire libre)",["Mancuernas","Kettlebell","Banda elástica","TRX","Colchoneta","Soga","Balón medicinal"]]];
+/* Se puede hacer con el equipamiento del negocio: alcanza una alternativa; banco y rack si el ejercicio los pide */
+function exCan(e){const H=state.eq;if(!H||e.own||!e.q.length||e.q.includes('Peso corporal'))return true;const free=['Colchoneta','Otro'],acc=['Banco','Rack'];
+ const main=e.q.filter(x=>!free.includes(x)&&!acc.includes(x)),ex=e.q.filter(x=>acc.includes(x));return ex.every(x=>H.includes(x))&&(!main.length||main.some(x=>H.includes(x)))}
+function eqOpen(){state.eqDraft=[...(state.eq||[])];eqDraw()}
+function eqDraw(){const D=state.eqDraft;openLayer(`<h3 style="font-family:var(--display);font-size:24px;letter-spacing:.03em;text-transform:uppercase;margin:0 0 4px">Equipamiento del negocio</h3>
+ <p style="color:var(--muted);font-size:13px;margin:0 0 14px">Marcá lo que tenés. El buscador, las rutinas y el WOD al azar van a usar solo ejercicios que se pueden hacer acá.</p>
+ <h6 class="eqh">Armado rápido</h6><div class="chipsel">${EQPRESETS.map(([n],i)=>`<button onclick="state.eqDraft=[...EQPRESETS[${i}][1]];eqDraw()">${n}</button>`).join('')}</div>
+ ${EQGROUPS.map(([g,items])=>`<h6 class="eqh">${g}</h6><div class="chipsel">${items.map(x=>`<button class="${D.includes(x)?'on':''}" onclick="eqTog('${x}')">${D.includes(x)?'✓ ':''}${x}</button>`).join('')}</div>`).join('')}
+ <p style="color:var(--muted);font-size:12px;margin:14px 0 0">Peso corporal y colchoneta se dan por sentados. Banco y rack cuentan cuando el ejercicio los necesita. Tus ejercicios propios se muestran siempre.</p>
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:16px"><span style="color:var(--muted);font-size:12px">${D.length?D.length+' marcados':'Sin marcar: se muestran todos'}</span><div style="display:flex;gap:8px"><button class="btn" onclick="closeLayer()">Cancelar</button><button class="btn pri" onclick="state.eq=state.eqDraft.length?[...state.eqDraft]:null;closeLayer();render();toast('Equipamiento guardado')">Guardar</button></div></div>`,'modal wide')}
+function eqTog(x){const D=state.eqDraft,i=D.indexOf(x);i<0?D.push(x):D.splice(i,1);eqDraw()}
 const EXALL=()=>[...EXCAT,...EXOWN].sort((a,b)=>a.n.localeCompare(b.n,'es'));
 function exList(){const E=state.ex,t=normTxt(E.q).split(/\s+/).filter(Boolean);
- return EXALL().filter(e=>(!E.scope||(E.scope==='own'?e.own:!e.own))&&(!E.z||e.z===E.z)&&(!E.ds||e.ds.includes(E.ds))&&(!E.d||e.d===E.d)&&(!E.q2||e.q.includes(E.q2))&&(!t.length||t.every(w=>normTxt([e.n,...e.a].join(' ')).includes(w))))}
+ return EXALL().filter(e=>(!E.mine||exCan(e))&&(!E.scope||(E.scope==='own'?e.own:!e.own))&&(!E.z||e.z===E.z)&&(!E.ds||e.ds.includes(E.ds))&&(!E.d||e.d===E.d)&&(!E.q2||e.q.includes(E.q2))&&(!t.length||t.every(w=>normTxt([e.n,...e.a].join(' ')).includes(w))))}
 function exAlias(e){const t=normTxt(state.ex.q).split(/\s+/).filter(Boolean);if(!t.length||t.every(w=>normTxt(e.n).includes(w)))return '';const a=e.a.find(x=>t.some(w=>normTxt(x).includes(w)));return a?`<span style="color:var(--primary)">“${esc(a)}” · </span>`:''}
 function exDetail(e){if(!e)return `<div class="empty">${ic('book',28)}<h3 style="margin:10px 0 6px">No encontramos ejercicios</h3><p>Probá con otro nombre o sacá algún filtro.</p></div>`;
  const byS=s=>EXALL().find(x=>x.s===s);
@@ -993,7 +1007,8 @@ function exDetail(e){if(!e)return `<div class="empty">${ic('book',28)}<h3 style=
  <div style="display:flex;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);flex-wrap:wrap">${e.own?`<button class="btn pri" onclick="toast('En la versión real se abre el formulario para editar la ficha')">${ic('edit',15)}Editar</button><button class="btn" onclick="toast('Archivado: deja de aparecer en el buscador, las rutinas siguen igual')">Archivar</button>`:`<button class="btn" onclick="toast('Se crea una copia propia de tu negocio para adaptarla. El catálogo general no se toca.')">${ic('copy',15)}Duplicar y adaptar</button>`}</div>`}
 function exRender(){const L=exList(),E=state.ex;const sel=L.find(e=>e.s===E.sel)||L[0];
  const l=$('#exlist');if(!l)return;
- $('#excount').textContent=`${L.length} ejercicio${L.length===1?'':'s'}`;
+ const hid=state.eq&&E.mine?(()=>{E.mine=false;const n=exList().length;E.mine=true;return n-L.length})():0;
+ $('#excount').textContent=`${L.length} ejercicio${L.length===1?'':'s'}${hid?` · ${hid} más piden equipo que no tenés`:''}`;
  l.innerHTML=L.map(e=>`<div class="exrow ${sel&&e.s===sel.s?'on':''}" onclick="state.ex.sel='${e.s}';exRender();if(innerWidth<900)$('#exdet').scrollIntoView({behavior:'smooth'})"><b>${esc(e.n)}</b>${e.own?' <span class="pill lime" style="padding:1px 7px;font-size:10px">Propio</span>':''}<small>${exAlias(e)}${e.z} · ${e.q.slice(0,2).join(', ')} · ${e.d}</small></div>`).join('');
  const d=$('#exdet');d.innerHTML=exDetail(sel);hydrateIcons(l);hydrateIcons(d)}
 /* ============ Panel del dueño ============ */
@@ -1054,9 +1069,10 @@ ejercicios(){
  const uniq=f=>[...new Set(all.flatMap(f))].sort((a,b)=>a.localeCompare(b,'es'));
  const bar=`<label class="libsearch">${ic('search',16)}<input value="${esc(E.q)}" placeholder="Buscar: sentadilla, jalón, RDL, wall ball…" oninput="state.ex.q=this.value;exRender()"></label>
  <div class="exf">${sel('z','Todo el cuerpo',['Pecho','Espalda','Hombros','Brazos','Core','Glúteos','Piernas','Full body','Cardio'],'z')}${sel('q','Cualquier equipamiento',uniq(e=>e.q),'q2')}${sel('ds','Todas las disciplinas',uniq(e=>e.ds),'ds')}${sel('d','Cualquier nivel',['Principiante','Intermedio','Avanzado'],'d')}
- <select aria-label="Origen" onchange="state.ex.scope=this.value;exRender()"><option value="">Generales y propios</option><option value="general" ${E.scope==='general'?'selected':''}>Solo catálogo general</option><option value="own" ${E.scope==='own'?'selected':''}>Solo propios</option></select></div>`;
+ <select aria-label="Origen" onchange="state.ex.scope=this.value;exRender()"><option value="">Generales y propios</option><option value="general" ${E.scope==='general'?'selected':''}>Solo catálogo general</option><option value="own" ${E.scope==='own'?'selected':''}>Solo propios</option></select>${state.eq?`<button class="btn ${E.mine?'pri':''}" style="height:36px" onclick="state.ex.mine=!state.ex.mine;render()">${ic('dumbbell',15)}Solo lo que tengo</button>`:''}</div>`;
  setTimeout(exRender);
- return `<div class="page">${ph('EJERCICIOS',`${all.length-own} del catálogo general (el mismo para todos los gyms, boxes y PTs) y ${own} propios de tu negocio. Los propios los ven solo tus profes y alumnos.`,`<button class="btn pri" onclick="toast('En la versión real se abre el formulario con la ficha completa')">${ic('plus',15)}Ejercicio propio</button>`,bar)}
+ return `<div class="page">${ph('EJERCICIOS',`${all.length-own} del catálogo general (el mismo para todos los gyms, boxes y PTs) y ${own} propios de tu negocio. Los propios los ven solo tus profes y alumnos.`,`<button class="btn" onclick="eqOpen()">${ic('dumbbell',15)}Mi equipamiento</button><button class="btn pri" onclick="toast('En la versión real se abre el formulario con la ficha completa')">${ic('plus',15)}Ejercicio propio</button>`,bar)}
+ ${state.eq?'':`<button class="eqban" onclick="eqOpen()">${ic('dumbbell',18)}<span><b>Cargá el equipamiento de tu negocio</b> y te mostramos solo los ejercicios que se pueden hacer acá (también en rutinas y en el WOD al azar).</span></button>`}
  <div class="exg"><div><div id="excount" style="color:var(--muted);font-size:12px;margin-bottom:6px"></div><div id="exlist"></div></div><div class="card exdet" id="exdet"></div></div></div>`;
 },
 wod(){
