@@ -79,6 +79,26 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke
 @media(max-width:1100px){.bizpick{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.bizpick{grid-template-columns:1fr}}
 .modal.wide{width:min(1120px,95%);max-height:92%;padding:26px}
+.extb{position:sticky;top:-32px;z-index:20;margin:-32px 0 0;padding:32px 0 10px;background:var(--canvas)}
+.exrow1{display:flex;align-items:center;gap:8px}
+.exrow1 h1{font-family:var(--display);font-weight:400;font-size:34px;line-height:1;letter-spacing:.02em;margin:0 8px 0 0;flex-shrink:0}
+.exrow1 .libsearch{flex:1;min-width:0;height:40px}
+.exb{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--line2);background:var(--elev,transparent);color:var(--fg);font:inherit;font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0;white-space:nowrap}
+.exb.on{border-color:rgba(200,241,53,.5);background:rgba(200,241,53,.1);color:var(--primary)}
+.exb.pri{background:var(--primary);border-color:var(--primary);color:#0A0A0B}
+.exb.ico{width:40px;padding:0;justify-content:center}
+.exb .n{min-width:18px;height:18px;border-radius:9px;background:var(--primary);color:#0A0A0B;font-size:11px;display:inline-grid;place-items:center;padding:0 4px}
+.expop-w{position:relative;flex-shrink:0}
+.expop{position:absolute;right:0;top:46px;width:300px;max-width:calc(100vw - 32px);padding:12px;border:1px solid var(--line2);border-radius:16px;background:var(--surface,#151518);box-shadow:0 20px 50px rgba(0,0,0,.5);z-index:40;display:grid;gap:8px}
+.expop select{height:36px;border-radius:9px;border:1px solid var(--line);background:var(--field);color:var(--fg);padding:0 10px;font-size:13.5px;width:100%}
+.exseg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--field)}
+.exseg button{height:28px;border:0;border-radius:7px;background:none;color:var(--muted);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.exseg button.on{background:var(--primary);color:#0A0A0B}
+.exchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.exchips:empty{display:none}
+.exchip{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:12px;border:1px solid rgba(200,241,53,.4);background:rgba(200,241,53,.08);color:var(--primary);font:inherit;font-size:12px;cursor:pointer}
+.exmob{display:none}
+@media(max-width:760px){.extb{top:-18px;margin-top:-18px;padding-top:18px}}
+@media(max-width:900px){.exrow1 h1,.exhide{display:none}.exb .lbl{display:none}.exb.fl{width:40px;padding:0;justify-content:center;position:relative}.exb.fl .n{position:absolute;top:-6px;right:-6px}.exmob{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:10px}}
 .exg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
 .exf{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .exf select{height:36px;border-radius:9px;border:1px solid var(--line);background:var(--field);color:var(--fg);padding:0 10px;font-size:13.5px}
@@ -86,7 +106,7 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .exrow:hover{background:rgba(255,255,255,.03);border-color:var(--line)}
 .exrow.on{border-color:var(--primary);background:rgba(200,241,53,.06)}
 .exrow b{font-size:14px}.exrow small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
-.exdet{position:sticky;top:150px;max-height:calc(100vh - 170px);overflow:auto}
+.exdet{position:sticky;top:96px;max-height:calc(100vh - 120px);overflow:auto}
 .exanim{height:140px;border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(135deg,rgba(255,255,255,.04),transparent)}
 .exinfo{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px;font-size:13.5px}
 .exinfo span{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
@@ -690,6 +710,7 @@ userplus:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy
 check:'<path d="M20 6 9 17l-5-5"/>',
 checkc:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
 x:'<path d="M18 6 6 18M6 6l12 12"/>',
+sliders:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
 alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/>',
 dollar:'<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
 activity:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
@@ -1005,10 +1026,24 @@ function exDetail(e){if(!e)return `<div class="empty">${ic('book',28)}<h3 style=
  ${e.er.length?`<div class="exsec"><h6>Errores comunes</h6><ul style="padding:0;margin:0">${e.er.map(c=>`<li style="color:var(--fg2)"><span style="color:var(--warning)">${ic('alert',15)}</span>${esc(c)}</li>`).join('')}</ul></div>`:''}
  ${rel}
  <div style="display:flex;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);flex-wrap:wrap">${e.own?`<button class="btn pri" onclick="toast('En la versión real se abre el formulario para editar la ficha')">${ic('edit',15)}Editar</button><button class="btn" onclick="toast('Archivado: deja de aparecer en el buscador, las rutinas siguen igual')">Archivar</button>`:`<button class="btn" onclick="toast('Se crea una copia propia de tu negocio para adaptarla. El catálogo general no se toca.')">${ic('copy',15)}Duplicar y adaptar</button>`}</div>`}
+const EXKEYS=[['z','Todo el cuerpo'],['q2','Cualquier equipamiento'],['ds','Todas las disciplinas'],['d','Cualquier nivel']];
+function exOpts(k){const all=EXALL(),uniq=f=>[...new Set(all.flatMap(f))].sort((a,b)=>a.localeCompare(b,'es'));return k==='z'?['Pecho','Espalda','Hombros','Brazos','Core','Glúteos','Piernas','Full body','Cardio']:k==='q2'?uniq(e=>e.q):k==='ds'?uniq(e=>e.ds):['Principiante','Intermedio','Avanzado']}
+function exSet(k,v){state.ex[k]=v;exRender();exPop()}
+function exPop(){const w=$('#expop');if(!w)return;const E=state.ex;if(!state.exF){w.innerHTML='';return}
+ w.innerHTML=`<div class="expop">${EXKEYS.map(([k,l])=>`<select aria-label="${l}" onchange="exSet('${k}',this.value)"><option value="">${l}</option>${exOpts(k).map(o=>`<option ${E[k]===o?'selected':''}>${o}</option>`).join('')}</select>`).join('')}
+ <div class="exseg">${[['','Todos'],['general','General'],['own','Propios']].map(([v,l])=>`<button class="${E.scope===v?'on':''}" onclick="exSet('scope','${v}')">${l}</button>`).join('')}</div>
+ <div class="exmob">${state.eq?`<button class="exb ${E.mine?'on':''}" style="justify-self:start" onclick="state.ex.mine=!state.ex.mine;exRender();exPop()">${ic('dumbbell',15)}Solo lo que tengo</button>`:''}<button class="exb" style="justify-self:start;border:0;background:none;color:var(--fg2);padding:0" onclick="state.exF=false;eqOpen()">${ic('dumbbell',15)}Mi equipamiento</button></div>
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><button style="background:none;border:0;color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer" onclick="Object.assign(state.ex,{z:'',q2:'',ds:'',d:'',scope:''});exRender();exPop()">Limpiar filtros</button><button class="btn pri sm" onclick="state.exF=false;exPop()">Listo</button></div></div>`;hydrateIcons(w)}
+document.addEventListener('click',ev=>{if(state.exF&&!ev.target.closest('.expop-w')){state.exF=false;exPop()}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&state.exF){state.exF=false;exPop()}});
+function exChips(){const E=state.ex,c=$('#exchips'),b=$('#exfbtn');if(!c)return;
+ const act=[...EXKEYS.filter(([k])=>E[k]).map(([k])=>[k,E[k]]),...(E.scope?[['scope',E.scope==='own'?'Propios':'Catálogo general']]:[])];
+ c.innerHTML=act.map(([k,v])=>`<button class="exchip" onclick="exSet('${k}','')">${esc(v)} ${ic('x',12)}</button>`).join('');hydrateIcons(c);
+ if(b){const n=b.querySelector('.n');n&&n.remove();b.classList.toggle('on',act.length>0);if(act.length)b.insertAdjacentHTML('beforeend',`<span class="n">${act.length}</span>`)}}
 function exRender(){const L=exList(),E=state.ex;const sel=L.find(e=>e.s===E.sel)||L[0];
  const l=$('#exlist');if(!l)return;
  const hid=state.eq&&E.mine?(()=>{E.mine=false;const n=exList().length;E.mine=true;return n-L.length})():0;
- $('#excount').textContent=`${L.length} ejercicio${L.length===1?'':'s'}${hid?` · ${hid} más piden equipo que no tenés`:''}`;
+ exChips();const ow=L.filter(e=>e.own).length;$('#excount').innerHTML=`${L.length} ejercicio${L.length===1?'':'s'}${ow?` · ${ow} propios`:''}${hid?` · ${hid} piden equipo que no tenés`:''}${state.eq?'':` · <a href="#" style="color:var(--primary)" onclick="eqOpen();return false">Cargá tu equipamiento</a>`}`;
  l.innerHTML=L.map(e=>`<div class="exrow ${sel&&e.s===sel.s?'on':''}" onclick="state.ex.sel='${e.s}';exRender();if(innerWidth<900)$('#exdet').scrollIntoView({behavior:'smooth'})"><b>${esc(e.n)}</b>${e.own?' <span class="pill lime" style="padding:1px 7px;font-size:10px">Propio</span>':''}<small>${exAlias(e)}${e.z} · ${e.q.slice(0,2).join(', ')} · ${e.d}</small></div>`).join('');
  const d=$('#exdet');d.innerHTML=exDetail(sel);hydrateIcons(l);hydrateIcons(d)}
 /* ============ Panel del dueño ============ */
@@ -1065,14 +1100,14 @@ function ph(title,desc,acts='',bar=''){return `<div class="ph"><div><h1>${title}
 const OWNER={
 ejercicios(){
  const E=state.ex,all=EXALL(),own=all.filter(e=>e.own).length;
- const sel=(id,lbl,opts,key)=>`<select aria-label="${lbl}" onchange="state.ex.${key}=this.value;exRender()"><option value="">${lbl}</option>${opts.map(o=>`<option ${E[key]===o?'selected':''}>${o}</option>`).join('')}</select>`;
- const uniq=f=>[...new Set(all.flatMap(f))].sort((a,b)=>a.localeCompare(b,'es'));
- const bar=`<label class="libsearch">${ic('search',16)}<input value="${esc(E.q)}" placeholder="Buscar: sentadilla, jalón, RDL, wall ball…" oninput="state.ex.q=this.value;exRender()"></label>
- <div class="exf">${sel('z','Todo el cuerpo',['Pecho','Espalda','Hombros','Brazos','Core','Glúteos','Piernas','Full body','Cardio'],'z')}${sel('q','Cualquier equipamiento',uniq(e=>e.q),'q2')}${sel('ds','Todas las disciplinas',uniq(e=>e.ds),'ds')}${sel('d','Cualquier nivel',['Principiante','Intermedio','Avanzado'],'d')}
- <select aria-label="Origen" onchange="state.ex.scope=this.value;exRender()"><option value="">Generales y propios</option><option value="general" ${E.scope==='general'?'selected':''}>Solo catálogo general</option><option value="own" ${E.scope==='own'?'selected':''}>Solo propios</option></select>${state.eq?`<button class="btn ${E.mine?'pri':''}" style="height:36px" onclick="state.ex.mine=!state.ex.mine;render()">${ic('dumbbell',15)}Solo lo que tengo</button>`:''}</div>`;
  setTimeout(exRender);
- return `<div class="page">${ph('EJERCICIOS',`${all.length-own} del catálogo general (el mismo para todos los gyms, boxes y PTs) y ${own} propios de tu negocio. Los propios los ven solo tus profes y alumnos.`,`<button class="btn" onclick="eqOpen()">${ic('dumbbell',15)}Mi equipamiento</button><button class="btn pri" onclick="toast('En la versión real se abre el formulario con la ficha completa')">${ic('plus',15)}Ejercicio propio</button>`,bar)}
- ${state.eq?'':`<button class="eqban" onclick="eqOpen()">${ic('dumbbell',18)}<span><b>Cargá el equipamiento de tu negocio</b> y te mostramos solo los ejercicios que se pueden hacer acá (también en rutinas y en el WOD al azar).</span></button>`}
+ return `<div class="page"><div class="extb"><div class="exrow1"><h1>EJERCICIOS</h1>
+ <label class="libsearch">${ic('search',16)}<input value="${esc(E.q)}" placeholder="Buscar: sentadilla, jalón, RDL…" oninput="state.ex.q=this.value;exRender()"></label>
+ <div class="expop-w"><button class="exb fl" id="exfbtn" onclick="state.exF=!state.exF;exPop()">${ic('sliders',16)}<span class="lbl">Filtros</span></button><div id="expop"></div></div>
+ ${state.eq?`<button class="exb exhide ${E.mine?'on':''}" onclick="state.ex.mine=!state.ex.mine;render()">${ic('dumbbell',15)}Solo lo que tengo</button>`:''}
+ <button class="exb ico exhide" title="Mi equipamiento" aria-label="Mi equipamiento" onclick="eqOpen()">${ic('dumbbell',16)}</button>
+ <button class="exb pri" onclick="toast('En la versión real se abre el formulario con la ficha completa')">${ic('plus',15)}<span class="lbl">Propio</span></button></div>
+ <div class="exchips" id="exchips"></div></div>
  <div class="exg"><div><div id="excount" style="color:var(--muted);font-size:12px;margin-bottom:6px"></div><div id="exlist"></div></div><div class="card exdet" id="exdet"></div></div></div>`;
 },
 wod(){
