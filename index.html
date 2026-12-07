@@ -671,6 +671,19 @@ button.libre{cursor:pointer} button.libre em{display:none;font-style:normal} but
 .wfld{display:block;margin-top:10px}.wfld span{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
 .wfld input{width:100%;height:38px;background:var(--field);border:1px solid var(--line2);border-radius:10px;padding:0 12px;color:var(--fg)}
 @media(max-width:860px){.wgrid,.wgrid3{grid-template-columns:1fr}.whdr nav{overflow-x:auto}.wme{display:none}}
+.adbars{display:inline-flex;align-items:flex-end;gap:3px;height:22px}.adbars i{width:7px;border-radius:2px;display:block}
+.adchip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:13px;border:1px solid var(--line2);background:none;color:var(--fg2);font:inherit;font-size:12px;font-weight:600;cursor:pointer}.adchip.on{border-color:rgba(200,241,53,.5);background:rgba(200,241,53,.1);color:var(--primary)}
+.adreq{display:flex;align-items:center;gap:10px;padding:8px 12px;margin-bottom:6px;border:1px solid rgba(200,241,53,.3);background:rgba(200,241,53,.06);border-radius:12px;color:var(--primary)}.adreq b{display:block;color:var(--fg);font-size:13.5px}.adreq small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exb.sm2{height:32px;padding:0 10px;font-size:12px;border-radius:9px}.exb.lime{border-color:rgba(200,241,53,.5);color:var(--primary)}
+.adtbl .adhead,.adtbl .adrow:not(.simple){display:grid;grid-template-columns:minmax(0,1.6fr) 96px 64px 64px 84px minmax(0,1.3fr) 18px;gap:12px;align-items:center;padding:9px 16px}
+.adtbl .adhead{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)}
+.adrow{border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}.adrow:last-child{border-bottom:0}.adrow:hover,.adrow.on{background:rgba(255,255,255,.03)}
+.adrow.simple{display:flex;align-items:center;gap:12px;padding:10px 16px;cursor:default}.adrow.simple small{display:block;color:var(--muted);font-size:12px}.adrow.out{background:rgba(239,68,68,.04)}
+.adrow .nm{display:flex;align-items:center;gap:6px;min-width:0}.adrow .nm b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}.adrow .nm small{color:var(--muted);font-size:12px;white-space:nowrap}
+.adrow .r,.adhead .r{text-align:right}.adrow .seen{color:var(--fg2);font-size:13px;white-space:nowrap}.adrow .seen.warn{color:var(--warning);font-weight:600}.adrow .rut{color:var(--fg2);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adf{font-style:normal;font-size:10px;font-weight:700;padding:1px 5px;border-radius:4px}.adf.warn{color:var(--warning);background:var(--warning-s)}.adf.bad{color:var(--danger);background:var(--danger-s)}.adf.info{color:var(--info);background:var(--info-s)}
+.addet{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.15)}.addet .g{display:grid;grid-template-columns:repeat(4,minmax(110px,auto));gap:4px 24px}.addet small{display:block;color:var(--muted);font-size:11px}.addet b{font-size:13px;font-weight:500}.addet select{height:28px;border-radius:7px;border:1px solid var(--line2);background:var(--field);color:var(--fg);font:inherit;font-size:13px}.addet .acts{display:flex;gap:6px}
+@media(max-width:760px){.adtbl .adrow:not(.simple){grid-template-columns:minmax(0,1fr) auto 62px 16px;gap:10px}.adtbl .adrow .seen{font-size:12px}.adtbl .dsk{display:none!important}.addet .g{grid-template-columns:1fr 1fr}.adreq .lbl,.exrow1 .lbl{display:none}}
 </style>
 </head>
 <body>
@@ -1077,7 +1090,7 @@ function exRender(){const L=exList(),E=state.ex;const sel=L.find(e=>e.s===E.sel)
 /* ============ Panel del dueño ============ */
 const NAV=[
  {g:'Operación',items:[['dashboard','Dashboard','layout',{hideFor:['profe']}],['socios','Socios','users'],['accesos','Control de acceso','door',{mod:'ACCESS',hideFor:['profe']}],['kiosco','Kiosco y POS','cart',{mod:'POS',hideFor:['profe']}]]},
- {g:'Entrenamiento',items:[['clases','Clases y reservas','cal',{mod:'CLASSES'}],['wod','WOD del día','flame',{hideFor:['recepcion'],mod:'CLASS_ROUTINES',isNew:true}],['rutinas','Rutinas y progreso','dumbbell',{hideFor:['recepcion'],mod:'ROUTINES'}],['ejercicios','Ejercicios','book',{hideFor:['recepcion'],isNew:true}]]},
+ {g:'Entrenamiento',items:[['clases','Clases y reservas','cal',{mod:'CLASSES'}],['wod','WOD del día','flame',{hideFor:['recepcion'],mod:'CLASS_ROUTINES',isNew:true}],['alumnos','Alumnos','users',{hideFor:['recepcion'],isNew:true}],['rutinas','Rutinas y progreso','dumbbell',{hideFor:['recepcion'],mod:'ROUTINES'}],['ejercicios','Ejercicios','book',{hideFor:['recepcion']}],['maquinas','Máquinas','qr',{isNew:true}]]},
  {g:'Administración',items:[['cobros','Cobranzas','card',{hideFor:['recepcion','profe']}],['camaras','Cámaras en vivo','video',{hideFor:['recepcion','profe'],mod:'CAMERAS'}],['negocio','Tipo de negocio','gear',{hideFor:['recepcion','profe'],isNew:true}],['caja','Caja y AFIP','receipt',{soon:true}],['personal','Profes y personal','brief',{hideFor:['recepcion','profe'],isNew:true}],['mensajes','Mensajes','msg',{soon:true}],['reportes','Reportes','chart',{soon:true}]]},
 ];
 const ROLE={dueno:{name:GYM.owner,label:'Dueño · Admin'},recepcion:{name:'Brenda Quiroga',label:'Recepción'},profe:{get name(){return profeName()},label:'Profe'}};
@@ -1101,7 +1114,7 @@ function renderPanel(sub){
    <div class="biz">${Object.entries(BIZ).map(([k,b])=>`<button class="${state.biz===k?'on':''}" onclick="setBiz('${k}')">${b.label}</button>`).join('')}</div>
    Ver el panel como:
    <div class="seg"><button class="${r==='dueno'?'on':''}" onclick="setRole('dueno')">Dueño</button><button class="${r==='recepcion'?'on':''}" onclick="setRole('recepcion')">Recepción</button><button class="${r==='profe'?'on':''}" onclick="setRole('profe')">Profe</button></div>
-   <div style="margin-top:8px;color:var(--muted);font-size:11px;line-height:1.4">${r==='profe'?'El profe entra desde la compu con su DNI y su clave: ve socios, clases, WOD y rutinas.':'Recepción no ve lesiones, rutinas, cobranzas ni cámaras.'}</div>
+   <div style="margin-top:8px;color:var(--muted);font-size:11px;line-height:1.4">${r==='profe'?'El profe entra desde la compu con su DNI y su clave: ve sus alumnos, clases, WOD, rutinas y máquinas.':'Recepción no ve lesiones, rutinas, cobranzas ni cámaras.'}</div>
   </div>
   <button class="collapse" onclick="toggleNav()" title="Colapsar o expandir el menú">${ic('chevsl')}<span class="lbl">Colapsar menú</span></button>
  </aside>
@@ -1112,7 +1125,7 @@ function renderPanel(sub){
    <div class="sp"></div>
    <span class="date" style="color:var(--fg2);font-size:13px">${TODAY.label}</span>
    ${has('ACCESS')?'<span class="pill ok"><span class="dot pulse"></span>Molinete online</span>':`<span class="pill lime">${B.label}</span>`}
-   <button class="btn ghost sm bellb" onclick="toast('3 avisos: 2 cuotas vencen mañana · 1 pack sin saldo')" style="position:relative">${ic('bell')}<i style="position:absolute;right:9px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--primary)"></i></button>
+   <button class="btn ghost sm bellb" onclick="adBell()" style="position:relative">${ic('bell')}${adNotes().some(n=>n.u)?`<i style="position:absolute;right:9px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--primary)"></i>`:''}</button>
    <div class="user"><div class="av lime">${ini(ROLE[r].name)}</div><div><b>${ROLE[r].name}</b><small>${ROLE[r].label}</small></div></div>
   </header>
   <div class="content" id="content">${body}</div>
@@ -1182,7 +1195,7 @@ personal(){
  const keys=state.staffKeys||{},rows=staffList();
  return `<div class="page">${ph('PROFES Y PERSONAL','Dá de alta a los profes y a recepción, y generá su clave para entrar desde el celular o desde una compu.',`<button class="btn pri" onclick="newStaff()">${ic('userplus')}Nuevo profe o recepción</button>`)}
  <div class="wgrid" style="margin-bottom:16px"><div class="card" style="display:flex;gap:12px">${ic('phone',20)}<p style="color:var(--fg2);font-size:13.5px;line-height:1.5"><b style="color:var(--fg)">Profe en el celular:</b> entra a la misma app que los alumnos con su DNI y su clave. Ve sus clases del día, toma asistencia, ve el WOD y los avisos de lesión. <a href="#profe-clases" style="color:var(--primary)">Ver la app del profe</a></p></div>
- <div class="card" style="display:flex;gap:12px">${ic('laptop',20)}<p style="color:var(--fg2);font-size:13.5px;line-height:1.5"><b style="color:var(--fg)">Profe en la compu:</b> entra a esta web y ve Socios, Clases, WOD y Rutinas. No ve cobros, caja, kiosco, accesos ni cámaras. <a style="color:var(--primary);cursor:pointer" onclick="setRole('profe')">Ver como profe</a></p></div></div>
+ <div class="card" style="display:flex;gap:12px">${ic('laptop',20)}<p style="color:var(--fg2);font-size:13.5px;line-height:1.5"><b style="color:var(--fg)">Profe en la compu:</b> entra a esta web y ve Socios, Alumnos, Clases, WOD, Rutinas y Máquinas. No ve cobros, caja, kiosco, accesos ni cámaras. <a style="color:var(--primary);cursor:pointer" onclick="setRole('profe')">Ver como profe</a></p></div></div>
  <div class="card np"><table class="tbl"><thead><tr><th>Nombre</th><th>Rol</th><th>Teléfono</th><th>Clases (7 días)</th><th>Acceso</th><th></th></tr></thead><tbody>${rows.map(x=>{const k=x.key||keys[x.n];return `<tr><td><div class="who"><div class="av">${ini(x.n)}</div><b>${x.n}</b></div></td><td><span class="pill ${x.r==='Profe'?'lime':'gray'}">${x.r}</span></td><td class="mono">${x.tel}</td><td class="mono">${x.cl==null?'—':x.cl}</td><td>${k?'<span class="pill ok"><span class="dot"></span>Tiene clave</span>':'<span class="pill warn">Sin clave</span>'}</td><td style="text-align:right;white-space:nowrap"><button class="btn ghost sm" onclick="staffKey('${x.n}')">${ic('lock',14)}${k?'Clave nueva':'Dar acceso'}</button><button class="btn ghost sm" onclick="toast('${x.n} ya no puede entrar. Lo podés volver a activar cuando quieras')">Desactivar</button></td></tr>`}).join('')}</tbody></table></div></div>`;
 },
 dashboard(){
@@ -1333,6 +1346,119 @@ camaras(){
  </div></div>`;
 },
 };
+/* ============ Perfil Profesor ampliado: Alumnos, Máquinas, avisos del dueño y rutina al azar ============ */
+const AD_COACHES=()=>staffList().filter(x=>x.r==='Profe').map(x=>x.n);
+function adOther(){const me=profeName();return AD_COACHES().find(c=>c!==me)||'Rodrigo Pérez'}
+function adStudents(){
+ if(!state.adStu){const me=profeName(),other=adOther();let seed=7;const rnd=()=>((seed=(seed*1103515245+12345)%2147483648)/2147483648);
+  const RUT=['Fuerza e hipertrofia · 3 días','Tren superior / inferior · 4 días','Cuerpo completo · 2 días','Hipertrofia · 5 días'];
+  state.adStu=NAMES.slice(0,26).map((n,i)=>{const per=[3,2,4,1,3,2,0,3][i%8],stop=i%5===3?3:0;
+   const weekly=Array.from({length:8},(_,w)=>w>=8-stop?0:Math.max(0,Math.round(per+(rnd()-.5)*2)));
+   const w30=weekly.slice(4).reduce((a,b)=>a+b,0),c30=i%3===0?Math.round(rnd()*6):0;
+   const days=stop?16+i%9:per===0?(i%2?5:12):Math.floor(rnd()*4);
+   return {i,n,coach:i<11?me:i<18?other:null,weekly,w30:Math.max(0,w30-c30),c30,ns:i%6===2?2:0,days,
+    rut:i%4===1?null:{t:RUT[i%4],w:i%7===0?10:1+i%6,d:[3,4,2,5][i%4]},inj:i===0||i===7,cuota:i%9===4,av:i===5}})}
+ return state.adStu}
+function adReqs(){if(!state.adReq){const me=profeName(),S=adStudents();state.adReq=[
+ {id:1,kind:'ADOPT',stu:S[2].n,from:me,to:adOther(),msg:'Entrena a las 7, en mi turno'},
+ {id:2,kind:'STUDENT',stu:S[13].n,from:adOther(),to:me,msg:'Quiero entrenar a la tarde'}]}return state.adReq}
+function adDecide(id,ok){const r=adReqs().find(x=>x.id===id);if(!r)return;state.adReq=adReqs().filter(x=>x.id!==id);
+ if(ok){const s=adStudents().find(x=>x.n===r.stu);if(r.kind==='STUDENT'&&s){s.coach=r.to;toast(`${r.stu} pasa a entrenar con vos`)}else toast(`Aprobado: falta el ok de ${r.stu}. Cuando acepte, pasa con ${r.to}`)}
+ else toast('Pedido rechazado: le avisamos a los demás');render()}
+function adAdopt(i){const s=adStudents()[i];if(!s.coach){s.coach=profeName();toast(`${s.n} ahora es tu alumno`)}else{s.pend=true;toast(`Pedido enviado: tienen que aceptarlo ${s.coach} y ${s.n.split(' ')[0]}`)}render()}
+function adBars(w){const m=Math.max(4,...w);return `<span class="adbars" title="Entrenamientos y clases por semana (últimas 8)">${w.map((n,k)=>`<i style="height:${n?Math.max(18,n/m*100):12}%;background:${n?(k===7?'var(--primary)':'rgba(200,241,53,.55)'):'var(--line2)'}"></i>`).join('')}</span>`}
+const adSeen=d=>d===0?'Hoy':d===1?'Ayer':`Hace ${d} d`;
+OWNER.alumnos=function(){
+ const A=state.ad||(state.ad={q:'',scope:'',sort:'name',quick:'',open:null,f:false}),r=state.role,owner=r==='dueno',me=profeName();
+ if(r==='recepcion')return `<div class="page"><div class="empty">${ic('lock',28)}<h3 style="margin:10px 0 6px">Recepción no ve el seguimiento de alumnos</h3><p>Son datos de entrenamiento y salud.</p></div></div>`;
+ const scope=A.scope||(owner?'all':'mine'),S=adStudents(),browsing=!owner&&scope==='all';
+ let L=S.filter(s=>scope==='all'||(scope==='mine'?s.coach===me:scope==='none'?!s.coach:s.coach===scope));
+ const norm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+ if(A.q)L=L.filter(s=>norm(s.n).includes(norm(A.q)));
+ const vis=s=>owner||s.coach===me;
+ const cnt={away:L.filter(s=>vis(s)&&s.days>=10).length,old:L.filter(s=>vis(s)&&s.rut&&s.rut.w>=8).length,nor:L.filter(s=>vis(s)&&!s.rut).length};
+ if(A.quick==='away')L=L.filter(s=>vis(s)&&s.days>=10);if(A.quick==='old')L=L.filter(s=>vis(s)&&s.rut&&s.rut.w>=8);if(A.quick==='nor')L=L.filter(s=>vis(s)&&!s.rut);
+ if(A.sort==='least')L=[...L].sort((a,b)=>(a.w30+a.c30)-(b.w30+b.c30));if(A.sort==='rut')L=[...L].sort((a,b)=>(b.rut?b.rut.w:99)-(a.rut?a.rut.w:99));
+ const reqs=adReqs().filter(q=>owner||q.from===me&&q.kind==='ADOPT'||q.to===me&&q.kind==='STUDENT');
+ const sc={mine:'Mis alumnos',all:owner?'Todos':'Todos (para adoptar)',none:'Sin profe'};
+ const pop=A.f?`<div class="expop"><div style="font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--muted)">VER</div><select onchange="state.ad.scope=this.value;state.ad.f=false;render()">${[...(owner?[]:['mine']),'all','none'].map(k=>`<option value="${k}" ${scope===k?'selected':''}>${sc[k]}</option>`).join('')}${owner?AD_COACHES().map(c=>`<option value="${c}" ${scope===c?'selected':''}>${c} (${S.filter(s=>s.coach===c).length})</option>`).join(''):''}</select>
+  <div style="font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--muted)">ORDENAR</div><select onchange="state.ad.sort=this.value;state.ad.f=false;render()">${[['name','Nombre'],['least','Menos activos primero'],['rut','Rutina más vieja primero']].map(([k,l])=>`<option value="${k}" ${A.sort===k?'selected':''}>${l}</option>`).join('')}</select></div>`:'';
+ const chips=[A.scope?`<button class="exchip" onclick="state.ad.scope='';render()">${sc[A.scope]||A.scope} ${ic('x',12)}</button>`:'',
+  cnt.away?`<button class="adchip ${A.quick==='away'?'on':''}" onclick="state.ad.quick=state.ad.quick==='away'?'':'away';render()">Sin venir 10+ días · ${cnt.away}</button>`:'',
+  cnt.old?`<button class="adchip ${A.quick==='old'?'on':''}" onclick="state.ad.quick=state.ad.quick==='old'?'':'old';render()">Rutina para renovar · ${cnt.old}</button>`:'',
+  cnt.nor?`<button class="adchip ${A.quick==='nor'?'on':''}" onclick="state.ad.quick=state.ad.quick==='nor'?'':'nor';render()">Sin rutina · ${cnt.nor}</button>`:''].join('');
+ const strip=reqs.map(q=>{const mine=q.kind==='ADOPT'?q.from===me:q.to===me;const t=q.kind==='ADOPT'?`${q.to} quiere adoptar a ${q.stu}${owner?` (hoy con ${q.from})`:''}`:`${q.stu} quiere pasarse con ${owner?q.to:'vos'}`;
+  const miss=q.kind==='ADOPT'?`Falta el ok de ${owner?q.from:'vos'} y el alumno`:'';
+  return `<div class="adreq">${ic('heart',16)}<div style="flex:1;min-width:0"><b>${t}</b><small>“${q.msg}”${miss?' · '+miss:''}</small></div><button class="exb pri sm2" onclick="adDecide(${q.id},true)">${ic('check',15)}<span class="lbl">Aceptar</span></button><button class="exb sm2" onclick="adDecide(${q.id},false)">${ic('x',15)}<span class="lbl">Rechazar</span></button></div>`}).join('');
+ const rows=L.map(s=>{if(!vis(s))return `<div class="adrow simple"><div style="flex:1;min-width:0"><b>${s.n}</b><small>${s.coach?'Con '+s.coach:'Sin profe'}</small></div>${s.pend?'<span style="color:var(--muted);font-size:12px">Pedido enviado</span>':`<button class="exb sm2 lime" onclick="adAdopt(${s.i})">${ic('userplus',14)}${s.coach?'Pedir adoptarlo':'Adoptar'}</button>`}</div>`;
+  const open=A.open===s.i;
+  return `<div class="adrow ${open?'on':''}" onclick="state.ad.open=${open?'null':s.i};render()"><span class="nm"><b>${s.n}</b>${s.inj?'<i class="adf warn">LESIÓN</i>':''}${s.cuota?'<i class="adf bad">CUOTA</i>':''}${s.av?'<i class="adf info">AV</i>':''}${owner&&scope==='all'?`<small class="dsk">· ${s.coach||'sin profe'}</small>`:''}</span>${adBars(s.weekly)}<span class="mono dsk r">${s.w30}</span><span class="mono dsk r">${s.c30}</span><span class="seen ${s.days>=10?'warn':''}">${adSeen(s.days)}</span><span class="dsk rut">${s.rut?`${s.rut.t}${s.rut.w>=8?` <span style="color:var(--warning)" title="Rutina de hace ${s.rut.w} semanas">${ic('alert',13)}</span>`:''}`:'<span style="color:var(--muted)">Sin rutina</span>'}</span>${ic('chevd',16)}</div>
+  ${open?`<div class="addet"><div class="g"><div><small>Faltas a clases (30 d)</small><b class="mono">${s.ns}</b></div><div><small>Rutina</small><b>${s.rut?`${s.rut.d} días · hace ${s.rut.w} sem`:'Sin rutina'}</b></div><div><small>Entrenos / clases (30 d)</small><b class="mono">${s.w30} / ${s.c30}</b></div><div><small>Profe</small>${owner?`<select onclick="event.stopPropagation()" onchange="adStudents()[${s.i}].coach=this.value||null;toast('Profe asignado: le avisamos al alumno y a los profes');render()"><option value="">Sin profe</option>${AD_COACHES().map(c=>`<option ${s.coach===c?'selected':''}>${c}</option>`).join('')}</select>`:`<b>${s.coach}</b>`}</div></div>
+   <div class="acts"><button class="exb sm2" onclick="event.stopPropagation();go('#dueno-rutinas')">${ic('clip',14)}Rutina</button><button class="exb sm2" onclick="event.stopPropagation();state.rutTab='progreso';go('#dueno-rutinas')">${ic('trend',14)}Progreso</button></div></div>`:''}`}).join('');
+ return `<div class="page"><div class="extb"><div class="exrow1"><h1>${owner?'ALUMNOS Y PROFES':'MIS ALUMNOS'}</h1>
+ <label class="libsearch">${ic('search',16)}<input value="${esc(A.q)}" placeholder="${browsing?'Buscar alumno de todo el gym…':'Buscar alumno…'}" oninput="state.ad.q=this.value;clearTimeout(window.adT);window.adT=setTimeout(()=>{render();const i=document.querySelector('.extb input');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},250)"></label>
+ <div class="expop-w"><button class="exb ${A.scope||A.sort!=='name'?'on':''}" onclick="state.ad.f=!state.ad.f;render()">${ic('sliders',16)}<span class="lbl">Filtros</span></button>${pop}</div>
+ <button class="exb" onclick="toast('Historial de pedidos de cambio de profe de los últimos 30 días')" style="position:relative">${ic('msg',16)}<span class="lbl">Pedidos</span>${reqs.length?`<span class="n" style="position:absolute;right:-6px;top:-6px">${reqs.length}</span>`:''}</button></div>
+ <div class="exchips">${chips}</div></div>
+ ${strip}
+ ${L.length?`<div class="card np adtbl"><div class="adhead dsk"><span>Alumno</span><span>8 semanas</span><span class="r">Entrenos</span><span class="r">Clases</span><span>Última vez</span><span>Rutina</span><span></span></div>${rows}</div><p style="color:var(--muted);font-size:12px;margin-top:8px">${L.length} alumnos · entrenos y clases de los últimos 30 días</p>`
+  :`<div class="empty">${ic('users',28)}<h3 style="margin:10px 0 6px">No hay alumnos para mostrar</h3><p>En Filtros → Ver elegí “Sin profe” o “Todos” para adoptar alumnos.</p></div>`}</div>`};
+
+const AD_MACH=[['PR-02','Prensa 45° n° 2','Sala de piernas'],['EX-01','Sillón de cuádriceps','Sala de piernas'],['BP-01','Banco plano n° 1','Peso libre'],['PP-01','Press de pecho en máquina','Máquinas'],['PO-01','Polea doble','Máquinas'],['RM-01','Remo sentado','Máquinas'],['JP-01','Jalón al pecho','Máquinas'],['CI-01','Cinta n° 1','Cardio'],['CI-02','Cinta n° 2','Cardio']];
+function adMach(){if(!state.adMach)state.adMach=AD_MACH.map(([c,n,z])=>({c,n,z,out:c==='RM-01'?{why:'Cable cortado, esperando repuesto',since:'hace 2 días',back:'12/12'}:null}));return state.adMach}
+function adBreak(c){const m=adMach().find(x=>x.c===c),pro=state.role!=='recepcion';openLayer(`<h3 style="font-size:16px;margin-bottom:10px">${m.n} (${m.c})</h3><textarea id="adWhy" rows="3" placeholder="¿Qué le pasa? Ej.: cable cortado, ruido raro en la polea…" style="width:100%;border-radius:10px;border:1px solid var(--line2);background:var(--field);color:var(--fg);padding:10px;font:inherit;font-size:14px"></textarea>
+ <p style="color:var(--muted);font-size:12px;margin:8px 0 12px">${pro?'Queda fuera de servicio: los alumnos ven la alternativa aprobada en su rutina y le avisamos al dueño.':'Le avisamos al dueño y a los profes para que la revisen.'}</p><button class="btn pri" style="width:100%" onclick="adBreakOk('${c}')">${pro?'Marcar fuera de servicio':'Avisar'}</button>`)}
+function adBreakOk(c){const m=adMach().find(x=>x.c===c),why=($('#adWhy')||{}).value||'Sin detalle';closeLayer();if(state.role==='recepcion'){toast('Aviso enviado al dueño y a los profes');return}m.out={why,since:'recién',back:null};toast(`${m.n} quedó fuera de servicio${state.role==='profe'?': le avisamos al dueño':''}`);render()}
+OWNER.maquinas=function(){const M=adMach(),q=state.mq||'',pro=state.role!=='recepcion';const norm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+ const L=M.filter(m=>!q||norm(m.c+' '+m.n+' '+m.z).includes(norm(q))).filter(m=>!state.mOut||m.out).sort((a,b)=>(b.out?1:0)-(a.out?1:0));const outN=M.filter(m=>m.out).length;
+ return `<div class="page"><div class="extb"><div class="exrow1"><h1>MÁQUINAS</h1><label class="libsearch">${ic('search',16)}<input value="${esc(q)}" placeholder="Buscar por código o nombre…" oninput="state.mq=this.value;clearTimeout(window.adT);window.adT=setTimeout(()=>{render();const i=document.querySelector('.extb input');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},250)"></label>
+ ${state.role==='dueno'?`<button class="exb pri" onclick="toast('En la versión real cargás nombre, tipo y zona: el código para la etiqueta QR se genera solo')">${ic('plus',15)}<span class="lbl">Nueva máquina</span></button>`:''}</div>
+ <div class="exchips">${outN?`<button class="adchip ${state.mOut?'on':''}" onclick="state.mOut=!state.mOut;render()">Fuera de servicio · ${outN}</button>`:''}</div></div>
+ <div class="card np">${L.map(m=>`<div class="adrow simple ${m.out?'out':''}"><span class="mono" style="width:56px;color:var(--fg2);font-size:12px;font-weight:600">${m.c}</span><div style="flex:1;min-width:0"><b>${m.n}</b>${m.out?' <i class="adf bad">FUERA DE SERVICIO</i>':''}<small>${m.out?[m.out.why,m.out.since,m.out.back&&'vuelve '+m.out.back].filter(Boolean).join(' · '):m.z}</small></div>
+  ${m.out?(pro?`<button class="exb sm2" style="color:var(--success);border-color:rgba(34,197,94,.4)" onclick="adMach().find(x=>x.c==='${m.c}').out=null;toast('${m.n} volvió a funcionar: le avisamos a quien la reportó');render()">${ic('checkc',14)}Volvió a andar</button>`:''):`<button class="exb sm2" onclick="adBreak('${m.c}')">${ic('alert',14)}${pro?'Reportar rota':'Avisar problema'}</button>`}</div>`).join('')}</div></div>`};
+
+/* Avisos (campanita) */
+function adNotes(){const nk='adNotes_'+state.role;if(!state[nk]){const me=profeName();state[nk]=state.role==='dueno'?[
+  {t:`${me} marcó Remo sentado (RM-01) fuera de servicio`,b:'Cable cortado, esperando repuesto',a:'hace 2 días',u:false},
+  {t:`${adOther()} quiere adoptar a ${adStudents()[2].n}`,b:'Entrena a las 7, en mi turno',a:'hace 1 h',u:true},
+  {t:'2 cuotas vencen mañana',b:null,a:'hoy',u:true}]:[
+  {t:'Sábado limpieza profunda de la sala 1',b:'De 8 a 10 no se usa la sala 1. Pasen las clases de funcional al salón 2.',a:'hace 20 min',u:true,o:true},
+  {t:`${adOther()} quiere adoptar a ${adStudents()[2].n}`,b:'Entrena a las 7, en mi turno',a:'hace 1 h',u:true},
+  {t:`${adStudents()[13].n} quiere entrenar con vos`,b:'Quiero entrenar a la tarde',a:'hace 3 h',u:true},
+  {t:`${adStudents()[7].n} cargó una lesión`,b:'Rodilla · dolor 4/10',a:'ayer',u:false}]}return state[nk]}
+function adBell(){const N=adNotes();openLayer(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="font-size:16px">Avisos</h3><a style="color:var(--primary);font-size:12px;font-weight:600;cursor:pointer;margin-right:36px" onclick="adNotes().forEach(n=>n.u=false);closeLayer();render()">Marcar todo leído</a></div>
+ ${N.map(n=>`<div style="display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)"><i style="width:8px;height:8px;border-radius:50%;margin-top:6px;flex-shrink:0;background:${n.u?'var(--primary)':'transparent'}"></i><div><b style="font-size:13.5px;${n.u?'':'color:var(--fg2);font-weight:500'}">${n.o?ic('msg',13)+' ':''}${n.t}</b>${n.b?`<div style="color:var(--muted);font-size:12.5px">${n.b}</div>`:''}<div style="color:var(--muted);font-size:11px">${n.a}${n.o?' · del dueño':''}</div></div></div>`).join('')}`)}
+
+/* Aviso del dueño al equipo */
+function adSendMsg(){openLayer(`<h3 style="font-size:16px;margin-bottom:10px">${ic('msg',16)} Aviso al equipo</h3><div class="exseg" style="margin-bottom:10px"><button class="on" onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));this.classList.add('on')">Todos los profes</button><button onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));this.classList.add('on')">Profes y recepción</button><button onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));this.classList.add('on')">Elegir</button></div>
+ <input id="adMt" placeholder="Título (ej. Mañana limpieza de sala 1 a las 9)" style="width:100%;height:40px;border-radius:10px;border:1px solid var(--line2);background:var(--field);color:var(--fg);padding:0 12px;font:inherit;font-size:14px;margin-bottom:8px"><textarea id="adMb" rows="3" placeholder="Detalle o instrucciones (opcional)" style="width:100%;border-radius:10px;border:1px solid var(--line2);background:var(--field);color:var(--fg);padding:10px;font:inherit;font-size:14px"></textarea>
+ <button class="btn pri" style="width:100%;margin-top:10px" onclick="adSendOk()">Enviar</button>`)}
+function adSendOk(){const t=($('#adMt')||{}).value?.trim();if(!t){toast('Escribí un título');return}const b=($('#adMb')||{}).value?.trim();(state.adSent=state.adSent||adSentBase()).unshift({t,b,a:'recién',rd:[]});closeLayer();toast(`Aviso enviado a ${AD_COACHES().length} profes`);render()}
+function adSentBase(){return [{t:'Sábado limpieza profunda de la sala 1',b:'De 8 a 10 no se usa la sala 1. Pasen las clases de funcional al salón 2.',a:'hace 20 min',rd:[AD_COACHES()[0]]}]}
+function adSentHtml(){const S=state.adSent||adSentBase(),C=AD_COACHES();return `<h6 style="margin:20px 0 8px;font-size:11px;letter-spacing:.08em;color:var(--muted);font-weight:600">AVISOS ENVIADOS</h6><div class="card np">${S.map(m=>`<div class="adrow simple" style="align-items:flex-start">${ic('msg',16)}<div style="flex:1;min-width:0"><b>${m.t}</b>${m.b?`<small>${m.b}</small>`:''}<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px">${C.map(c=>`<span class="pill ${m.rd.includes(c)?'ok':'gray'}" style="padding:1px 8px;font-size:11px">${m.rd.includes(c)?'✓ ':''}${c.split(' ')[0]}</span>`).join('')}</div></div><span style="color:var(--muted);font-size:11px;white-space:nowrap">${m.a} · ${m.rd.length}/${C.length} leído</span></div>`).join('')}</div>`}
+(()=>{const base=OWNER.personal;OWNER.personal=function(){let h=base();
+ h=h.replace(/<div class="ph">[\s\S]*?<div class="acts">/,'<div class="extb"><div class="exrow1"><h1>PROFES Y PERSONAL</h1><div style="flex:1"></div><button class="exb" onclick="adSendMsg()">'+ic('msg',15)+'<span class="lbl">Aviso al equipo</span></button><button class="exb pri" onclick="newStaff()">'+ic('userplus',15)+'<span class="lbl">Nuevo profe o recepción</span></button></div></div><div style="display:none">');
+ const m=h.match(/<div class="wgrid"[\s\S]*?Ver como profe<\/a><\/p><\/div><\/div>/);let cards='';if(m){cards=m[0].replace('margin-bottom:16px','margin-top:16px');h=h.replace(m[0],'')}
+ const i=h.lastIndexOf('</div>');return h.slice(0,i)+adSentHtml()+cards+h.slice(i)}})();
+
+/* Rutina al azar */
+const AD_GEN={dias:3,obj:'Hipertrofia',niv:'Principiante'};
+function adGenOpen(){const g=AD_GEN,seg=(k,opts)=>`<div style="font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin:10px 0 4px">${{dias:'DÍAS POR SEMANA',obj:'OBJETIVO',niv:'NIVEL'}[k]}</div><div class="exseg" style="grid-template-columns:repeat(${opts.length},1fr)">${opts.map(o=>`<button class="${g[k]==o?'on':''}" onclick="AD_GEN['${k}']=${typeof o==='number'?o:`'${o}'`};adGenOpen()">${o}</button>`).join('')}</div>`;
+ openLayer(`<h3 style="font-size:16px">${ic('refresh',16)} Rutina al azar</h3>${seg('dias',[2,3,4,5,6])}${seg('obj',['Hipertrofia','Fuerza','Resistencia'])}${seg('niv',['Principiante','Intermedio','Avanzado'])}
+ <p style="color:var(--muted);font-size:12px;margin:10px 0">Usa el catálogo completo, solo lo que tiene el gimnasio, y evita lo que choca con las lesiones del alumno.</p><button class="btn pri" style="width:100%" onclick="adGen()">Armar rutina</button>`)}
+function adGen(){const g=AD_GEN,lvl={Principiante:0,Intermedio:1,Avanzado:2}[g.niv],DL={Principiante:0,Intermedio:1,Avanzado:2};
+ const pool=z=>EXCAT.filter(e=>e.z===z&&DL[e.d]<=lvl&&!(e.ds||[]).some(d=>d==='Movilidad'||d==='Pilates')&&(e.ds||[]).some(d=>['Gimnasio','Crossfit','Funcional','Calistenia'].includes(d)));
+ const used=new Set(),pick=z=>{const p=pool(z).filter(e=>!used.has(e.s));const e=p[Math.floor(Math.random()*p.length)]||pool(z)[0];if(e)used.add(e.s);return e};
+ const SPL={FA:['Piernas','Pecho','Espalda','Glúteos','Hombros','Core'],FB:['Glúteos','Hombros','Espalda','Piernas','Brazos','Brazos'],FC:['Piernas','Pecho','Espalda','Piernas','Hombros','Core'],PU:['Pecho','Hombros','Pecho','Hombros','Brazos','Brazos'],PL:['Espalda','Espalda','Espalda','Hombros','Brazos','Brazos'],LG:['Piernas','Glúteos','Piernas','Piernas','Piernas','Core'],UP:['Pecho','Espalda','Hombros','Espalda','Brazos','Brazos'],LO:['Piernas','Glúteos','Piernas','Piernas','Glúteos','Core']};
+ const NM={FA:'Cuerpo completo A',FB:'Cuerpo completo B',FC:'Cuerpo completo C',PU:'Empuje',PL:'Tracción',LG:'Piernas',UP:'Tren superior',LO:'Tren inferior'};
+ const d=g.dias,ks=d<=2?['FA','FB']:d===3?(lvl?['PU','PL','LG']:['FA','FB','FC']):d===4?['UP','LO','UP','LO']:d===5?['PU','PL','LG','UP','LO']:['PU','PL','LG','PU','PL','LG'];
+ const dose=g.obj==='Fuerza'?'4 × 4-6 · 3 min':g.obj==='Resistencia'?'3 × 12-15 · 1 min':'4 × 8-10 · 2 min',dose2=g.obj==='Fuerza'?'3 × 8-10':g.obj==='Resistencia'?'3 × 12-15':'3 × 10-12';
+ const days=ks.map(k=>({n:NM[k],ex:SPL[k].slice(0,lvl?6:5).map((z,i)=>({e:pick(z),dz:i<2?dose:dose2})).filter(x=>x.e)}));
+ openLayer(`<h3 style="font-size:16px;margin-bottom:4px">${g.obj.toUpperCase()} · ${d} DÍAS</h3><p style="color:var(--muted);font-size:12px;margin-bottom:10px">Propuesta: revisala, cambiá lo que quieras con Alternativas y guardala.</p>
+ <div style="max-height:56vh;overflow:auto">${days.map((x,i)=>`<div style="margin-bottom:10px"><b style="font-size:13px;color:var(--primary)">Día ${i+1} · ${x.n}</b>${x.ex.map(y=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:13px"><span>${y.e.n} <span style="color:var(--muted);font-size:11.5px">${y.e.z}</span></span><span class="mono" style="color:var(--fg2);font-size:12px;white-space:nowrap">${y.dz}</span></div>`).join('')}</div>`).join('')}</div>
+ <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="flex:1" onclick="adGen()">${ic('refresh',14)}Armar otra</button><button class="btn pri" style="flex:1" onclick="closeLayer();toast('Rutina guardada y activada para el alumno')">Usar esta rutina</button></div>`)}
+(()=>{const base=OWNER.rutinas;OWNER.rutinas=function(){return base().replace(`<button class="btn sm" onclick="toast('Editor de rutina: arrastrá ejercicios, cambiá series y kilos')">`,`<button class="btn sm" onclick="adGenOpen()">${ic('refresh',14)}Al azar</button><button class="btn sm" onclick="toast('Editor de rutina: arrastrá ejercicios, cambiá series y kilos')">`)}})();
+
 const CAMS=[{n:'Recepción y molinete',brand:'Dahua',ch:1,scene:'rec'},{n:'Sala de musculación',brand:'Dahua',ch:2,scene:'gym'},{n:'Peso libre',brand:'Hikvision',ch:1,scene:'gym2'},{n:'Salón de clases',brand:'Hikvision',ch:2,scene:'room'},{n:'Entrada calle',brand:'Dahua',ch:5,scene:'street'},{n:'Depósito',brand:'Dahua',ch:7,off:true}];
 
 function fmtDni(d){return d.replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
