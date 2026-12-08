@@ -747,6 +747,7 @@ button.libre{cursor:pointer} button.libre em{display:none;font-style:normal} but
 .dar{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;color:var(--fg2)}.dar:disabled{opacity:.3}
 .dch{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:10px 2px 2px}
 @media(max-width:600px){.dcr .dn small{display:none}}
+.stabs{flex:none}.stabs button{display:inline-flex;gap:6px;align-items:center}@media(max-width:760px){.stabs span{display:none}.stabs button{padding:0 10px}}
 </style>
 </head>
 <body>
@@ -1164,7 +1165,7 @@ function exRender(){const L=exList(),E=state.ex;const sel=L.find(e=>e.s===E.sel)
 /* ============ Panel del dueño ============ */
 const NAV=[
  {g:'Operación',items:[['dashboard','Dashboard','layout',{hideFor:['profe']}],['socios','Socios','users'],['accesos','Control de acceso','door',{mod:'ACCESS',hideFor:['profe']}],['kiosco','Kiosco y POS','cart',{mod:'POS',hideFor:['profe']}]]},
- {g:'Entrenamiento',items:[['clases','Clases y reservas','cal',{mod:'CLASSES'}],['wod','WOD del día','flame',{hideFor:['recepcion'],mod:'CLASS_ROUTINES',isNew:true}],['alumnos','Alumnos','users',{hideFor:['recepcion'],isNew:true}],['rutinas','Rutinas y progreso','dumbbell',{hideFor:['recepcion'],mod:'ROUTINES'}],['ejercicios','Ejercicios','book',{hideFor:['recepcion']}],['maquinas','Máquinas','qr',{isNew:true}]]},
+ {g:'Entrenamiento',items:[['clases','Clases y reservas','cal',{mod:'CLASSES'}],['wod','WOD del día','flame',{hideFor:['recepcion'],mod:'CLASS_ROUTINES',isNew:true}],['rutinas','Rutinas y progreso','dumbbell',{hideFor:['recepcion'],mod:'ROUTINES'}],['ejercicios','Ejercicios','book',{hideFor:['recepcion']}],['maquinas','Máquinas','qr',{isNew:true}]]},
  {g:'Administración',items:[['cobros','Cobranzas','card',{hideFor:['recepcion','profe']}],['camaras','Cámaras en vivo','video',{hideFor:['recepcion','profe'],mod:'CAMERAS'}],['negocio','Tipo de negocio','gear',{hideFor:['recepcion','profe'],isNew:true}],['caja','Caja y AFIP','receipt',{soon:true}],['personal','Profes y personal','brief',{hideFor:['recepcion','profe'],isNew:true}],['mensajes','Mensajes','msg',{soon:true}],['reportes','Reportes','chart',{soon:true}]]},
 ];
 const ROLE={dueno:{name:GYM.owner,label:'Dueño · Admin'},recepcion:{name:'Brenda Quiroga',label:'Recepción'},profe:{get name(){return profeName()},label:'Profe'}};
@@ -1175,7 +1176,7 @@ function renderPanel(sub){
  const off=item&&item[3]?.mod&&!has(item[3].mod);
  const nav=NAV.map(g=>{const its=g.items.filter(([,, ,o={}])=>!o.mod||has(o.mod));if(!its.length)return '';return `<h6>${g.g}</h6>`+its.map(([k,n,i,o={}])=>{
    if(o.hideFor?.includes(r))return `<a class="locked" title="${n}: ${ROLE[r].label} no tiene acceso">${ic(i)}<span class="lbl">${n}</span><span class="soon">${ic('lock',11)}</span></a>`;
-   return `<a class="${k===sub?'on':''}" title="${n}" ${o.soon?`onclick="toast('Módulo en desarrollo: llega en una próxima versión')"`:`href="#dueno-${k}"`}>${ic(i)}<span class="lbl">${n}</span>${o.soon?'<span class="soon">PRONTO</span>':''}${o.isNew?'<span class="new">NUEVO</span><i class="ndot"></i>':''}</a>`}).join('')}).join('');
+   return `<a class="${k===sub||k==='socios'&&sub==='alumnos'?'on':''}" title="${n}" ${o.soon?`onclick="toast('Módulo en desarrollo: llega en una próxima versión')"`:`href="#dueno-${k}"`}>${ic(i)}<span class="lbl">${n}</span>${o.soon?'<span class="soon">PRONTO</span>':''}${o.isNew?'<span class="new">NUEVO</span><i class="ndot"></i>':''}</a>`}).join('')}).join('');
  const body=hidden?`<div class="page"><div class="empty">${ic('lock',28)}<h3 style="margin:10px 0 6px">Sin acceso con el rol ${ROLE[r].label}</h3><p>${r==='profe'?'El profe no ve cobros, caja, kiosco, accesos ni cámaras.':'Este módulo tiene datos sensibles.'} Cambiá a “Dueño” en el menú.</p></div></div>`
   :off?`<div class="page"><div class="empty">${ic('info',28)}<h3 style="margin:10px 0 6px">Este módulo está apagado para un ${B.label.toLowerCase()}</h3><p style="margin-bottom:16px">Lo podés prender cuando quieras desde Tipo de negocio.</p><button class="btn pri" onclick="toggleMod('${item[3].mod}')">Prender el módulo</button></div></div>`
   :(OWNER[sub]||OWNER.dashboard)();
@@ -1197,7 +1198,7 @@ function renderPanel(sub){
  <section class="main">
   <header class="hdr">
    <button class="btn ghost sm" onclick="toggleNav()" title="Mostrar u ocultar el menú" aria-label="Menú">${ic('menu')}</button>
-   <b class="htitle">${item?item[1]:'Dashboard'}</b>${has('ACCESS')?'<i class="mdot" title="Molinete online"></i>':''}
+   <b class="htitle">${sub==='alumnos'?'Socios':item?item[1]:'Dashboard'}</b>${has('ACCESS')?'<i class="mdot" title="Molinete online"></i>':''}
    <div class="sp"></div>
    <button class="btn ghost sm" onclick="qsOpen()" aria-label="Buscar socio" title="Buscar socio">${ic('search')}</button>
    <button class="btn ghost sm" onclick="adBell()" aria-label="Avisos" style="position:relative">${ic('bell')}${adNotes().some(n=>n.u)?'<i class="bdot"></i>':''}</button>
@@ -1290,10 +1291,11 @@ socios(){
  const cnt=k=>k==='todos'?SOCIOS.length:SOCIOS.filter(s=>s.status===k).length;
  const rows=SOCIOS.filter(s=>(f==='todos'||s.status===f)&&(!q||s.name.toLowerCase().includes(q)||s.dni.includes(q.replace(/\D/g,'')||'#')));
  const tab=(k,l)=>`<button class="${f===k?'on':''}" onclick="state.socioFilter='${k}';render()">${l}<span class="n">${cnt(k)}</span></button>`;
- return `<div class="page">${ph('SOCIOS','Buscá por DNI, cobrá en mostrador y seguí el estado de cada cuota.',`<button class="btn pri" onclick="newSocio()">${ic('userplus')}Nuevo socio</button>`,`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
-  <label class="search" style="flex:0 1 460px">${ic('search',16)}<input id="sq" value="${esc(state.socioQ)}" placeholder="DNI, nombre o email..." oninput="state.socioQ=this.value;renderSociosTable()"></label>
-  <div class="tabs" style="margin-left:auto">${tab('todos','Todos')}${tab('ok','Al día')}${tab('soon','Por vencer')}${tab('bad','Morosos')}</div>
- </div>`)}
+ const chip=(k,l)=>`<button class="adchip ${f===k?'on':''}" onclick="state.socioFilter='${k}';render()">${l} · ${cnt(k)}</button>`;
+ return `<div class="page"><div class="extb"><div class="exrow1"><h1>SOCIOS</h1>${sTabs('socios')}
+ <label class="libsearch">${ic('search',16)}<input id="sq" value="${esc(state.socioQ)}" placeholder="DNI, nombre o email..." oninput="state.socioQ=this.value;renderSociosTable()"></label>
+ <button class="exb pri" onclick="newSocio()">${ic('userplus',15)}<span class="lbl">Nuevo socio</span></button></div>
+ <div class="exchips">${chip('todos','Todos')}${chip('ok','Al día')}${chip('soon','Por vencer')}${chip('bad','Morosos')}</div></div>
  <div class="card np" id="sociosTbl">${sociosTable(rows)}</div></div>`;
 },
 accesos(){
@@ -1472,7 +1474,7 @@ OWNER.alumnos=function(){
   return `<div class="adrow ${open?'on':''}" data-k="ad${s.i}" onclick="anc('ad${s.i}',event);state.ad.open=${open?'null':s.i};render()"><span class="nm"><b>${s.n}</b>${s.inj?'<i class="adf warn">LESIÓN</i>':''}${s.cuota?'<i class="adf bad">CUOTA</i>':''}${s.av?'<i class="adf info">AV</i>':''}${owner&&scope==='all'?`<small class="dsk">· ${s.coach||'sin profe'}</small>`:''}</span>${adBars(s.weekly)}<span class="mono dsk r">${s.w30}</span><span class="mono dsk r">${s.c30}</span><span class="seen ${s.days>=10?'warn':''}">${adSeen(s.days)}</span><span class="dsk rut">${s.rut?`<a class="rutlink" onclick="event.stopPropagation();adOpenRut(${s.i})" title="Abrir la rutina de ${s.n}">${s.rut.t}</a>${s.rut.w>=8?` <span style="color:var(--warning)" title="Rutina de hace ${s.rut.w} semanas">${ic('alert',13)}</span>`:''}`:'<span style="color:var(--muted)">Sin rutina</span>'}</span>${ic('chevd',16)}</div>
   ${open?`<div class="addet"><div class="g"><div><small>Faltas a clases (30 d)</small><b class="mono">${s.ns}</b></div><div><small>Rutina</small><b>${s.rut?`${s.rut.d} días · hace ${s.rut.w} sem`:'Sin rutina'}</b></div><div><small>Entrenos / clases (30 d)</small><b class="mono">${s.w30} / ${s.c30}</b></div><div><small>Profe</small>${owner?`<select onclick="event.stopPropagation()" onchange="adStudents()[${s.i}].coach=this.value||null;toast('Profe asignado: le avisamos al alumno y a los profes');render()"><option value="">Sin profe</option>${AD_COACHES().map(c=>`<option ${s.coach===c?'selected':''}>${c}</option>`).join('')}</select>`:`<b>${s.coach}</b>`}</div></div>
    <div class="acts"><button class="exb sm2" onclick="event.stopPropagation();adOpenRut(${s.i})">${ic('clip',14)}${s.rut?'Ver rutina':'Armar rutina'}</button><button class="exb sm2" onclick="event.stopPropagation();adOpenRut(${s.i},'progreso')">${ic('trend',14)}Progreso</button></div></div>`:''}`}).join('');
- return `<div class="page"><div class="extb"><div class="exrow1"><h1>${owner?'ALUMNOS Y PROFES':'MIS ALUMNOS'}</h1>
+ return `<div class="page"><div class="extb"><div class="exrow1"><h1>SOCIOS</h1>${sTabs('alumnos')}
  <label class="libsearch">${ic('search',16)}<input value="${esc(A.q)}" placeholder="${browsing?'Buscar alumno de todo el gym…':'Buscar alumno…'}" oninput="state.ad.q=this.value;clearTimeout(window.adT);window.adT=setTimeout(()=>{render();const i=document.querySelector('.extb input');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},250)"></label>
  <div class="expop-w"><button class="exb ${A.scope||A.sort!=='name'?'on':''}" onclick="state.ad.f=!state.ad.f;render()">${ic('sliders',16)}<span class="lbl">Filtros</span></button>${pop}</div>
  <button class="exb" onclick="toast('Historial de pedidos de cambio de profe de los últimos 30 días')" style="position:relative">${ic('msg',16)}<span class="lbl">Pedidos</span>${reqs.length?`<span class="n" style="position:absolute;right:-6px;top:-6px">${reqs.length}</span>`:''}</button></div>
@@ -1558,6 +1560,7 @@ function simAccess(){
  pushAccess({t:nowClock(),id:s.id,ok:s.status!=='bad',why:`Cuota vencida el ${s.vence}`});
  $('#simDni').value='';
 }
+function sTabs(cur){if(state.role==='recepcion')return '';return `<div class="tabs stabs">${[['socios','Cuotas y acceso','card'],['alumnos','Entrenamiento','dumbbell']].map(([k,l,i])=>`<button class="${cur===k?'on':''}" onclick="go('#dueno-${k}')">${ic(i,15)}<span>${l}</span></button>`).join('')}</div>`}
 function sociosTable(rows){
  if(!rows.length)return `<div class="empty" style="border:0">No encontramos socios con esa búsqueda.</div>`;
  return `<table class="tbl"><thead><tr><th>Socio</th><th>DNI</th><th>Contacto</th><th>Membresía</th><th>Vencimiento</th><th>App</th><th></th></tr></thead><tbody>${rows.map(s=>{const [k,l]=STATUS[s.status];return `<tr class="click" onclick="openSocio(${s.id})"><td><div class="who"><div class="av ${s.status==='bad'?'bad':s.status==='ok'?'ok':''}">${ini(s.name)}</div><div><b>${s.name}</b><small>${s.email}</small></div></div></td><td class="mono">${fmtDni(s.dni)}</td><td><span style="color:var(--success);display:inline-flex;gap:6px;align-items:center" class="mono">${ic('msg',14)}${s.tel}</span></td><td><div style="font-size:13px">${PLANS[s.plan].name}</div><span class="pill ${k}" style="margin-top:4px;font-size:11px;padding:1px 8px"><span class="dot"></span>${l}</span></td><td><span class="mono">${s.vence}</span><div style="font-size:12px;color:${s.dias<0?'var(--danger)':s.dias<=7?'var(--warning)':'var(--muted)'}">${s.dias<0?`Venció hace ${-s.dias} días`:s.dias===0?'Vence hoy':`Vence en ${s.dias} días`}</div></td><td>${s.app?'<span class="pill lime" style="font-size:11px">Activa</span>':'<span style="color:var(--muted);font-size:12px">—</span>'}</td><td style="text-align:right"><button class="btn sm ${s.status==='bad'?'pri':''}" onclick="event.stopPropagation();openCobro(${s.id})">${ic('card',14)}Cobrar</button></td></tr>`}).join('')}</tbody></table><div style="padding:12px 20px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)">Mostrando ${rows.length} de 342 socios</div>`;
@@ -1576,6 +1579,7 @@ function openSocio(id){
  <div class="sect"><h4>Membresía</h4><div class="kv"><span>Plan</span><b>${PLANS[s.plan].name}</b><span>Precio</span><b class="mono">${money(PLANS[s.plan].price)}/mes</b><span>Vence</span><b class="mono" style="color:${s.dias<0?'var(--danger)':'var(--fg)'}">${s.vence}</b><span>Medio</span><b>${s.status==='ok'?'Débito automático MP':'Efectivo'}</b></div>
   <div style="display:flex;gap:8px;margin-top:14px"><button class="btn pri sm" onclick="openCobro(${s.id})">${ic('card',14)}Cobrar cuota</button><button class="btn wa sm" onclick="toast('Mensaje de WhatsApp enviado a ${s.name}')">${ic('msg',14)}WhatsApp</button>${s.app?'':`<button class="btn sm" onclick="toast('Clave temporal para la app: 4821-7730 (enviada por WhatsApp)')">${ic('phone',14)}Dar acceso a la app</button>`}</div></div>
  ${has('CLASS_PACKS')?(()=>{const bl=BALANCES.find(b=>b[0]===s.id)||[s.id,'Pack 8 clases',4,'vencen el 18/12'];return `<div class="sect"><h4>Clases y pack</h4><div class="kv"><span>Pack</span><b>${bl[1]}</b><span>Le quedan</span><b class="mono">${bl[2]} clases</b><span>Vencimiento</span><b>${bl[3]}</b><span>Turno fijo</span><b>Mar y jue 18:00</b>${has('PENALTIES')?`<span>Últimos 30 días</span><b>1 cancelación tardía · 0 ausencias</b>`:''}</div></div>`})():''}
+ ${state.role!=='recepcion'?`<div class="sect"><h4>Entrenamiento</h4><div class="kv"><span>Profe</span><b>${s.id%3?'Martín Gómez':'Diego Ruiz'}</b><span>Rutina</span><b>${s.rutina?'Fuerza e hipertrofia · 3 días':'Sin rutina'}</b><span>Últimos 30 días</span><b class="mono">${Math.max(2,s.visitas)} entrenos · 2 clases</b></div><div style="display:flex;gap:8px;margin-top:14px"><button class="btn sm" onclick="closeLayer();state.rutSel=${s.id};state.rutTab='rutina';go('#dueno-rutinas')">${ic('clip',14)}${s.rutina?'Ver rutina':'Armar rutina'}</button><button class="btn sm" onclick="closeLayer();state.rutSel=${s.id};state.rutTab='progreso';go('#dueno-rutinas')">${ic('trend',14)}Progreso</button></div></div>`:''}
  <div class="sect"><h4>Salud y lesiones</h4>${health}</div>
  <div class="sect"><h4>Últimos pagos</h4><div class="list">${['Noviembre','Octubre','Septiembre'].map((m,i)=>`<div class="row"><div><b style="font-weight:500">Cuota ${m} 2026</b><small>${i?'Débito automático MP':s.status==='bad'?'Pendiente':'Débito automático MP'}</small></div><div class="r mono">${i===0&&s.status==='bad'?'<span style="color:var(--danger)">Pendiente</span>':money(PLANS[s.plan].price)}</div></div>`).join('')}</div></div>`,'drawer');
 }
