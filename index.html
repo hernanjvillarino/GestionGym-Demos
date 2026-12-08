@@ -686,6 +686,39 @@ button.libre{cursor:pointer} button.libre em{display:none;font-style:normal} but
 .adf{font-style:normal;font-size:10px;font-weight:700;padding:1px 5px;border-radius:4px}.adf.warn{color:var(--warning);background:var(--warning-s)}.adf.bad{color:var(--danger);background:var(--danger-s)}.adf.info{color:var(--info);background:var(--info-s)}
 .addet{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.15)}.addet .g{display:grid;grid-template-columns:repeat(4,minmax(110px,auto));gap:4px 24px}.addet small{display:block;color:var(--muted);font-size:11px}.addet b{font-size:13px;font-weight:500}.addet select{height:28px;border-radius:7px;border:1px solid var(--line2);background:var(--field);color:var(--fg);font:inherit;font-size:13px}.addet .acts{display:flex;gap:6px}
 @media(max-width:760px){.adtbl .adrow:not(.simple){grid-template-columns:minmax(0,1fr) auto 62px 16px;gap:10px}.adtbl .adrow .seen{font-size:12px}.adtbl .dsk{display:none!important}.addet .g{grid-template-columns:1fr 1fr}.adreq .lbl,.exrow1 .lbl{display:none}}
+
+/* ===== Diseño compacto (dic-2026): sin barra fija arriba en la compu ===== */
+.hdr{display:none}
+.side .gym{height:56px}
+.side .gym small{display:flex;align-items:center;gap:6px}
+.mdot{width:7px;height:7px;border-radius:50%;background:var(--success);display:inline-block;flex:none;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+.sq{display:flex;align-items:center;gap:10px;margin:12px 12px 0;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--muted);font-size:13.5px;flex:none}
+.sq:hover{border-color:var(--line2);color:var(--fg2)}.sq .lbl:first-of-type{flex:1;text-align:left}
+.sfoot{display:flex;align-items:center;gap:10px;margin:10px 12px 0;padding-top:12px;border-top:1px solid var(--line);flex:none}
+.sfoot .av{width:32px;height:32px;font-size:11px}.sfoot .nm{flex:1;min-width:0}.sfoot b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sfoot small{color:var(--muted);font-size:11px}
+.bdot{position:absolute;right:7px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--primary)}
+.panel.collapsed .sq{justify-content:center;padding:0}.panel.collapsed .sq .lbl,.panel.collapsed .sfoot .nm{display:none}.panel.collapsed .sfoot{flex-direction:column}
+.content{padding:20px 24px}
+.ph{top:-20px;margin-top:-20px;padding-top:20px;align-items:center;min-height:40px;margin-bottom:12px}
+.ph h1{font-size:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph p{display:none}
+.extb{top:-20px;margin-top:-20px;padding-top:20px}
+.qsr{display:flex;align-items:center;gap:10px;width:100%;padding:8px 6px;border-radius:8px;text-align:left;color:var(--fg)}.qsr:hover{background:var(--surface)}.qsr b{flex:1;font-size:14px}.qsr .mono{font-family:var(--mono);font-size:12px;color:var(--muted)}
+@media(max-width:760px){
+ .hdr{display:flex;height:48px;padding:0 6px;gap:4px}
+ .htitle{font-family:var(--display);font-weight:400;font-size:21px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:4px}
+ .content{padding:12px 12px 40px}
+ .ph{top:-12px;margin-top:-12px;padding-top:12px;margin-bottom:10px}
+ .ph .pht{display:none}
+ .ph .acts{margin-left:0;width:100%;justify-content:flex-end}
+ .ph .acts>*{flex:0 0 auto}
+ .ph .acts :is(a,button).btn:not(:only-child){font-size:0;gap:0;padding:0 11px}
+ .ph:not(:has(.acts>*)):not(:has([style*="flex-basis"])){display:none}
+ .extb{top:-12px;margin-top:-12px;padding-top:12px}
+ .sq{margin-top:10px}
+}
+@media(max-width:1100px){#topbar .tag{display:none}.adtbl .adrow:not(.simple){grid-template-columns:minmax(0,1fr) auto 62px 16px;gap:10px}.adtbl .adrow .seen{font-size:12px}.adtbl .dsk{display:none!important}.seg .long{display:none}}
+#modeSeg{min-width:0;overflow-x:auto;scrollbar-width:none}#modeSeg::-webkit-scrollbar{display:none}#modeSeg button{flex:none}
 </style>
 </head>
 <body>
@@ -981,7 +1014,7 @@ function series(start,end,seed){let s=seed;const r=()=>{s=(s*1664525+1013904223)
 const E1RM={pplano:series(78,90.5,7),sentadilla:series(102,118,3),rumano:series(84,95,11),jalon:series(66,74,5)};
 
 /* ============ Router ============ */
-let state={ex:{q:'',z:'',ds:'',d:'',q2:'',scope:'',sel:null,mine:true},eq:null,biz:'GYM',mods:null,navCollapsed:false,navOpen:false,clsTab:'semana',att:{},cancelH:2,role:'dueno',socioFilter:'todos',socioQ:'',cart:{},pay:'efectivo',rutSel:1,rutTab:'rutina',rutDay:'B',camFocus:null,wodSel:null,wodPub:{days:1,time:'20:00'},wodLoaded:{},clsView:null,
+let state={ex:{q:'',z:'',ds:'',d:'',q2:'',scope:'',sel:null,mine:true},eq:null,biz:'GYM',mods:null,navCollapsed:innerWidth>760&&innerWidth<1200,navOpen:false,clsTab:'semana',att:{},cancelH:2,role:'dueno',socioFilter:'todos',socioQ:'',cart:{},pay:'efectivo',rutSel:1,rutTab:'rutina',rutDay:'B',camFocus:null,wodSel:null,wodPub:{days:1,time:'20:00'},wodLoaded:{},clsView:null,
  p:{onlyMine:true,cls:null,stu:null,adv:{},q:'',day:'A'},
  a:{tab:'inicio',screen:null,rir:true,day:'B',reserved:{},cday:'hoy',bk:{'hoy-18:00':'C','jue-18:00':'C'},credits:5,late:1,pen:null,paid:false,qr:false,live:null,progEx:'pplano',wod:null,shareInj:false}};
 function go(h){if(location.hash===h)render();else location.hash=h}
@@ -1111,8 +1144,10 @@ function renderPanel(sub){
  return `<div class="panel ${state.navCollapsed?'collapsed':''}">
  <div class="navscrim" onclick="toggleNav()"></div>
  <aside class="side">
-  <div class="gym"><div class="logo" data-ic="dumbbell"></div><div><b>GESTION<span>GYM</span></b><small>${B.name}</small></div></div>
+  <div class="gym"><div class="logo" data-ic="dumbbell"></div><div><b>GESTION<span>GYM</span></b><small>${B.name}${has('ACCESS')?'<i class="mdot" title="Molinete online"></i>':''}</small></div></div>
+  <button class="sq" onclick="qsOpen()" title="Buscar socio (/)">${ic('search',16)}<span class="lbl">Buscar socio</span><span class="kbd lbl">/</span></button>
   <nav class="nav">${nav}</nav>
+  <div class="sfoot"><div class="av lime">${ini(ROLE[r].name)}</div><div class="lbl nm"><b>${ROLE[r].name}</b><small>${ROLE[r].label}</small></div><button class="btn ghost sm bellb" onclick="adBell()" title="Avisos" style="position:relative">${ic('bell')}${adNotes().some(n=>n.u)?'<i class="bdot"></i>':''}</button></div>
   <div class="rolebox">Tipo de negocio:
    <div class="biz">${Object.entries(BIZ).map(([k,b])=>`<button class="${state.biz===k?'on':''}" onclick="setBiz('${k}')">${b.label}</button>`).join('')}</div>
    Ver el panel como:
@@ -1124,12 +1159,10 @@ function renderPanel(sub){
  <section class="main">
   <header class="hdr">
    <button class="btn ghost sm" onclick="toggleNav()" title="Mostrar u ocultar el menú" aria-label="Menú">${ic('menu')}</button>
-   <label class="search">${ic('search',16)}<input placeholder="Buscar por DNI o nombre..." onkeydown="if(event.key==='Enter'){state.socioQ=this.value;go('#dueno-socios')}"><span class="kbd">/</span></label>
+   <b class="htitle">${item?item[1]:'Dashboard'}</b>${has('ACCESS')?'<i class="mdot" title="Molinete online"></i>':''}
    <div class="sp"></div>
-   <span class="date" style="color:var(--fg2);font-size:13px">${TODAY.label}</span>
-   ${has('ACCESS')?'<span class="pill ok"><span class="dot pulse"></span>Molinete online</span>':`<span class="pill lime">${B.label}</span>`}
-   <button class="btn ghost sm bellb" onclick="adBell()" style="position:relative">${ic('bell')}${adNotes().some(n=>n.u)?`<i style="position:absolute;right:9px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--primary)"></i>`:''}</button>
-   <div class="user"><div class="av lime">${ini(ROLE[r].name)}</div><div><b>${ROLE[r].name}</b><small>${ROLE[r].label}</small></div></div>
+   <button class="btn ghost sm" onclick="qsOpen()" aria-label="Buscar socio" title="Buscar socio">${ic('search')}</button>
+   <button class="btn ghost sm" onclick="adBell()" aria-label="Avisos" style="position:relative">${ic('bell')}${adNotes().some(n=>n.u)?'<i class="bdot"></i>':''}</button>
   </header>
   <div class="content" id="content">${body}</div>
  </section></div><div id="layer"></div>`;
@@ -1139,7 +1172,10 @@ function enterBiz(k,h){if(state.biz!==k){state.biz=k;state.mods=null;CLASSES=k==
 function setBiz(k){state.biz=k;state.mods=null;CLASSES=k==='BOX'?boxClasses(state.boxRooms||1):CLASSES_BASE;state.wodSel=null;state.clsView=null;state.p.cls=null;render();toast(`Ahora el panel es de un ${BIZ[k].label.toLowerCase()}: el menú muestra solo sus módulos`)}
 function toggleMod(m){const cur=[...mods()];const i=cur.indexOf(m);i>=0?cur.splice(i,1):cur.push(m);state.mods=cur;render();toast(i>=0?'Módulo apagado: sale del menú':'Módulo prendido: ya aparece en el menú')}
 function setRole(r){state.role=r;const {sub}=route();const it=NAV.flatMap(g=>g.items).find(i=>i[0]===(sub||'dashboard'));if(r==='profe'&&it&&it[3]?.hideFor?.includes('profe'))go('#dueno-clases');else render();toast(r==='recepcion'?'Ahora ves el panel como Recepción':r==='profe'?'Ahora ves el panel como Profe, desde la compu':'Ahora ves el panel como Dueño')}
-function ph(title,desc,acts='',bar=''){return `<div class="ph"><div><h1>${title}</h1><p>${desc}</p></div><div class="acts">${acts}</div>${bar?`<div style="flex-basis:100%">${bar}</div>`:''}</div>`}
+function ph(title,desc,acts='',bar=''){const tip=String(desc||'').replace(/<[^>]+>/g,'').replace(/"/g,'&quot;');return `<div class="ph"><div class="pht"><h1 title="${tip}">${title}</h1></div><div class="acts">${acts}</div>${bar?`<div style="flex-basis:100%">${bar}</div>`:''}</div>`}
+function qsOpen(){openLayer(`<h3 style="font-size:16px;margin-bottom:10px">Buscar socio</h3><label class="search" style="max-width:none">${ic('search',16)}<input id="qsIn" placeholder="DNI o nombre…" oninput="qsDraw(this.value)" onkeydown="if(event.key==='Enter'){const f=document.querySelector('#qsRes button');if(f)f.click()}"></label><div id="qsRes" style="margin-top:8px"></div>`);setTimeout(()=>{const i=$('#qsIn');if(i)i.focus()},30)}
+function qsDraw(q){const n=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();q=n(q.trim());const R=q.length<2?[]:SOCIOS.filter(x=>n(x.name).includes(q)||x.dni.includes(q.replace(/\./g,''))).slice(0,6);$('#qsRes').innerHTML=R.map(x=>`<button class="qsr" onclick="state.socioQ='${x.dni}';closeLayer();go('#dueno-socios')"><span class="av" style="width:30px;height:30px;font-size:11px">${ini(x.name)}</span><b>${x.name}</b><span class="mono">${x.dni.replace(/(\d{2})(\d{3})(\d{3})/,'$1.$2.$3')}</span></button>`).join('')||(q.length>=2?`<p style="color:var(--muted);font-size:13px;padding:8px 2px">Nadie coincide.</p>`:'')}
+document.addEventListener('keydown',e=>{const t=e.target;if((e.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(t.tagName))||(e.key.toLowerCase()==='k'&&(e.ctrlKey||e.metaKey))){if(route().mode==='dueno'){e.preventDefault();qsOpen()}}});
 
 const OWNER={
 ejercicios(){
