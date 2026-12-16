@@ -870,6 +870,38 @@ button.libre{cursor:pointer} button.libre em{display:none;font-style:normal} but
 @media(max-width:900px){.nu-dk{grid-template-columns:1fr 1fr!important}}
 @media(max-width:640px){.nu-kp{grid-template-columns:repeat(3,minmax(0,1fr))!important}.nu-kp .hs-k:nth-child(n+4){display:none}.nu-plusb{display:none}.nu-fsel{max-width:5.6rem!important;font-size:12px!important}.nu-seg button{padding:0 7px}}
 .nu-gw{grid-template-columns:minmax(0,1fr) 320px}@media(max-width:900px){.nu-gw{grid-template-columns:1fr}}
+/* Pacientes v2: selector desplegable + ficha a todo el ancho */
+.nu-pk-w{position:relative;flex:1;min-width:0}
+.nu-pk{display:flex;align-items:center;gap:8px;width:100%;height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--line2);background:var(--field);color:var(--fg);font:inherit;cursor:pointer;text-align:left}
+.nu-pk:hover,.nu-pk.on{border-color:rgba(200,241,53,.5)}
+.nu-pk b{font-size:14.5px;font-weight:600;white-space:nowrap}.nu-pk small{flex:1;min-width:0;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nu-dd{position:absolute;left:0;right:0;top:46px;z-index:45;background:var(--surface);border:1px solid var(--line2);border-radius:14px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.55);max-width:44rem}
+.nu-ddf{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.nu-ddf button{height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--line2);background:none;color:var(--fg2);font:inherit;font-size:12px;font-weight:600;cursor:pointer}.nu-ddf button span{color:var(--muted);font-family:var(--mono);margin-left:2px}
+.nu-ddf button.on{background:rgba(200,241,53,.12);border-color:rgba(200,241,53,.45);color:var(--primary)}
+.nu-dl{max-height:min(52vh,420px);overflow:auto;margin:0 -4px}
+.nu-dl button{display:grid;grid-template-columns:auto minmax(0,1fr) auto 92px;gap:10px;align-items:center;width:100%;padding:7px 8px;border:0;border-radius:10px;background:none;color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+.nu-dl button:hover{background:var(--field)}.nu-dl button.on{background:rgba(200,241,53,.07)}
+.nu-dl .t{min-width:0}.nu-dl .t b{display:block;font-size:13.5px;font-weight:600}.nu-dl .t small{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nu-dl .kg{font-family:var(--mono);font-size:12px;color:var(--fg2);white-space:nowrap}.nu-dl .kg em{font-style:normal;margin-left:4px}.nu-dl .ad{text-align:right;font-size:12px}
+.nu-dds{border-top:1px solid var(--line);margin-top:8px;padding-top:8px;font-size:11.5px;color:var(--muted)}
+.nu-reas{height:40px!important;border-radius:12px!important;max-width:13rem!important}
+.nu-strip{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted);margin:0 0 8px}.nu-strip b{color:var(--fg);font-weight:600}
+.nu-ok{display:inline-flex;align-items:center;gap:4px;color:var(--success)}
+.nu-k6{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.nu-main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:10px;align-items:start}
+.nu-side{display:grid;grid-template-columns:1fr 1fr;gap:10px}.nu-side .hs-s{margin:0}.nu-side>.hs-s:first-child{grid-column:1/-1}
+.nu-wk{width:100%;border-collapse:collapse;font-size:12px;margin:4px 0 8px}.nu-wk th{font-weight:500;color:var(--muted);font-size:11px;padding:4px 0}.nu-wk td{text-align:center;padding:3px 0}.nu-wk td:first-child{text-align:left;padding-left:12px;color:var(--fg2);white-space:nowrap}
+.nu-wk i,.nu-lg i{display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--line2);vertical-align:middle}
+.nu-wk i.Y,.nu-lg i.Y{background:rgba(34,197,94,.75)}.nu-wk i.H,.nu-lg i.H{background:rgba(245,158,11,.75)}.nu-wk i.N,.nu-lg i.N{background:rgba(239,68,68,.6)}
+.nu-lg{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)}.nu-lg i{width:9px;height:9px;border-radius:3px;margin-left:6px}
+@media(max-width:1300px){.nu-side{grid-template-columns:1fr}}
+@media(max-width:1100px){.nu-main{grid-template-columns:1fr}.nu-side{grid-template-columns:1fr 1fr}.nu-k6{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:900px){.nu-pk small{display:none}.nu-reas{max-width:7.5rem!important;font-size:12px!important}}
+@media(max-width:640px){.nu-side{grid-template-columns:1fr}.nu-dl button{grid-template-columns:auto minmax(0,1fr) auto}.nu-dl .ad{display:none}.nu-strip{font-size:12px;gap:2px 10px}.nu-pk .av{display:none}.nu-pk{padding:0 10px}.nu-lg{display:none}.nu-k6 .hs-k:nth-child(n+4){display:none}}
+.nu-side{align-items:start}.nu-dd{min-width:min(36rem,calc(100vw - 2rem))}.nu-pk b{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){.nu-bar .exrow1{flex-wrap:wrap;row-gap:8px}.nu-bar .nu-seg{width:100%;grid-template-columns:repeat(3,1fr)!important}.nu-pk b{flex:1}.nu-dd{min-width:0}}
+@media(max-width:640px){.nu-ddf{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.nu-ddf button{flex-shrink:0}}
 </style>
 </head>
 <body>
@@ -1343,52 +1375,53 @@ function nuPage(){
  const S=nuS(),r=state.role,own=r==='nutri';
  const tabs=own?[['pac','Pacientes'],['ag','Consultas'],['tpl','Plantillas']]:[['pac','Pacientes'],['ag','Consultas']];
  if(!tabs.some(t=>t[0]===S.tab))S.tab='pac';
- const seg=`<div class="exseg nu-seg" style="flex-shrink:0;grid-template-columns:repeat(${tabs.length},auto);height:40px;align-content:center">${tabs.map(([k,l])=>`<button class="${S.tab===k?'on':''}" onclick="state.nu.tab='${k}';render()">${l}</button>`).join('')}</div>`;
- const bar=`<div class="extb"><div class="exrow1"><h1>NUTRICIÓN</h1>${seg}
-  ${S.tab==='pac'?`<label class="libsearch">${ic('search',16)}<input value="${esc(S.q)}" placeholder="Buscar paciente…" oninput="state.nu.q=this.value;nuListDraw()"></label>
-  <select class="hs-sel nu-fsel" style="height:40px;border-radius:12px;max-width:11rem" aria-label="Filtro" onchange="state.nu.f=this.value;render()">${[['','Todos'],['plan','Con plan'],['sin','Sin plan'],['vence','Plan por vencer'],['bajo','Cumplimiento bajo']].map(([v,l])=>`<option value="${v}" ${S.f===v?'selected':''}>${l}</option>`).join('')}</select>`:'<div style="flex:1"></div>'}
-  ${own?`<button class="exb pri nu-plusb" onclick="nuEdit(${S.sel})">${ic('plus',15)}<span class="lbl">Plan</span></button>`:''}</div></div>`;
- const body=S.tab==='ag'?nuAgenda():S.tab==='tpl'?nuTemplates():nuPatients();
+ const L=nuMine();if(!L.some(x=>x.i===S.sel))S.sel=L[0].i;
+ const p=NU_P[S.sel],plan=nuPlanOf(S.sel);
+ const seg=`<div class="exseg nu-seg" style="flex-shrink:0;grid-template-columns:repeat(${tabs.length},auto);height:40px;align-content:center">${tabs.map(([k,l])=>`<button class="${S.tab===k?'on':''}" onclick="state.nu.tab='${k}';state.nu.dd=false;render()">${l}</button>`).join('')}</div>`;
+ const pick=S.tab==='pac'?`<div class="nu-pk-w"><button class="nu-pk ${S.dd?'on':''}" onclick="event.stopPropagation();nuDd(!nuS().dd)" aria-haspopup="listbox" aria-expanded="${!!S.dd}">${ic('search',16)}<span class="av" style="width:24px;height:24px;font-size:10px;flex-shrink:0">${ini(p[0])}</span><b>${esc(p[0])}</b><small>${esc(p[1])}</small>${ic('chevd',16)}</button>${S.dd?nuDdHtml():''}</div>`:'<div style="flex:1"></div>';
+ const acts=S.tab==='pac'&&own?`<button class="exb" onclick="nuConsult(${S.sel})">${ic('clip',15)}<span class="lbl">Consulta</span></button><button class="exb pri" onclick="nuEdit(${S.sel})">${ic(plan?'edit':'plus',15)}<span class="lbl">${plan?'Editar plan':'Armar plan'}</span></button>`
+  :S.tab==='pac'?`<select class="hs-sel nu-reas" aria-label="Nutricionista asignado" onchange="toast('Paciente reasignado: el nutricionista nuevo ya lo ve en su lista')">${Object.entries(NU_STAFF).map(([k,s])=>`<option ${k===p[7]?'selected':''}>${s.n.replace('Lic. ','')}${s.ext?' · externo':''}</option>`).join('')}</select>`:own?`<button class="exb pri" onclick="nuEdit(nuS().sel)">${ic('plus',15)}<span class="lbl">Plan</span></button>`:'';
+ const bar=`<div class="extb nu-bar"><div class="exrow1"><h1>NUTRICIÓN</h1>${seg}${pick}${acts}</div></div>`;
+ const body=S.tab==='ag'?nuAgenda():S.tab==='tpl'?nuTemplates():nuDetail(S.sel);
  return `<div class="page">${bar}${body}</div>`;
 }
-function nuFilt(){const S=nuS(),q=S.q.trim().toLowerCase();return nuMine().filter(({p})=>(!q||p[0].toLowerCase().includes(q))&&(!S.f||(S.f==='plan'&&p[8]!=='Sin plan')||(S.f==='sin'&&p[8]==='Sin plan')||(S.f==='vence'&&/Vence/.test(p[8]))||(S.f==='bajo'&&p[5]!=null&&p[5]<60)))}
-function nuPatients(){
- const S=nuS(),L=nuMine(),r=state.role;
- const withPlan=L.filter(({p})=>p[8]!=='Sin plan'),adh=withPlan.filter(({p})=>p[5]!=null);
- const kp=(l,v,t='')=>`<div class="hs-k" title="${t}"><small>${l}</small><b>${v}</b></div>`;
- const kpis=`<div class="hs-kpis nu-kp" style="grid-template-columns:repeat(5,minmax(0,1fr))">${kp('Pacientes',L.length)}${kp('Con plan',withPlan.length)}${kp('Cumplimiento 7 d',Math.round(adh.reduce((a,{p})=>a+p[5],0)/adh.length)+'%','Promedio de comidas cumplidas en los últimos 7 días')}${kp('Consultas del mes',r==='nutri'?17:23)}${kp('Por vencer',L.filter(({p})=>/Vence/.test(p[8])).length)}</div>`;
- setTimeout(nuListDraw);
- return `${kpis}<div class="nu-g"><div><div class="nu-list" id="nulist"></div>${r==='dueno'?`<p class="hs-note" style="margin-top:8px">${ic('lock',12)} Ves plan, objetivo y cumplimiento. Las notas clínicas solo las ve el nutricionista.</p>`:''}</div><div class="nu-det dsk" id="nudet"></div></div>`;
-}
-function nuListDraw(){const S=nuS(),l=$('#nulist');if(!l)return;const L=nuFilt(),mob=innerWidth<900;
- if(!L.some(x=>x.i===S.sel)&&L.length)S.sel=L[0].i;
- l.innerHTML=L.length?L.map(({p,i})=>`<button class="nu-row ${i===S.sel?'on':''}" data-nu="${i}" onclick="nuTap(${i})"><b>${esc(p[0])}</b><span class="r">${p[2]!=null&&p[3]!==p[2]?`${nuKg(p[2])} kg <span style="color:${p[2]<p[3]===!/Ganancia/.test(p[1])?'var(--success)':'var(--warning)'}">${p[2]-p[3]>0?'+':''}${nuKg(p[2]-p[3])}</span>`:p[2]!=null?nuKg(p[2])+' kg':'—'}</span><small>${esc(p[1])} · ${esc(p[8])}${state.role==='dueno'?` · ${NU_STAFF[p[7]].n.replace('Lic. ','')}${NU_STAFF[p[7]].ext?' (externo)':''}`:''}</small><span class="r" style="font-family:var(--sans)">${nuAdh(p[5])}</span></button>${mob&&S.open&&i===S.sel?`<div class="nu-inl">${nuDetail(i)}</div>`:''}`).join(''):`<div class="nu-lock">${ic('search',14)}No hay pacientes con ese filtro.</div>`;
- hydrateIcons(l);const d=$('#nudet');if(d&&!mob){d.innerHTML=L.length?nuDetail(S.sel):'';hydrateIcons(d)}}
-function nuTap(i){const S=nuS(),row=()=>document.querySelector(`[data-nu="${i}"]`),y=row()?.getBoundingClientRect().top;S.open=!(S.open&&S.sel===i);S.sel=i;S.opt={};nuListDraw();
- const r2=row(),sc=document.querySelector('.content');if(innerWidth<900&&r2&&sc&&y!=null)sc.scrollTop+=r2.getBoundingClientRect().top-y}
+function nuFilt(){const S=nuS(),q=S.q.trim().toLowerCase();return nuMine().filter(({p})=>(!q||p[0].toLowerCase().includes(q)||p[1].toLowerCase().includes(q))&&(!S.f||(S.f==='plan'&&p[8]!=='Sin plan')||(S.f==='sin'&&p[8]==='Sin plan')||(S.f==='vence'&&/Vence/.test(p[8]))||(S.f==='bajo'&&p[5]!=null&&p[5]<60)))}
+function nuDd(v){const S=nuS();S.dd=v;if(!v)S.q='';render();if(v)setTimeout(()=>{const i=$('#nuq');if(i)i.focus()})}
+function nuDdHtml(){const S=nuS(),L=nuMine(),wp=L.filter(({p})=>p[8]!=='Sin plan'),ad=wp.filter(({p})=>p[5]!=null),avg=Math.round(ad.reduce((a,{p})=>a+p[5],0)/ad.length);
+ const F=[['','Todos',L.length],['plan','Con plan',wp.length],['sin','Sin plan',L.length-wp.length],['vence','Por vencer',L.filter(({p})=>/Vence/.test(p[8])).length],['bajo','Cumplimiento bajo',L.filter(({p})=>p[5]!=null&&p[5]<60).length]];
+ return `<div class="nu-dd" onclick="event.stopPropagation()"><label class="libsearch" style="height:38px">${ic('search',15)}<input id="nuq" value="${esc(S.q)}" placeholder="Buscar paciente u objetivo…" oninput="nuS().q=this.value;nuDdList()" onkeydown="if(event.key==='Enter'){const f=document.querySelector('#nudl button');if(f)f.click()}if(event.key==='Escape')nuDd(false)"></label>
+ <div class="nu-ddf">${F.map(([v,l,n])=>`<button class="${S.f===v?'on':''}" onclick="nuS().f='${v}';nuDdList();this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">${l} <span>${n}</span></button>`).join('')}</div>
+ <div class="nu-dl" id="nudl" role="listbox">${nuDdRows()}</div>
+ <div class="nu-dds">${L.length} pacientes · ${wp.length} con plan · cumplimiento promedio ${avg}% · ${state.role==='nutri'?17:23} consultas este mes</div></div>`}
+function nuDdRows(){const S=nuS(),L=nuFilt();return L.length?L.map(({p,i})=>`<button role="option" class="${i===S.sel?'on':''}" onclick="nuPick(${i})"><span class="av" style="width:28px;height:28px;font-size:10.5px">${ini(p[0])}</span><span class="t"><b>${esc(p[0])}</b><small>${esc(p[1])} · ${esc(p[8])}${state.role==='dueno'?' · '+NU_STAFF[p[7]].n.replace('Lic. ',''):''}</small></span><span class="kg">${p[2]!=null&&p[2]!==p[3]?`${nuKg(p[2])} <em style="color:${nuGood(p)?'var(--success)':'var(--warning)'}">${p[2]-p[3]>0?'+':''}${nuKg(p[2]-p[3])}</em>`:p[2]!=null?nuKg(p[2]):'—'}</span><span class="ad">${nuAdh(p[5])}</span></button>`).join(''):`<div class="nu-lock">${ic('search',14)}No hay pacientes con ese filtro.</div>`}
+function nuDdList(){const l=$('#nudl');if(l){l.innerHTML=nuDdRows();hydrateIcons(l)}}
+function nuPick(i){const S=nuS();S.sel=i;S.opt={};S.dd=false;S.q='';render()}
+document.addEventListener('click',()=>{if(state.nu&&state.nu.dd){state.nu.dd=false;state.nu.q='';render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.nu&&state.nu.dd)nuDd(false)});
+function nuGood(p){return p[2]<p[3]===!/Ganancia/.test(p[1])}
 function nuMealsHtml(plan,optSt,onOpt){return NU_MEALS.map(([m,n,t])=>{const o=optSt[m]||0,it=plan.meals[m][o],s=nuSum(it);
  return `<div class="nu-meal"><div class="nu-mh"><span class="t">${t}</span><b>${n}</b>${plan.meals[m].length>1?`<span class="nu-opt">${plan.meals[m].map((_,j)=>`<button class="${j===o?'on':''}" onclick="${onOpt}('${m}',${j})">${'AB'[j]}</button>`).join('')}</span>`:''}<span class="k">${nuN(s.kcal)} kcal</span></div><div class="nu-items">${nuItems(it)}</div></div>`}).join('')}
-function nuOpt(m,j){nuS().opt[m]=j;nuListDraw()}
+function nuOpt(m,j){nuS().opt[m]=j;render()}
+// Cumplimiento por día y comida (últimos 7 días), determinístico según el % del paciente
+function nuWeek(i){const p=NU_P[i];if(p[5]==null)return null;let s=i*31+7;const r=()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296};
+ return ['Mié','Jue','Vie','Sáb','Dom','Lun','Mar'].map((d,k)=>[d,NU_MEALS.map(()=>{const x=r()*100,w=k>=3&&k<=4?18:0;return x<p[5]-w?'Y':x<p[5]-w+15?'H':'N'})])}
+function nuVisits(i){const W=nuWeights(i);if(!W.length)return[];const d=['16/12','02/12','18/11','04/11'];return [W[9],W[6],W[3],W[0]].map((kg,k)=>[k===0?'Hoy':d[k],kg,k===3?'Primera consulta':'Control'])}
 function nuDetail(i){
- const S=nuS(),p=NU_P[i],plan=nuPlanOf(i),own=state.role==='nutri',W=nuWeights(i),st=NU_STAFF[p[7]];
+ const S=nuS(),p=NU_P[i],plan=nuPlanOf(i),own=state.role==='nutri',W=nuWeights(i),st=NU_STAFF[p[7]],wk=nuWeek(i),V=nuVisits(i);
  const tot=plan?nuDay(plan,S.opt):null;
  const mb=(l,v,t,u)=>{const pc=Math.min(100,v/t*100),over=v>t*1.08;return `<div class="nu-mb ${over?'over':''}"><small>${l}</small><b>${nuN(v)}</b><span style="color:var(--muted);font-size:11px"> / ${nuN(t)} ${u}</span><div class="bar"><i style="width:${pc}%"></i></div></div>`};
- return `<div class="nu-hd"><h2>${esc(p[0])}</h2><span class="pill ${p[8]==='Sin plan'?'gray':/Vence/.test(p[8])?'warn':'ok'}">${esc(p[8])}</span><span class="sp"></span>
-  ${own?`<button class="btn sm" onclick="nuConsult(${i})">${ic('clip',14)}Consulta</button>${plan?`<button class="btn pri sm" onclick="nuEdit(${i})">${ic('edit',14)}Editar plan</button>`:`<button class="btn pri sm" onclick="nuEdit(${i})">${ic('plus',14)}Armar plan</button>`}`
-   :`<select class="hs-sel" aria-label="Nutricionista" onchange="toast('Paciente reasignado: el nutricionista nuevo ya lo ve en su lista')">${Object.entries(NU_STAFF).map(([k,s])=>`<option ${k===p[7]?'selected':''}>${s.n}${s.ext?' · externo':''}</option>`).join('')}</select>`}</div>
- <div class="hs-kpis nu-dk" style="grid-template-columns:repeat(4,minmax(0,1fr))">
-  <div class="hs-k"><small>Peso</small><b>${nuKg(p[2])}</b>${p[2]!=null&&p[2]!==p[3]?`<i style="color:${p[2]<p[3]===!/Ganancia/.test(p[1])?'var(--success)':'var(--warning)'}">${p[2]-p[3]>0?'+':''}${nuKg(p[2]-p[3])} kg</i>`:''}</div>
-  <div class="hs-k"><small>% grasa</small><b>${p[4]==null?'—':String(p[4]).replace('.',',')}</b></div>
-  <div class="hs-k" title="Comidas cumplidas en los últimos 7 días"><small>Cumplimiento</small><b>${p[5]==null?'—':p[5]+'%'}</b></div>
-  <div class="hs-k" title="Promedio diario según su reloj (Health Connect)"><small>Gasto reloj</small><b>${i===0?'2.240':i===3?'2.610':'—'}</b>${i===0||i===3?'<i style="color:var(--muted)">kcal/día</i>':''}</div></div>
- <div class="hs-meta" style="padding:0 2px 8px">${esc(p[1])} · ${st.n} (${st.m})${st.ext?' · externo':''} · Próxima consulta: <b style="font-family:var(--sans)">${esc(p[6])}</b></div>
- ${plan?`<div class="hs-s"><div class="hs-sh"><h2>Plan vigente · ${plan.from} al ${plan.to}</h2><span style="font-size:11px;color:var(--muted)">Elegí opción A o B para ver el total</span></div>
+ const k=(l,v,x='',t='')=>`<div class="hs-k" title="${t}"><small>${l}</small><b>${v}</b>${x}</div>`;
+ const head=`<div class="nu-strip"><span class="pill ${p[8]==='Sin plan'?'gray':/Vence/.test(p[8])?'warn':'ok'}">${esc(p[8])}</span><span>${esc(p[1])}</span><span>${st.n} · ${st.m}${st.ext?' · externo':''}</span><span>Próxima consulta: <b>${esc(p[6])}</b></span>${i===0?`<span class="nu-ok">${ic('shield',12)}Su profe ve objetivo y cumplimiento</span>`:''}</div>`;
+ const kpis=`<div class="hs-kpis nu-k6">${k('Peso',nuKg(p[2]),p[2]!=null&&p[2]!==p[3]?`<i style="color:${nuGood(p)?'var(--success)':'var(--warning)'}">${p[2]-p[3]>0?'+':''}${nuKg(p[2]-p[3])}</i>`:'')}${k('% grasa',p[4]==null?'—':String(p[4]).replace('.',','))}${k('Cumplimiento 7 d',p[5]==null?'—':p[5]+'%','','Comidas cumplidas en los últimos 7 días')}${k('Kcal del plan',plan?nuN(plan.kcal):'—')}${k('Gasto reloj',i===0?'2.240':i===3?'2.610':'—',i===0||i===3?'<i style="color:var(--muted)">kcal/d</i>':'','Promedio diario según su reloj (Health Connect)')}${k('Consultas',V.length||'—')}</div>`;
+ const planBox=plan?`<div class="hs-s"><div class="hs-sh"><h2>Plan vigente · ${plan.from} al ${plan.to}</h2><span class="hm" style="font-size:11px;color:var(--muted)">Opción A o B para ver el total</span></div>
   <div style="padding:0 12px"><div class="nu-mbar">${mb('Kcal',tot.kcal,plan.kcal,'')}${mb('Proteínas',tot.p,plan.p,'g')}${mb('Carbohidratos',tot.c,plan.c,'g')}${mb('Grasas',tot.f,plan.g,'g')}</div></div>
-  ${nuMealsHtml(plan,S.opt,'nuOpt')}</div>`:`<div class="hs-s"><div class="nu-lock">${ic('info',14)}${p[2]==null?'Todavía no tuvo la primera consulta.':'Primera consulta hecha: falta armar el plan.'}${own?' Podés partir de una plantilla.':''}</div></div>`}
- <div class="hs-g" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
-  <div class="hs-s"><div class="hs-sh"><h2>Peso · últimas 10 semanas</h2></div><div style="padding:6px 8px">${W.length?nuSpark(W):'<div class="nu-lock">Sin mediciones todavía.</div>'}</div></div>
-  <div class="hs-s"><div class="hs-sh"><h2>Notas clínicas</h2>${ic('lock',13)}</div>${own?`<div class="nu-notes">${p[9]?esc(p[9]):'<span style="color:var(--muted)">Sin notas.</span>'}</div><div class="nu-lock" style="padding-top:0">${ic('shield',13)}Solo las ves vos. Ni el dueño ni el profe las ven.</div>`:`<div class="nu-lock">${ic('lock',14)}Solo las ve ${st.n}. Es secreto profesional.</div>`}</div></div>
- <p class="hs-note">${ic('shield',12)} Dato de salud: el alumno dio su consentimiento. ${i===0?'Autorizó a su profe a ver objetivo y cumplimiento.':'No autorizó a su profe a ver el resumen.'} Cada lectura queda registrada.</p>`;
+  ${nuMealsHtml(plan,S.opt,'nuOpt')}</div>`:`<div class="hs-s"><div class="nu-lock" style="padding:18px 12px">${ic('info',14)}${p[2]==null?'Todavía no tuvo la primera consulta.':'Primera consulta hecha: falta armar el plan.'}${own?` <button class="btn pri sm" style="margin-left:auto" onclick="nuEdit(${i})">Armar desde plantilla</button>`:''}</div></div>`;
+ const week=`<div class="hs-s"><div class="hs-sh"><h2>Cumplimiento · últimos 7 días</h2><span class="nu-lg"><i class="Y"></i>Cumplió<i class="H"></i>A medias<i class="N"></i>No</span></div>${wk?`<table class="nu-wk"><thead><tr><th></th>${wk.map(([d])=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${NU_MEALS.map(([m,n],r)=>`<tr><td>${n.split(' ·')[0]}</td>${wk.map(([,a])=>`<td><i class="${a[r]}"></i></td>`).join('')}</tr>`).join('')}</tbody></table><div class="nu-lock" style="padding-top:0">${p[5]!=null&&p[5]<60?`${ic('alert',13)}Le cuesta el fin de semana: conviene revisarlo en la consulta.`:'Lo marca el alumno desde la app en segundos.'}</div>`:'<div class="nu-lock">Sin registros todavía.</div>'}</div>`;
+ const weight=`<div class="hs-s"><div class="hs-sh"><h2>Peso · 10 semanas</h2>${W.length?`<span class="mono" style="font-size:12px;color:var(--fg2)">${nuKg(W[0])} → ${nuKg(W[W.length-1])} kg</span>`:''}</div><div style="padding:6px 8px">${W.length?nuSpark(W,320,84):'<div class="nu-lock">Sin mediciones todavía.</div>'}</div></div>`;
+ const visits=`<div class="hs-s"><div class="hs-sh"><h2>Consultas</h2></div>${V.length?V.map(([d,kg,t])=>`<div class="hs-rec"><div class="t"><div>${t}</div><small>${d}</small></div><div class="v"><b style="color:var(--fg)">${nuKg(kg)} kg</b></div></div>`).join(''):'<div class="nu-lock">Sin consultas.</div>'}</div>`;
+ const notes=`<div class="hs-s"><div class="hs-sh"><h2>Notas clínicas</h2>${ic('lock',13)}</div>${own?`<div class="nu-notes">${p[9]?esc(p[9]):'<span style="color:var(--muted)">Sin notas.</span>'}</div><div class="nu-lock" style="padding-top:0">${ic('shield',13)}Solo las ves vos.</div>`:`<div class="nu-lock">${ic('lock',14)}Solo las ve ${st.n}. Secreto profesional.</div>`}</div>`;
+ return `${head}${kpis}<div class="nu-main"><div>${planBox}</div><div class="nu-side">${week}${weight}${visits}${notes}</div></div>
+ <p class="hs-note">${ic('shield',12)} Dato de salud con consentimiento del alumno. Cada lectura del staff queda registrada.${state.role==='dueno'?' El dueño no ve las notas clínicas.':''}</p>`;
 }
 function nuAgenda(){
  const own=state.role==='nutri',days=[['Mar 16/12'],['Mié 17/12'],['Jue 18/12'],['Vie 19/12']];
