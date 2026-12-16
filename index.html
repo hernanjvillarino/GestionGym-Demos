@@ -902,6 +902,14 @@ button.libre{cursor:pointer} button.libre em{display:none;font-style:normal} but
 .nu-side{align-items:start}.nu-dd{min-width:min(36rem,calc(100vw - 2rem))}.nu-pk b{min-width:0;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:640px){.nu-bar .exrow1{flex-wrap:wrap;row-gap:8px}.nu-bar .nu-seg{width:100%;grid-template-columns:repeat(3,1fr)!important}.nu-pk b{flex:1}.nu-dd{min-width:0}}
 @media(max-width:640px){.nu-ddf{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.nu-ddf button{flex-shrink:0}}
+/* Destello al pasar el cursor: todo lo clickeable responde igual (borde verde suave + halo leve) */
+@media (hover:hover){
+:is(button,a[href],[onclick],[role=button],select,summary,label.click):not(:disabled,.scrim,.pscrim,.navscrim,.hs-pop,.nu-dd,tr,html,body){transition:box-shadow .18s ease,background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+:is(button,a[href],[onclick],[role=button],select,summary,label.click):not(:disabled,.scrim,.pscrim,.navscrim,.hs-pop,.nu-dd,tr,html,body,.tabbar button,.nav a.on,.on):hover{box-shadow:0 0 0 1px rgba(200,241,53,.30),0 0 16px -5px rgba(200,241,53,.45)}
+tr:is([onclick],.click):hover>td{background:rgba(200,241,53,.035)!important;transition:background-color .18s ease}
+.tabbar button:hover{color:#D4D4D8}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:0s!important}}
 </style>
 </head>
 <body>
@@ -1214,6 +1222,7 @@ function route(){const h=location.hash.replace(/^#/,'');const i=h.indexOf('-');c
 /* Re-render sin saltos: misma pantalla = mismo scroll; con anc() la fila tocada queda en el mismo lugar */
 function anc(k,ev){const el=ev&&ev.currentTarget;if(el)window._anc={k,y:el.getBoundingClientRect().top}}
 function render(){
+ const ggFresh=window._lastHash!==location.hash;
  const sc0=document.querySelector('.content'),keepY=sc0&&window._lastHash===location.hash?sc0.scrollTop:null;
  stopCams();
  const {mode,sub}=route();
@@ -1232,6 +1241,7 @@ function render(){
  if(window._anc){const el=document.querySelector(`[data-k="${window._anc.k}"]`);if(el&&sc)sc.scrollTop+=el.getBoundingClientRect().top-window._anc.y;window._anc=null}
  if(window._goK){const el=document.querySelector(`[data-k="${window._goK}"]`);if(el&&sc)sc.scrollTop+=el.getBoundingClientRect().top-sc.getBoundingClientRect().top-8;window._goK=null}
  window._lastHash=location.hash;
+ if(ggFresh)ggIntro(app);
 }
 
 /* ============ Portada ============ */
@@ -2759,6 +2769,26 @@ function mpSheet(){return `<div style="display:flex;align-items:center;gap:10px"
 /* ============ Inicio ============ */
 hydrateIcons(document);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLayer();aClose()}});
+/* ============ Animación de entrada: contadores desde 0 y gráficos que se despliegan ============
+   Solo al entrar a una pantalla (cambio de módulo o recarga). Tocar filtros dentro de la misma pantalla no la repite.
+   Respeta "reducir movimiento" del sistema. */
+const GG_NUM_SEL='.stat .val,.hs-k b,.pstats b,.nu-mb b,[data-count]';
+function ggFmt(v,tpl){const dec=(tpl.match(/,(\d+)$/)||[])[1],dotDec=!dec&&/^\d+\.\d{1,2}$/.test(tpl);const d=dec?dec.length:dotDec?tpl.split('.')[1].length:0;
+ let s=v.toFixed(d);let [i,f]=s.split('.');if(/\d\.\d{3}/.test(tpl))i=i.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return f?i+(dotDec?'.':',')+f:i}
+function ggNumEls(root){const set=new Set();root.querySelectorAll(GG_NUM_SEL).forEach(e=>set.add(e));root.querySelectorAll('*').forEach(e=>{if(set.has(e)||e.closest('svg,.sbar,[data-nocount],input,select,textarea,button'))return;const t=[...e.childNodes].filter(n=>n.nodeType==3).map(n=>n.nodeValue).join('').trim();if(!t||t.length>16||!/\d/.test(t)||/\d:\d|\d\/\d/.test(t)||t.replace(/[\d\s.,$%+\-▲▼]|kg|K|M|t\b/g,'').replace(/\p{Extended_Pictographic}/gu,'').length>2)return;if(parseFloat(getComputedStyle(e).fontSize)>=18)set.add(e)});return [...set]}
+function ggCount(root,dur){const items=[];ggNumEls(root).forEach(el=>{if(!el.offsetParent)return;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.nodeValue;if(/\d:\d|\d\/\d/.test(t))continue;const parts=[];t.replace(/\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?/g,(m)=>{parts.push(m);return m});if(!parts.length)continue;
+  items.push({n,t,parts:parts.map(p=>({p,v:parseFloat(p.replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'))}))})}});
+ if(!items.length)return;const t0=performance.now();const ease=x=>1-Math.pow(1-x,3);
+ const step=now=>{const k=Math.min(1,(now-t0)/dur),e=ease(k);items.forEach(it=>{if(!it.n.isConnected)return;let i=0;it.n.nodeValue=k>=1?it.t:it.t.replace(/\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?/g,()=>{const q=it.parts[i++];return ggFmt(q.v*e,q.p)})});if(k<1)requestAnimationFrame(step)};
+ items.forEach(it=>{let i=0;it.n.nodeValue=it.t.replace(/\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?/g,()=>ggFmt(0,it.parts[i++].p))});requestAnimationFrame(step)}
+function ggBars(root,dur){let k=0;const opt=d=>({duration:dur,delay:Math.min(240,d),easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
+ root.querySelectorAll('[style*="%"]').forEach(el=>{if(el.children.length||el.textContent.trim()||!el.offsetParent)return;const s=el.style,v=s.height.endsWith('%')?'y':s.width.endsWith('%')?'x':null;if(!v)return;if(v==='x'&&s.width==='100%'&&!el.parentElement.className.match(/bar/))return;
+  el.animate(v==='y'?[{transform:'scaleY(0)',transformOrigin:'50% 100%'},{transform:'scaleY(1)',transformOrigin:'50% 100%'}]:[{transform:'scaleX(0)',transformOrigin:'0 50%'},{transform:'scaleX(1)',transformOrigin:'0 50%'}],opt(k++*25))});
+ root.querySelectorAll('svg polyline,svg path[fill="none"]').forEach(p=>{if(!p.getAttribute('stroke')||!p.getTotalLength||!p.closest('svg').offsetParent&&!p.closest('svg').getBoundingClientRect().width)return;let L;try{L=p.getTotalLength()}catch(e){return}if(!L)return;
+  p.animate([{strokeDasharray:L,strokeDashoffset:L},{strokeDasharray:L,strokeDashoffset:0}],{duration:dur*1.3,easing:'ease-out'})});
+ root.querySelectorAll('svg circle').forEach(c=>{if(c.closest('svg.i'))return;c.animate([{opacity:0},{opacity:1}],{duration:dur*.6,delay:dur*.8,fill:'backwards'})});
+ root.querySelectorAll('svg rect').forEach(r=>{if(r.closest('svg.i')||r.getAttribute('width')==='100%')return;r.animate([{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{duration:dur,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});r.style.transformBox='fill-box';r.style.transformOrigin='50% 100%'})}
+function ggIntro(root){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;ggCount(root,800);ggBars(root,650)}
 render();
 </script>
 </body>
