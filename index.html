@@ -383,7 +383,7 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .view{flex:1;overflow-y:auto;overflow-x:hidden;padding:6px 18px 24px;scrollbar-width:none}
 .view::-webkit-scrollbar{display:none}
 .tabbar{height:78px;flex:none;background:#16161A;border-top:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:18px}
-.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#71717A;font-size:11px;font-weight:500}
+.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#71717A;font-size:11px;font-weight:500;min-width:0;white-space:nowrap}
 .tabbar button.on{color:var(--primary)}
 .tabbar svg{width:23px;height:23px}
 .homebar{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:130px;height:5px;border-radius:3px;background:rgba(255,255,255,.85);z-index:9}
@@ -1612,14 +1612,38 @@ function nuMark(m,v,web){const S=nuS();S.adh[m]=S.adh[m]===v?undefined:v;if(web)
 function nuWater(n,web){const S=nuS();S.water=S.water===n?n-1:n;if(web)render();else aRefresh()}
 function nuWeightSheet(web){const S=nuS();const html=`<div class="a-h1" style="font-size:20px">Cargar mi peso</div><div class="a-sub">Mejor en ayunas, siempre a la misma hora.</div><input id="nuwkg" type="number" step="0.1" value="${S.wkg}" style="width:100%;height:52px;margin-top:14px;border-radius:14px;border:1px solid rgba(255,255,255,.15);background:#0B0B0F;color:#FAFAFA;font:inherit;font-family:var(--mono);font-size:24px;text-align:center"><button class="a-btn" style="margin-top:12px" onclick="nuS().wkg=+$('#nuwkg').value||nuS().wkg;${web?'closeLayer();render()':'aClose();aRefresh()'};toast('Peso guardado: lo ve tu nutricionista')">GUARDAR</button>`;
  if(web)openLayer(html.replace('a-h1" style="font-size:20px"','a-h1" style="font-size:20px;color:var(--fg)"'));else aSheet(html)}
+/* Acceso del alumno a Nutrición: alternativas A (perfil), B (pestaña), C (Mi equipo) */
+function nuAlt(){return (state.nu&&state.nu.alt)||'C'}
+function aTabsList(){const t=[['inicio','Inicio','home'],['rutina','Mi Rutina','clip'],['clases','Clases','cal'],['progreso','Progreso','trend'],['perfil','Perfil','user']];if(nuAlt()==='B'&&has('NUTRITION'))t.splice(3,0,['nutricion','Comidas','apple']);return t}
+function aTabOn(k){const a=state.a,cur=a.screen||a.tab;return k==='nutricion'?cur==='nutricion':a.tab===k&&!(nuAlt()==='B'&&cur==='nutricion')}
+function nuAltApp(){if(!has('NUTRITION'))return '';const alt=nuAlt(),S=nuS(),st=NU_STAFF.vp;
+ if(alt==='A')return `<div class="a-card" style="cursor:pointer;border-color:rgba(200,241,53,.3)" onclick="aGo('nutricion')"><div class="a-row"><div class="ic2" style="width:40px;height:40px;border-radius:12px;background:rgba(200,241,53,.12);color:${C.lime};display:grid;place-items:center">${ic('apple',20)}</div><div style="flex:1"><b style="color:#FAFAFA;font-size:14.5px">Nutrición · sos paciente</b><div style="color:${C.muted};font-size:12px">${st.n} · próxima consulta jue 18/12</div></div>${ic('chevr',18)}</div>
+  <div class="a-row" style="margin-top:10px;gap:6px">${[['Mi plan',"aGo('nutricion')"],['Turnos',"toast('Ves y cambiás tus turnos con tu nutricionista')"],['Mi peso',"nuWeightSheet()"]].map(([l,f])=>`<button class="a-btn out" style="height:34px;font-size:12.5px;flex:1" onclick="event.stopPropagation();${f}">${l}</button>`).join('')}</div></div>`;
+ if(alt==='C')return `<div class="a-lbl" style="margin:18px 0 0">Mi equipo</div>
+  <div class="a-card a-list" style="margin-top:8px;padding:4px 14px">
+   <div class="it" style="cursor:pointer" onclick="aGo('rutina')"><div class="av lime" style="width:38px;height:38px;font-size:12px">DM</div><div style="flex:1;min-width:0"><b style="color:#FAFAFA;font-size:14px">Diego Morales</b><div style="color:${C.muted};font-size:12px">Tu profe · Rutina Hipertrofia</div></div><span style="color:${C.lime};font-size:12.5px;font-weight:600">Rutina</span></div>
+   <div class="it" style="cursor:pointer" onclick="aGo('nutricion')"><div class="av" style="width:38px;height:38px;font-size:12px;background:rgba(200,241,53,.12);color:${C.lime};border-color:rgba(200,241,53,.35)">VP</div><div style="flex:1;min-width:0"><b style="color:#FAFAFA;font-size:14px">${st.n}</b><div style="color:${C.muted};font-size:12px">Tu nutricionista · consulta jue 18/12 18:30</div></div><span style="color:${C.lime};font-size:12.5px;font-weight:600">Mi plan</span></div>
+  </div>
+  <div class="a-row" style="margin-top:8px;gap:6px">${[['Comidas hoy',`${nuDone()}/${NU_MEALS.length}`,"aGo('nutricion')"],['Peso',nuKg(S.wkg)+' kg',"nuWeightSheet()"],['Agua',S.water+'/8',"aGo('nutricion')"]].map(([l,v,f])=>`<button class="a-card" style="margin:0;flex:1;padding:8px 10px;text-align:left" onclick="${f}"><div style="color:${C.dim};font-size:10.5px;letter-spacing:.08em;text-transform:uppercase">${l}</div><b class="mono" style="color:#FAFAFA;font-size:15px">${v}</b></button>`).join('')}</div>`;
+ return ''}
+function nuAltWeb(){if(!has('NUTRITION'))return '';const alt=nuAlt(),st=NU_STAFF.vp;
+ if(alt==='A')return `<a class="card wlink" href="#web-nutricion" style="margin-top:16px;border-color:rgba(200,241,53,.3)">${ic('apple',22)}<div style="flex:1"><b>Nutrición · sos paciente de ${st.n}</b><small>Mi plan, turnos, peso y privacidad · próxima consulta jueves 18/12 18:30</small></div>${ic('chevr',16)}</a>`;
+ if(alt==='C')return `<div class="wblk" style="padding:8px 0 8px">Mi equipo</div><div class="wgrid" style="margin-bottom:16px">
+  <a class="card wlink" href="#web-rutina" style="margin:0"><span class="av lime" style="width:40px;height:40px">DM</span><div style="flex:1"><b>Diego Morales · tu profe</b><small>Rutina Hipertrofia · próxima clase hoy 18:00</small></div>${ic('chevr',16)}</a>
+  <a class="card wlink" href="#web-nutricion" style="margin:0"><span class="av" style="width:40px;height:40px;background:rgba(200,241,53,.12);color:var(--primary);border-color:rgba(200,241,53,.35)">VP</span><div style="flex:1"><b>${st.n} · tu nutricionista</b><small>Mi plan · consulta jueves 18/12 18:30</small></div>${ic('chevr',16)}</a></div>`;
+ return ''}
+function wTabs(){return W_TABS.filter(t=>t[0]!=='nutricion'||(has('NUTRITION')&&nuAlt()!=='A'))}
+function nuAltSet(v){nuS().alt=v;render();toast({A:'Alternativa A: acceso desde el perfil',B:'Alternativa B: pestaña Comidas en la barra',C:'Alternativa C: Mi equipo en el perfil'}[v])}
+function nuAltPick(){return has('NUTRITION')?`<div class="note" style="margin-top:10px;display:block">${ic('apple',16)} <b>Acceso a Nutrición</b><div class="seg" style="margin-top:8px">${[['A','Perfil'],['B','Pestaña'],['C','Mi equipo']].map(([k,l])=>`<button class="${nuAlt()===k?'on':''}" onclick="nuAltSet('${k}')">${k} · ${l}</button>`).join('')}</div></div>`:''}
+
 function nuHomeCard(){if(!has('NUTRITION'))return '';const S=nuS(),a=S.adh;
  return `<div class="a-card" onclick="aGo('nutricion')" style="cursor:pointer"><div class="a-row" style="justify-content:space-between"><span class="a-lbl" style="display:flex;gap:6px;align-items:center;color:${C.lime}">${ic('apple',14)}Comidas de hoy</span><span style="color:${C.muted};font-size:12px">${nuDone()} de ${NU_MEALS.length}</span></div>
  <div class="a-row" style="margin-top:10px;justify-content:space-between"><div class="a-dots">${NU_MEALS.map(([m])=>`<i class="${a[m]||''}"></i>`).join('')}</div><span style="display:flex;gap:5px;align-items:center;color:#38BDF8;font-size:12.5px;font-weight:600">${ic('drop',14)}${S.water} de 8 vasos</span></div>
  <div style="color:${C.muted};font-size:12.5px;margin-top:8px">Sigue: <b style="color:#FAFAFA">Merienda · pre entreno</b> · 17:30</div></div>`}
 function nuApp(){
- if(!has('NUTRITION'))return `<button class="a-back" onclick="aGo('inicio')">${ic('chevl',18)}Inicio</button><div class="a-h1">Mi plan</div><div class="a-card" style="color:${C.muted}">Tu gimnasio no tiene el servicio de nutrición.</div>`;
+ if(!has('NUTRITION'))return `${nuAlt()==='B'?'<div style="height:8px"></div>':`<button class="a-back" onclick="aGo('${nuAlt()==='B'?'inicio':'perfil'}')">${ic('chevl',18)}Perfil</button>`}<div class="a-h1">Mi plan</div><div class="a-card" style="color:${C.muted}">Tu gimnasio no tiene el servicio de nutrición.</div>`;
  const S=nuS(),a=S.adh,W=nuWeights(0).slice(0,-1).concat([S.wkg]);
- return `<button class="a-back" onclick="aGo('inicio')">${ic('chevl',18)}Inicio</button><div class="a-h1">Mi plan</div><div class="a-sub">${NU_PLAN0.goal} · ${NU_STAFF.vp.n}</div>
+ return `${nuAlt()==='B'?'<div style="height:8px"></div>':`<button class="a-back" onclick="aGo('${nuAlt()==='B'?'inicio':'perfil'}')">${ic('chevl',18)}Perfil</button>`}<div class="a-h1">Mi plan</div><div class="a-sub">${NU_PLAN0.goal} · ${NU_STAFF.vp.n}</div>
  <div class="a-card" style="padding:12px 14px"><div class="a-row" style="justify-content:space-between"><span class="a-lbl">Hoy</span><span style="color:${C.muted};font-size:12px">${nuDone()} de ${NU_MEALS.length} comidas</span></div>
   <div class="a-row" style="margin-top:10px;justify-content:space-between;flex-wrap:wrap;gap:8px"><span style="display:flex;gap:5px;align-items:center;color:#38BDF8;font-size:12.5px;font-weight:600">${ic('drop',14)}Agua</span><div class="nu-water">${Array.from({length:8},(_,k)=>`<button class="${k<S.water?'on':''}" aria-label="${k+1} vasos" onclick="nuWater(${k+1})">${ic('drop',13)}</button>`).join('')}</div></div>
   <div style="color:${C.dim};font-size:11.5px;margin-top:8px">Tu reloj: 1.480 kcal gastadas hasta ahora · objetivo del plan ${nuN(NU_PLAN0.kcal)} kcal</div></div>
@@ -2788,10 +2812,10 @@ function renderProfeStage(sub){
 /* ============ Alumno en la web ============ */
 const W_TABS=[['inicio','Inicio','home'],['rutina','Mi rutina','clip'],['clases','Clases','cal'],['nutricion','Mi plan','apple'],['progreso','Progreso','trend'],['cuenta','Mi cuenta','user']];
 function renderWeb(sub){
- const cur=W_TABS.some(t=>t[0]===sub)?sub:'inicio';
- return `<div class="wstage"><div class="wexp"><span class="pill lime"><span class="dot"></span>Nuevo</span><h2>EL ALUMNO TAMBIÉN ENTRA DESDE LA WEB</h2><p>Con el mismo DNI y la misma clave de la app entra a la web del gimnasio, desde la compu o desde el navegador del celular. Ve su rutina, reserva clases, sigue su progreso y ve sus pagos. Las series las sigue anotando en la app mientras entrena.</p></div>
+ const cur=wTabs().some(t=>t[0]===sub)||sub==='nutricion'?sub:'inicio';
+ return `<div class="wstage"><div class="wexp"><span class="pill lime"><span class="dot"></span>Nuevo</span><h2>EL ALUMNO TAMBIÉN ENTRA DESDE LA WEB</h2><p>Con el mismo DNI y la misma clave de la app entra a la web del gimnasio, desde la compu o desde el navegador del celular. Ve su rutina, reserva clases, sigue su progreso y ve sus pagos. Las series las sigue anotando en la app mientras entrena.</p>${nuAltPick()}</div>
  <div class="browser"><div class="bbar"><i></i><i></i><i></i><span class="url">${ic('lock',12)} gestiongym.app/mi${cur==='inicio'?'':'/'+cur}</span></div>
- <div class="wapp"><header class="whdr"><b class="wbrand">GESTION<span>GYM</span></b><nav>${W_TABS.map(([k,l])=>`<a class="${k===cur?'on':''}" href="#web-${k}">${l}</a>`).join('')}</nav><div class="wme"><b>Carlos Méndez</b><small>${BIZ[state.biz].name}</small></div></header>
+ <div class="wapp"><header class="whdr"><b class="wbrand">GESTION<span>GYM</span></b><nav>${wTabs().map(([k,l])=>`<a class="${k===cur?'on':''}" href="#web-${k}">${l}</a>`).join('')}</nav><div class="wme"><b>Carlos Méndez</b><small>${BIZ[state.biz].name}</small></div></header>
  <div class="wbody">${WSCR[cur]()}</div></div></div></div>`;
 }
 function wBook(k){aBook(k);render()}
@@ -2828,7 +2852,7 @@ progreso(){
 },
 cuenta(){
  const pays=[['01/11/2026','Pase Libre Musculación','Mercado Pago',38000],['01/10/2026','Pase Libre Musculación','Efectivo',38000],['18/09/2026','Pack 8 clases','Transferencia',34000],['01/09/2026','Pase Libre Musculación','Mercado Pago',36000]];
- return `<h1 class="wh1">MI CUENTA</h1>
+ return `<h1 class="wh1">MI CUENTA</h1>${nuAltWeb()}
  <div class="wgrid" style="margin-top:16px"><div class="card"><div class="glbl">Mis datos</div><dl class="wdl"><dt>Nombre</dt><dd>Carlos Méndez</dd><dt>DNI</dt><dd class="mono">35.123.456</dd><dt>Gimnasio</dt><dd>${BIZ[state.biz].name}</dd><dt>Plan</dt><dd>${PLANS.libre.name} · vence ${state.a.paid?'15/01/2027':'15/12/2026'}</dd></dl><p style="color:var(--muted);font-size:12px;margin-top:12px">Para cambiar tus datos o tu plan, hablá con recepción.</p></div>
  <div class="card"><div class="glbl">Cambiar clave</div>${['Clave actual','Clave nueva','Repetir clave nueva'].map(l=>`<label class="wfld"><span>${l}</span><input type="password" placeholder="••••••••"></label>`).join('')}<div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn pri" onclick="toast('Listo, cambiaste tu clave. Usala también en la app')">Cambiar clave</button></div></div></div>
  <div class="wblk" style="padding:18px 0 8px">Mis pagos</div><div class="card np"><table class="tbl"><thead><tr><th>Fecha</th><th>Concepto</th><th>Medio</th><th style="text-align:right">Monto</th></tr></thead><tbody>${pays.map(([d,c,m,v])=>`<tr><td class="mono">${d}</td><td>${c}</td><td>${m}</td><td class="mono" style="text-align:right">${money(v)}</td></tr>`).join('')}</tbody></table></div>`;
@@ -2975,10 +2999,10 @@ function renderStage(){
  <div class="explain"><div class="kicker">${sc.k}</div><h2>${sc.h}</h2><p>${sc.p}</p><ul>${sc.li.map(l=>`<li>${ic('checkc')}${l}</li>`).join('')}</ul></div>
  <div class="phone"><div class="scr"><div class="island"></div><div class="sbar"><span>17:20</span><span class="icons">${ic('wifi',15)}<span class="bat"><i></i></span></span></div>
   <div class="view" id="aview">${aScreen(cur)}</div>
-  ${cur==='vivo'?'':`<nav class="tabbar">${[['inicio','Inicio','home'],['rutina','Mi Rutina','clip'],['clases','Clases','cal'],['progreso','Progreso','trend'],['perfil','Perfil','user']].map(([k,l,i])=>`<button class="${a.tab===k?'on':''}" onclick="aTab('${k}')">${ic(i)}${l}</button>`).join('')}</nav>`}
+  ${cur==='vivo'?'':`<nav class="tabbar" style="grid-template-columns:repeat(${aTabsList().length},1fr)${aTabsList().length>5?';font-size:10px':''}">${aTabsList().map(([k,l,i])=>`<button class="${aTabOn(k)?'on':''}" onclick="aTab('${k}')">${ic(i)}${l}</button>`).join('')}</nav>`}
   <div class="homebar"></div><div id="alayer"></div></div></div>
  <div class="jump"><h6>Recorrido de la app</h6>${A_JUMPS.map((k,i)=>`<button class="${cur===k?'on':''}" onclick="aGo('${k}')"><span class="n">${pad(i+1)}</span>${A_SCREENS[k].t}</button>`).join('')}
-  <div class="note" style="margin-top:10px">${ic('info',16)}<div>Todo es tocable dentro del teléfono: probá reservar una clase, cancelar la de las 18:00, cargar una serie en Modo Vivo o pagar la cuota.</div></div></div>
+  <div class="note" style="margin-top:10px">${ic('info',16)}<div>Todo es tocable dentro del teléfono: probá reservar una clase, cancelar la de las 18:00, cargar una serie en Modo Vivo o pagar la cuota.</div></div>${nuAltPick()}</div>
  </div>`;
 }
 function aTab(k){go('#alumno-'+k)}
@@ -3251,6 +3275,7 @@ clases(){
 perfil(){
  const a=state.a;
  return `<div style="display:flex;gap:14px;align-items:center;margin-top:6px"><div class="av lime" style="width:58px;height:58px;font-size:20px">CM</div><div><div style="font-size:20px;font-weight:800;color:#FAFAFA">Carlos Méndez</div><div class="a-sub">DNI 35.123.456 · ${GYM.name}</div></div></div>
+ ${nuAltApp()}
  <div class="a-card" style="display:flex;gap:12px;align-items:center" onclick="aGo('cuota')"><span style="color:${C.green}">${ic('checkc',24)}</span><div style="flex:1"><b style="color:#FAFAFA">Cuota al día</b><div style="color:${C.muted};font-size:12px">${PLANS.libre.name} · vence ${a.paid?'15/01/2027':'15/12/2026'}</div></div><span style="color:${C.lime};font-size:13px;font-weight:700">Pagar</span></div>
  <button class="a-btn sec" style="margin-top:12px" onclick="aSheet(qrAccessSheet())">${ic('qr',18)}Mi QR para el molinete</button>
  <div class="a-card"><div class="a-row"><div style="flex:1"><b style="color:#FAFAFA;font-size:14px">Modo RIR</b><div style="color:${C.muted};font-size:12px;line-height:1.4;margin-top:2px">Además de kilos y repes, anotás cuántas repeticiones te quedaban en cada serie. Recomendado si sos avanzado o buscás progresar.</div></div><button class="toggle ${a.rir?'on':''}" onclick="state.a.rir=!state.a.rir;aRefresh();toast(state.a.rir?'Modo RIR activado: lo vas a ver en Modo Vivo':'Modo simple: solo kilos y repes')"></button></div>
