@@ -1037,6 +1037,22 @@ tr:is([onclick],.click):hover>td{background:rgba(200,241,53,.035)!important;tran
 .tplh{font-family:var(--fd,inherit);font-size:20px;letter-spacing:.04em;color:#fff}
 .tplrow{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid rgba(255,255,255,.06)}
 .tplrow:first-child{border-top:0}
+.tpltool{display:flex;gap:8px;align-items:center;padding:12px 14px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.06)}
+.tplw.on{background:rgba(200,241,53,.03)}.tplw+.tplw .tplrow{border-top:1px solid rgba(255,255,255,.06)}.tpltool+.tplw .tplrow{border-top:0}
+.tplbody{padding:2px 14px 14px 40px}
+.tpldays{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-top:8px}
+.tplday{border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.tplday b{font-size:12.5px;color:#FAFAFA;margin-bottom:2px}.tplday span{font-size:12px;color:#A1A1AA}
+.tplhas{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:12px;color:#71717A}.tplhas em{font-style:normal}
+.tplchs{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none}.tplchs .tplchip{flex:none}
+.tasgtop .tplchip{white-space:nowrap;flex:none}
+.tasgtop{display:flex;gap:8px;align-items:center;margin-top:10px}
+.tasgq{flex:1;min-width:0;display:flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:0 10px;height:36px;color:#71717A}.tasgq input{flex:1;background:none;border:0;outline:0;color:#FAFAFA;font-size:13.5px;min-width:0}
+.tasgl{max-height:44vh;overflow:auto;margin-top:8px;border:1px solid rgba(255,255,255,.06);border-radius:12px}
+.tasg{display:flex;align-items:center;gap:10px;padding:8px 10px;border-top:1px solid rgba(255,255,255,.05);cursor:pointer}.tasg:first-child{border-top:0}
+.tasg input{width:18px;height:18px;accent-color:#C8F135;flex:none}.tasg .tt{flex:1;min-width:0}.tasg b{display:block;color:#FAFAFA;font-size:13.5px}.tasg small{display:block;color:#71717A;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tasg:has(input:checked){background:rgba(200,241,53,.06)}
+@media(max-width:640px){.tplbody{padding-left:14px}.tplrow .tplcnt{display:none}.hide-sm{display:none}}
 .tplrow b{color:#FAFAFA;font-size:14px}
 .tplrow small{display:block;color:#71717A;font-size:12px;margin-top:2px}
 .tplacts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
@@ -1661,7 +1677,7 @@ function nuWeb(){
 /* ============ Panel del dueño ============ */
 const NAV=[
  {g:'Operación',items:[['dashboard','Dashboard','layout'],['socios','Socios','users'],['accesos','Control de acceso','door',{mod:'ACCESS',hideFor:['profe']}],['kiosco','Kiosco y POS','cart',{mod:'POS',hideFor:['profe']}]]},
- {g:'Entrenamiento',items:[['clases','Clases y reservas','cal',{mod:'CLASSES'}],['wod','WOD del día','flame',{hideFor:['recepcion'],mod:'CLASS_ROUTINES',isNew:true}],['rutinas','Rutinas y progreso','dumbbell',{hideFor:['recepcion'],mod:'ROUTINES'}],['historial','Historial','trend',{hideFor:['recepcion'],isNew:true}],['nutricion','Nutrición','apple',{hideFor:['recepcion','profe'],mod:'NUTRITION',isNew:true}],['ejercicios','Ejercicios','book',{hideFor:['recepcion']}],['maquinas','Máquinas','qr',{isNew:true}]]},
+ {g:'Entrenamiento',items:[['clases','Clases y reservas','cal',{mod:'CLASSES'}],['wod','WOD del día','flame',{hideFor:['recepcion'],mod:'CLASS_ROUTINES',isNew:true}],['rutinas','Rutinas','dumbbell',{hideFor:['recepcion'],mod:'ROUTINES'}],['historial','Historial','trend',{hideFor:['recepcion'],isNew:true}],['nutricion','Nutrición','apple',{hideFor:['recepcion','profe'],mod:'NUTRITION',isNew:true}],['ejercicios','Ejercicios','book',{hideFor:['recepcion']}],['maquinas','Máquinas','qr',{isNew:true}]]},
  {g:'Administración',items:[['cobros','Cobranzas','card',{hideFor:['recepcion','profe']}],['camaras','Cámaras en vivo','video',{hideFor:['recepcion','profe'],mod:'CAMERAS'}],['negocio','Tipo de negocio','gear',{hideFor:['recepcion','profe'],isNew:true}],['caja','Caja y AFIP','receipt',{soon:true}],['personal','Profes y personal','brief',{hideFor:['recepcion','profe'],isNew:true}],['mensajes','Mensajes','msg',{soon:true}],['reportes','Reportes','chart',{soon:true}]]},
 ];
 const ROLE={dueno:{name:GYM.owner,label:'Dueño · Admin'},recepcion:{name:'Brenda Quiroga',label:'Recepción'},profe:{get name(){return profeName()},label:'Profe'},nutri:{name:'Lic. Valeria Paz',label:'Nutricionista'}};
@@ -1872,12 +1888,15 @@ negocio(){
   ${MOD_INFO.map(([m,n,i,d])=>`<div class="modrow"><div class="av" style="border-radius:10px">${ic(i,16)}</div><div style="flex:1;min-width:0"><b style="font-size:14px">${n}</b><div style="color:var(--muted);font-size:12.5px">${d}</div></div><button class="toggle ${has(m)?'on':''}" aria-label="${n}" onclick="toggleMod('${m}')"></button></div>`).join('')}</div></div>`;
 },
 rutinas(){
+ const viewTabs=`<div class="tabs"><button class="${state.rutView!=='alumno'?'on':''}" onclick="state.rutView='cat';render()">${ic('copy',15)}Catálogo</button><button class="${state.rutView==='alumno'?'on':''}" onclick="state.rutView='alumno';render()">${ic('user',15)}Por alumno</button></div>`;
+ if(state.rutView!=='alumno')return tplWebPage(viewTabs);
+ if(state.rutTab==='plantillas')state.rutTab='rutina';
  let studs=SOCIOS.filter(s=>s.rutina);
  if(state.rutName&&!studs.some(x=>x.name===state.rutName))studs=[{id:-1,name:state.rutName,lesion:null,rutina:true},...studs];
  const s=(state.rutName&&studs.find(x=>x.name===state.rutName))||studs.find(x=>x.id===state.rutSel)||studs[0];
  const day=ROUTINE.days.find(d=>d.id===state.rutDay);
  const rirMode=s.id===1||s.id===5||s.id===12;
- const tabs=`<div class="tabs"><button class="${state.rutTab==='rutina'?'on':''}" onclick="state.rutTab='rutina';render()">${ic('dumbbell',15)}Rutina</button><button class="${state.rutTab==='progreso'?'on':''}" onclick="state.rutTab='progreso';render()">${ic('trend',15)}Progreso</button><button class="${state.rutTab==='plantillas'?'on':''}" onclick="state.rutTab='plantillas';render()">${ic('copy',15)}Plantillas</button></div>`;
+ const tabs=`<div class="tabs"><button class="${state.rutTab==='rutina'?'on':''}" onclick="state.rutTab='rutina';render()">${ic('dumbbell',15)}Rutina</button><button class="${state.rutTab==='progreso'?'on':''}" onclick="state.rutTab='progreso';render()">${ic('trend',15)}Progreso</button></div>`;
  let right;
  if(state.rutTab==='plantillas'){
   const L=tplList();
@@ -1900,7 +1919,7 @@ rutinas(){
  }
  const narrow=innerWidth<=1100,openM=narrow&&state.rutOpenM!==false;
  const item=x=>{const on=x.name===s.name;return `<div class="stud ${on?'on':''}" data-k="rs${x.id}" onclick="anc('rs${x.id}',event);${on&&narrow?'state.rutOpenM=!(state.rutOpenM!==false)':`state.rutSel=${x.id};state.rutName=${x.id<0?`'${x.name}'`:'null'};state.rutOpenM=true`};render()"><div class="av" style="width:32px;height:32px;font-size:11px">${ini(x.name)}</div><div style="flex:1;min-width:0"><b>${x.name}</b><small>${x.lesion?'⚕ Con lesión · ':''}${x.id===1||x.id===5||x.id===12?'RIR':'Simple'}</small></div>${narrow?`<span style="display:inline-flex;color:var(--muted);transform:rotate(${on&&openM?180:0}deg)">${ic('chevd',16)}</span>`:''}</div>${on&&openM?`<div class="rutacc">${tabs}<div style="margin-top:10px">${right}</div></div>`:''}`};
- return `<div class="page">${ph('RUTINAS Y PROGRESO','Armá la rutina de cada alumno por día y seguí la evolución de sus cargas.',narrow?'':tabs)}
+ return `<div class="page">${ph('RUTINAS','Armá la rutina de cada alumno por día y seguí la evolución de sus cargas.',viewTabs+(narrow?'':tabs))}
  <div class="grid g-rut">
   <div class="card" style="padding:10px"><label class="search" style="margin-bottom:8px;height:36px">${ic('search',14)}<input placeholder="Buscar alumno..."></label>${studs.map(item).join('')}</div>
   ${narrow?'':`<div>${right}</div>`}</div></div>`;
@@ -1956,7 +1975,7 @@ function adDecide(id,ok){const r=adReqs().find(x=>x.id===id);if(!r)return;state.
 function adAdopt(i){const s=adStudents()[i];if(!s.coach){s.coach=profeName();toast(`${s.n} ahora es tu alumno`)}else{s.pend=true;toast(`Pedido enviado: tienen que aceptarlo ${s.coach} y ${s.n.split(' ')[0]}`)}render()}
 function adBars(w){const m=Math.max(4,...w);return `<span class="adbars" title="Entrenamientos y clases por semana (últimas 8)">${w.map((n,k)=>`<i style="height:${n?Math.max(18,n/m*100):12}%;background:${n?(k===7?'var(--primary)':'rgba(200,241,53,.55)'):'var(--line2)'}"></i>`).join('')}</span>`}
 const adSeen=d=>d===0?'Hoy':d===1?'Ayer':`Hace ${d} d`;
-function adOpenRut(i,tab){const st=adStudents()[i];const so=SOCIOS.find(x=>x.name===st.n);state.rutName=so?null:st.n;if(so)state.rutSel=so.id;state.rutTab=tab||'rutina';state.rutOpenM=true;window._goK='rs'+(so?so.id:-1);go('#dueno-rutinas')}
+function adOpenRut(i,tab){const st=adStudents()[i];const so=SOCIOS.find(x=>x.name===st.n);state.rutName=so?null:st.n;if(so)state.rutSel=so.id;state.rutTab=tab||'rutina';state.rutView='alumno';state.rutOpenM=true;window._goK='rs'+(so?so.id:-1);go('#dueno-rutinas')}
 OWNER.alumnos=function(){
  const A=state.ad||(state.ad={q:'',scope:'',sort:'name',quick:'',open:null,f:false}),r=state.role,owner=r==='dueno',me=profeName();
  if(r==='recepcion')return `<div class="page"><div class="empty">${ic('lock',28)}<h3 style="margin:10px 0 6px">Recepción no ve el seguimiento de alumnos</h3><p>Son datos de entrenamiento y salud.</p></div></div>`;
@@ -2186,7 +2205,7 @@ function openSocio(id){
  <div class="sect"><h4>Membresía</h4><div class="kv"><span>Plan</span><b>${PLANS[s.plan].name}</b><span>Precio</span><b class="mono">${money(PLANS[s.plan].price)}/mes</b><span>Vence</span><b class="mono" style="color:${s.dias<0?'var(--danger)':'var(--fg)'}">${s.vence}</b><span>Medio</span><b>${s.status==='ok'?'Débito automático MP':'Efectivo'}</b></div>
   <div style="display:flex;gap:8px;margin-top:14px"><button class="btn pri sm" onclick="openCobro(${s.id})">${ic('card',14)}Cobrar cuota</button><button class="btn wa sm" onclick="toast('Mensaje de WhatsApp enviado a ${s.name}')">${ic('msg',14)}WhatsApp</button>${s.app?'':`<button class="btn sm" onclick="toast('Clave temporal para la app: 4821-7730 (enviada por WhatsApp)')">${ic('phone',14)}Dar acceso a la app</button>`}</div></div>
  ${has('CLASS_PACKS')?(()=>{const bl=BALANCES.find(b=>b[0]===s.id)||[s.id,'Pack 8 clases',4,'vencen el 18/12'];return `<div class="sect"><h4>Clases y pack</h4><div class="kv"><span>Pack</span><b>${bl[1]}</b><span>Le quedan</span><b class="mono">${bl[2]} clases</b><span>Vencimiento</span><b>${bl[3]}</b><span>Turno fijo</span><b>Mar y jue 18:00</b>${has('PENALTIES')?`<span>Últimos 30 días</span><b>1 cancelación tardía · 0 ausencias</b>`:''}</div></div>`})():''}
- ${state.role!=='recepcion'?`<div class="sect"><h4>Entrenamiento</h4><div class="kv"><span>Profe</span><b>${s.id%3?'Martín Gómez':'Diego Ruiz'}</b><span>Rutina</span><b>${s.rutina?'Fuerza e hipertrofia · 3 días':'Sin rutina'}</b><span>Últimos 30 días</span><b class="mono">${Math.max(2,s.visitas)} entrenos · 2 clases</b></div><div style="display:flex;gap:8px;margin-top:14px"><button class="btn sm" onclick="closeLayer();state.rutSel=${s.id};state.rutTab='rutina';go('#dueno-rutinas')">${ic('clip',14)}${s.rutina?'Ver rutina':'Armar rutina'}</button><button class="btn sm" onclick="closeLayer();state.rutSel=${s.id};state.rutTab='progreso';go('#dueno-rutinas')">${ic('trend',14)}Progreso</button></div></div>`:''}
+ ${state.role!=='recepcion'?`<div class="sect"><h4>Entrenamiento</h4><div class="kv"><span>Profe</span><b>${s.id%3?'Martín Gómez':'Diego Ruiz'}</b><span>Rutina</span><b>${s.rutina?'Fuerza e hipertrofia · 3 días':'Sin rutina'}</b><span>Últimos 30 días</span><b class="mono">${Math.max(2,s.visitas)} entrenos · 2 clases</b></div><div style="display:flex;gap:8px;margin-top:14px"><button class="btn sm" onclick="closeLayer();state.rutSel=${s.id};state.rutTab='rutina';state.rutView='alumno';go('#dueno-rutinas')">${ic('clip',14)}${s.rutina?'Ver rutina':'Armar rutina'}</button><button class="btn sm" onclick="closeLayer();state.rutSel=${s.id};state.rutTab='progreso';state.rutView='alumno';go('#dueno-rutinas')">${ic('trend',14)}Progreso</button></div></div>`:''}
  <div class="sect"><h4>Salud y lesiones</h4>${health}</div>
  <div class="sect"><h4>Últimos pagos</h4><div class="list">${['Noviembre','Octubre','Septiembre'].map((m,i)=>`<div class="row"><div><b style="font-weight:500">Cuota ${m} 2026</b><small>${i?'Débito automático MP':s.status==='bad'?'Pendiente':'Débito automático MP'}</small></div><div class="r mono">${i===0&&s.status==='bad'?'<span style="color:var(--danger)">Pendiente</span>':money(PLANS[s.plan].price)}</div></div>`).join('')}</div></div>`,'drawer');
 }
@@ -2586,7 +2605,7 @@ function pTpl(){const L=tplList();aSheet(`<div class="a-h1" style="font-size:20p
  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${[['all','Todas'],['mine','Mías'],['shared','Compartidas'],['public','Públicas']].map(([k,l])=>`<button class="tplchip ${tplF===k?'on':''}" onclick="tplF='${k}';pTpl()">${l}</button>`).join('')}</div>
  <div class="a-card a-list" style="margin-top:8px">${L.map(t=>`<div class="it" style="align-items:flex-start"><div class="ic2">${ic(VISL[t.vis][1],16)}</div><div style="flex:1;min-width:0"><b>${t.n}</b><small>${t.mine?'Tuya':'De '+t.by} · ${VISL[t.vis][0]}</small><div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button class="nmini" onclick="pRuInit(pS().ru.i);aClose();pRefresh();tplUse(${t.i})">Usar</button>${t.mine?`<button class="nmini ghost" onclick="tplShare(${t.i},1)">${ic('share',12)} Compartir</button>`:`<button class="nmini ghost" onclick="tplCopy(${t.i});pTpl()">${ic('copy',12)} Copiar a mías</button>`}</div></div></div>`).join('')||'<div style="padding:12px;color:#71717A">Ninguna plantilla coincide.</div>'}</div>
  <div style="font-size:12px;color:#A1A1AA;margin-top:8px">Al usarla se le guarda una copia al alumno: si la plantilla cambia después, su rutina queda igual.</div>`)}
-function pSaveTpl(){aSheet(`<div class="a-h1" style="font-size:20px">Guardar como plantilla</div><div class="tplopts">${[['PRIVATE','solo vos'],['PUBLIC','todos los profes'],['SHARED','elegís a quién']].map(([v,l],k)=>`<label class="tplopt ${k===0?'on':''}"><input type="radio" name="sv" ${k===0?'checked':''} onchange="document.querySelectorAll('#alayer .tplopt').forEach(e=>e.classList.remove('on'));this.parentNode.classList.add('on');window._sv='${v}'">${ic(VISL[v][1],14)}<span><b>${VISL[v][0]}</b> · ${l}</span></label>`).join('')}</div><div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="a-btn" onclick="const v=window._sv||'PRIVATE';TPLS.unshift({n:'Rutina de '+(SOCIOS[0]?'alumno':'')+' (plantilla)',d:'3 días',by:'Vos',mine:1,vis:v,sh:[],u:0});window._sv=null;aClose();toast(v==='PRIVATE'?'Guardada en tus plantillas':v==='PUBLIC'?'La ven todos los profes del gym':'Guardada: elegí con quién compartirla en Plantillas')">GUARDAR</button></div>`)}
+function pSaveTpl(){aSheet(`<div class="a-h1" style="font-size:20px">Guardar como plantilla</div><div class="tplopts">${[['PRIVATE','solo vos'],['PUBLIC','todos los profes'],['SHARED','elegís a quién']].map(([v,l],k)=>`<label class="tplopt ${k===0?'on':''}"><input type="radio" name="sv" ${k===0?'checked':''} onchange="document.querySelectorAll('#alayer .tplopt').forEach(e=>e.classList.remove('on'));this.parentNode.classList.add('on');window._sv='${v}'">${ic(VISL[v][1],14)}<span><b>${VISL[v][0]}</b> · ${l}</span></label>`).join('')}</div><div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="a-btn" onclick="const v=window._sv||'PRIVATE';{const R=pS().ru;TPLS.unshift({n:'Rutina de '+(R?adStudents()[R.i].n.split(' ')[0]:'alumno')+' (plantilla)',d:(R?R.days.length:3)+' días',by:'Vos',mine:1,vis:v,sh:[],u:0,asg:[],days:R?R.days.map(x=>[x.n,x.ex.map(e=>e.n)]):TD.fh})}window._sv=null;aClose();toast(v==='PRIVATE'?'Guardada en tus plantillas':v==='PUBLIC'?'La ven todos los profes del gym':'Guardada: elegí con quién compartirla en Plantillas')">GUARDAR</button></div>`)}
 function pArBuild(){const S=pS(),g=S.ar,lvl={Principiante:0,Intermedio:1,Avanzado:2}[g.niv],DL={Principiante:0,Intermedio:1,Avanzado:2};
  const pool=z=>EXCAT.filter(e=>e.z===z&&DL[e.d]<=lvl&&!(e.ds||[]).some(d=>d==='Movilidad'||d==='Pilates')&&(!g.eq||exCan(e)));const used=new Set(),pick=z=>{const p=pool(z).filter(e=>!used.has(e.s));const e=p[Math.floor(Math.random()*p.length)]||pool(z)[0];if(e)used.add(e.s);return e};
  const SPL={FA:['Piernas','Pecho','Espalda','Glúteos','Hombros','Core'],FB:['Glúteos','Hombros','Espalda','Piernas','Brazos','Brazos'],FC:['Piernas','Pecho','Espalda','Piernas','Hombros','Core'],PU:['Pecho','Hombros','Pecho','Hombros','Brazos','Brazos'],PL:['Espalda','Espalda','Espalda','Hombros','Brazos','Brazos'],LG:['Piernas','Glúteos','Piernas','Piernas','Piernas','Core'],UP:['Pecho','Espalda','Hombros','Espalda','Brazos','Brazos'],LO:['Piernas','Glúteos','Piernas','Piernas','Glúteos','Core']};
@@ -2614,11 +2633,12 @@ Object.assign(P_SCREENS,{
  historial:{t:'Historial',k:'Historial del alumno',h:'TODO LO QUE ENTRENÓ, CON REPORTES',p:'Entrenos, series, volumen, RIR medio y récords del período, más el registro de cada sesión.',li:['Períodos de 4 semanas, 3 meses o un año.','Series por grupo muscular y lesiones del período.','Exportar o compartir en CSV.']},
  progreso:{t:'Progreso',k:'Fuerza estimada',h:'CÓMO VIENE SU FUERZA',p:'El 1RM estimado de los ejercicios principales en las últimas 12 semanas, calculado con lo que el alumno anota.',li:['Récords con fecha.','Sirve para ajustar los kilos de la rutina.']},
  azarrut:{t:'Rutina al azar',k:'Rutina al azar',h:'UNA RUTINA PARA EMPEZAR',p:'Días por semana, objetivo y nivel. Arma con el catálogo, solo con lo que tiene el gym y esquivando lesiones.',li:['Armar otra hasta que guste.','Se carga en el editor para ajustarla.']},
+ rutinas:{t:'Rutinas',k:'Catálogo de rutinas',h:'SUS RUTINAS, A UN TOQUE',p:'Una pestaña propia con sus rutinas y las que comparten otros profes. Toca una, la ve por días y la asigna a uno o más alumnos de una vez.',li:['Filtros: Todas, Mías, Compartidas conmigo y Públicas.','Asignar a varios alumnos a la vez, con buscador y “Mis alumnos”.','Cada alumno recibe su copia: si la rutina cambia después, a ellos no les cambia.']},
  catalogo:{t:'Ejercicios',k:'Catálogo',h:'EL CATÁLOGO COMPLETO, EN EL BOLSILLO',p:'Busca por nombre o alias y filtra por zona. La ficha se abre debajo: músculos, técnica, errores, alternativas y máquinas del gym.',li:['Solo lo que tiene el gym, con un interruptor.','Alternativas más fáciles y más difíciles.']},
  maquinas:{t:'Máquinas',k:'Máquinas del gym',h:'QUÉ SE HACE EN CADA MÁQUINA Y CUÁLES ANDAN',p:'Cada máquina con sus ejercicios (principal y alternativa) y su estado. Reportar una falla lleva un toque.',li:['Escanear el QR de la máquina para abrirla directo.','Fuera de servicio: los alumnos ven la alternativa y el dueño recibe el aviso.']},
  perfil:{t:'Perfil',k:'Perfil del profe',h:'SUS DATOS Y SUS HORAS',p:'Con el mismo DNI y la misma clave entra a la web desde una compu. Acá también ve sus horas del mes.',li:['Horas y clases dadas en el mes, por disciplina (propuesta nueva).','Cambiar clave y entrar desde la compu.']},
 });
-P_JUMPS.splice(0,P_JUMPS.length,'clases','clase','timer','resultados','wod','wodedit','biblioteca','azar','alumnos','rutina','historial','progreso','azarrut','catalogo','maquinas','perfil');
+P_JUMPS.splice(0,P_JUMPS.length,'clases','clase','timer','resultados','wod','wodedit','biblioteca','azar','rutinas','alumnos','rutina','historial','progreso','azarrut','catalogo','maquinas','perfil');
 const PSCR_OLD={negocio:PSCR.negocio,clase:PSCR.clase};
 Object.assign(PSCR,{
 negocio(){return PSCR_OLD.negocio().replace(/^<div class="a-h1">([^<]*)<\/div>/,(m,t)=>pTop(t))},
@@ -2743,6 +2763,17 @@ progreso(){
  <div class="a-card" style="padding:12px 14px"><div class="a-row" style="justify-content:space-between"><span class="a-lbl">${names[S.pg]}</span><span style="color:${C.green};font-size:12.5px;font-weight:700">+${fmtKg(d[11]-d[0])} kg en 12 semanas</span></div><div class="mono" style="font-size:30px;color:#FAFAFA;margin-top:4px">${fmtKg(d[11])} <small style="font-size:14px;color:${C.muted}">kg</small></div>${nuSpark(d,300,90)}</div>
  <div class="a-card a-list">${[['Mejor serie','75 kg × 5 · ayer'],['Última semana','3 sesiones · RIR medio 2'],['Sugerencia','Subir 2,5 kg en la próxima sesión']].map(([t,v])=>`<div class="it"><div><b>${t}</b><small>${v}</small></div></div>`).join('')}</div>`;
 },
+rutinas(){
+ const S=pS(),L=tplList();
+ return `${pTop('Rutinas',`<button class="nbtn" aria-label="Nueva rutina" onclick="toast('Nueva rutina: se arma por días, igual que la de un alumno')">${ic('plus',18)}</button>`)}
+ <div class="nline"><label class="psearch" style="flex:1">${ic('search',16)}<input id="tplq" value="${esc(tplQ)}" placeholder="Buscar rutina o profe…" ${tplQIn('pRefresh')}></label></div>
+ <div class="tplchs">${[['all','Todas'],['mine','Mías'],['shared','Compartidas'],['public','Públicas']].map(([k,l])=>`<button class="tplchip ${tplF===k?'on':''}" onclick="tplF='${k}';pRefresh()">${l}</button>`).join('')}</div>
+ ${L.map(t=>{const on=S.topen===t.i,W=tplWho(t);return `<div class="a-card npac ${on?'on':''}" data-k="pt${t.i}"><button class="nrow" onclick="pTog('topen',${t.i},event,'pt${t.i}')"><span class="ic2" style="flex:none">${ic(VISL[t.vis][1],16)}</span><span class="t"><b>${esc(t.n)}</b><small>${t.mine?'Tuya':'De '+esc(t.by)} · ${VISL[t.vis][0]} · ${W.length} ${W.length===1?'alumno':'alumnos'}</small></span>${ic(on?'chevd':'chevr',16)}</button>
+ ${on?`<div class="nfic"><div style="color:#A1A1AA;font-size:12px;margin-top:8px">${esc(t.d)}</div><button class="a-btn" style="margin-top:10px" onclick="tplAssign(${t.i},1)">${ic('users',16)} ASIGNAR A ALUMNOS</button>${tplDaysHtml(t,1)}
+  <div class="tplhas"><span>La tienen:</span>${W.length?W.map(x=>`<span class="chip">${esc(x.n.split(' ')[0])}</span>`).join(''):'<em>nadie todavía</em>'}</div>
+  <div style="display:flex;gap:6px;margin-top:8px">${t.mine?`<button class="nmini ghost" style="flex:1;justify-content:center" onclick="toast('Editor de la rutina: los alumnos que ya la tienen no cambian')">${ic('edit',12)} Editar</button><button class="nmini ghost" style="flex:1;justify-content:center" onclick="tplShare(${t.i},1)">${ic('share',12)} Compartir</button>`:`<button class="nmini ghost" style="flex:1;justify-content:center" onclick="tplCopy(${t.i});pRefresh()">${ic('copy',12)} Copiar a mías</button>`}</div></div>`:''}</div>`}).join('')||`<div style="color:${C.dim};padding:14px;text-align:center">Ninguna rutina coincide.</div>`}
+ <div style="color:${C.dim};font-size:11.5px;margin:12px 2px">Cada alumno recibe su propia copia: si alguien cambia la rutina después, a los que ya la tienen no les cambia.</div>`;
+},
 catalogo(){
  const S=pS(),t=normTxt(S.eq.trim()).split(/\s+/).filter(Boolean),L=EXALL().filter(e=>(!S.ez||e.z===S.ez)&&(!state.eqOnly||exCan(e))&&t.every(w=>normTxt(e.n+' '+e.a.join(' ')).includes(w)));
  return `${pTop('Catálogo')}<div class="pseg" style="margin-top:8px"><button class="on">Ejercicios</button><button onclick="go('#${pm()}-maquinas')">Máquinas</button></div>
@@ -2780,13 +2811,13 @@ function renderProfeStage(sub){
  const p=state.p,cur=P_SCREENS[sub]&&PSCR[sub]&&!(pOwner()&&sub==='inicio')?sub:pOwner()?'negocio':'inicio',sc=P_SCREENS[cur];
  if(['clase','timer','resultados'].includes(cur)&&p.cls==null)p.cls=pDefaultCls();
  const tab={clase:'clases',timer:'clases',resultados:'clases',wodedit:'wod',biblioteca:'wod',azar:'wod',rutina:'alumnos',historial:'alumnos',progreso:'alumnos',azarrut:'alumnos',maquinas:'catalogo',perfil:''}[cur]??cur;
- const T=[(pOwner()?['negocio','Inicio','home']:['inicio','Inicio','home']),...(has('CLASSES')?[['clases','Clases','cal']]:[]),...(has('CLASS_ROUTINES')||has('CLASSES')?[['wod','WOD','flame']]:[]),['alumnos','Alumnos','users'],['catalogo','Catálogo','book']];
+ const T=[(pOwner()?['negocio','Inicio','home']:['inicio','Inicio','home']),...(has('CLASSES')?[['clases','Clases','cal']]:[]),...(has('CLASS_ROUTINES')||has('CLASSES')?[['wod','WOD','flame']]:[]),['rutinas','Rutinas','clip'],['alumnos','Alumnos','users'],['catalogo','Catálogo','book']];
  const J=pOwner()?['negocio',...P_JUMPS.filter(k=>k!=='inicio')]:P_JUMPS;
  return `<div class="stage">
  <div class="explain"><div class="kicker">${sc.k}</div><h2>${sc.h}</h2><p>${sc.p}</p><ul>${sc.li.map(l=>`<li>${ic('checkc')}${l}</li>`).join('')}</ul></div>
  <div class="phone"><div class="scr"><div class="island"></div><div class="sbar"><span>17:20</span><span class="icons">${ic('wifi',15)}<span class="bat"><i></i></span></span></div>
   <div class="view" id="aview">${(PSCR[cur])()}</div>
-  <nav class="tabbar">${T.map(([k,l,i])=>`<button class="${tab===k?'on':''}" onclick="go('#${pm()}-${k}')">${ic(i)}${l}</button>`).join('')}</nav>
+  <nav class="tabbar" style="grid-template-columns:repeat(${T.length},1fr)">${T.map(([k,l,i])=>`<button class="${tab===k?'on':''}" onclick="go('#${pm()}-${k}')">${ic(i)}${l}</button>`).join('')}</nav>
   <div class="homebar"></div><div id="alayer"></div></div></div>
  <div class="jump"><h6>Recorrido de la app del ${pOwner()?'dueño':'profe'}</h6><div class="pjump">${J.map((k,i)=>`<button class="${cur===k?'on':''}" onclick="go('#${pm()}-${k}')"><span class="n">${pad(i+1)}</span>${P_SCREENS[k].t}</button>`).join('')}</div>
   <div class="note" style="margin-top:10px">${ic('info',16)}<div>Todo lo que el profe hace en la compu, ahora también en el celular. Cronómetro, resultados, notas, aviso a la clase, reemplazo y horas son propuestas nuevas.</div></div></div>
@@ -3128,13 +3159,20 @@ function aGo(k){go('#alumno-'+k)}
 function aRefresh(){const v=$('#aview');if(v){const st=v.scrollTop;v.innerHTML=aScreen(state.a.screen||state.a.tab);hydrateIcons(v);v.scrollTop=st}}
 
 /* ── Plantillas de rutinas: privadas, públicas o compartidas con profes elegidos ── */
+const TD={
+ fh:[['Día A · Piernas',['Sentadilla','Prensa 45°','Peso muerto rumano','Sillón de cuádriceps','Pantorrillas de pie','Plancha']],['Día B · Empuje',['Press plano con barra','Press inclinado con mancuernas','Press militar','Vuelos laterales','Fondos en paralelas','Tríceps en polea']],['Día C · Tirón',['Jalón al pecho','Remo con barra','Remo en máquina','Face pull','Curl con barra','Curl martillo']]],
+ cc:[['Día 1 · Cuerpo completo',['Sentadilla goblet','Press plano con mancuernas','Jalón al pecho','Hip thrust','Plancha']],['Día 2 · Cuerpo completo',['Peso muerto rumano','Press militar','Remo con mancuerna','Zancadas','Abdominales en polea']]],
+ hy:[['Día 1 · Motor',['Remo ergómetro 1000 m','SkiErg 1000 m','Burpee broad jump','Wall balls']],['Día 2 · Estaciones',['Sled push','Sled pull','Farmer carry','Sandbag lunges','Wall balls']],['Día 3 · Fuerza',['Sentadilla','Peso muerto','Remo con barra','Press militar','Plancha']]],
+ ul:[['Día 1 · Superior',['Press plano','Remo con barra','Press militar','Jalón al pecho','Curl','Tríceps']],['Día 2 · Inferior',['Sentadilla','Peso muerto rumano','Prensa','Femoral acostado','Pantorrillas']],['Día 3 · Superior',['Press inclinado','Remo en máquina','Vuelos laterales','Dominadas asistidas','Curl martillo','Fondos']],['Día 4 · Inferior',['Peso muerto','Zancadas','Hip thrust','Sillón de cuádriceps','Abdominales']]],
+ gf:[['Día único · Glúteos y femorales',['Hip thrust','Peso muerto rumano','Patada de glúteo en polea','Femoral acostado','Abducción en máquina','Puente de glúteo']]],
+ mc:[['Día 1 · Cadera y tobillo',['Movilidad de tobillo','90/90 de cadera','Estocada con rotación','Puente de glúteo']],['Día 2 · Columna',['Gato-vaca','Rotación torácica','Perro de caza','Plancha lateral']]]};
 const TPLS=[
- {n:'Fuerza e hipertrofia · 3 días',d:'A/B/C · piernas, empuje, tirón · 18 ejercicios',by:'Vos',mine:1,vis:'PUBLIC',sh:[],u:14},
- {n:'Cuerpo completo · 2 días',d:'Para quien viene 2 veces · 10 ejercicios',by:'Vos',mine:1,vis:'PRIVATE',sh:[],u:6},
- {n:'Hyrox base · 3 días',d:'Motor + estaciones · 15 ejercicios',by:'Vos',mine:1,vis:'SHARED',sh:['Diego Ruiz'],u:3},
- {n:'Tren superior / inferior · 4 días',d:'Intermedio · 22 ejercicios',by:'Diego Ruiz',mine:0,vis:'PUBLIC',sh:[],u:9},
- {n:'Glúteos y femorales',d:'1 día · 6 ejercicios',by:'Diego Ruiz',mine:0,vis:'SHARED',sh:['Vos'],u:4},
- {n:'Movilidad para corredores',d:'2 días · 8 ejercicios',by:'Laura Pérez',mine:0,vis:'PUBLIC',sh:[],u:2}];
+ {n:'Fuerza e hipertrofia · 3 días',d:'A/B/C · piernas, empuje, tirón · 18 ejercicios',by:'Vos',mine:1,vis:'PUBLIC',sh:[],u:14,days:TD.fh,asg:[0,4,8,12]},
+ {n:'Cuerpo completo · 2 días',d:'Para quien viene 2 veces · 10 ejercicios',by:'Vos',mine:1,vis:'PRIVATE',sh:[],u:6,days:TD.cc,asg:[2,6]},
+ {n:'Hyrox base · 3 días',d:'Motor + estaciones · 15 ejercicios',by:'Vos',mine:1,vis:'SHARED',sh:['Diego Ruiz'],u:3,days:TD.hy,asg:[10]},
+ {n:'Tren superior / inferior · 4 días',d:'Intermedio · 22 ejercicios',by:'Diego Ruiz',mine:0,vis:'PUBLIC',sh:[],u:9,days:TD.ul,asg:[]},
+ {n:'Glúteos y femorales',d:'1 día · 6 ejercicios',by:'Diego Ruiz',mine:0,vis:'SHARED',sh:['Vos'],u:4,days:TD.gf,asg:[]},
+ {n:'Movilidad para corredores',d:'2 días · 8 ejercicios',by:'Laura Pérez',mine:0,vis:'PUBLIC',sh:[],u:2,days:TD.mc,asg:[]}];
 const TPL_COACHES=['Diego Ruiz','Laura Pérez','Martín Gómez'];
 const VISL={PRIVATE:['Privada','lock'],PUBLIC:['Pública','globe'],SHARED:['Compartida','users']};
 let tplF='all',tplQ='';
@@ -3147,8 +3185,34 @@ function tplShareHtml(i,app){const t=TPLS[i];const opt=(v,l)=>`<label class="tpl
  <div class="tplnote">Los demás la usan con sus alumnos y la pueden copiar. Cambiarla solo podés vos (y el dueño). Los alumnos que ya la tienen no cambian si la editás: los cambios valen para las próximas asignaciones.</div>
  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px"><button class="${app?'a-btn':'btn pri sm'}" onclick="${app?'aClose();pRefresh()':'closeLayer();render()'};toast('${'Plantilla actualizada'}')">GUARDAR</button></div>`}
 function tplShare(i,app){if(app)aSheet(tplShareHtml(i,1));else openLayer(tplShareHtml(i,0))}
-function tplCopy(i){const t=TPLS[i];TPLS.unshift({...t,n:t.n+' (copia)',by:'Vos',mine:1,vis:'PRIVATE',sh:[],u:0});toast('Copiada a tus plantillas (privada)')}
+function tplCopy(i){const t=TPLS[i];TPLS.unshift({...t,n:t.n+' (copia)',by:'Vos',mine:1,vis:'PRIVATE',sh:[],u:0,asg:[]});toast('Copiada a tus plantillas (privada)')}
 function tplUse(i,who){TPLS[i].u++;toast(`Asignada${who?' a '+who:''}: se le guarda una copia. Si la plantilla cambia después, su rutina queda igual`)}
+/* Catálogo de rutinas: asignar una rutina a uno o más alumnos */
+let tplOpen=null;
+function tplWho(t){const S=adStudents();return t.asg.map(k=>S[k]).filter(Boolean)}
+function tplAsgHtml(i,app){const t=TPLS[i],S=adStudents(),me=profeName(),own=app?pOwner():state.role!=='profe';
+ return `<div class="${app?'a-h1':'tplh'}" style="${app?'font-size:20px':''}">Asignar “${esc(t.n)}”</div>
+ <div class="tasgtop"><label class="tasgq">${ic('search',14)}<input placeholder="Buscar alumno…" oninput="tplAsgFilter()"></label>${own?'':`<button class="tplchip on" id="tasgmine" onclick="this.classList.toggle('on');tplAsgFilter()">Mis alumnos</button>`}</div>
+ <div class="tasgl">${S.map(x=>{const has=t.asg.includes(x.i);return `<label class="tasg" data-n="${esc(normTxt(x.n))}" data-m="${own||x.coach===me?1:0}"><input type="checkbox" onchange="tplTick(${x.i},this.checked,${app?1:0})"><span class="av" style="width:30px;height:30px;font-size:11px">${ini(x.n)}</span><span class="tt"><b>${esc(x.n)}</b><small>${has?'Ya tiene esta rutina':x.rut?'Hoy: '+esc(x.rut.t):'Sin rutina'}${x.inj?' · ⚕ lesión':''}</small></span></label>`}).join('')}</div>
+ <div class="tplnote">Cada alumno recibe su propia copia y reemplaza la rutina que tiene hoy. Si después alguien cambia esta rutina, a ellos no les cambia.</div>
+ <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px"><button class="${app?'a-btn':'btn pri sm'}" id="tasgbtn" onclick="tplDoAssign(${i},${app?1:0})">ELEGÍ ALUMNOS</button></div>`}
+function tplAssign(i,app,ev){if(ev)ev.stopPropagation();window._ta=new Set();const h=tplAsgHtml(i,app);if(app)aSheet(h);else openLayer(h);tplAsgFilter()}
+function tplAsgFilter(){const q=normTxt(($('.tasgq input')||{}).value||'').trim(),m=$('#tasgmine'),mo=m&&m.classList.contains('on');document.querySelectorAll('.tasg').forEach(r=>{r.style.display=(!q||r.dataset.n.includes(q))&&(!mo||r.dataset.m==='1')?'':'none'})}
+function tplTick(k,on){const T=window._ta;on?T.add(k):T.delete(k);const b=$('#tasgbtn');if(b)b.textContent=T.size?`ASIGNAR A ${T.size} ${T.size===1?'ALUMNO':'ALUMNOS'}`:'ELEGÍ ALUMNOS'}
+function tplDoAssign(i,app){const T=[...(window._ta||[])],t=TPLS[i],S=adStudents();if(!T.length){toast('Elegí al menos un alumno');return}
+ T.forEach(k=>{S[k].rut={t:t.n,w:1,d:t.days.length};if(!t.asg.includes(k))t.asg.push(k)});t.u+=T.length;
+ if(app){aClose();pRefresh()}else{closeLayer();render()}
+ toast(T.length===1?`${S[T[0]].n.split(' ')[0]} ya tiene “${t.n}” (su propia copia)`:`Asignada a ${T.length} alumnos: cada uno recibe su propia copia`)}
+function tplDaysHtml(t,app){return `<div class="tpldays">${t.days.map(([n,ex])=>`<div class="tplday"><b>${esc(n)}</b>${ex.map((e,k)=>`<span>${k+1}. ${esc(e)}</span>`).join('')}</div>`).join('')}</div>`}
+function tplQIn(fn){return `oninput="tplQ=this.value;clearTimeout(window._tq);window._tq=setTimeout(()=>{${fn}();const x=document.getElementById('tplq');if(x){x.focus();x.setSelectionRange(x.value.length,x.value.length)}},250)"`}
+function tplWebPage(viewTabs){const L=tplList();
+ const row=t=>{const on=tplOpen===t.i,W=tplWho(t);return `<div class="tplw ${on?'on':''}" data-k="tw${t.i}"><div class="tplrow" style="cursor:pointer" onclick="anc('tw${t.i}',event);tplOpen=tplOpen===${t.i}?null:${t.i};render()"><span style="display:inline-flex;color:var(--muted);transform:rotate(${on?90:0}deg)">${ic('chevr',16)}</span><div style="flex:1;min-width:0"><b>${esc(t.n)}</b><small>${t.mine?'Tuya':'De '+esc(t.by)} · ${esc(t.d)}</small></div>${tplVis(t)}<span class="tplvis tplcnt">${ic('users',12)}${W.length} ${W.length===1?'alumno':'alumnos'}</span><button class="btn pri sm" onclick="tplAssign(${t.i},0,event)">${ic('user',14)}<span class="hide-sm">Asignar</span></button></div>
+  ${on?`<div class="tplbody">${tplDaysHtml(t)}
+   <div class="tplhas"><span>La tienen:</span>${W.length?W.map(x=>`<span class="chip">${esc(x.n)}</span>`).join(''):'<em>todavía nadie de tus alumnos</em>'}</div>
+   <div class="tplacts" style="justify-content:flex-start;margin-top:10px"><button class="btn sm pri" onclick="tplAssign(${t.i},0)">${ic('users',14)}Asignar a uno o más alumnos</button>${t.mine?`<button class="btn sm" onclick="toast('Editor de la rutina: los alumnos que ya la tienen no cambian')">${ic('edit',14)}Editar</button><button class="btn sm" onclick="tplShare(${t.i})">${ic('share',14)}Compartir</button>`:`<button class="btn sm" onclick="tplCopy(${t.i});render()">${ic('copy',14)}Copiar a mías</button>`}</div></div>`:''}</div>`};
+ return `<div class="page">${ph('RUTINAS','Tus rutinas y las que comparten otros profes. Abrí una para verla y asignala a uno o más alumnos.',`${viewTabs}<button class="btn pri" onclick="toast('Nueva rutina: se arma por días, igual que la de un alumno')">${ic('plus',15)}<span class="hide-sm">Nueva rutina</span></button>`)}
+ <div class="card" style="padding:0"><div class="tpltool"><label class="search" style="height:34px;flex:1;min-width:180px">${ic('search',14)}<input id="tplq" placeholder="Buscar rutina o profe…" value="${esc(tplQ)}" ${tplQIn('render')}></label>${[['all','Todas'],['mine','Mías'],['shared','Compartidas conmigo'],['public','Públicas']].map(([k,l])=>`<button class="tplchip ${tplF===k?'on':''}" onclick="tplF='${k}';render()">${l}</button>`).join('')}</div>
+ ${L.map(row).join('')||'<div style="padding:14px;color:var(--muted)">Ninguna rutina coincide.</div>'}</div></div>`}
 function aSheet(html){const l=$('#alayer');l.innerHTML=`<div class="pscrim" onclick="aClose()"></div><div class="sheet"><div class="grab"></div>${html}</div>`;hydrateIcons(l)}
 function aClose(){const l=$('#alayer');if(l)l.innerHTML=''}
 const C={lime:'#C8F135',green:'#22C55E',red:'#EF4444',sky:'#38BDF8',amber:'#F59E0B',muted:'#A1A1AA',dim:'#71717A'};
