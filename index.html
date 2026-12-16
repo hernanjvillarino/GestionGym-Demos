@@ -1091,6 +1091,63 @@ tr:is([onclick],.click):hover>td{background:rgba(200,241,53,.035)!important;tran
 .bdmini{flex:1;display:flex;gap:4px;align-items:flex-end;height:48px;min-width:80px}.bdmini i{flex:1;background:rgba(255,255,255,.16);border-radius:3px 3px 0 0;min-height:4px}
 .bdspark{display:inline-flex;margin-right:8px;vertical-align:middle}.bdspark svg{width:90px;height:30px}
 @media(max-width:600px){.bdspark{display:none}}
+/* ===== Rankings con premios ===== */
+.nchips button{white-space:nowrap}
+.rkic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--field);color:var(--primary);flex:none}
+.rkic.a{width:32px;height:32px;background:#202024}
+.rkrow .pill{flex:none}.rkrow small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rkpz1{max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.rkdet{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;padding:14px 18px 18px;background:rgba(255,255,255,.02);border-bottom:1px solid var(--line)}
+.rkr{display:flex;align-items:center;gap:10px;padding:7px 6px;border-top:1px solid rgba(255,255,255,.07);font-size:13.5px;color:inherit}
+.rkr:first-child{border-top:0}
+.rkr .ps{width:26px;flex:none;font-family:var(--mono);color:#71717A;text-align:center;display:grid;place-items:center}
+.rkr.top .ps{color:var(--primary);font-weight:700}
+.rkr .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rkr .nm small{color:#71717A}
+.rkr .v{font-family:var(--mono);font-size:13px;white-space:nowrap;margin-left:auto}
+.rkr .bar{flex:0 0 90px;height:5px;background:var(--field);border-radius:3px;overflow:hidden}.rkr .bar i{display:block;height:100%;background:var(--primary);border-radius:3px}
+.rkr.me{background:rgba(200,241,53,.08);border-radius:8px;color:var(--primary)}
+.rkr.gap{justify-content:center;color:#52525B;padding:2px;letter-spacing:.3em}
+.rkdl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:13px;margin:0}.rkdl dt{color:var(--muted)}.rkdl dd{margin:0}.rkdl dd b{font-weight:600}
+.rkacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.rknote{display:flex;gap:6px;align-items:flex-start;color:var(--muted);font-size:12px;line-height:1.45;margin-top:12px}.rknote svg{flex:none;margin-top:2px}
+.rknote.a{color:#71717A;margin:14px 2px 6px}
+.rkwseg{display:inline-flex;padding:2px}.rkwseg button{padding:5px 10px;font-size:12px;border-radius:7px;color:var(--fg2)}.rkwseg button.on{background:var(--field);color:var(--fg)}
+.rkseg{margin-top:8px}.rkseg button{height:30px;font-size:12px}
+.rkmodal{width:min(680px,94%)}
+.rkf{display:block;font-size:12.5px;color:var(--fg2);font-weight:600;margin-top:14px}
+.rkhint{color:var(--muted);font-size:12px;line-height:1.45;margin-top:6px}.rkhint.a{color:#71717A}
+.rkg2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rkg2 .seg{margin-top:6px}
+.rkpz{display:grid;grid-template-columns:78px 150px minmax(0,1fr) 32px;gap:6px;margin-top:8px;align-items:center}.rkpz .inp{margin:0;height:36px}
+.rktg{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:13px;color:var(--fg);cursor:pointer}.rktg small{display:block;color:var(--muted);font-size:11.5px}
+.rksel{width:100%;height:42px;border-radius:12px;background:#0B0B0F;border:1px solid #27272A;color:#FAFAFA;padding:0 10px;font:inherit;font-size:13.5px;margin-top:6px;min-width:0}
+.rkpza{display:flex;gap:6px}.rkpza .rksel{height:38px;font-size:12.5px;padding:0 8px}
+.rkchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.rkchips button{border:1px solid #3F3F46;color:#A1A1AA;border-radius:999px;padding:5px 10px;font-size:12px}.rkchips button.on{border-color:var(--primary);color:var(--primary)}
+.rkadd{display:flex;gap:4px;align-items:center;color:var(--primary);font-size:12.5px;font-weight:600;margin-top:8px}
+.rkst{font-weight:600}.rkst.ok{color:#4ADE80!important}.rkst.warn{color:#F59E0B!important}.rkst.gray{color:#71717A!important}
+.rkprz{display:grid;gap:5px;margin-top:10px;font-size:12.5px;color:#D4D4D8}.rkprz div{display:flex;gap:6px;align-items:center}.rkprz svg{color:var(--primary);flex:none}.rkprz b{color:var(--primary);white-space:nowrap}
+.rkme{display:flex;align-items:center;gap:12px;width:100%;color:#71717A}
+.rkbig{width:64px;flex:none;text-align:center;display:flex;flex-direction:column;align-items:center}.rkbig small{font-size:10.5px;color:#71717A;white-space:nowrap}
+.rkpos{font-family:var(--mono);font-size:28px;line-height:1;color:var(--primary)}
+.rkmeta{width:100%;height:8px;border-radius:4px;background:#27272A;overflow:hidden;margin:8px 0 6px}.rkmeta i{display:block;height:100%;background:var(--primary)}
+.rkt{display:block;color:#FAFAFA;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rkme small{display:block;font-size:12px;color:#A1A1AA}.rkme small.rkg{color:var(--primary);font-weight:600}
+.rkcard .nrow{padding:12px}
+.rkpzl{display:flex;gap:6px;align-items:center;font-size:12px;color:#D4D4D8;padding:0 12px 12px}.rkpzl svg{color:var(--primary);flex:none}
+.rkdeta{padding:0 12px 12px;border-top:1px solid rgba(255,255,255,.07)}
+.rkout{color:#A1A1AA;font-size:12px;text-decoration:underline;margin-top:10px}
+.rkjoin b{display:block;color:#FAFAFA;font-size:14px}.rkjoin small{display:block;color:#A1A1AA;font-size:12px}
+.rkjoin .rkpzl{padding:10px 0 0}
+.rkjp{color:#D4D4D8;font-size:13px;line-height:1.5;margin-top:10px}
+.rkal{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid rgba(255,255,255,.1);border-radius:12px;margin-top:8px;cursor:pointer}.rkal b{display:block;font-size:13.5px}.rkal small{display:block;color:#A1A1AA;font-size:12px}
+.rkal .rd{width:16px;height:16px;border-radius:50%;border:2px solid #52525B;flex:none}.rkal.on{border-color:var(--primary)}.rkal.on .rd{border-color:var(--primary);background:radial-gradient(var(--primary) 45%,transparent 50%)}
+.rkwl{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.07)}.rkwl:first-child{border-top:0;padding-top:4px}.rkwl b{display:block;color:#FAFAFA;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rkwl small{display:block;color:#A1A1AA;font-size:12px}
+.rkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;align-items:start}
+.card.rkcard{padding:14px 4px 4px}.card.rkcard.on{border-color:rgba(200,241,53,.4)}.card.rkcard .rkme{padding:0 12px 10px}.card.rkcard .rkdeta{padding-top:6px}
+.card.rkjoin{padding:14px}.card.rkjoin b{color:var(--fg)}.card.rkjoin small{color:var(--muted)}.card.rkjoin .rkpzl{color:var(--fg2)}
+.card.rkcard .rkt{color:var(--fg)}.card.rkcard .rkpzl{color:var(--fg2)}
+@media(max-width:900px){.rkdet{grid-template-columns:1fr;gap:14px;padding:12px}}
+@media(max-width:760px){.rkpz1{display:none}.rkrow .pill.ok{display:none}.rkg2{grid-template-columns:1fr;gap:0}.rkpz{grid-template-columns:64px minmax(0,1fr) 32px}.rkpz select{order:4;grid-column:1/-1}.rkr .bar{flex-basis:50px}.rkgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -3790,6 +3847,207 @@ P_SCREENS.negocio={t:'Inicio',k:'App del dueño',h:'EL GIMNASIO EN EL BOLSILLO',
 N_SCREENS.hoy.li=['Solo ve a sus pacientes: los que lo eligieron o le asignó el gimnasio.','Personalizar: elige y ordena consultas de hoy, pacientes para revisar, evolución de peso y planes por vencer.','Cada usuario arma su inicio, en el celular y en la compu por separado.'];
 A_SCREENS.inicio.li=[...(A_SCREENS.inicio.li||[]).slice(0,2),'Personalizar: el alumno elige qué ver en su inicio (cuota, ocupación, entrenamiento, comidas, clase, constancia, progreso, su profe) y en qué orden.'];
 P_JUMPS.unshift('inicio');
+
+
+/* ============ Rankings con premios (2026-12-16): el dueño los arma, los alumnos se suman si quieren ============
+   Métrica, período (mes, año o fechas), premios (descuento, premio, clasificación, clases gratis u otro) y quién participa.
+   Justo para todos: progreso en % contra su propia marca o fuerza relativa al peso corporal; marcas validadas por el profe.
+   Privado: participar es voluntario, el alumno elige cómo aparece (nombre e inicial o apodo) y nunca se muestran lesiones. */
+const RK_MET={
+ asis:{n:'Asistencia',i:'cal',d:'Días que vino al gym: ingreso por molinete o presente en clase. Se cuenta solo.',f:v=>v+' días',ok:()=>true},
+ const:{n:'Constancia',i:'activity',d:'Semanas seguidas cumpliendo su meta de entrenos (por ejemplo, 3 por semana).',f:v=>v+' sem',ok:()=>true},
+ prog:{n:'Progreso de fuerza',i:'trend',d:'Cuánto mejoró (en %) su 1RM estimado en los ejercicios elegidos, contra su propia marca al empezar. Cada uno compite contra sí mismo: es justo para principiantes y avanzados.',f:v=>'+'+nf.format(v)+' %',ex:true,val:true,ok:()=>has('ROUTINES')},
+ rel:{n:'Fuerza relativa',i:'dumbbell',d:'Suma del 1RM estimado de los ejercicios elegidos dividida su peso corporal (pesado en el gym). Uno de 60 kg compite parejo con uno de 90 kg.',f:v=>nf.format(v)+' × peso',ex:true,val:true,ok:()=>has('ROUTINES')},
+ wod:{n:'WOD de referencia',i:'flame',d:'Resultado de un WOD de referencia (Fran, Murph, Cindy…), con tabla aparte para RX, Escalado y Principiante.',f:v=>`${Math.floor(v/60)}:${pad(v%60)}`,low:true,val:true,ok:()=>has('CLASS_ROUTINES')},
+ pr:{n:'Récords batidos',i:'trophy',d:'Cantidad de récords personales del período, validados por el profe.',f:v=>v+(v===1?' récord':' récords'),val:true,ok:()=>has('ROUTINES')},
+ dist:{n:'Desafío de distancia',i:'pin',d:'Metros acumulados en remo, bici o cinta. Ideal para desafíos Hyrox.',f:v=>nf.format(v)+' m',val:true,ok:()=>has('ROUTINES')||has('CLASS_ROUTINES')},
+ ref:{n:'Traé un amigo',i:'userplus',d:'Amigos que vinieron por él y se hicieron socios.',f:v=>v+(v===1?' amigo':' amigos'),ok:()=>true},
+};
+const RK_PZ={desc:'Descuento',prem:'Premio',clas:'Clasificación',free:'Clases gratis',otro:'Otro'};
+const RK_TIE={first:'Gana quien llegó primero a esa marca',share:'Comparten el puesto y el premio',asis:'Desempata la asistencia del período'};
+const RK_WHO=['Todos los socios','Solo Pase Libre','Solo alumnos de clases','Solo alumnos avanzados','Elegidos a mano'];
+const RK_EX=['Sentadilla trasera','Press plano','Peso muerto','Press militar','Dominadas','Remo con barra'];
+const RK_X=['Valentina Paz','Nicolás Acosta','Martina Sosa','Federico Gómez','Carolina Vega','Gonzalo Peralta','Milagros Correa','Ignacio Ferreyra','Belén Navarro','Facundo Ríos','Antonella Silva','Emiliano Cabrera','Victoria Méndez','Leandro Aguirre','Daniela Ponce','Ramiro Toledo'];
+const RK_FEM=/^(Ana|María|Sofía|Camila|Lucía|Paula|Julieta|Rocío|Florencia|Micaela|Abril|Valentina|Martina|Carolina|Milagros|Belén|Antonella|Victoria|Daniela)\b/;
+const RK_ME='Carlos Méndez';
+function rkInit(){if(state.rk)return state.rk;state.rk={q:'',f:'todos',open:1,cat:{},in:{1:true,2:true,6:true},alias:'ini',nick:'',conf:{},val:[
+  {id:1,n:'Ana Ruiz',e:'Sentadilla trasera',m:'85 kg × 5',d:'ayer',r:'Progreso en sentadilla y press plano'},
+  {id:2,n:'Bruno Castro',e:'Peso muerto',m:'140 kg × 3',d:'lun 14/12',r:'Fuerza relativa 2026'},
+  {id:3,n:'Lucía Giménez',e:'Remo 2.000 m',m:'7:52',d:'hoy',r:'Desafío 50 km de remo'}],
+ L:[
+  {id:1,n:'Asistencia de diciembre',m:'asis',per:'mes',pl:'Diciembre 2026',rep:true,end:'31/12',prz:[{p:'1°',t:'desc',d:'20 % en la cuota de enero'},{p:'2°',t:'desc',d:'10 % en la cuota de enero'},{p:'3°',t:'prem',d:'Remera del gym'}],mode:'puesto',who:RK_WHO[0],cat:'none',tie:'first',give:'confirm',val:false,st:'live',cnt:34},
+  {id:2,n:'Progreso en sentadilla y press plano',m:'prog',per:'rango',pl:'01/10 al 31/12',end:'31/12',ex:['Sentadilla trasera','Press plano'],prz:[{p:'1°',t:'prem',d:'Pote de proteína de 1 kg'},{p:'2°',t:'desc',d:'15 % en la cuota'},{p:'3°',t:'prem',d:'Shaker del gym'}],mode:'puesto',who:RK_WHO[0],cat:'sexo',tie:'first',give:'confirm',val:true,st:'live',cnt:22},
+  {id:3,n:'Fuerza relativa 2026',m:'rel',per:'anio',pl:'Año 2026',end:'31/12',ex:['Sentadilla trasera','Press plano','Peso muerto'],prz:[{p:'1° a 3°',t:'clas',d:'Clasifican al Torneo de Fuerza de marzo'}],mode:'puesto',who:RK_WHO[0],cat:'sexo',tie:'first',give:'confirm',val:true,st:'live',cnt:18},
+  {id:4,n:'Fran de diciembre',m:'wod',per:'mes',pl:'Diciembre 2026',end:'31/12',prz:[{p:'1°',t:'free',d:'Una semana de Open Box gratis'},{p:'2°',t:'prem',d:'Muñequeras del box'}],mode:'puesto',who:'Solo alumnos de clases',cat:'nivel',tie:'share',give:'confirm',val:true,st:'live',cnt:26},
+  {id:5,n:'Desafío 50 km de remo',m:'dist',per:'rango',pl:'01/12 al 31/01',end:'31/01',prz:[{p:'Meta 50.000 m',t:'desc',d:'10 % en la cuota de febrero para todos los que lleguen'}],mode:'meta',meta:50000,who:RK_WHO[0],cat:'none',tie:'share',give:'auto',val:true,st:'live',cnt:15},
+  {id:6,n:'Constancia de noviembre',m:'const',per:'mes',pl:'Noviembre 2026',end:'30/11',prz:[{p:'1°',t:'desc',d:'20 % en la cuota de diciembre'},{p:'2°',t:'desc',d:'10 % en la cuota de diciembre'},{p:'3°',t:'prem',d:'Botella del gym'}],mode:'puesto',who:RK_WHO[0],cat:'none',tie:'asis',give:'confirm',val:false,st:'done',cnt:29},
+  {id:7,n:'Traé un amigo · verano',m:'ref',per:'rango',pl:'01/01 al 28/02',end:'28/02',prz:[{p:'1°',t:'free',d:'Un mes gratis'},{p:'Cada amigo',t:'desc',d:'5 % por cada amigo que se asocie'}],mode:'puesto',who:RK_WHO[0],cat:'none',tie:'first',give:'confirm',val:false,st:'draft',cnt:0}]};
+ return state.rk}
+function rkList(){return rkInit().L.filter(r=>RK_MET[r.m].ok())}
+function rkGet(id){return rkInit().L.find(r=>r.id===id)}
+function rkRnd(s){return()=>((s=(s*1103515245+12345)%2147483648)/2147483648)}
+function rkVal(m,R){return{asis:3+Math.floor(R()*16),const:2+Math.floor(R()*9),prog:Math.round((1.5+R()*14)*10)/10,rel:Math.round((2.2+R()*2.4)*100)/100,wod:175+Math.floor(R()*420),pr:Math.floor(R()*7),dist:Math.round((6000+R()*52000)/100)*100,ref:Math.floor(R()*4)}[m]}
+const RK_MEV={asis:17,const:7,prog:8.4,rel:3.05,wod:412,pr:3,dist:21400,ref:1};
+/* participantes ordenados; el alumno de la muestra (Carlos) solo aparece si se sumó */
+function rkPpl(r){const S=rkInit(),R=rkRnd(r.id*97+13),pool=[...NAMES.slice(1),...RK_X].slice(0,Math.max(0,r.cnt-1)),lv=['RX','Escalado','Principiante'];
+ let P=pool.map((n,i)=>({n,v:rkVal(r.m,R),fem:RK_FEM.test(n),lv:lv[i%3]}));
+ if(r.m==='rel')P.forEach(p=>{if(p.fem)p.v=Math.round(p.v*0.78*100)/100});
+ if(S.in[r.id])P.push({n:RK_ME,v:RK_MEV[r.m],fem:false,lv:'Escalado',me:true});
+ const low=RK_MET[r.m].low;P.sort((a,b)=>low?a.v-b.v:b.v-a.v);return P}
+function rkCats(r){return r.cat==='sexo'?[['M','Varones'],['F','Mujeres']]:r.cat==='nivel'?[['RX','RX'],['Escalado','Escalado'],['Principiante','Principiante']]:null}
+function rkInCat(r,p,c){return !c?true:r.cat==='sexo'?(c==='F')===p.fem:p.lv===c}
+function rkTable(r,c){const P=rkPpl(r).filter(p=>rkInCat(r,p,c));let pos=0,prev=null;return P.map((p,i)=>{if(r.tie!=='share'||p.v!==prev)pos=i+1;prev=p.v;return{...p,pos}})}
+function rkMyCat(r){return r.cat==='sexo'?'M':r.cat==='nivel'?'Escalado':null}
+function rkMe(r){if(!rkInit().in[r.id])return null;const T=rkTable(r,rkMyCat(r)),i=T.findIndex(p=>p.me);return i<0?null:{...T[i],of:T.length,up:i?T[i-1]:null}}
+function rkShowName(p,staff){if(staff)return p.n;if(p.me){const S=rkInit();return S.alias==='nick'&&S.nick?S.nick:S.alias==='full'?p.n:'Carlos M.'}const [a,b]=p.n.split(' ');return `${a} ${b?b[0]+'.':''}`}
+function rkGap(r,me){if(!me||!me.up)return me?'Vas primero':'';const M=RK_MET[r.m],d=Math.abs(me.up.v-me.v);if(!d)return `Empatado con el ${me.up.pos}°`;const v=r.m==='wod'?`${Math.floor(d/60)}:${pad(d%60)}`:r.m==='prog'?nf.format(Math.round(d*10)/10)+' %':r.m==='rel'?nf.format(Math.round(d*100)/100):r.m==='dist'?nf.format(d)+' m':d;return `Te ${r.m==='wod'?'sobra'+(d===1?'':'n'):'falta'+(d===1&&r.m!=='prog'&&r.m!=='rel'?'':'n')} ${v}${r.m==='asis'?(d===1?' día':' días'):r.m==='const'?' sem':''} para el ${me.up.pos}°`}
+function rkPzShort(r){const z=r.prz[0];return z?`${z.p} · ${z.d}`:'Sin premio'}
+function rkSt(r){const S=rkInit();return r.st==='draft'?['gray','Borrador']:r.st==='done'?(S.conf[r.id]||r.give==='auto'?['gray','Terminado']:['warn','Confirmar premios']):['ok','En curso · hasta '+r.end]}
+function rkFilt(){const S=rkInit(),t=normTxt(S.q.trim());return rkList().filter(r=>(S.f==='todos'||S.f===r.st)&&(!t||normTxt(r.n+' '+RK_MET[r.m].n).includes(t)))}
+function rkStaff(){return route().mode==='dueno'||route().mode==='duenoapp'||route().mode==='profe'}
+function rkOwner(){return (route().mode==='dueno'&&state.role==='dueno')||route().mode==='duenoapp'}
+function rkRows(r,c,staff,n=10,app){const T=rkTable(r,c),M=RK_MET[r.m],best=T[0]?T[0].v:1,worst=T.length?T[T.length-1].v:0;let L=T.slice(0,n);const me=T.find(p=>p.me);if(me&&!L.includes(me))L=[...L,null,me];
+ if(!T.length)return `<p style="color:var(--muted);font-size:13px;padding:8px 0">${r.st==='draft'?'Todavía no está publicado: nadie se sumó.':'Nadie se sumó todavía.'}</p>`;
+ return L.map(p=>{if(!p)return `<div class="rkr gap">···</div>`;const pc=r.mode==='meta'?Math.min(100,p.v/r.meta*100):M.low?(worst-p.v)/(worst-best||1)*90+10:p.v/(best||1)*100;
+  return `<div class="rkr ${p.pos<=3&&r.mode!=='meta'?'top':''} ${p.me?'me':''}"><span class="ps">${r.mode==='meta'?(p.v>=r.meta?ic('checkc',14):''):p.pos+'°'}</span><span class="nm">${esc(rkShowName(p,staff))}${p.me?' <small>(vos)</small>':''}</span>${app?'':`<span class="bar"><i style="width:${Math.max(4,Math.round(pc))}%"></i></span>`}<span class="v">${M.f(p.v)}</span></div>`}).join('')}
+function rkCatSeg(r,app){const C2=rkCats(r);if(!C2)return '';const S=rkInit(),cur=S.cat[r.id]||C2[0][0];return `<div class="${app?'pseg rkseg':'seg rkwseg'}">${C2.map(([k,l])=>`<button class="${cur===k?'on':''}" onclick="event.stopPropagation();rkInit().cat[${r.id}]='${k}';${app?'rkRef()':'render()'}">${l}</button>`).join('')}</div>`}
+function rkCurCat(r){const C2=rkCats(r);return C2?(rkInit().cat[r.id]||C2[0][0]):null}
+function rkRef(){if(route().mode==='alumno')aRefresh();else if(route().mode==='profe'||route().mode==='duenoapp')pRefresh();else render()}
+function rkCfg(r){const M=RK_MET[r.m];return `<dl class="rkdl"><dt>Mide</dt><dd>${M.n}${r.ex?` · ${r.ex.join(', ')}`:''}</dd><dt>Período</dt><dd>${esc(r.pl)}${r.rep?' · se repite cada mes':''}</dd><dt>Premios</dt><dd>${r.prz.map(z=>`<div><b>${esc(z.p)}</b> · ${RK_PZ[z.t]}: ${esc(z.d)}</div>`).join('')}</dd><dt>Participan</dt><dd>${esc(r.who)} que se sumen${r.cat!=='none'?` · tablas por ${r.cat==='sexo'?'mujeres y varones':'nivel'}`:''}</dd><dt>Empate</dt><dd>${RK_TIE[r.tie]}</dd><dt>Al terminar</dt><dd>${r.give==='auto'?'Los premios se entregan solos':'El dueño confirma los ganadores'}</dd>${M.val?`<dt>Marcas</dt><dd>${r.val?'Solo cuentan las validadas por el profe':'Cuentan todas las cargadas'}</dd>`:''}</dl>`}
+
+/* ---------- Dueño y profe · Web ---------- */
+NAV[1].items.splice(NAV[1].items.findIndex(i=>i[0]==='historial')+1,0,['rankings','Rankings','trophy',{hideFor:['recepcion'],isNew:true}]);
+OWNER.rankings=function(){const S=rkInit(),own=rkOwner(),L=rkFilt(),all=rkList(),cnt=k=>all.filter(r=>r.st===k).length,V=S.val.length;
+ const chip=(k,l,n)=>`<button class="adchip ${S.f===k?'on':''}" onclick="rkInit().f='${k}';render()">${l}${n!=null?' · '+n:''}</button>`;
+ return `<div class="page"><div class="extb"><div class="exrow1"><h1>RANKINGS</h1><label class="libsearch">${ic('search',16)}<input value="${esc(S.q)}" placeholder="Buscar ranking…" oninput="rkInit().q=this.value;clearTimeout(window.rkT);window.rkT=setTimeout(()=>{render();const i=document.querySelector('.extb input');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},250)"></label>
+ <button class="exb" title="Marcas que esperan validación del profe" onclick="rkValW()">${ic('checkc',15)}<span class="lbl">Por validar</span>${V?`<span class="n">${V}</span>`:''}</button>${own?`<button class="exb pri" onclick="rkEd()">${ic('plus',15)}<span class="lbl">Nuevo ranking</span></button>`:''}</div>
+ <div class="exchips">${chip('todos','Todos')}${chip('live','En curso',cnt('live'))}${chip('done','Terminados',cnt('done'))}${own?chip('draft','Borradores',cnt('draft')):''}</div></div>
+ <div class="card np">${L.filter(r=>own||r.st!=='draft').map(r=>{const M=RK_MET[r.m],on=S.open===r.id,[sc,sl]=rkSt(r),c=rkCurCat(r);
+  return `<div class="adrow simple rkrow ${on?'on':''}" data-k="rk${r.id}" style="cursor:pointer" onclick="anc('rk${r.id}',event);rkInit().open=rkInit().open===${r.id}?null:${r.id};render()"><span class="rkic">${ic(M.i,17)}</span><div style="flex:1;min-width:0"><b>${esc(r.n)}</b><small>${M.n} · ${esc(r.pl)} · ${r.cnt} ${r.cnt===1?'inscripto':'inscriptos'}</small></div><span class="pill lime rkpz1">${ic('trophy',12)} ${esc(rkPzShort(r))}</span><span class="pill ${sc}">${sl}</span><span style="color:var(--muted)">${ic(on?'chevd':'chevr',16)}</span></div>
+  ${on?`<div class="rkdet"><div><div style="display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-bottom:6px"><div class="glbl">${r.mode==='meta'?`Avance hacia la meta · ${M.f(r.meta)}`:r.st==='done'?'Resultado final':'Tabla en vivo'}</div>${rkCatSeg(r)}</div>${rkRows(r,c,true,10)}</div>
+   <div><div class="glbl" style="margin-bottom:8px">Cómo funciona</div>${rkCfg(r)}
+   <div class="rkacts">${own?`<button class="exb sm2" onclick="rkEd(${r.id})">${ic('edit',14)}Editar</button>`:''}${r.st==='draft'?`<button class="exb sm2 pri" onclick="rkGet(${r.id}).st='live';rkGet(${r.id}).cnt=3;render();toast('Publicado: les llega el aviso a los alumnos para sumarse')">${ic('play',14)}Publicar</button>`:r.st==='done'&&!S.conf[r.id]&&r.give!=='auto'&&own?`<button class="exb sm2 pri" onclick="rkConfirm(${r.id})">${ic('checkc',14)}Confirmar premios</button>`:`<button class="exb sm2" onclick="toast('Les llega un aviso a los alumnos para sumarse al ranking')">${ic('bell',14)}Invitar alumnos</button><button class="exb sm2" onclick="toast('La tabla se muestra en la pantalla del gym, con nombre e inicial')">${ic('maximize',14)}Pantalla del gym</button>`}${own?`<button class="exb sm2" onclick="toast('CSV descargado con posiciones y marcas')">${ic('share',14)}Exportar</button>`:''}</div>
+   <p class="rknote">${ic('shield',13)}Solo figuran los alumnos que se sumaron. Cada uno elige cómo aparece y nunca se muestran lesiones${RK_MET[r.m].ex?' ni kilos: solo el % o la relación con su peso':''}.</p></div></div>`:''}`}).join('')||`<div class="empty" style="padding:30px">${ic('trophy',28)}<h3 style="margin:10px 0 6px">No hay rankings acá</h3><p>${own?'Armá uno con “Nuevo ranking”.':'Cuando el dueño arme uno, lo ves acá.'}</p></div>`}</div></div>`};
+function rkConfirm(id){const r=rkGet(id),T=rkTable(r,rkCurCat(r)).slice(0,r.prz.length);const html=`<h3 class="disp" style="font-size:26px">CONFIRMAR PREMIOS</h3><p style="color:var(--fg2);margin:4px 0 12px;font-size:13.5px">${esc(r.n)}. Al confirmar, a cada ganador le llega el aviso y los descuentos se aplican solos en su próxima cuota.</p>
+ <div class="list">${T.map((p,i)=>wRow(`<span class="mono" style="width:28px;font-weight:700;color:var(--primary)">${p.pos}°</span>`,esc(p.n),`${RK_MET[r.m].f(p.v)} · ${esc(r.prz[i]?r.prz[i].d:'')}`,`<span class="pill lime">${RK_PZ[r.prz[i]?r.prz[i].t:'otro']}</span>`)).join('')}</div>
+ <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px"><button class="btn ghost" onclick="closeLayer()">Más tarde</button><button class="btn pri" onclick="rkInit().conf[${id}]=true;closeLayer();rkRef();toast('Premios confirmados: los ganadores ya tienen el aviso')">Confirmar y avisar</button></div>`;
+ if(route().mode==='duenoapp'){aSheet(`<div class="a-h1" style="font-size:20px">Confirmar premios</div><div class="a-sub">${esc(r.n)}</div><div class="a-card a-list">${T.map((p,i)=>`<div class="it"><div class="ic2" style="color:${C.lime}">${p.pos}°</div><div><b>${esc(p.n)}</b><small>${RK_MET[r.m].f(p.v)} · ${esc(r.prz[i]?r.prz[i].d:'')}</small></div></div>`).join('')}</div><button class="a-btn" onclick="rkInit().conf[${id}]=true;aClose();pRefresh();toast('Premios confirmados: los ganadores ya tienen el aviso')">CONFIRMAR Y AVISAR</button>`);return}
+ openLayer(html)}
+function rkValHTML(app){const S=rkInit();if(!S.val.length)return app?`<div class="a-card" style="color:${C.muted};font-size:13px">No hay marcas para validar.</div>`:'<p style="color:var(--muted)">No hay marcas para validar.</p>';
+ return S.val.map(v=>app?`<div class="a-card" style="padding:12px 14px"><b style="color:#FAFAFA">${esc(v.n)}</b><div style="color:${C.muted};font-size:12px;margin-top:2px">${esc(v.e)} · <b style="color:#E4E4E7">${esc(v.m)}</b> · ${v.d}<br>Para “${esc(v.r)}”</div><div class="nacts" style="margin-top:8px"><button class="a-btn out" onclick="rkValDo(${v.id},false,1)">No la vi</button><button class="a-btn" onclick="rkValDo(${v.id},true,1)">Validar</button></div></div>`
+  :wRow(wAv(v.n),esc(v.n),`${esc(v.e)} · <b>${esc(v.m)}</b> · ${v.d} · para “${esc(v.r)}”`,`<button class="btn ghost sm" onclick="rkValDo(${v.id},false)">No la vi</button> <button class="btn pri sm" onclick="rkValDo(${v.id},true)">Validar</button>`)).join('')}
+function rkValW(){openLayer(`<h3 class="disp" style="font-size:26px">MARCAS POR VALIDAR</h3><p style="color:var(--fg2);margin:4px 0 10px;font-size:13.5px">Para que el ranking sea justo, las marcas de fuerza, WOD y distancia cuentan cuando las valida un profe que las vio. Cada profe ve las de sus alumnos.</p><div class="list" id="rkvl">${rkValHTML()}</div>`)}
+function rkValDo(id,ok,app){const S=rkInit();S.val=S.val.filter(v=>v.id!==id);toast(ok?'Marca validada: ya cuenta en el ranking':'Le avisamos al alumno que la repita con un profe presente');if(app){pRefresh();if(S.val.length)rkValA();else aClose()}else{const l=$('#rkvl');if(l){l.innerHTML=rkValHTML();hydrateIcons(l)}render();if(S.val.length)rkValW();else closeLayer()}}
+function rkValA(){aSheet(`<div class="a-h1" style="font-size:20px">Marcas por validar</div><div class="a-sub">Cuentan en el ranking cuando un profe las vio.</div>${rkValHTML(1)}`)}
+
+/* ---------- Editor del ranking (web: ventana; app: hoja) ---------- */
+function rkEd(id){const r=id?rkGet(id):null;state.rkE=r?JSON.parse(JSON.stringify(r)):{id:0,n:'',m:'asis',per:'mes',pl:'Diciembre 2026',rep:false,from:'2026-12-01',to:'2026-12-31',end:'31/12',ex:['Sentadilla trasera'],prz:[{p:'1°',t:'desc',d:'20 % en la cuota'},{p:'2°',t:'desc',d:'10 % en la cuota'},{p:'3°',t:'prem',d:'Remera del gym'}],mode:'puesto',meta:20,who:RK_WHO[0],cat:'none',tie:'first',give:'confirm',val:true,st:'draft',cnt:0};
+ if(route().mode==='duenoapp'){aSheet(`<div id="rkEdA">${rkEdApp()}</div>`);return}
+ openLayer(`<div id="rkEdW">${rkEdWeb()}</div>`,'modal rkmodal')}
+function rkEdRe(){const w=$('#rkEdW'),a=$('#rkEdA');if(w){const m=w.closest('.modal'),y=m?m.scrollTop:0;w.innerHTML=rkEdWeb();hydrateIcons(w);if(m)m.scrollTop=y}if(a){const m=a.closest('.sheet'),y=m?m.scrollTop:0;a.innerHTML=rkEdApp();hydrateIcons(a);if(m)m.scrollTop=y}}
+function rkSet(k,v){state.rkE[k]=v;if(k==='per'){const E=state.rkE;E.pl=v==='mes'?'Diciembre 2026':v==='anio'?'Año 2026':`${E.from.slice(8)}/${E.from.slice(5,7)} al ${E.to.slice(8)}/${E.to.slice(5,7)}`}rkEdRe()}
+function rkExT(x){const E=state.rkE,i=E.ex.indexOf(x);i<0?E.ex.push(x):E.ex.length>1&&E.ex.splice(i,1);rkEdRe()}
+function rkPzAdd(){const E=state.rkE;E.prz.push({p:E.mode==='meta'?'Meta':(E.prz.length+1)+'°',t:'prem',d:''});rkEdRe()}
+function rkSave(pub){const E=state.rkE,S=rkInit();if(!E.n.trim()){toast('Ponele un nombre al ranking');return}
+ if(E.per==='rango')E.pl=`${E.from.slice(8)}/${E.from.slice(5,7)} al ${E.to.slice(8)}/${E.to.slice(5,7)}`;E.end=E.per==='anio'?'31/12':E.per==='mes'?'31/12':`${E.to.slice(8)}/${E.to.slice(5,7)}`;
+ if(pub&&E.st==='draft'){E.st='live';E.cnt=E.cnt||1}
+ if(E.id){const i=S.L.findIndex(r=>r.id===E.id);S.L[i]=E}else{E.id=Math.max(...S.L.map(r=>r.id))+1;S.L.unshift(E)}S.open=E.id;S.f='todos';
+ closeLayer();aClose();rkRef();toast(pub?'Ranking publicado: les llega el aviso a los alumnos para sumarse':'Guardado como borrador')}
+function rkEdWeb(){const E=state.rkE,M=RK_MET[E.m],mets=Object.entries(RK_MET).filter(([,m])=>m.ok());
+ const seg=(k,opts)=>`<div class="seg rkwseg">${opts.map(([v,l])=>`<button class="${E[k]===v?'on':''}" onclick="rkSet('${k}','${v}')">${l}</button>`).join('')}</div>`;
+ return `<h3 class="disp" style="font-size:26px">${E.id?'EDITAR RANKING':'NUEVO RANKING'}</h3>
+ <label class="rkf">Nombre<input class="inp" value="${esc(E.n)}" placeholder="Ej.: Asistencia de enero" oninput="state.rkE.n=this.value"></label>
+ <div class="rkf">Qué se mide</div><div class="chipsel" style="margin-top:6px">${mets.map(([k,m])=>`<button class="${E.m===k?'on':''}" onclick="state.rkE.val=!!RK_MET['${k}'].val;rkSet('m','${k}')">${m.n}</button>`).join('')}</div><p class="rkhint">${M.d}</p>
+ ${M.ex?`<div class="rkf">Ejercicios</div><div class="chipsel" style="margin-top:6px">${RK_EX.map(x=>`<button class="${E.ex.includes(x)?'on':''}" onclick="rkExT('${x}')">${x}</button>`).join('')}</div>`:''}
+ <div class="rkg2"><div><div class="rkf">Período</div>${seg('per',[['mes','Este mes'],['anio','Este año'],['rango','Fechas']])}</div><div>${E.per==='rango'?`<div class="rkf">Desde · hasta</div><div style="display:flex;gap:6px"><input type="date" class="inp" style="margin-top:6px" value="${E.from}" onchange="state.rkE.from=this.value"><input type="date" class="inp" style="margin-top:6px" value="${E.to}" onchange="state.rkE.to=this.value"></div>`:`<div class="rkf">Repetir</div><label class="rktg" onclick="rkSet('rep',!state.rkE.rep)"><span class="toggle ${E.rep?'on':''}"></span>Arranca de nuevo cada ${E.per==='mes'?'mes':'año'}</label>`}</div></div>
+ <div class="rkf" style="display:flex;align-items:center;justify-content:space-between;gap:8px">Premios ${seg('mode',[['puesto','Por puesto'],['meta','Por meta']])}</div>
+ ${E.mode==='meta'?`<label class="rkf" style="font-weight:500">Meta: todos los que lleguen a <input class="inp" type="number" style="display:inline-block;width:110px;height:32px;margin:0 6px" value="${E.meta}" oninput="state.rkE.meta=+this.value"> ${M.f(0).replace(/^[+0]*\s?/,'').replace('0:00','tiempo')}</label>`:''}
+ ${E.prz.map((z,i)=>`<div class="rkpz"><input class="inp" value="${esc(z.p)}" oninput="state.rkE.prz[${i}].p=this.value" aria-label="Puesto"><select class="inp" onchange="state.rkE.prz[${i}].t=this.value" aria-label="Tipo de premio">${Object.entries(RK_PZ).map(([k,l])=>`<option value="${k}" ${z.t===k?'selected':''}>${l}</option>`).join('')}</select><input class="inp" value="${esc(z.d)}" placeholder="Detalle: 20 %, remera, torneo…" oninput="state.rkE.prz[${i}].d=this.value" aria-label="Detalle"><button class="exb ico sm2" title="Quitar" onclick="state.rkE.prz.splice(${i},1);rkEdRe()">${ic('x',14)}</button></div>`).join('')}
+ <button class="exb sm2" style="margin-top:8px" onclick="rkPzAdd()">${ic('plus',14)}Agregar premio</button>
+ <div class="rkg2"><label class="rkf">Quiénes pueden sumarse<select class="inp" onchange="state.rkE.who=this.value">${RK_WHO.map(w=>`<option ${E.who===w?'selected':''}>${w}</option>`).join('')}</select></label><div><div class="rkf">Tablas separadas</div>${seg('cat',[['none','Una sola'],['sexo','Mujeres y varones'],...(E.m==='wod'?[['nivel','Por nivel']]:[])])}</div></div>
+ <div class="rkg2"><label class="rkf">Si hay empate<select class="inp" onchange="state.rkE.tie=this.value">${Object.entries(RK_TIE).map(([k,l])=>`<option value="${k}" ${E.tie===k?'selected':''}>${l}</option>`).join('')}</select></label><label class="rkf">Al terminar<select class="inp" onchange="state.rkE.give=this.value"><option value="confirm" ${E.give==='confirm'?'selected':''}>Confirmo yo los ganadores</option><option value="auto" ${E.give==='auto'?'selected':''}>Los premios se entregan solos</option></select></label></div>
+ ${M.val?`<label class="rktg" style="margin-top:12px" onclick="rkSet('val',!state.rkE.val)"><span class="toggle ${E.val?'on':''}"></span><span>Solo cuentan las marcas validadas por un profe <small>Evita marcas infladas. Recomendado.</small></span></label>`:''}
+ <p class="rknote">${ic('shield',13)}Los alumnos se suman solos desde la app o la web, y pueden salir cuando quieran. Cada uno elige cómo aparece. Nunca se muestran lesiones${M.ex?' ni kilos':''}.</p>
+ <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn ghost" onclick="rkSave(false)">Guardar borrador</button><button class="btn pri" onclick="rkSave(true)">${E.st==='live'?'Guardar cambios':'Publicar y avisar'}</button></div>`}
+function rkEdApp(){const E=state.rkE,M=RK_MET[E.m],mets=Object.entries(RK_MET).filter(([,m])=>m.ok());
+ const seg=(k,opts)=>`<div class="pseg rkseg">${opts.map(([v,l])=>`<button class="${E[k]===v?'on':''}" onclick="rkSet('${k}','${v}')">${l}</button>`).join('')}</div>`;
+ return `<div class="a-h1" style="font-size:20px">${E.id?'Editar ranking':'Nuevo ranking'}</div>
+ <div class="pday">Nombre</div><input class="rksel" value="${esc(E.n)}" placeholder="Ej.: Asistencia de enero" oninput="state.rkE.n=this.value">
+ <div class="pday">Qué se mide</div><select class="rksel" onchange="state.rkE.val=!!RK_MET[this.value].val;rkSet('m',this.value)">${mets.map(([k,m])=>`<option value="${k}" ${E.m===k?'selected':''}>${m.n}</option>`).join('')}</select><div class="rkhint a">${M.d}</div>
+ ${M.ex?`<div class="pday">Ejercicios</div><div class="rkchips">${RK_EX.map(x=>`<button class="${E.ex.includes(x)?'on':''}" onclick="rkExT('${x}')">${x}</button>`).join('')}</div>`:''}
+ <div class="pday">Período</div>${seg('per',[['mes','Mes'],['anio','Año'],['rango','Fechas']])}
+ ${E.per==='rango'?`<div style="display:flex;gap:6px"><input type="date" class="rksel" value="${E.from}" onchange="state.rkE.from=this.value"><input type="date" class="rksel" value="${E.to}" onchange="state.rkE.to=this.value"></div>`:''}
+ <div class="pday">Premios</div>${seg('mode',[['puesto','Por puesto'],['meta','Por meta']])}
+ ${E.prz.map((z,i)=>`<div class="rkpza"><input class="rksel" style="width:70px;flex:none" value="${esc(z.p)}" oninput="state.rkE.prz[${i}].p=this.value"><select class="rksel" style="width:112px;flex:none" onchange="state.rkE.prz[${i}].t=this.value">${Object.entries(RK_PZ).map(([k,l])=>`<option value="${k}" ${z.t===k?'selected':''}>${l}</option>`).join('')}</select><input class="rksel" value="${esc(z.d)}" placeholder="Detalle" oninput="state.rkE.prz[${i}].d=this.value"></div>`).join('')}
+ <button class="rkadd" onclick="rkPzAdd()">${ic('plus',14)} Agregar premio</button>
+ <div class="pday">Quiénes pueden sumarse</div><select class="rksel" onchange="state.rkE.who=this.value">${RK_WHO.map(w=>`<option ${E.who===w?'selected':''}>${w}</option>`).join('')}</select>
+ <div class="pday">Tablas separadas</div>${seg('cat',[['none','Una sola'],['sexo','Mujeres y varones'],...(E.m==='wod'?[['nivel','Nivel']]:[])])}
+ <div class="pday">Si hay empate</div><select class="rksel" onchange="state.rkE.tie=this.value">${Object.entries(RK_TIE).map(([k,l])=>`<option value="${k}" ${E.tie===k?'selected':''}>${l}</option>`).join('')}</select>
+ <div class="pday">Al terminar</div><select class="rksel" onchange="state.rkE.give=this.value"><option value="confirm" ${E.give==='confirm'?'selected':''}>Confirmo yo los ganadores</option><option value="auto" ${E.give==='auto'?'selected':''}>Se entregan solos</option></select>
+ ${M.val?`<div class="a-row" style="justify-content:space-between;margin-top:12px;cursor:pointer" onclick="rkSet('val',!state.rkE.val)"><span style="color:#E4E4E7;font-size:13px">Solo marcas validadas por un profe<small style="display:block;color:${C.dim};font-size:11px">Evita marcas infladas</small></span><span class="toggle ${E.val?'on':''}"></span></div>`:''}
+ <div class="nacts" style="margin-top:14px"><button class="a-btn out" onclick="rkSave(false)">Borrador</button><button class="a-btn" onclick="rkSave(true)">${E.st==='live'?'GUARDAR':'PUBLICAR'}</button></div>`}
+
+/* ---------- Dueño y profe · App ---------- */
+P_SCREENS.rankings={t:'Rankings',k:'Rankings con premios',h:'RANKINGS QUE DAN GANAS DE VENIR',p:'El dueño arma rankings de asistencia, constancia, progreso de fuerza, WODs o desafíos, con premios por puesto o por meta. El profe valida las marcas para que sea justo.',li:['Período: este mes, este año o las fechas que quiera; puede repetirse cada mes.','Premios: descuento en la cuota, un producto, clasificar a una competencia, clases gratis u otro.','Al terminar, el dueño confirma los ganadores con un toque y el descuento se aplica solo.']};
+P_JUMPS.splice(P_JUMPS.indexOf('perfil'),0,'rankings');
+PSCR.rankings=function(){const S=rkInit(),own=pOwner(),L=rkList().filter(r=>(own||r.st!=='draft')&&(S.f==='todos'||S.f===r.st)),V=S.val.length;
+ const chip=(k,l)=>`<button class="${S.f===k?'':'off'}" onclick="rkInit().f='${k}';pRefresh()">${l}</button>`;
+ return `${pTop('Rankings',`<button class="nbtn" aria-label="Marcas por validar" onclick="rkValA()">${ic('checkc',17)}${V?`<i class="nbad">${V}</i>`:''}</button>${own?`<button class="nbtn" aria-label="Nuevo ranking" onclick="rkEd()">${ic('plus',18)}</button>`:''}`)}
+ <div class="nchips">${chip('todos','Todos')}${chip('live','En curso')}${chip('done','Terminados')}${own?chip('draft','Borradores'):''}</div>
+ ${L.map(r=>{const M=RK_MET[r.m],on=S.open===r.id,[sc,sl]=rkSt(r),c=rkCurCat(r);return `<div class="a-card npac ${on?'on':''}" data-k="rk${r.id}"><button class="nrow" onclick="pTogRk(${r.id},event)"><span class="rkic a">${ic(M.i,16)}</span><span class="t"><b>${esc(r.n)}</b><small>${M.n} · ${esc(r.pl)} · ${r.cnt} inscriptos</small><small class="rkst ${sc}">${sl}</small></span>${ic(on?'chevd':'chevr',16)}</button>
+ ${on?`<div class="nfic">${rkCatSeg(r,1)}<div style="margin-top:6px">${rkRows(r,c,true,5,1)}</div><div class="rkprz">${r.prz.map(z=>`<div>${ic('trophy',13)}<b>${esc(z.p)}</b> ${esc(z.d)}</div>`).join('')}</div>
+  <div class="nacts">${own?`<button class="a-btn out" onclick="rkEd(${r.id})">${ic('edit',14)}Editar</button>`:''}${r.st==='draft'?`<button class="a-btn" onclick="rkGet(${r.id}).st='live';rkGet(${r.id}).cnt=3;pRefresh();toast('Publicado: les llega el aviso a los alumnos')">${ic('play',14)}Publicar</button>`:r.st==='done'&&!S.conf[r.id]&&own?`<button class="a-btn" onclick="rkConfirm(${r.id})">${ic('checkc',14)}Confirmar premios</button>`:`<button class="a-btn out" onclick="toast('Les llega un aviso a ${own?'los alumnos':'tus alumnos'} para sumarse')">${ic('bell',14)}Invitar</button>`}</div></div>`:''}</div>`}).join('')||`<div class="a-card" style="color:${C.muted};font-size:13px">No hay rankings acá.</div>`}`};
+function pTogRk(id,ev){const S=rkInit(),fix=pAncFix('rk'+id,ev);S.open=S.open===id?null:id;pRefresh();fix()}
+
+/* ---------- Alumno · App y Web ---------- */
+function rkJoinable(){return rkList().filter(r=>r.st==='live'&&!rkInit().in[r.id])}
+function rkMine(){return rkList().filter(r=>r.st!=='draft'&&rkInit().in[r.id])}
+function rkJoin(id,app){const r=rkGet(id),M=RK_MET[r.m];const body=`<p class="rkjp">Para sumarte, aceptá que en la tabla se vea tu <b>posición</b> y tu <b>marca</b> (${M.f(RK_MEV[r.m])}, por ejemplo)${M.ex?', nunca tus kilos':''}. No se muestran lesiones ni otros datos.</p><p class="rkjp">En la tabla aparecés como <b>${esc(rkShowName({me:true,n:RK_ME}))}</b>; podés cambiarlo o salir cuando quieras.</p>${M.val?`<p class="rkjp">Tus marcas cuentan cuando las valida un profe.</p>`:''}`;
+ if(app){aSheet(`<div class="a-h1" style="font-size:20px">Sumarme a ${esc(r.n)}</div><div class="a-sub">${esc(rkPzShort(r))}</div>${body}<div class="nacts"><button class="a-btn out" onclick="aClose();rkAlias(1)">Cómo aparezco</button><button class="a-btn" onclick="rkInit().in[${id}]=true;rkGet(${id}).cnt++;rkInit().open=${id};aClose();aRefresh();toast('¡Listo! Ya estás en el ranking')">SUMARME</button></div>`);return}
+ openLayer(`<h3 class="disp" style="font-size:26px">SUMARME</h3><p style="color:var(--fg2);font-size:13.5px;margin:2px 0 8px">${esc(r.n)} · ${esc(rkPzShort(r))}</p>${body}<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px"><button class="btn ghost" onclick="closeLayer();rkAlias()">Cómo aparezco</button><button class="btn pri" onclick="rkInit().in[${id}]=true;rkGet(${id}).cnt++;rkInit().open=${id};closeLayer();render();toast('¡Listo! Ya estás en el ranking')">Sumarme</button></div>`)}
+function rkLeave(id,app){const S=rkInit();delete S.in[id];rkGet(id).cnt--;app?aRefresh():render();toast('Saliste del ranking: ya no aparecés en la tabla')}
+function rkAlias(app){const S=rkInit(),opt=(k,l,s)=>`<label class="rkal ${S.alias===k?'on':''}" onclick="rkInit().alias='${k}';${app?'rkAlias(1)':'rkAlias()'}"><span class="rd"></span><span><b>${l}</b><small>${s}</small></span></label>`;
+ const html=`${opt('ini','Nombre e inicial','Carlos M.')}${opt('full','Nombre completo','Carlos Méndez')}${opt('nick','Apodo','Elegí cómo te ven')}${S.alias==='nick'?`<input class="${app?'rksel':'inp'}" value="${esc(S.nick)}" placeholder="Ej.: Charly" oninput="rkInit().nick=this.value">`:''}`;
+ if(app){aSheet(`<div class="a-h1" style="font-size:20px">Cómo aparezco</div><div class="a-sub">En todas las tablas de rankings. El dueño y tu profe ven tu nombre real.</div><div style="margin-top:10px">${html}</div><button class="a-btn" onclick="aClose();aRefresh()">LISTO</button>`);return}
+ openLayer(`<h3 class="disp" style="font-size:26px">CÓMO APAREZCO</h3><p style="color:var(--fg2);font-size:13.5px;margin:2px 0 10px">En todas las tablas de rankings. El dueño y tu profe ven tu nombre real.</p>${html}<div style="display:flex;justify-content:flex-end;margin-top:14px"><button class="btn pri" onclick="closeLayer();render()">Listo</button></div>`)}
+function rkMyCard(r,app){const S=rkInit(),me=rkMe(r),M=RK_MET[r.m],on=S.open===r.id,done=r.st==='done',c=rkCurCat(r);
+ const pz=r.mode==='meta'?`${me&&me.v>=r.meta?'Llegaste a la meta: ':'Meta '+M.f(r.meta)+': '}${r.prz[0].d}`:me&&r.prz[me.pos-1]?`${done?'Ganaste':'Si terminás así'}: ${r.prz[me.pos-1].d}`:`Premio: ${rkPzShort(r)}`;
+ const big=r.mode==='meta'?`<div class="rkmeta"><i style="width:${Math.min(100,Math.round(me.v/r.meta*100))}%"></i></div><small>${M.f(me.v)} de ${M.f(r.meta)}</small>`:`<b class="rkpos">${me.pos}°</b><small>de ${me.of}${rkCats(r)?'<br>'+rkCats(r).find(x=>x[0]===rkMyCat(r))[1].toLowerCase():''}</small>`;
+ const head=`<div class="rkme"><div class="rkbig">${big}</div><div style="flex:1;min-width:0"><b class="rkt">${esc(r.n)}</b><small>${M.f(me.v)} · ${done?'terminó el '+r.end:'hasta el '+r.end}</small><small class="rkg">${done?(S.conf[r.id]?'Premio confirmado':'El dueño está confirmando los premios'):r.mode==='meta'?`Te faltan ${M.f(Math.max(0,r.meta-me.v))}`:rkGap(r,me)}</small></div>${ic(on?'chevd':'chevr',16)}</div>`;
+ const det=on?`<div class="rkdeta">${rkCatSeg(r,app)}<div style="margin-top:6px">${rkRows(r,c===rkMyCat(r)||!c?c:c,false,5,app)}</div><div class="rkprz">${r.prz.map(z=>`<div>${ic('trophy',13)}<b>${esc(z.p)}</b> ${esc(z.d)}</div>`).join('')}</div>${done?'':`<button class="rkout" onclick="event.stopPropagation();rkLeave(${r.id},${app?1:0})">Salir del ranking</button>`}</div>`:'';
+ const tog=`anc('rk${r.id}',event);rkInit().open=rkInit().open===${r.id}?null:${r.id};${app?'aRkTog()':'render()'}`;
+ return app?`<div class="a-card npac rkcard ${on?'on':''}" data-k="rk${r.id}"><div class="nrow" style="cursor:pointer" onclick="${tog}">${head}</div><div class="rkpzl">${ic('trophy',13)}${esc(pz)}</div>${det}</div>`
+  :`<div class="card rkcard w ${on?'on':''}" data-k="rk${r.id}"><div style="cursor:pointer" onclick="${tog}">${head}</div><div class="rkpzl">${ic('trophy',13)}${esc(pz)}</div>${det}</div>`}
+function aRkTog(){const v=$('#aview'),k=window._anc;aRefresh();if(k&&v){const n=v.querySelector(`[data-k="${k.k}"]`);if(n)v.scrollTop+=n.getBoundingClientRect().top-k.y;window._anc=null}}
+function rkJoinCard(r,app){const M=RK_MET[r.m];return app?`<div class="a-card rkjoin"><div class="a-row" style="gap:10px"><span class="rkic a">${ic(M.i,16)}</span><div style="flex:1;min-width:0"><b>${esc(r.n)}</b><small>${M.n} · hasta el ${r.end} · ${r.cnt} anotados</small></div></div><div class="rkpzl">${ic('trophy',13)}${esc(rkPzShort(r))}</div><button class="a-btn" style="height:40px;font-size:13px;margin-top:10px" onclick="rkJoin(${r.id},1)">SUMARME</button></div>`
+ :`<div class="card rkjoin w"><div style="display:flex;gap:10px;align-items:center"><span class="rkic">${ic(M.i,16)}</span><div style="flex:1;min-width:0"><b>${esc(r.n)}</b><small>${M.n} · hasta el ${r.end} · ${r.cnt} anotados</small></div><button class="btn pri sm" onclick="rkJoin(${r.id})">Sumarme</button></div><div class="rkpzl">${ic('trophy',13)}${esc(rkPzShort(r))}</div><p class="rkhint" style="margin-top:6px">${M.d}</p></div>`}
+A_SCREENS.rankings={t:'Rankings',k:'Rankings y premios',h:'COMPITE, SI QUIERE, Y GANA PREMIOS',p:'El alumno ve los rankings del gym, se suma a los que le interesan y sigue su posición: cuánto le falta para el puesto de arriba y qué premio se lleva.',li:['Participar es voluntario y puede salir cuando quiera.','Elige cómo aparece: nombre e inicial, completo o un apodo. Nunca se ven lesiones ni kilos.','Progreso en % y fuerza relativa al peso: compite parejo con cualquiera.']};
+A_JUMPS.splice(A_JUMPS.indexOf('progreso')+1,0,'rankings');
+ASCR.rankings=function(){const M=rkMine(),J=rkJoinable();
+ return `<div class="ntop"><button class="nbtn" aria-label="Volver" onclick="aGo('inicio')">${ic('chevl',18)}</button><div class="a-h1" style="margin:0">Rankings</div><span style="flex:1"></span><button class="nbtn" aria-label="Cómo aparezco" onclick="rkAlias(1)">${ic('user',17)}</button></div>
+ ${M.length?`<div class="pday">Participo · ${M.length}</div>${M.map(r=>rkMyCard(r,1)).join('')}`:''}
+ ${J.length?`<div class="pday">Para sumarte · ${J.length}</div>${J.map(r=>rkJoinCard(r,1)).join('')}`:''}
+ ${!M.length&&!J.length?`<div class="a-card" style="color:${C.muted};font-size:13px">Por ahora el gym no tiene rankings abiertos.</div>`:''}
+ <div class="rknote a">${ic('shield',13)}Solo aparecés en los rankings a los que te sumás.</div>`};
+const RK_PERFIL_OLD=ASCR.perfil;ASCR.perfil=function(){const h=RK_PERFIL_OLD(),k='<div class="a-card a-list">',i=h.indexOf(k);const it=`<div class="a-card a-list">${aIt('trophy','Mis rankings',`${rkMine().filter(r=>r.st==='live').length} en curso · ${rkJoinable().length} para sumarte`,"aGo('rankings')",C.lime)}</div>`;return i<0?h+it:h.slice(0,i)+it+h.slice(i)};
+W_TABS.splice(W_TABS.findIndex(t=>t[0]==='progreso')+1,0,['rankings','Rankings','trophy']);
+WSCR.rankings=function(){const M=rkMine(),J=rkJoinable();
+ return `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px"><h1 class="wh1" style="margin:0;flex:1">RANKINGS</h1><button class="btn" onclick="rkAlias()">${ic('user',15)}Cómo aparezco</button></div>
+ ${M.length?`<div class="wblk" style="padding:4px 0 8px">Participo</div><div class="rkgrid">${M.map(r=>rkMyCard(r)).join('')}</div>`:''}
+ ${J.length?`<div class="wblk" style="padding:18px 0 8px">Para sumarte</div><div class="rkgrid">${J.map(r=>rkJoinCard(r)).join('')}</div>`:''}
+ <p class="rknote">${ic('shield',13)}Solo aparecés en los rankings a los que te sumás. Podés salir cuando quieras.</p>`};
+
+/* ---------- Visores para los inicios ---------- */
+function rkWdgApp(staff){const L=staff?rkList().filter(r=>r.st!=='draft').slice(0,3):rkMine().filter(r=>r.st==='live').slice(0,2),J=staff?[]:rkJoinable();const go2=staff?`go('#${pm()}-rankings')`:"aGo('rankings')";
+ return aCard(`${ic('trophy',14)}${staff?'Rankings':'Mis rankings'}`,`${L.map(r=>{if(staff){const T=rkTable(r,rkCurCat(r));return `<div class="rkwl"><span style="flex:1;min-width:0"><b>${esc(r.n)}</b><small>${T[0]?'1° '+esc(T[0].n)+' · '+RK_MET[r.m].f(T[0].v):'Sin inscriptos'}</small></span><span class="mono">${r.cnt}</span></div>`}const me=rkMe(r);return `<div class="rkwl"><span style="flex:1;min-width:0"><b>${esc(r.n)}</b><small>${r.mode==='meta'?RK_MET[r.m].f(me.v)+' de '+RK_MET[r.m].f(r.meta):rkGap(r,me)}</small></span><b class="mono" style="color:${C.lime};font-size:18px">${r.mode==='meta'?Math.round(me.v/r.meta*100)+'%':me.pos+'°'}</b></div>`}).join('')}${J.length?`<div style="color:${C.muted};font-size:12px;margin-top:8px">${J.length} ranking${J.length>1?'s':''} para sumarte</div>`:''}${staff&&rkInit().val.length?`<div style="color:${C.amber};font-size:12px;margin-top:8px">${rkInit().val.length} marcas por validar</div>`:''}`,go2,C.lime)}
+function rkWdgWeb(staff){const L=staff?rkList().filter(r=>r.st!=='draft').slice(0,4):rkMine().filter(r=>r.st==='live'),J=staff?[]:rkJoinable();
+ return wCard(staff?'RANKINGS':'MIS RANKINGS',staff?`${rkList().filter(r=>r.st==='live').length} en curso`:`${J.length} para sumarte`,`<div class="list">${L.map(r=>{if(staff){const T=rkTable(r,rkCurCat(r));return wRow(`<span class="rkic">${ic(RK_MET[r.m].i,15)}</span>`,esc(r.n),T[0]?`1° ${esc(T[0].n)} · ${RK_MET[r.m].f(T[0].v)}`:'Sin inscriptos',`<span class="pill gray mono">${r.cnt}</span>`,"rkInit().open="+r.id+";go('#dueno-rankings')")}const me=rkMe(r);return wRow(`<span class="rkic">${ic(RK_MET[r.m].i,15)}</span>`,esc(r.n),r.mode==='meta'?RK_MET[r.m].f(me.v)+' de '+RK_MET[r.m].f(r.meta):rkGap(r,me),`<b class="mono" style="color:var(--primary);font-size:18px">${r.mode==='meta'?Math.round(me.v/r.meta*100)+'%':me.pos+'°'}</b>`,"rkInit().open="+r.id+";go('#web-rankings')")}).join('')}</div>`,`<a class="btn ghost sm" href="#${staff?'dueno':'web'}-rankings">Ver ${ic('chevr',14)}</a>`)}
+const RK_W={n:'Rankings',d:'Rankings en curso, quién va primero y marcas por validar.'},RK_WA={n:'Mis rankings',d:'Tu posición en los rankings y cuánto te falta.'};
+BDK['alumno-app'].w.rk={...RK_WA,r:()=>rkWdgApp(false)};BDK['alumno-app'].def.splice(2,0,'rk');
+BDK['alumno-web'].w.rk={...RK_WA,r:()=>rkWdgWeb(false)};BDK['alumno-web'].def.splice(2,0,'rk');
+BDK['profe-app'].w.rk={...RK_W,r:()=>rkWdgApp(true)};BDK['profe-app'].def.push('rk');
+BDK['dueno-app'].w.rk={...RK_W,r:()=>rkWdgApp(true)};BDK['dueno-app'].def.push('rk');
+BDK['profe-web'].w.rk={...RK_W,r:()=>rkWdgWeb(true)};BDK['profe-web'].def.push('rk');
 
 render();
 </script>
