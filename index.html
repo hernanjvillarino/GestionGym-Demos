@@ -512,8 +512,6 @@ select.fld option{background:#16161A}
  #topbar .tag,.brand b{display:none}
  .seg button{padding:6px 10px;font-size:12.5px}
  .seg .long{display:none}
- #modeSeg{min-width:0;overflow-x:auto;scrollbar-width:none}#modeSeg::-webkit-scrollbar{display:none}
- #modeSeg button{padding:6px 8px;gap:5px;flex:none}
  .panel,.panel.collapsed{grid-template-columns:minmax(0,1fr);position:relative}
  .panel.collapsed .side .gym>div:last-child,.panel.collapsed .nav a .lbl,.panel.collapsed .nav a .soon,.panel.collapsed .nav a .new,.panel.collapsed .rolebox{display:revert}
  .side{position:absolute;left:0;top:0;bottom:0;width:280px;z-index:45;transform:translateX(-102%);transition:transform .22s ease;box-shadow:20px 0 60px rgba(0,0,0,.5)}
@@ -635,6 +633,53 @@ button.libre{cursor:pointer} button.libre em{display:none;font-style:normal} but
 .pinj b{color:#F59E0B;display:flex;gap:5px;align-items:center}
 .psearch{display:flex;align-items:center;gap:8px;background:#16161A;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:0 12px;margin-top:14px;color:#71717A}
 .psearch input{flex:1;background:none;border:0;outline:0;color:#FAFAFA;font-size:14px;height:44px}
+/* App del nutricionista */
+.ntop{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.nbtn{position:relative;width:38px;height:38px;border-radius:12px;background:#16161A;border:1px solid rgba(255,255,255,.08);display:grid;place-items:center;color:#E4E4E7;flex:none}
+.nbtn.on{border-color:var(--primary);color:var(--primary)}
+.nbtn .ndot{position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--primary)}
+.nbtn.sq{height:44px;width:44px;border-radius:14px}
+.nav2{width:38px;height:38px;border-radius:50%;background:var(--primary);color:#0B0B0F;font-weight:800;font-size:13px;flex:none}
+.nline{display:flex;gap:8px;align-items:center;margin-top:10px}
+.nline>*{margin-top:0!important;margin-bottom:0!important}
+.nchips{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:12px;color:#71717A}
+.nchips button{display:flex;gap:4px;align-items:center;border:1px solid var(--primary);color:var(--primary);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600}
+.npac{padding:0;margin-top:8px;overflow:hidden}.npac.on{border-color:rgba(200,241,53,.4)}
+.nrow{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;text-align:left;color:#71717A}
+.nrow .t{flex:1;min-width:0}.nrow .t b{display:block;color:#FAFAFA;font-size:14px}.nrow .t small{display:block;color:#A1A1AA;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nrow .kg{font-family:var(--mono);font-size:13px;color:#E4E4E7;text-align:right;display:flex;flex-direction:column;align-items:flex-end}.nrow .kg em{font-style:normal;font-size:11px}
+.nfic{padding:0 12px 12px;border-top:1px solid rgba(255,255,255,.07)}
+.nmeta{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:12px;color:#A1A1AA}.nmeta span{display:flex;gap:5px;align-items:center}
+.nwk{display:grid;grid-template-columns:64px repeat(7,1fr);gap:4px;align-items:center;margin-top:6px}
+.nwk .d{font-size:10px;color:#71717A;text-align:center}.nwk .m{font-size:11px;color:#A1A1AA}
+.nwk i{height:14px;border-radius:4px;background:#27272A}.nwk i.Y{background:#22C55E}.nwk i.H{background:#F59E0B}.nwk i.N{background:#EF4444}
+.nnote{display:flex;gap:6px;margin-top:12px;background:#0B0B0F;border:1px solid #27272A;border-radius:10px;padding:9px 10px;font-size:12px;color:#A1A1AA;line-height:1.45}
+.nacts{display:flex;gap:6px;margin-top:12px}.nacts .a-btn{flex:1;height:40px;font-size:12.5px;margin:0;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 6px}
+.nmini{height:32px;padding:0 12px;border-radius:10px;background:var(--primary);color:#0B0B0F;font-weight:700;font-size:12.5px;flex:none;display:flex;align-items:center;gap:4px}
+.nmini.ghost{background:#27272A;color:#E4E4E7}
+.nfree b{color:#71717A!important;font-weight:500}
+.nday{display:flex;gap:6px;flex:1}.nday button{flex:1;height:44px;border-radius:12px;background:#16161A;border:1px solid rgba(255,255,255,.08);color:#A1A1AA;font-size:11px;line-height:1.1}
+.nday button b{display:block;font-family:var(--mono);font-size:15px;color:#FAFAFA}.nday button.on{background:var(--primary);border-color:var(--primary);color:#0B0B0F}.nday button.on b{color:#0B0B0F}
+.nfood{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid rgba(255,255,255,.06);font-size:13px}.nfood:first-child{border-top:0}
+.nfood b{color:#E4E4E7;font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nfood span{color:#71717A;font-size:11px;flex:none}
+.nmbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:10px}
+.nmb{background:#16161A;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:7px 7px;min-width:0;overflow:hidden}.nmb b{white-space:nowrap}
+.nmb small{display:block;font-size:10px;color:#71717A}.nmb b{font-family:var(--mono);font-size:13.5px;color:#FAFAFA}.nmb b span{display:block;font-size:10px;color:#71717A;font-weight:400}
+.nmb .bar{height:3px;border-radius:2px;background:#27272A;margin-top:5px}.nmb .bar i{display:block;height:100%;border-radius:2px;background:var(--primary)}.nmb.over .bar i{background:#F59E0B}
+.nmeals{display:flex;gap:6px;overflow-x:auto;margin:12px 0 8px;scrollbar-width:none}.nmeals button{flex:none;height:32px;padding:0 12px;border-radius:999px;border:1px solid #27272A;color:#A1A1AA;font-size:12.5px;font-weight:600}
+.nmeals button.on{background:var(--primary);border-color:var(--primary);color:#0B0B0F}
+.nit{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid rgba(255,255,255,.06)}
+.nit b{display:block;color:#E4E4E7;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nit small{color:#71717A;font-size:11px}
+.nstep{display:flex;align-items:center;gap:2px;background:#0B0B0F;border:1px solid #27272A;border-radius:10px;flex:none}
+.nstep button{width:30px;height:30px;color:#FAFAFA;font-size:17px}.nstep span{font-family:var(--mono);font-size:12px;color:#FAFAFA;min-width:44px;text-align:center}
+.nx{color:#71717A;padding:4px}
+.nadd{display:flex;gap:5px;align-items:center;color:var(--primary);font-size:12.5px;font-weight:700;padding:10px 0 2px}
+.nform{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.nfld{display:block;background:#16161A;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:8px 12px;position:relative}
+.nfld small{display:block;font-size:10.5px;color:#71717A;letter-spacing:.06em;text-transform:uppercase}
+.nfld input{width:100%;background:none;border:0;outline:0;color:#FAFAFA;font-family:var(--mono);font-size:20px;padding:2px 0}
+.nfld span{position:absolute;right:12px;bottom:12px;color:#71717A;font-size:12px}
+.nta{width:100%;min-height:80px;margin-top:8px;background:#0B0B0F;border:1px solid #27272A;border-radius:10px;color:#FAFAFA;font:inherit;font-size:13px;padding:8px 10px;resize:vertical}
 /* Alumno en la web */
 .wstage{height:100%;overflow:auto;padding:24px;background:radial-gradient(800px 500px at 50% 0%,rgba(200,241,53,.06),transparent 70%)}
 .wexp{max-width:1100px;margin:0 auto 18px}.wexp h2{font-family:var(--display);font-weight:400;font-size:38px;line-height:1;margin-top:12px}
@@ -717,7 +762,6 @@ button.libre{cursor:pointer} button.libre em{display:none;font-style:normal} but
  .sq{margin-top:10px}
 }
 @media(max-width:1100px){#topbar .tag{display:none}.adtbl .adrow:not(.simple){grid-template-columns:minmax(0,1fr) auto 62px 16px;gap:10px}.adtbl .adrow .seen{font-size:12px}.adtbl .dsk{display:none!important}.seg .long{display:none}}
-#modeSeg{min-width:0;overflow-x:auto;scrollbar-width:none}#modeSeg::-webkit-scrollbar{display:none}#modeSeg button{flex:none}
 
 .rutlink{color:var(--fg);cursor:pointer;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}.rutlink:hover{color:var(--primary);text-decoration-color:var(--primary)}
 .rutacc{margin:6px -4px 10px;padding:10px 4px 4px;border-top:1px solid var(--line)}
@@ -910,19 +954,35 @@ tr:is([onclick],.click):hover>td{background:rgba(200,241,53,.035)!important;tran
 .tabbar button:hover{color:#D4D4D8}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:0s!important}}
+
+/* Selector de perfil desplegable */
+.mdd{position:relative;min-width:0}
+.mdd-b{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-size:13px;max-width:100%}
+.mdd-b:hover,.mdd.open .mdd-b{border-color:rgba(200,241,53,.5)}
+.mdd-b .mdd-l{color:var(--muted);font-size:12px}.mdd-b b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mdd-b #modeIc{color:var(--primary);display:flex}.mdd-b svg{width:16px;height:16px;flex:none}
+.mdd-m{display:none;position:absolute;left:0;top:42px;z-index:60;min-width:280px;background:var(--surface);border:1px solid var(--line2,#3f3f46);border-radius:14px;padding:6px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.mdd.open .mdd-m{display:block}
+.mdd-r{display:grid;grid-template-columns:1fr 84px 84px;gap:6px;align-items:center;padding:4px 6px}
+.mdd-r>span{font-size:13.5px;font-weight:600;color:var(--fg)}
+.mdd-r button{display:flex;align-items:center;justify-content:center;gap:6px;height:34px;border-radius:9px;border:1px solid var(--line);color:var(--fg2);font-size:12.5px;font-weight:600}
+.mdd-r button svg{width:15px;height:15px}
+.mdd-r button:hover{background:var(--elevated);color:var(--fg)}
+.mdd-r button.on{background:var(--primary);border-color:var(--primary);color:#0B0B0F}.mdd-r button.on svg{color:#0B0B0F}
+@media(max-width:700px){.mdd-b .mdd-l{display:none}.mdd-m{position:fixed;left:10px;right:10px;top:56px;min-width:0}}
 </style>
 </head>
 <body>
 <div id="topbar">
   <div class="brand" onclick="go('#portada')"><div class="logo" data-ic="dumbbell"></div><b>GESTION<span>GYM</span></b></div>
-  <div class="seg" id="modeSeg">
-    <button data-m="dueno" onclick="state.role='dueno';go('#dueno-dashboard')"><span data-ic="laptop"></span><span>Dueño<span class="long"> · Web</span></span></button>
-    <button data-m="duenoapp" onclick="go('#duenoapp-negocio')"><span data-ic="phone"></span><span>Dueño<span class="long"> · App</span></span></button>
-    <button data-m="alumno" onclick="go('#alumno-inicio')"><span data-ic="phone"></span><span>Alumno<span class="long"> · App</span></span></button>
-    <button data-m="web" onclick="go('#web-inicio')"><span data-ic="laptop"></span><span>Alumno<span class="long"> · Web</span></span></button>
-    <button data-m="profeweb" onclick="state.role='profe';go('#dueno-alumnos')"><span data-ic="laptop"></span><span>Profe<span class="long"> · Web</span></span></button>
-    <button data-m="profe" onclick="go('#profe-clases')"><span data-ic="phone"></span><span>Profe<span class="long"> · App</span></span></button>
-    <button data-m="nutriweb" onclick="state.role='nutri';go('#dueno-nutricion')"><span data-ic="laptop"></span><span>Nutri<span class="long">cionista · Web</span></span></button>
+  <div class="mdd" id="modeDD" onclick="event.stopPropagation()">
+    <button class="mdd-b" aria-haspopup="true" aria-expanded="false" onclick="modeDD()"><span class="mdd-l">Ver como</span><span id="modeIc" data-ic="users"></span><b id="modeCur">Elegí un perfil</b><span data-ic="chevd"></span></button>
+    <div class="mdd-m" id="modeSeg">
+      <div class="mdd-r"><span>Dueño</span><button data-m="dueno" onclick="state.role='dueno';go('#dueno-dashboard');modeDD(false)"><span data-ic="laptop"></span>Web</button><button data-m="duenoapp" onclick="go('#duenoapp-negocio');modeDD(false)"><span data-ic="phone"></span>App</button></div>
+      <div class="mdd-r"><span>Profe</span><button data-m="profeweb" onclick="state.role='profe';go('#dueno-alumnos');modeDD(false)"><span data-ic="laptop"></span>Web</button><button data-m="profe" onclick="go('#profe-clases');modeDD(false)"><span data-ic="phone"></span>App</button></div>
+      <div class="mdd-r"><span>Alumno</span><button data-m="web" onclick="go('#web-inicio');modeDD(false)"><span data-ic="laptop"></span>Web</button><button data-m="alumno" onclick="go('#alumno-inicio');modeDD(false)"><span data-ic="phone"></span>App</button></div>
+      <div class="mdd-r"><span>Nutricionista</span><button data-m="nutriweb" onclick="state.role='nutri';go('#dueno-nutricion');modeDD(false)"><span data-ic="laptop"></span>Web</button><button data-m="nutriapp" onclick="go('#nutriapp-hoy');modeDD(false)"><span data-ic="phone"></span>App</button></div>
+    </div>
   </div>
   <div class="sp"></div>
   <span class="tag">Muestra · datos ficticios · nada de lo que toques se guarda</span>
@@ -1226,12 +1286,13 @@ function render(){
  const sc0=document.querySelector('.content'),keepY=sc0&&window._lastHash===location.hash?sc0.scrollTop:null;
  stopCams();
  const {mode,sub}=route();
- const segM=mode==='dueno'&&state.role==='profe'?'profeweb':mode==='dueno'&&state.role==='nutri'?'nutriweb':mode;document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===segM));{const ob=document.querySelector('#modeSeg button.on');if(ob)ob.scrollIntoView({block:'nearest',inline:'nearest'})}
+ const segM=mode==='dueno'&&state.role==='profe'?'profeweb':mode==='dueno'&&state.role==='nutri'?'nutriweb':mode;document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===segM));modeLabel();
  const app=$('#app');
  state.navOpen=false;
  if(mode==='dueno')app.innerHTML=renderPanel(sub||'dashboard');
  else if(mode==='alumno'){if(sub&&A_SCREENS[sub]){if(['inicio','rutina','clases','progreso','perfil'].includes(sub)){state.a.tab=sub;state.a.screen=null}else state.a.screen=sub}app.innerHTML=renderStage()}
  else if(mode==='profe'||mode==='duenoapp')app.innerHTML=renderProfeStage(sub||(mode==='duenoapp'?'negocio':'clases'));
+ else if(mode==='nutriapp')app.innerHTML=renderNutriStage(sub||'hoy');
  else if(mode==='web')app.innerHTML=renderWeb(sub||'inicio');
  else app.innerHTML=renderCover();
  hydrateIcons(app);
@@ -1496,6 +1557,9 @@ function nuApp(){
  <div class="a-card"><div class="a-row" style="justify-content:space-between"><span class="a-lbl">Mi peso</span><button style="color:${C.lime};font-size:12.5px;font-weight:600" onclick="nuWeightSheet()">Cargar peso</button></div>
   <div style="margin-top:6px"><span style="font-size:28px;font-weight:800;color:#FAFAFA;font-family:var(--mono)">${nuKg(S.wkg)}</span> <span style="color:${C.muted};font-size:13px">kg · ${nuKg(S.wkg-NU_P[0][3])} desde el inicio</span></div>${nuSpark(W,300,80)}</div>
  <div class="a-card"><div class="a-lbl">Próxima consulta</div><div style="display:flex;align-items:center;gap:10px;margin-top:8px"><div style="flex:1"><b style="color:#FAFAFA;font-size:14px">Jueves 18/12 · 18:30</b><div style="color:${C.muted};font-size:12px">${NU_STAFF.vp.n} · Control</div></div><button class="a-btn out" style="width:auto;height:36px;padding:0 12px;font-size:12.5px" onclick="toast('Turno cambiado al lunes 22/12 · 18:00')">Cambiar</button></div></div>
+ <div class="a-card"><div class="a-lbl">Mis consultas</div>${nuVisits(0).map(([d,kg,t])=>`<div class="a-row" style="justify-content:space-between;padding:8px 0;border-top:1px solid rgba(255,255,255,.06);margin-top:6px"><span style="color:#E4E4E7;font-size:13px">${t}<small style="display:block;color:${C.dim};font-size:11.5px">${d}</small></span><b class="mono" style="color:#FAFAFA;font-size:13px">${nuKg(kg)} kg</b></div>`).join('')}</div>
+ <div class="a-card a-row" style="justify-content:space-between;gap:10px;cursor:pointer" onclick="nuS().share=!nuS().share;aRefresh();toast(nuS().share?'Tu profe ve tu objetivo y tu cumplimiento, no el plan completo':'Tu profe ya no ve el resumen')"><span style="color:#E4E4E7;font-size:13.5px">Mi profe puede ver mi objetivo y cumplimiento</span><span class="toggle ${S.share?'on':''}"></span></div>
+ <button class="a-btn out" onclick="toast('Se descarga tu plan en PDF para imprimirlo o mandarlo')">${ic('clip',15)} Descargar mi plan (PDF)</button>
  <div class="nu-disc" style="color:${C.dim}">Tu plan lo armó tu nutricionista y no reemplaza una consulta médica. Solo lo ven vos, tu nutricionista y el dueño (sin las notas de la consulta). Recepción no lo ve.</div><div style="height:10px"></div>`;
 }
 function nuWeb(){
@@ -1507,9 +1571,10 @@ function nuWeb(){
   ${NU_MEALS.map(([m,n,t])=>{const o=S.opt[m]||0,it=NU_PLAN0.meals[m][o];return `<div class="nu-meal"><div class="nu-mh" style="flex-wrap:wrap"><span class="t">${t}</span><b>${n}</b><span class="nu-opt">${NU_PLAN0.meals[m].map((_,j)=>`<button class="${j===o?'on':''}" onclick="nuS().opt['${m}']=${j};render()">${'AB'[j]}</button>`).join('')}</span><span style="margin-left:auto" class="nu-tri">${[['Y','Cumplí'],['H','A medias'],['N','No']].map(([v,l])=>`<button class="${a[m]===v?v:''}" onclick="nuMark('${m}','${v}',1)">${l}</button>`).join('')}</span></div><div class="nu-items">${nuItems(it)}</div></div>`}).join('')}</div>
   <p class="nu-disc">Tu plan lo armó tu nutricionista y no reemplaza una consulta médica. Lo ven vos, tu nutricionista y el dueño (sin las notas de la consulta). Recepción no lo ve.</p></div>
  <div style="display:grid;gap:10px">
-  <div class="hs-s"><div class="hs-sh"><h2>Agua</h2><span style="font-size:12px;color:#38BDF8;font-weight:600">${S.water} de 8 vasos</span></div><div style="padding:10px 12px" class="nu-water">${Array.from({length:8},(_,k)=>`<button class="${k<S.water?'on':''}" aria-label="${k+1} vasos" onclick="nuWater(${k+1},1)">${ic('drop',13)}</button>`).join('')}</div></div>
+  <div class="hs-s"><div class="hs-sh"><h2>Agua</h2><span style="font-size:12px;color:#38BDF8;font-weight:600">${S.water} de 8 vasos</span></div><div style="padding:10px 12px" class="nu-water">${Array.from({length:8},(_,k)=>`<button class="${k<S.water?'on':''}" aria-label="${k+1} vasos" onclick="nuWater(${k+1},1)">${ic('drop',13)}</button>`).join('')}</div><div style="padding:0 12px 10px;font-size:11.5px;color:var(--muted)">Tu reloj: 1.480 kcal gastadas hasta ahora · objetivo del plan ${nuN(NU_PLAN0.kcal)} kcal</div></div>
   <div class="hs-s"><div class="hs-sh"><h2>Mi peso</h2><button class="btn ghost sm" style="height:26px" onclick="nuWeightSheet(1)">Cargar</button></div><div class="hs-meta" style="padding-bottom:4px"><span><b>${nuKg(S.wkg)}</b> kg</span><span><b>${nuKg(S.wkg-NU_P[0][3])}</b> desde el inicio</span></div><div style="padding:0 8px 6px">${nuSpark(W,300,80)}</div></div>
-  <div class="hs-s"><div class="hs-sh"><h2>Próxima consulta</h2></div><div style="padding:10px 12px;font-size:13.5px"><b>Jueves 18/12 · 18:30</b><div style="color:var(--muted);font-size:12px;margin-top:2px">${NU_STAFF.vp.n} · Control</div><button class="btn sm" style="margin-top:8px" onclick="toast('Turno cambiado al lunes 22/12 · 18:00')">Cambiar turno</button></div></div>
+  <div class="hs-s"><div class="hs-sh"><h2>Próxima consulta</h2></div><div style="padding:10px 12px;font-size:13.5px"><b>Jueves 18/12 · 18:30</b><div style="color:var(--muted);font-size:12px;margin-top:2px">${NU_STAFF.vp.n} · Control</div><button class="btn sm" style="margin-top:8px" onclick="toast('Turno cambiado al lunes 22/12 · 18:00')">Cambiar turno</button></div>${nuVisits(0).map(([d,kg,t])=>`<div class="hs-rec"><div class="t"><div>${t}</div><small>${d}</small></div><div class="v"><b style="color:var(--fg)">${nuKg(kg)} kg</b></div></div>`).join('')}</div>
+  <button class="btn sm" onclick="toast('Se descarga tu plan en PDF para imprimirlo o mandarlo')">${ic('clip',14)}Descargar mi plan (PDF)</button>
   <div class="hs-s"><div class="hs-sh"><h2>Privacidad</h2></div><div style="padding:10px 12px"><label class="nu-sw"><input type="checkbox" ${S.share?'checked':''} onchange="nuS().share=this.checked;toast(this.checked?'Tu profe ve tu objetivo y tu cumplimiento, no el plan completo':'Tu profe ya no ve el resumen')">Mi profe puede ver mi objetivo y cumplimiento</label></div></div>
  </div></div>`;
 }
@@ -2565,6 +2630,141 @@ function renderStage(){
  </div>`;
 }
 function aTab(k){go('#alumno-'+k)}
+/* ===== App del nutricionista (muestra; el APK la suma cuando exista la API de nutrición) ===== */
+const N_SCREENS={
+ hoy:{t:'Hoy',k:'App del nutricionista',h:'SU DÍA, DE UN VISTAZO',p:'El nutricionista entra a la misma app con el código del gimnasio, su DNI y su clave. La app lo reconoce y arranca en su día: consultas de hoy y pacientes que conviene revisar.',li:['Solo ve a sus pacientes: los que lo eligieron o le asignó el dueño.','Avisos arriba (campanita) y su perfil en el avatar, sin gastar una pestaña.','Recepción no ve nada de nutrición; el dueño ve planes y cumplimiento, nunca las notas clínicas.']},
+ pacientes:{t:'Pacientes',k:'Buscador y ficha',h:'LA FICHA SE ABRE DEBAJO DEL PACIENTE',p:'Busca por nombre u objetivo en una sola línea, con los filtros en un botón. Al tocar un paciente la ficha se despliega debajo, sin saltar de pantalla.',li:['Peso y cambio desde el inicio, % de grasa y cumplimiento de los últimos 7 días.','Cumplimiento por comida y día: verde cumplió, amarillo a medias, rojo no.','Desde la ficha carga una consulta o edita el plan.']},
+ turnos:{t:'Turnos',k:'Agenda de consultas',h:'SUS CONSULTAS DE LA SEMANA',p:'Los turnos funcionan como una clase con cupo 1: los da recepción o los pide el alumno desde su app.',li:['Horarios libres a la vista, en orden.','Con un toque carga la consulta del paciente que tiene adelante.','Bloquea un horario si no atiende.']},
+ planes:{t:'Planes',k:'Plantillas y alimentos',h:'PLANTILLAS Y BASE DE ALIMENTOS',p:'Sus plantillas para armar planes rápido y la base de alimentos argentina con calorías y macros cada 100 g.',li:['Base ARGENFOODS (Universidad Nacional de Luján), con la fuente citada.','Si falta un alimento, lo carga como propio.','Una plantilla se usa para un paciente y se ajusta en el momento.']},
+ plan:{t:'Editar plan',k:'Editor del plan',h:'EL PLAN SE ARMA DESDE EL CELULAR',p:'Comida por comida, con opción A y B. Cambia los gramos con + y − y ve al instante cómo quedan las calorías y los macros del día contra el objetivo.',li:['Las medidas caseras (taza, unidad, cda) se calculan solas.','Al guardar, el alumno lo ve en su app y en la web.','También puede subir un PDF propio en lugar del plan armado.']},
+ consulta:{t:'Cargar consulta',k:'Consulta',h:'MEDIDAS Y NOTAS EN EL MOMENTO',p:'Peso, % de grasa y perímetros se suman al gráfico de evolución. Las notas clínicas quedan solo para el nutricionista.',li:['Secreto profesional: ni el dueño ni el profe ven las notas.','Al guardar puede ajustar el plan en el mismo paso.']},
+ perfil:{t:'Perfil',k:'Perfil del nutricionista',h:'LA MISMA CLAVE, APP Y COMPU',p:'Con el mismo DNI y la misma clave entra a la web desde una compu, con la misma información en pantalla grande.',li:['Matrícula visible en los planes que entrega.','El dueño le da el alta desde “Profes y personal” (también a nutricionistas externos, por invitación).']},
+};
+const N_JUMPS=['hoy','pacientes','turnos','planes','plan','consulta','perfil'];
+const NA_DAYS=['Mar 16/12','Mié 17/12','Jue 18/12','Vie 19/12'];
+const NA_BOOK={'Mar 16/12 19:30':[4,'Control'],'Mié 17/12 17:00':[2,'Control'],'Mié 17/12 18:00':[1,'Control'],'Jue 18/12 18:30':[0,'Control'],'Vie 19/12 09:30':[6,'Primera consulta'],'Vie 19/12 11:00':[3,'Control']};
+const NA_HRS={'Mar 16/12':['17:30','18:30','19:30'],'Mié 17/12':['17:00','18:00','19:00'],'Jue 18/12':['17:30','18:30','19:30'],'Vie 19/12':['09:30','10:30','11:00','12:00']};
+function naS(){return state.na||(state.na={q:'',f:'',open:null,day:0,pl:'tpl',fq:'',sel:0,ed:null,blk:{},notes:{}})}
+function naMine(){return NU_P.map((p,i)=>({p,i})).filter(({p})=>p[7]==='vp')}
+function naRefresh(){const v=$('#aview');if(!v)return;const st=v.scrollTop;const {sub}=route();v.innerHTML=NSCR[N_SCREENS[sub]?sub:'hoy']();hydrateIcons(v);v.scrollTop=st}
+function naAnc(k,ev){const el=ev&&ev.currentTarget,v=$('#aview');const y=el?el.getBoundingClientRect().top:0;return()=>{const n=document.querySelector(`#aview [data-k="${k}"]`);if(n&&v&&el)v.scrollTop+=n.getBoundingClientRect().top-y}}
+function naToggle(i,ev){const S=naS(),fix=naAnc('np'+i,ev);S.open=S.open===i?null:i;naRefresh();fix()}
+function naOpenPac(i){const S=naS();S.open=i;S.q='';S.f='';window._naGo=i;go('#nutriapp-pacientes')}
+function naTop(title){return `<div class="ntop"><div style="min-width:0"><div class="a-h1" style="margin:0">${title}</div></div><span style="flex:1"></span><button class="nbtn" aria-label="Avisos" onclick="naBell()">${ic('bell',18)}<i class="ndot"></i></button><button class="nav2" aria-label="Mi perfil" onclick="go('#nutriapp-perfil')">VP</button></div>`}
+function naBell(){aSheet(`<div class="a-h1" style="font-size:20px">Avisos</div><div class="a-card a-list" style="margin-top:10px">${[['clock','Joaquín Herrera confirmó el turno','Hoy 19:30 · control'],['apple','Ana Ruiz marcó todas sus comidas','Ayer · 5 de 5'],['msg','Aviso del dueño','“El jueves 25 cerramos a las 14 h”']].map(([i,t,s])=>`<div class="it"><div class="ic2">${ic(i,17)}</div><div><b>${t}</b><small>${s}</small></div></div>`).join('')}</div><button class="a-btn" onclick="aClose()">LISTO</button>`)}
+function naWeekMini(i){const wk=nuWeek(i);if(!wk)return `<div style="color:${C.dim};font-size:12px">Sin registros todavía.</div>`;
+ return `<div class="nwk"><span></span>${wk.map(([d])=>`<span class="d">${d[0]}</span>`).join('')}${NU_MEALS.map(([m,n],r)=>`<span class="m">${n.split(' ·')[0]}</span>${wk.map(([,a])=>`<i class="${a[r]}"></i>`).join('')}`).join('')}</div>`}
+function naPlanSheet(i){const plan=nuPlanOf(i),p=NU_P[i];if(!plan)return;const S=naS();S.opt=S.opt||{};
+ aSheet(`<div class="a-h1" style="font-size:20px">Plan de ${esc(p[0].split(' ')[0])}</div><div class="a-sub">${plan.from} al ${plan.to} · ${nuN(plan.kcal)} kcal · P ${plan.p} · C ${plan.c} · G ${plan.g}</div><div style="max-height:52vh;overflow:auto;margin-top:6px">${NU_MEALS.map(([m,n,t])=>`<div class="a-nm"><div class="h"><span class="t">${t}</span><b>${n}</b><span style="margin-left:auto;color:${C.dim};font-size:11.5px">${plan.meals[m].length} opciones</span></div><ul>${plan.meals[m][0].map(([k,g])=>`<li>${esc(FOODS[k][0])} · ${nuCas(k,g)}</li>`).join('')}</ul></div>`).join('')}</div><button class="a-btn" onclick="aClose();naEdit(${i})">EDITAR PLAN</button>`)}
+function naInitEd(i){const S=naS(),base=nuPlanOf(i)||NU_PLAN0;S.sel=i;S.ed={i,kcal:base.kcal,p:base.p,c:base.c,g:base.g,o:{},m:'des',meals:JSON.parse(JSON.stringify(base.meals))}}
+function naEdit(i){naInitEd(i);go('#nutriapp-plan')}
+function naConsult(i){naS().sel=i;go('#nutriapp-consulta')}
+function naFilterSheet(){const S=naS(),L=naMine();const F=[['','Todos',L.length],['plan','Con plan',L.filter(({p})=>p[8]!=='Sin plan').length],['sin','Sin plan',L.filter(({p})=>p[8]==='Sin plan').length],['bajo','Cumplimiento bajo',L.filter(({p})=>p[5]!=null&&p[5]<60).length],['turno','Con turno esta semana',L.filter(({p})=>p[6]!=='Sin turno').length]];
+ aSheet(`<div class="a-h1" style="font-size:20px">Filtros</div><div class="a-card a-list" style="margin-top:10px">${F.map(([v,l,n])=>`<div class="it" style="cursor:pointer" onclick="naS().f='${v}';aClose();naRefresh()"><div><b>${l}</b></div><span class="r" style="color:${S.f===v?C.lime:C.dim};font-family:var(--mono)">${S.f===v?'✓ ':''}${n}</span></div>`).join('')}</div>`)}
+const NA_FL={plan:'Con plan',sin:'Sin plan',bajo:'Cumplimiento bajo',turno:'Con turno'};
+function naFilt(){const S=naS(),q=S.q.trim().toLowerCase();return naMine().filter(({p})=>(!q||p[0].toLowerCase().includes(q)||p[1].toLowerCase().includes(q))&&(!S.f||(S.f==='plan'&&p[8]!=='Sin plan')||(S.f==='sin'&&p[8]==='Sin plan')||(S.f==='bajo'&&p[5]!=null&&p[5]<60)||(S.f==='turno'&&p[6]!=='Sin turno')))}
+function naRows(){const S=naS(),L=naFilt();return L.length?L.map(({p,i})=>{const on=S.open===i,plan=nuPlanOf(i),W=nuWeights(i);
+ return `<div class="a-card npac ${on?'on':''}" data-k="np${i}"><button class="nrow" onclick="naToggle(${i},event)" aria-expanded="${on}"><span class="av" style="width:34px;height:34px;font-size:12px;flex:none">${ini(p[0])}</span><span class="t"><b>${esc(p[0])}</b><small>${esc(p[1])} · ${esc(p[8])}</small></span><span class="kg">${p[2]!=null&&p[2]!==p[3]?`${nuKg(p[2])}<em style="color:${nuGood(p)?C.green:C.amber}">${p[2]-p[3]>0?'+':''}${nuKg(p[2]-p[3])}</em>`:p[2]!=null?nuKg(p[2]):'—'}</span>${ic(on?'chevd':'chevr',16)}</button>
+ ${on?`<div class="nfic">
+  <div class="pstats" style="margin-top:4px">${[[nuKg(p[2]),'Peso kg'],[p[4]==null?'—':String(p[4]).replace('.',','),'% grasa'],[p[5]==null?'—':p[5]+'%','Cumpl. 7 d']].map(([v,l],k)=>`<div><b style="${k===2&&p[5]!=null&&p[5]<60?'color:'+C.amber:''}">${v}</b><small>${l}</small></div>`).join('')}</div>
+  <div class="nmeta"><span>${ic('clock',13)}${esc(p[6])}</span>${plan?`<span>${ic('apple',13)}${nuN(plan.kcal)} kcal · P ${plan.p} · C ${plan.c} · G ${plan.g}</span>`:''}</div>
+  <div class="pday" style="margin-top:12px">Cumplimiento · 7 días</div>${naWeekMini(i)}
+  ${W.length?`<div class="pday" style="margin-top:12px">Peso · 10 semanas</div>${nuSpark(W,300,70)}`:''}
+  <div class="nnote">${ic('lock',13)}<span>${p[9]?esc(p[9]):'Sin notas clínicas.'}</span></div>
+  <div class="nacts"><button class="a-btn out" onclick="naConsult(${i})">${ic('clip',15)}Consulta</button>${plan?`<button class="a-btn out" onclick="naPlanSheet(${i})">${ic('book',15)}Ver plan</button>`:''}<button class="a-btn" onclick="naEdit(${i})">${ic(plan?'edit':'plus',15)}${plan?'Editar':'Armar plan'}</button></div>
+ </div>`:''}</div>`}).join(''):`<div class="a-card" style="color:${C.muted};font-size:13px">No hay pacientes con ese filtro.</div>`}
+const NSCR={
+hoy(){
+ const L=naMine(),ad=L.filter(({p})=>p[5]!=null),avg=Math.round(ad.reduce((a,{p})=>a+p[5],0)/ad.length);
+ const today=NA_HRS[NA_DAYS[0]].map(h=>[h,NA_BOOK[NA_DAYS[0]+' '+h]]).filter(([,b])=>b&&NU_P[b[0]][7]==='vp');
+ const rev=[...L.filter(({p})=>p[5]!=null&&p[5]<60).map(({p,i})=>[i,'alert',`Cumplimiento ${p[5]}%`,'Le cuesta el fin de semana']),...L.filter(({p})=>p[8]==='Sin plan').map(({p,i})=>[i,'plus',p[2]==null?'Sin primera consulta':'Falta armar el plan',p[6]])];
+ const k=(l,v,sub,c,h)=>`<div class="a-card" style="margin:0;padding:12px;cursor:pointer" onclick="${h}"><div style="font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:${C.muted}">${l}</div><div class="mono" style="font-size:22px;color:${c||'#FAFAFA'};margin-top:4px">${v}</div><div style="font-size:11.5px;color:${C.dim}">${sub}</div></div>`;
+ return `${naTop('Hola, Valeria 👋')}<div class="a-sub">${BIZ[state.biz].name} · Nutricionista · ${NU_STAFF.vp.m}</div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px">${k('Pacientes',L.length,`${L.filter(({p})=>p[8]!=='Sin plan').length} con plan`,null,"go('#nutriapp-pacientes')")}${k('Consultas hoy',today.length,'Mar 16/12',C.lime,"naS().day=0;go('#nutriapp-turnos')")}${k('Cumplimiento',avg+'%','promedio 7 días',null,"naS().f='bajo';go('#nutriapp-pacientes')")}${k('Esta semana',Object.values(NA_BOOK).filter(b=>NU_P[b[0]][7]==='vp').length,'consultas',null,"go('#nutriapp-turnos')")}</div>
+ <div class="pday">Consultas de hoy</div>
+ ${today.length?today.map(([h,b])=>`<div class="a-card pcls" onclick="naOpenPac(${b[0]})"><span class="hh">${h}</span><div style="flex:1;min-width:0"><b>${esc(NU_P[b[0]][0])}</b><small>${b[1]} · ${esc(NU_P[b[0]][1])}</small></div><button class="nmini" onclick="event.stopPropagation();naConsult(${b[0]})">Cargar</button></div>`).join(''):`<div class="a-card" style="color:${C.muted};font-size:13px">Hoy no tenés consultas.</div>`}
+ <div class="pday">Para revisar</div>
+ <div class="a-card a-list">${rev.map(([i,icn,t,s])=>`<div class="it" style="cursor:pointer" onclick="naOpenPac(${i})"><div class="ic2" style="${icn==='alert'?'color:'+C.amber:''}">${ic(icn,17)}</div><div><b>${esc(NU_P[i][0])}</b><small>${t} · ${esc(s)}</small></div><span class="r" style="color:${C.dim}">${ic('chevr',16)}</span></div>`).join('')}</div>`;
+},
+pacientes(){
+ const S=naS(),n=naFilt().length;
+ return `${naTop('Pacientes')}
+ <div class="nline"><label class="psearch" style="margin:0;flex:1">${ic('search',16)}<input id="naq" value="${esc(S.q)}" placeholder="Buscar paciente u objetivo…" oninput="naS().q=this.value;const l=$('#nalist');if(l){l.innerHTML=naRows();hydrateIcons(l)}"></label><button class="nbtn sq ${S.f?'on':''}" aria-label="Filtros" onclick="naFilterSheet()">${ic('sliders',18)}</button></div>
+ ${S.f?`<div class="nchips"><button onclick="naS().f='';naRefresh()">${NA_FL[S.f]} ${ic('x',12)}</button><span>${n} paciente${n===1?'':'s'}</span></div>`:''}
+ <div id="nalist">${naRows()}</div>`;
+},
+turnos(){
+ const S=naS(),d=NA_DAYS[S.day];
+ return `${naTop('Turnos')}
+ <div class="nline"><div class="nday">${NA_DAYS.map((x,k)=>`<button class="${k===S.day?'on':''}" onclick="naS().day=${k};naRefresh()">${x.split(' ')[0]}<b>${x.split(' ')[1].split('/')[0]}</b></button>`).join('')}</div><button class="nbtn sq" aria-label="Bloquear horario" onclick="toast('Elegís un horario y queda bloqueado: no se pueden dar turnos ahí')">${ic('lock',17)}</button></div>
+ <div class="pday">${d}</div>
+ ${NA_HRS[d].map(h=>{const b=NA_BOOK[d+' '+h],key=d+' '+h;if(S.blk[key])return `<div class="a-card pcls past" onclick="delete naS().blk['${key}'];naRefresh();toast('Horario desbloqueado')"><span class="hh">${h}</span><div style="flex:1"><b>Bloqueado</b><small>Tocá para desbloquear</small></div>${ic('lock',15)}</div>`;
+  if(b&&NU_P[b[0]][7]!=='vp')return `<div class="a-card pcls past"><span class="hh">${h}</span><div style="flex:1"><b>Otro nutricionista</b><small>No ves sus pacientes</small></div></div>`;
+  return b?`<div class="a-card pcls" onclick="naOpenPac(${b[0]})"><span class="hh">${h}</span><div style="flex:1;min-width:0"><b>${esc(NU_P[b[0]][0])}</b><small>${b[1]} · ${esc(NU_P[b[0]][1])}</small></div><button class="nmini" onclick="event.stopPropagation();naConsult(${b[0]})">Cargar</button></div>`
+  :`<div class="a-card pcls nfree"><span class="hh">${h}</span><div style="flex:1"><b>Libre</b></div><button class="nmini ghost" onclick="toast('Elegís el paciente y le llega el turno a la app')">Dar turno</button><button class="nmini ghost" aria-label="Bloquear" onclick="naS().blk['${key}']=1;naRefresh();toast('Horario bloqueado')">${ic('lock',13)}</button></div>`}).join('')}
+ <div style="color:${C.dim};font-size:11.5px;margin-top:10px">Los turnos los da recepción o los pide el alumno desde su app, como una clase con cupo 1. Recepción ve “Consulta nutrición” sin datos de salud.</div>`;
+},
+planes(){
+ const S=naS(),T=[['Descenso de grasa',1800,140,180,55,12],['Mantenimiento',2200,120,260,70,8],['Ganancia muscular',2800,160,350,80,6],['Vegetariana',2000,100,250,65,4],['Rendimiento · doble turno',2600,130,340,70,3]];
+ const q=S.fq.trim().toLowerCase(),F=Object.entries(FOODS).filter(([,f])=>!q||f[0].toLowerCase().includes(q));
+ return `${naTop('Planes')}
+ <div class="pseg" style="margin-top:8px"><button class="${S.pl==='tpl'?'on':''}" onclick="naS().pl='tpl';naRefresh()">Plantillas</button><button class="${S.pl==='food'?'on':''}" onclick="naS().pl='food';naRefresh()">Alimentos</button></div>
+ ${S.pl==='tpl'?T.map(([n,k,p,c,g,u])=>`<div class="a-card" style="padding:12px 14px;margin-top:8px"><div class="a-row" style="gap:8px"><b style="color:#FAFAFA;font-size:14.5px;flex:1">${n}</b><button class="nmini ghost" onclick="toast('Se abre la plantilla para editarla')">${ic('edit',13)}</button><button class="nmini" onclick="naUseTpl()">Usar</button></div><div class="mono" style="color:${C.muted};font-size:11.5px;margin-top:4px">${nuN(k)} kcal · P ${p} · C ${c} · G ${g} · usada ${u} veces</div></div>`).join('')+`<button class="a-btn out" style="margin-top:10px" onclick="toast('Nueva plantilla: desde cero o copiando un plan')">${ic('plus',15)}Nueva plantilla</button>`
+ :`<div class="nline" style="margin-top:8px"><label class="psearch" style="margin:0;flex:1">${ic('search',16)}<input value="${esc(S.fq)}" placeholder="Buscar alimento…" oninput="naS().fq=this.value;naFoods()"></label><button class="nbtn sq" aria-label="Alimento propio" onclick="toast('Cargás un alimento propio con sus calorías y macros')">${ic('plus',18)}</button></div>
+ <div class="a-card" style="padding:2px 14px;margin-top:8px" id="nafoods">${naFoodRows(F)}</div><div style="color:${C.dim};font-size:11px;margin-top:8px">Base de alimentos: ARGENFOODS · Universidad Nacional de Luján. Valores cada 100 g, aproximados en esta muestra.</div>`}`;
+},
+plan(){
+ const S=naS();if(!S.ed)naInitEd(S.sel||0);const E=S.ed,p=NU_P[E.i],t=nuDay(E,E.o),m=E.m,o=E.o[m]||0,it=E.meals[m][o];
+ const mb=(l,v,tg,u)=>`<div class="nmb ${v>tg*1.08?'over':''}"><small>${l}</small><b>${nuN(v)}<span>de ${nuN(tg)}${u}</span></b><div class="bar"><i style="width:${Math.min(100,v/(tg||1)*100)}%"></i></div></div>`;
+ return `<button class="pback" onclick="naS().open=${E.i};go('#nutriapp-pacientes')">${ic('chevl',16)}Pacientes</button>
+ <div class="a-h1" style="font-size:22px">Plan de ${esc(p[0])}</div><div class="a-sub">${esc(p[1])} · 16/12 al 15/02</div>
+ <div class="nmbar">${mb('Kcal',t.kcal,E.kcal,'')}${mb('Prot.',t.p,E.p,'g')}${mb('Carb.',t.c,E.c,'g')}${mb('Grasas',t.f,E.g,'g')}</div>
+ <div class="nmeals">${NU_MEALS.map(([k,n])=>`<button class="${k===m?'on':''}" onclick="naS().ed.m='${k}';naRefresh()">${n.split(' ·')[0]}</button>`).join('')}</div>
+ <div class="a-card" style="padding:10px 14px"><div class="a-row" style="gap:8px"><b style="color:#FAFAFA;flex:1">${NU_MEALS.find(x=>x[0]===m)[1]}</b><span class="nu-opt">${E.meals[m].map((_,j)=>`<button class="${j===o?'on':''}" onclick="naS().ed.o['${m}']=${j};naRefresh()">${'ABC'[j]}</button>`).join('')}${E.meals[m].length<3?`<button aria-label="Agregar opción" onclick="naAddOpt()">+</button>`:''}</span><span class="mono" style="color:${C.muted};font-size:12px">${nuN(nuSum(it).kcal)} kcal</span></div>
+  ${it.map(([f,g],x)=>`<div class="nit"><div style="flex:1;min-width:0"><b>${esc(FOODS[f][0])}</b><small>${nuCas(f,g)} · ${nuN(nuG(f,g).kcal)} kcal</small></div><div class="nstep"><button aria-label="Menos" onclick="naGr(${x},-1)">−</button><span>${g} g</span><button aria-label="Más" onclick="naGr(${x},1)">+</button></div><button class="nx" aria-label="Quitar" onclick="naS().ed.meals['${m}'][${o}].splice(${x},1);naRefresh()">${ic('x',14)}</button></div>`).join('')}
+  <button class="nadd" onclick="naFoodSheet()">${ic('plus',14)}Agregar alimento</button></div>
+ <div class="nacts" style="margin-top:12px"><button class="a-btn out" onclick="toast('Subís tu plan en PDF y el alumno lo ve igual en la app')">${ic('clip',15)}PDF</button><button class="a-btn out" onclick="toast('Guardado como plantilla')">${ic('copy',15)}Plantilla</button><button class="a-btn" onclick="naS().open=${E.i};toast('Plan guardado: ${esc(p[0].split(' ')[0])} ya lo ve en su app');go('#nutriapp-pacientes')">GUARDAR</button></div><div style="height:8px"></div>`;
+},
+consulta(){
+ const S=naS(),i=S.sel||0,p=NU_P[i];
+ const f=(l,v,u)=>`<label class="nfld"><small>${l}</small><input inputmode="decimal" value="${v}"><span>${u}</span></label>`;
+ return `<button class="pback" onclick="naS().open=${i};go('#nutriapp-pacientes')">${ic('chevl',16)}Pacientes</button>
+ <div class="a-h1" style="font-size:22px">Consulta · ${esc(p[0])}</div><div class="a-sub">Hoy · ${NU_STAFF.vp.n} · las medidas se suman a su evolución</div>
+ <div class="nform">${f('Peso',p[2]==null?'':nuKg(p[2]-.4),'kg')}${f('% grasa',p[4]==null?'':String(p[4]-.3).replace('.',','),'%')}${f('Cintura','91','cm')}${f('Cadera','102','cm')}</div>
+ <div class="a-card" style="padding:12px 14px;margin-top:10px"><div class="a-lbl" style="display:flex;gap:6px;align-items:center">${ic('lock',13)}Notas clínicas · solo las ves vos</div><textarea class="nta" placeholder="Cómo viene, qué cambia…">${esc(S.notes[i]||'')}</textarea></div>
+ <div class="a-card a-row" style="padding:12px 14px;justify-content:space-between;cursor:pointer" onclick="naS().adj=!naS().adj;naRefresh()"><span style="color:#E4E4E7;font-size:13.5px">Ajustar el plan al guardar</span><span class="toggle ${S.adj!==false?'on':''}"></span></div>
+ <button class="a-btn" style="margin-top:12px" onclick="toast('Consulta guardada');${S.adj!==false?`naEdit(${i})`:`naS().open=${i};go('#nutriapp-pacientes')`}">GUARDAR CONSULTA</button>`;
+},
+perfil(){
+ return `${naTop('Perfil')}<div style="display:flex;gap:14px;align-items:center;margin-top:10px"><div class="av lime" style="width:58px;height:58px;font-size:20px">VP</div><div><div style="font-size:20px;font-weight:800;color:#FAFAFA">${NU_STAFF.vp.n}</div><div class="a-sub" style="margin:0">Nutricionista · ${NU_STAFF.vp.m}</div><div style="color:${C.lime};font-size:12px;font-weight:600">${BIZ[state.biz].name}</div></div></div>
+ <div class="a-card a-list" style="margin-top:14px">${[['clock','Mis horarios de atención','Mar a jue 17 a 20 h · vie 9:30 a 12:30',"toast('Cambiás tus horarios y se abren los turnos')"],['lock','Cambiar clave','La misma para la app y la web',"toast('Acá se cambia la clave de acceso')"],['laptop','Entrar desde la compu','La misma información en pantalla grande',"state.role='nutri';go('#dueno-nutricion')"]].map(([i,t,s,f])=>`<div class="it" onclick="${f}" style="cursor:pointer"><div class="ic2">${ic(i,17)}</div><div><b>${t}</b><small>${s}</small></div><span class="r" style="color:${C.dim}">${ic('chevr',16)}</span></div>`).join('')}</div>
+ <div style="color:${C.dim};font-size:11.5px;margin-top:10px">Dato de salud con consentimiento del alumno. Cada lectura del staff queda registrada.</div>`;
+},
+};
+function naFoodRows(F){return F.slice(0,40).map(([k,f])=>`<div class="nfood"><b>${esc(f[0])}</b><span class="mono">${f[1]} kcal · P ${f[2]} · C ${f[3]} · G ${f[4]}</span></div>`).join('')||`<div style="color:${C.muted};font-size:12.5px;padding:12px 0">No está en la base. Cargalo como alimento propio con el +.</div>`}
+function naFoods(){const q=naS().fq.trim().toLowerCase(),b=$('#nafoods');if(b)b.innerHTML=naFoodRows(Object.entries(FOODS).filter(([,f])=>!q||f[0].toLowerCase().includes(q)))}
+function naUseTpl(){const S=naS(),L=naMine();aSheet(`<div class="a-h1" style="font-size:20px">¿Para qué paciente?</div><div class="a-card a-list" style="margin-top:10px">${L.map(({p,i})=>`<div class="it" style="cursor:pointer" onclick="aClose();naEdit(${i})"><span class="av" style="width:30px;height:30px;font-size:11px">${ini(p[0])}</span><div><b>${esc(p[0])}</b><small>${esc(p[8])}</small></div></div>`).join('')}</div>`)}
+function naGr(x,d){const E=naS().ed,m=E.m,o=E.o[m]||0,it=E.meals[m][o][x],st=FOODS[it[0]][6]>=50?10:5;it[1]=Math.max(0,it[1]+d*st);naRefresh()}
+function naAddOpt(){const E=naS().ed,m=E.m;E.meals[m].push(JSON.parse(JSON.stringify(E.meals[m][E.o[m]||0])));E.o[m]=E.meals[m].length-1;naRefresh();toast('Opción nueva copiada de la anterior')}
+function naFoodSheet(){aSheet(`<div class="a-h1" style="font-size:20px">Agregar alimento</div><label class="psearch">${ic('search',16)}<input id="nafq" placeholder="Buscar en ARGENFOODS…" oninput="naFsDraw(this.value)"></label><div id="nafs" style="max-height:40vh;overflow:auto;margin-top:8px"></div>`);naFsDraw('');setTimeout(()=>{const i=$('#nafq');if(i)i.focus()})}
+function naFsDraw(q){q=q.trim().toLowerCase();const b=$('#nafs');if(!b)return;b.innerHTML=Object.entries(FOODS).filter(([,f])=>!q||f[0].toLowerCase().includes(q)).slice(0,12).map(([k,f])=>`<button class="nfood" style="width:100%;text-align:left" onclick="naFsAdd('${k}')"><b>${esc(f[0])}</b><span class="mono">${f[1]} kcal · 100 g</span></button>`).join('')||`<div style="color:${C.muted};font-size:12.5px;padding:8px 0">No está en la base: cargalo como alimento propio.</div>`}
+function naFsAdd(k){const E=naS().ed,m=E.m;E.meals[m][E.o[m]||0].push([k,FOODS[k][6]]);aClose();naRefresh()}
+function renderNutriStage(sub){
+ const cur=N_SCREENS[sub]?sub:'hoy',sc=N_SCREENS[cur];
+ const tab=cur==='plan'||cur==='consulta'?'pacientes':cur==='perfil'?'':cur;
+ return `<div class="stage">
+ <div class="explain"><div class="kicker">${sc.k}</div><h2>${sc.h}</h2><p>${sc.p}</p><ul>${sc.li.map(l=>`<li>${ic('checkc')}${l}</li>`).join('')}</ul></div>
+ <div class="phone"><div class="scr"><div class="island"></div><div class="sbar"><span>17:20</span><span class="icons">${ic('wifi',15)}<span class="bat"><i></i></span></span></div>
+  <div class="view" id="aview">${NSCR[cur]()}</div>
+  <nav class="tabbar">${[['hoy','Hoy','home'],['pacientes','Pacientes','users'],['turnos','Turnos','cal'],['planes','Planes','apple']].map(([k,l,i])=>`<button class="${tab===k?'on':''}" onclick="go('#nutriapp-${k}')">${ic(i)}${l}</button>`).join('')}</nav>
+  <div class="homebar"></div><div id="alayer"></div></div></div>
+ <div class="jump"><h6>Recorrido de la app del nutricionista</h6>${N_JUMPS.map((k,i)=>`<button class="${cur===k?'on':''}" onclick="${k==='plan'?'naEdit(naS().sel||0)':k==='consulta'?'naConsult(naS().sel||0)':`go('#nutriapp-${k}')`}"><span class="n">${pad(i+1)}</span>${N_SCREENS[k].t}</button>`).join('')}
+  <div class="note" style="margin-top:10px">${ic('info',16)}<div>Muestra con datos ficticios. La app real del nutricionista llega al APK cuando estén la API y la web de nutrición.</div></div></div>
+ </div>`;
+}
+function modeDD(v){const d=$('#modeDD');if(!d)return;const o=v==null?!d.classList.contains('open'):v;d.classList.toggle('open',o);d.querySelector('.mdd-b').setAttribute('aria-expanded',o)}
+function modeLabel(){const b=document.querySelector('#modeSeg button.on'),c=$('#modeCur'),ic0=$('#modeIc');if(!c)return;if(b){const g=b.parentNode.querySelector('span').textContent;c.textContent=g+' · '+b.textContent.trim();if(ic0){ic0.innerHTML=b.querySelector('svg')?b.querySelector('svg').outerHTML:''}}else{c.textContent='Elegí un perfil'}}
+document.addEventListener('click',()=>modeDD(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')modeDD(false)});
 function aGo(k){go('#alumno-'+k)}
 function aRefresh(){const v=$('#aview');if(v){const st=v.scrollTop;v.innerHTML=aScreen(state.a.screen||state.a.tab);hydrateIcons(v);v.scrollTop=st}}
 function aSheet(html){const l=$('#alayer');l.innerHTML=`<div class="pscrim" onclick="aClose()"></div><div class="sheet"><div class="grab"></div>${html}</div>`;hydrateIcons(l)}
