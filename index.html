@@ -1613,8 +1613,8 @@ function nuWater(n,web){const S=nuS();S.water=S.water===n?n-1:n;if(web)render();
 function nuWeightSheet(web){const S=nuS();const html=`<div class="a-h1" style="font-size:20px">Cargar mi peso</div><div class="a-sub">Mejor en ayunas, siempre a la misma hora.</div><input id="nuwkg" type="number" step="0.1" value="${S.wkg}" style="width:100%;height:52px;margin-top:14px;border-radius:14px;border:1px solid rgba(255,255,255,.15);background:#0B0B0F;color:#FAFAFA;font:inherit;font-family:var(--mono);font-size:24px;text-align:center"><button class="a-btn" style="margin-top:12px" onclick="nuS().wkg=+$('#nuwkg').value||nuS().wkg;${web?'closeLayer();render()':'aClose();aRefresh()'};toast('Peso guardado: lo ve tu nutricionista')">GUARDAR</button>`;
  if(web)openLayer(html.replace('a-h1" style="font-size:20px"','a-h1" style="font-size:20px;color:var(--fg)"'));else aSheet(html)}
 /* Acceso del alumno a Nutrición: alternativas A (perfil), B (pestaña), C (Mi equipo) */
-function nuAlt(){return (state.nu&&state.nu.alt)||'C'}
-function aTabsList(){const t=[['inicio','Inicio','home'],['rutina','Mi Rutina','clip'],['clases','Clases','cal'],['progreso','Progreso','trend'],['perfil','Perfil','user']];if(nuAlt()==='B'&&has('NUTRITION'))t.splice(3,0,['nutricion','Comidas','apple']);return t}
+function nuAlt(){return 'B'}
+function aTabsList(){const t=[['inicio','Inicio','home'],['rutina','Mi Rutina','clip'],['clases','Clases','cal'],['progreso','Progreso','trend'],['perfil','Perfil','user']];if(nuAlt()==='B'&&has('NUTRITION'))t.splice(3,0,['nutricion','Nutrición','apple']);return t}
 function aTabOn(k){const a=state.a,cur=a.screen||a.tab;return k==='nutricion'?cur==='nutricion':a.tab===k&&!(nuAlt()==='B'&&cur==='nutricion')}
 function nuAltApp(){if(!has('NUTRITION'))return '';const alt=nuAlt(),S=nuS(),st=NU_STAFF.vp;
  if(alt==='A')return `<div class="a-card" style="cursor:pointer;border-color:rgba(200,241,53,.3)" onclick="aGo('nutricion')"><div class="a-row"><div class="ic2" style="width:40px;height:40px;border-radius:12px;background:rgba(200,241,53,.12);color:${C.lime};display:grid;place-items:center">${ic('apple',20)}</div><div style="flex:1"><b style="color:#FAFAFA;font-size:14.5px">Nutrición · sos paciente</b><div style="color:${C.muted};font-size:12px">${st.n} · próxima consulta jue 18/12</div></div>${ic('chevr',18)}</div>
@@ -1634,7 +1634,7 @@ function nuAltWeb(){if(!has('NUTRITION'))return '';const alt=nuAlt(),st=NU_STAFF
  return ''}
 function wTabs(){return W_TABS.filter(t=>t[0]!=='nutricion'||(has('NUTRITION')&&nuAlt()!=='A'))}
 function nuAltSet(v){nuS().alt=v;render();toast({A:'Alternativa A: acceso desde el perfil',B:'Alternativa B: pestaña Comidas en la barra',C:'Alternativa C: Mi equipo en el perfil'}[v])}
-function nuAltPick(){return has('NUTRITION')?`<div class="note" style="margin-top:10px;display:block">${ic('apple',16)} <b>Acceso a Nutrición</b><div class="seg" style="margin-top:8px">${[['A','Perfil'],['B','Pestaña'],['C','Mi equipo']].map(([k,l])=>`<button class="${nuAlt()===k?'on':''}" onclick="nuAltSet('${k}')">${k} · ${l}</button>`).join('')}</div></div>`:''}
+function nuAltPick(){return '';return has('NUTRITION')?`<div class="note" style="margin-top:10px;display:block">${ic('apple',16)} <b>Acceso a Nutrición</b><div class="seg" style="margin-top:8px">${[['A','Perfil'],['B','Pestaña'],['C','Mi equipo']].map(([k,l])=>`<button class="${nuAlt()===k?'on':''}" onclick="nuAltSet('${k}')">${k} · ${l}</button>`).join('')}</div></div>`:''}
 
 function nuHomeCard(){if(!has('NUTRITION'))return '';const S=nuS(),a=S.adh;
  return `<div class="a-card" onclick="aGo('nutricion')" style="cursor:pointer"><div class="a-row" style="justify-content:space-between"><span class="a-lbl" style="display:flex;gap:6px;align-items:center;color:${C.lime}">${ic('apple',14)}Comidas de hoy</span><span style="color:${C.muted};font-size:12px">${nuDone()} de ${NU_MEALS.length}</span></div>
@@ -2810,7 +2810,7 @@ function renderProfeStage(sub){
  </div>`;
 }
 /* ============ Alumno en la web ============ */
-const W_TABS=[['inicio','Inicio','home'],['rutina','Mi rutina','clip'],['clases','Clases','cal'],['nutricion','Mi plan','apple'],['progreso','Progreso','trend'],['cuenta','Mi cuenta','user']];
+const W_TABS=[['inicio','Inicio','home'],['rutina','Mi rutina','clip'],['clases','Clases','cal'],['nutricion','Nutrición','apple'],['progreso','Progreso','trend'],['cuenta','Mi cuenta','user']];
 function renderWeb(sub){
  const cur=wTabs().some(t=>t[0]===sub)||sub==='nutricion'?sub:'inicio';
  return `<div class="wstage"><div class="wexp"><span class="pill lime"><span class="dot"></span>Nuevo</span><h2>EL ALUMNO TAMBIÉN ENTRA DESDE LA WEB</h2><p>Con el mismo DNI y la misma clave de la app entra a la web del gimnasio, desde la compu o desde el navegador del celular. Ve su rutina, reserva clases, sigue su progreso y ve sus pagos. Las series las sigue anotando en la app mientras entrena.</p>${nuAltPick()}</div>
