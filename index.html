@@ -1023,6 +1023,23 @@ tr:is([onclick],.click):hover>td{background:rgba(200,241,53,.035)!important;tran
 .mdd-r button:hover{background:var(--elevated);color:var(--fg)}
 .mdd-r button.on{background:var(--primary);border-color:var(--primary);color:#0B0B0F}.mdd-r button.on svg{color:#0B0B0F}
 @media(max-width:700px){.mdd-b .mdd-l{display:none}.mdd-m{position:fixed;left:10px;right:10px;top:56px;min-width:0}}
+
+.tplchip{height:30px;padding:0 12px;border-radius:999px;border:1px solid #27272A;background:none;color:#A1A1AA;font-size:12.5px;font-weight:600;cursor:pointer}
+.tplchip.on{border-color:rgba(200,241,53,.5);background:rgba(200,241,53,.1);color:#C8F135}
+.tplvis{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--muted,#A1A1AA);white-space:nowrap}
+.tplopts{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.tplopt{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:9px 12px;font-size:13px;cursor:pointer;color:#D4D4D8}
+.tplopt.on{border-color:rgba(200,241,53,.5);background:rgba(200,241,53,.06);color:#FAFAFA}
+.tplopt input{accent-color:#C8F135}
+.tplcoaches{display:flex;flex-direction:column;gap:6px;margin-top:8px;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;font-size:13px;color:#E4E4E7}
+.tplcoaches input{accent-color:#C8F135;margin-right:6px}
+.tplnote{font-size:12px;color:#A1A1AA;margin-top:10px;line-height:1.45}
+.tplh{font-family:var(--fd,inherit);font-size:20px;letter-spacing:.04em;color:#fff}
+.tplrow{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid rgba(255,255,255,.06)}
+.tplrow:first-child{border-top:0}
+.tplrow b{color:#FAFAFA;font-size:14px}
+.tplrow small{display:block;color:#71717A;font-size:12px;margin-top:2px}
+.tplacts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 </style>
 </head>
 <body>
@@ -1046,6 +1063,8 @@ tr:is([onclick],.click):hover>td{background:rgba(200,241,53,.035)!important;tran
 <script>
 /* ============ Íconos (trazos estilo Lucide) ============ */
 const IC={
+share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/>',
+globe:'<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
 wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
 list:'<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>',
 trash:'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
@@ -1851,8 +1870,14 @@ rutinas(){
  const s=(state.rutName&&studs.find(x=>x.name===state.rutName))||studs.find(x=>x.id===state.rutSel)||studs[0];
  const day=ROUTINE.days.find(d=>d.id===state.rutDay);
  const rirMode=s.id===1||s.id===5||s.id===12;
- const tabs=`<div class="tabs"><button class="${state.rutTab==='rutina'?'on':''}" onclick="state.rutTab='rutina';render()">${ic('dumbbell',15)}Rutina</button><button class="${state.rutTab==='progreso'?'on':''}" onclick="state.rutTab='progreso';render()">${ic('trend',15)}Progreso</button></div>`;
+ const tabs=`<div class="tabs"><button class="${state.rutTab==='rutina'?'on':''}" onclick="state.rutTab='rutina';render()">${ic('dumbbell',15)}Rutina</button><button class="${state.rutTab==='progreso'?'on':''}" onclick="state.rutTab='progreso';render()">${ic('trend',15)}Progreso</button><button class="${state.rutTab==='plantillas'?'on':''}" onclick="state.rutTab='plantillas';render()">${ic('copy',15)}Plantillas</button></div>`;
  let right;
+ if(state.rutTab==='plantillas'){
+  const L=tplList();
+  right=`<div class="card" style="padding:0"><div style="display:flex;gap:8px;align-items:center;padding:12px 14px;flex-wrap:wrap"><label class="search" style="height:34px;flex:1;min-width:180px">${ic('search',14)}<input placeholder="Buscar plantilla o profe…" value="${esc(tplQ)}" oninput="tplQ=this.value;clearTimeout(window._tq);window._tq=setTimeout(render,250)"></label>${[['all','Todas'],['mine','Mías'],['shared','Compartidas conmigo'],['public','Públicas']].map(([k,l])=>`<button class="tplchip ${tplF===k?'on':''}" onclick="tplF='${k}';render()">${l}</button>`).join('')}<button class="btn pri sm" onclick="toast('Nueva plantilla: se arma igual que una rutina')">${ic('plus',14)}Nueva</button></div>
+  ${L.map(t=>`<div class="tplrow"><div style="flex:1;min-width:0"><b>${t.n}</b><small>${t.mine?'Tuya':'De '+t.by} · ${t.d} · usada ${t.u} veces</small></div>${tplVis(t)}<div class="tplacts"><button class="btn sm" onclick="tplUse(${t.i},'${esc(s.name)}');render()">${ic('user',14)}Asignar a ${esc(s.name.split(' ')[0])}</button>${t.mine?`<button class="btn sm" onclick="tplShare(${t.i})">${ic('share',14)}Compartir</button>`:`<button class="btn sm" onclick="tplCopy(${t.i});render()">${ic('copy',14)}Copiar a mías</button>`}</div></div>`).join('')||'<div style="padding:14px;color:var(--muted)">Ninguna plantilla coincide.</div>'}</div>
+  <div class="note" style="margin-top:12px"><span>${ic('info',16)}</span><div>Al asignar una plantilla se le guarda una <b>copia</b> al alumno: si después quien la creó la cambia, la rutina del alumno no cambia. Los cambios valen para las próximas asignaciones.</div></div>`;
+ } else
  if(state.rutTab==='rutina'){
   right=`<div class="card"><div class="ch"><div class="who"><div class="av lime" style="width:44px;height:44px">${ini(s.name)}</div><div><b style="font-size:16px">${s.name}</b><small>${ROUTINE.name} · armada por ${ROUTINE.coach}</small></div></div>
    <div class="r" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">${rirMode?'<span class="pill info">Modo RIR activado</span>':'<span class="pill gray">Modo simple: pesos y reps</span>'}<button class="btn sm" onclick="toast('Editor de rutina: arrastrá ejercicios, cambiá series y kilos')">${ic('edit',14)}Editar</button></div></div>
@@ -2549,7 +2574,12 @@ function pRuSet(j,f,d){const x=pS().ru.days[pS().ru.day].ex[j];if(f==='sets')x.s
 function pRuMv(j,d){const A=pS().ru.days[pS().ru.day].ex,k=j+d;if(k<0||k>=A.length)return;[A[j],A[k]]=[A[k],A[j]];pRefresh()}
 function pRuAdd(){aSheet(`<div class="a-h1" style="font-size:20px">Agregar ejercicio</div><label class="psearch">${ic('search',16)}<input id="pruq" placeholder="Buscar en el catálogo…" oninput="pRuDraw(this.value)"></label><div id="prul" style="max-height:42vh;overflow:auto;margin-top:8px"></div>`);pRuDraw('');setTimeout(()=>$('#pruq')&&$('#pruq').focus())}
 function pRuDraw(q){const t=normTxt(q.trim()),L=EXALL().filter(e=>!t||normTxt(e.n).includes(t)||e.a.some(a=>normTxt(a).includes(t))).slice(0,14);$('#prul').innerHTML=L.map(e=>`<button class="nfood" style="width:100%;text-align:left" onclick="pS().ru.days[pS().ru.day].ex.push({n:'${esc(e.n).replace(/'/g,"\\'")}',sets:3,r:'10-12',kg:0,bw:${(e.q||[]).includes('Peso corporal')}});aClose();pRefresh()"><b>${esc(e.n)}</b><span>${esc(e.z)}</span></button>`).join('')}
-function pTpl(){const T=[['Fuerza e hipertrofia · 3 días','A/B/C · piernas, empuje, tirón'],['Cuerpo completo · 2 días','Para quien viene 2 veces'],['Tren superior / inferior · 4 días','Intermedio']];aSheet(`<div class="a-h1" style="font-size:20px">Usar una plantilla</div><div class="a-card a-list" style="margin-top:8px">${T.map(([t,s])=>`<div class="it" style="cursor:pointer" onclick="pRuInit(pS().ru.i);aClose();pRefresh();toast('Plantilla cargada: ajustala para este alumno')"><div class="ic2">${ic('copy',16)}</div><div><b>${t}</b><small>${s}</small></div></div>`).join('')}</div>`)}
+function pTpl(){const L=tplList();aSheet(`<div class="a-h1" style="font-size:20px">Plantillas</div>
+ <label class="a-search" style="margin-top:8px;display:flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:0 10px;height:38px">${ic('search',14)}<input style="flex:1;background:none;border:0;color:#fff;outline:0" placeholder="Buscar plantilla o profe…" value="${esc(tplQ)}" oninput="tplQ=this.value;clearTimeout(window._tq);window._tq=setTimeout(pTpl,300)"></label>
+ <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${[['all','Todas'],['mine','Mías'],['shared','Compartidas'],['public','Públicas']].map(([k,l])=>`<button class="tplchip ${tplF===k?'on':''}" onclick="tplF='${k}';pTpl()">${l}</button>`).join('')}</div>
+ <div class="a-card a-list" style="margin-top:8px">${L.map(t=>`<div class="it" style="align-items:flex-start"><div class="ic2">${ic(VISL[t.vis][1],16)}</div><div style="flex:1;min-width:0"><b>${t.n}</b><small>${t.mine?'Tuya':'De '+t.by} · ${VISL[t.vis][0]}</small><div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button class="nmini" onclick="pRuInit(pS().ru.i);aClose();pRefresh();tplUse(${t.i})">Usar</button>${t.mine?`<button class="nmini ghost" onclick="tplShare(${t.i},1)">${ic('share',12)} Compartir</button>`:`<button class="nmini ghost" onclick="tplCopy(${t.i});pTpl()">${ic('copy',12)} Copiar a mías</button>`}</div></div></div>`).join('')||'<div style="padding:12px;color:#71717A">Ninguna plantilla coincide.</div>'}</div>
+ <div style="font-size:12px;color:#A1A1AA;margin-top:8px">Al usarla se le guarda una copia al alumno: si la plantilla cambia después, su rutina queda igual.</div>`)}
+function pSaveTpl(){aSheet(`<div class="a-h1" style="font-size:20px">Guardar como plantilla</div><div class="tplopts">${[['PRIVATE','solo vos'],['PUBLIC','todos los profes'],['SHARED','elegís a quién']].map(([v,l],k)=>`<label class="tplopt ${k===0?'on':''}"><input type="radio" name="sv" ${k===0?'checked':''} onchange="document.querySelectorAll('#alayer .tplopt').forEach(e=>e.classList.remove('on'));this.parentNode.classList.add('on');window._sv='${v}'">${ic(VISL[v][1],14)}<span><b>${VISL[v][0]}</b> · ${l}</span></label>`).join('')}</div><div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="a-btn" onclick="const v=window._sv||'PRIVATE';TPLS.unshift({n:'Rutina de '+(SOCIOS[0]?'alumno':'')+' (plantilla)',d:'3 días',by:'Vos',mine:1,vis:v,sh:[],u:0});window._sv=null;aClose();toast(v==='PRIVATE'?'Guardada en tus plantillas':v==='PUBLIC'?'La ven todos los profes del gym':'Guardada: elegí con quién compartirla en Plantillas')">GUARDAR</button></div>`)}
 function pArBuild(){const S=pS(),g=S.ar,lvl={Principiante:0,Intermedio:1,Avanzado:2}[g.niv],DL={Principiante:0,Intermedio:1,Avanzado:2};
  const pool=z=>EXCAT.filter(e=>e.z===z&&DL[e.d]<=lvl&&!(e.ds||[]).some(d=>d==='Movilidad'||d==='Pilates')&&(!g.eq||exCan(e)));const used=new Set(),pick=z=>{const p=pool(z).filter(e=>!used.has(e.s));const e=p[Math.floor(Math.random()*p.length)]||pool(z)[0];if(e)used.add(e.s);return e};
  const SPL={FA:['Piernas','Pecho','Espalda','Glúteos','Hombros','Core'],FB:['Glúteos','Hombros','Espalda','Piernas','Brazos','Brazos'],FC:['Piernas','Pecho','Espalda','Piernas','Hombros','Core'],PU:['Pecho','Hombros','Pecho','Hombros','Brazos','Brazos'],PL:['Espalda','Espalda','Espalda','Hombros','Brazos','Brazos'],LG:['Piernas','Glúteos','Piernas','Piernas','Piernas','Core'],UP:['Pecho','Espalda','Hombros','Espalda','Brazos','Brazos'],LO:['Piernas','Glúteos','Piernas','Piernas','Glúteos','Core']};
@@ -2573,7 +2603,7 @@ Object.assign(P_SCREENS,{
  biblioteca:{t:'Biblioteca de WODs',k:'Biblioteca',h:'TODOS LOS WODS QUE YA SE DIERON',p:'Busca por nombre o ejercicio y filtra por disciplina. Toca uno y se despliega debajo.',li:['Usar como base para la clase elegida.','Copiar a otro día.']},
  azar:{t:'WOD al azar',k:'Armado al azar',h:'UN WOD NUEVO EN DOS SEGUNDOS',p:'Formato, duración, foco y equipamiento disponible. Fija lo que le gusta y cambia el resto.',li:['No repite los ejercicios de la última semana.','Cambiar solo un ejercicio, o armar todo de nuevo.']},
  alumnos:{t:'Alumnos',k:'Mis alumnos',h:'SUS ALUMNOS, CON LA FICHA DEBAJO',p:'Buscador y filtros en una sola línea. Al tocar un alumno la ficha se abre debajo, sin saltar.',li:['Entrenos y clases de los últimos 30 días, faltas y barras de 8 semanas.','Rutina, historial, progreso, notas y rutina al azar desde la ficha.','Pedidos de cambio de profe con su globo.']},
- rutina:{t:'Armar rutina',k:'Editor de rutinas',h:'LA RUTINA SE ARMA EN EL CELULAR',p:'Días, ejercicios, series, repeticiones y peso con + y −. Si un ejercicio choca con una lesión del alumno, avisa.',li:['Plantillas o rutina al azar como punto de partida.','Alumno avanzado: puede editar su propia rutina.','Al guardar, el alumno la ve en su app.']},
+ rutina:{t:'Armar rutina',k:'Editor de rutinas',h:'LA RUTINA SE ARMA EN EL CELULAR',p:'Días, ejercicios, series, repeticiones y peso con + y −. Si un ejercicio choca con una lesión del alumno, avisa.',li:['Plantillas propias, públicas del gym o compartidas por otro profe; o rutina al azar.','Guardar como plantilla: privada, pública o compartida con profes elegidos.','Asignar guarda una copia: si la plantilla cambia, el alumno no se ve afectado.']},
  historial:{t:'Historial',k:'Historial del alumno',h:'TODO LO QUE ENTRENÓ, CON REPORTES',p:'Entrenos, series, volumen, RIR medio y récords del período, más el registro de cada sesión.',li:['Períodos de 4 semanas, 3 meses o un año.','Series por grupo muscular y lesiones del período.','Exportar o compartir en CSV.']},
  progreso:{t:'Progreso',k:'Fuerza estimada',h:'CÓMO VIENE SU FUERZA',p:'El 1RM estimado de los ejercicios principales en las últimas 12 semanas, calculado con lo que el alumno anota.',li:['Récords con fecha.','Sirve para ajustar los kilos de la rutina.']},
  azarrut:{t:'Rutina al azar',k:'Rutina al azar',h:'UNA RUTINA PARA EMPEZAR',p:'Días por semana, objetivo y nivel. Arma con el catálogo, solo con lo que tiene el gym y esquivando lesiones.',li:['Armar otra hasta que guste.','Se carga en el editor para ajustarla.']},
@@ -2673,7 +2703,7 @@ rutina(){
  <div class="a-card" style="padding:4px 12px">${D.ex.map((x,j)=>`<div class="pre ${x.c?'warn':''}"><div class="a-row" style="gap:6px"><span class="num">${j+1}</span><b style="flex:1;min-width:0">${esc(x.n)}${x.c?` <span style="color:${C.amber}">${ic('alert',12)}</span>`:''}</b><button class="nx" aria-label="Subir" onclick="pRuMv(${j},-1)">${ic('chevd',14).replace('<svg','<svg style="transform:rotate(180deg)"')}</button><button class="nx" aria-label="Bajar" onclick="pRuMv(${j},1)">${ic('chevd',14)}</button><button class="nx" aria-label="Quitar" onclick="pS().ru.days[pS().ru.day].ex.splice(${j},1);pRefresh()">${ic('x',14)}</button></div>
   <div class="a-row" style="gap:6px;margin-top:6px"><div class="nstep"><button onclick="pRuSet(${j},'sets',-1)">−</button><span>${x.sets} ser.</span><button onclick="pRuSet(${j},'sets',1)">+</button></div><input class="prep" value="${esc(x.r)}" aria-label="Repeticiones" onchange="pS().ru.days[pS().ru.day].ex[${j}].r=this.value"><span style="color:${C.dim};font-size:11px">reps</span>${x.bw?`<span style="color:${C.dim};font-size:11.5px;margin-left:auto">peso corporal</span>`:`<div class="nstep" style="margin-left:auto"><button onclick="pRuSet(${j},'kg',-1)">−</button><span>${fmtKg(x.kg)} kg</span><button onclick="pRuSet(${j},'kg',1)">+</button></div>`}</div></div>`).join('')}
   <button class="nadd" onclick="pRuAdd()">${ic('plus',14)}Agregar ejercicio</button></div>
- <div class="nacts"><button class="a-btn out" onclick="toast('Guardada como plantilla')">${ic('copy',15)}Plantilla</button><button class="a-btn" onclick="toast('Rutina guardada: ${esc(s.n.split(' ')[0])} ya la ve en su app');pS().sopen=${R.i};go('#${pm()}-alumnos')">GUARDAR</button></div><div style="height:8px"></div>`;
+ <div class="nacts"><button class="a-btn out" onclick="pSaveTpl()">${ic('copy',15)}Plantilla</button><button class="a-btn" onclick="toast('Rutina guardada: ${esc(s.n.split(' ')[0])} ya la ve en su app');pS().sopen=${R.i};go('#${pm()}-alumnos')">GUARDAR</button></div><div style="height:8px"></div>`;
 },
 azarrut(){
  const S=pS(),g=S.ar,i=S.sopen??0,s=adStudents()[i],seg=(k,o)=>`<div class="nmeals" style="margin:6px 0 0">${o.map(v=>`<button class="${g[k]==v?'on':''}" onclick="pS().ar.${k}=${typeof v==='number'?v:`'${v}'`};pRefresh()">${v}</button>`).join('')}</div>`;
@@ -3089,6 +3119,29 @@ function modeLabel(){const b=document.querySelector('#modeSeg button.on'),c=$('#
 document.addEventListener('click',()=>modeDD(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')modeDD(false)});
 function aGo(k){go('#alumno-'+k)}
 function aRefresh(){const v=$('#aview');if(v){const st=v.scrollTop;v.innerHTML=aScreen(state.a.screen||state.a.tab);hydrateIcons(v);v.scrollTop=st}}
+
+/* ── Plantillas de rutinas: privadas, públicas o compartidas con profes elegidos ── */
+const TPLS=[
+ {n:'Fuerza e hipertrofia · 3 días',d:'A/B/C · piernas, empuje, tirón · 18 ejercicios',by:'Vos',mine:1,vis:'PUBLIC',sh:[],u:14},
+ {n:'Cuerpo completo · 2 días',d:'Para quien viene 2 veces · 10 ejercicios',by:'Vos',mine:1,vis:'PRIVATE',sh:[],u:6},
+ {n:'Hyrox base · 3 días',d:'Motor + estaciones · 15 ejercicios',by:'Vos',mine:1,vis:'SHARED',sh:['Diego Ruiz'],u:3},
+ {n:'Tren superior / inferior · 4 días',d:'Intermedio · 22 ejercicios',by:'Diego Ruiz',mine:0,vis:'PUBLIC',sh:[],u:9},
+ {n:'Glúteos y femorales',d:'1 día · 6 ejercicios',by:'Diego Ruiz',mine:0,vis:'SHARED',sh:['Vos'],u:4},
+ {n:'Movilidad para corredores',d:'2 días · 8 ejercicios',by:'Laura Pérez',mine:0,vis:'PUBLIC',sh:[],u:2}];
+const TPL_COACHES=['Diego Ruiz','Laura Pérez','Martín Gómez'];
+const VISL={PRIVATE:['Privada','lock'],PUBLIC:['Pública','globe'],SHARED:['Compartida','users']};
+let tplF='all',tplQ='';
+function tplList(){const q=tplQ.trim().toLowerCase();return TPLS.map((t,i)=>({...t,i})).filter(t=>tplF==='all'||(tplF==='mine'?t.mine:tplF==='shared'?(!t.mine&&t.vis==='SHARED'):(!t.mine&&t.vis==='PUBLIC'))).filter(t=>!q||(t.n+' '+t.by).toLowerCase().includes(q))}
+function tplVis(t){const [l,icn]=VISL[t.vis];return `<span class="tplvis">${ic(icn,12)}${l}${t.mine&&t.vis==='SHARED'&&t.sh.length?' · '+t.sh.length:''}</span>`}
+function tplShareHtml(i,app){const t=TPLS[i];const opt=(v,l)=>`<label class="tplopt ${t.vis===v?'on':''}"><input type="radio" name="tv" ${t.vis===v?'checked':''} onchange="TPLS[${i}].vis='${v}';tplShare(${i},${app?1:0})">${ic(VISL[v][1],14)}<span><b>${VISL[v][0]}</b> · ${l}</span></label>`;
+ return `<div class="${app?'a-h1':'tplh'}" style="${app?'font-size:20px':''}">Compartir “${t.n}”</div>
+ <div class="tplopts">${opt('PRIVATE','solo vos')}${opt('PUBLIC','todos los profes del gym')}${opt('SHARED','los profes que elijas')}</div>
+ ${t.vis==='SHARED'?`<div class="tplcoaches">${TPL_COACHES.map(c=>`<label><input type="checkbox" ${t.sh.includes(c)?'checked':''} onchange="const s=TPLS[${i}].sh;this.checked?s.push('${c}'):s.splice(s.indexOf('${c}'),1)"> ${c}</label>`).join('')}</div>`:''}
+ <div class="tplnote">Los demás la usan con sus alumnos y la pueden copiar. Cambiarla solo podés vos (y el dueño). Los alumnos que ya la tienen no cambian si la editás: los cambios valen para las próximas asignaciones.</div>
+ <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px"><button class="${app?'a-btn':'btn pri sm'}" onclick="${app?'aClose();pRefresh()':'closeLayer();render()'};toast('${'Plantilla actualizada'}')">GUARDAR</button></div>`}
+function tplShare(i,app){if(app)aSheet(tplShareHtml(i,1));else openLayer(tplShareHtml(i,0))}
+function tplCopy(i){const t=TPLS[i];TPLS.unshift({...t,n:t.n+' (copia)',by:'Vos',mine:1,vis:'PRIVATE',sh:[],u:0});toast('Copiada a tus plantillas (privada)')}
+function tplUse(i,who){TPLS[i].u++;toast(`Asignada${who?' a '+who:''}: se le guarda una copia. Si la plantilla cambia después, su rutina queda igual`)}
 function aSheet(html){const l=$('#alayer');l.innerHTML=`<div class="pscrim" onclick="aClose()"></div><div class="sheet"><div class="grab"></div>${html}</div>`;hydrateIcons(l)}
 function aClose(){const l=$('#alayer');if(l)l.innerHTML=''}
 const C={lime:'#C8F135',green:'#22C55E',red:'#EF4444',sky:'#38BDF8',amber:'#F59E0B',muted:'#A1A1AA',dim:'#71717A'};
