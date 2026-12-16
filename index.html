@@ -808,6 +808,68 @@ button.libre{cursor:pointer} button.libre em{display:none;font-style:normal} but
 @media print{.side,.hdr,.topbar,.modebar,#modeSeg,.extb,.hs-more,.wtabs,.tabbar{display:none!important}.panel,.main,.content{height:auto!important;overflow:visible!important;display:block!important}html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.hs-s,.hs-g{break-inside:avoid}}
 
 .wprog .extb{position:static;margin:0;padding:0 0 10px}
+/* Nutrición */
+.nu-g{display:grid;grid-template-columns:minmax(280px,400px) minmax(0,1fr);gap:12px;align-items:start}
+.nu-list{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.nu-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;padding:9px 12px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+.nu-row:last-child{border-bottom:0}.nu-row:hover{background:rgba(255,255,255,.02)}.nu-row.on{background:rgba(200,241,53,.06)}
+.nu-row b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nu-row small{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nu-row .r{text-align:right;font-family:var(--mono);font-size:12px;color:var(--fg2)}
+.nu-adh{display:inline-flex;align-items:center;gap:5px}.nu-adh i{display:inline-block;width:34px;height:5px;border-radius:3px;background:var(--line2);overflow:hidden}.nu-adh i em{display:block;height:5px;background:rgba(200,241,53,.75)}
+.nu-adh.low i em{background:var(--warning)}
+.nu-det{min-width:0}
+.nu-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.nu-hd h2{font-size:18px;font-weight:700;margin:0}.nu-hd .sp{flex:1}
+.nu-meal{border-bottom:1px solid var(--line);padding:8px 12px}.nu-meal:last-child{border:0}
+.nu-mh{display:flex;align-items:center;gap:8px}.nu-mh b{font-size:13.5px}.nu-mh .t{font-family:var(--mono);font-size:11.5px;color:var(--muted);width:40px}.nu-mh .k{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--fg2)}
+.nu-opt{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}.nu-opt button{height:22px;padding:0 8px;border:0;background:none;color:var(--muted);font:inherit;font-size:11px;font-weight:700;cursor:pointer}.nu-opt button.on{background:rgba(200,241,53,.12);color:var(--primary)}
+.nu-items{margin:4px 0 0 48px;font-size:12.5px;color:var(--fg2);line-height:1.65}.nu-items span{color:var(--muted)}
+.nu-mac{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);padding:8px 12px;border-bottom:1px solid var(--line)}.nu-mac b{font-family:var(--mono);color:var(--fg);font-weight:600}
+.nu-lock{display:flex;gap:8px;align-items:center;padding:10px 12px;font-size:12.5px;color:var(--muted)}
+.nu-notes{padding:10px 12px;font-size:13px;color:var(--fg2);line-height:1.55}
+.nu-svg{display:block;width:100%;height:auto}
+.nu-ag{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.nu-day h3{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 6px}
+.nu-slot{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;font-size:13px;background:var(--surface);min-height:42px}
+.nu-slot .h{font-family:var(--mono);font-size:12px;color:var(--muted);width:40px;flex-shrink:0}.nu-slot.free{background:none;border-style:dashed;color:var(--muted)}
+.nu-slot .nu-who{flex:1;min-width:0}.nu-slot .nu-who b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nu-slot .nu-who small{font-size:11px;color:var(--muted)}
+.nu-tpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.nu-tpl .card{padding:14px}.nu-tpl h3{font-size:15px;margin:0 0 4px}
+.nu-mbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+.nu-mb{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:6px 10px}.nu-mb small{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.nu-mb b{font-family:var(--mono);font-size:15px}.nu-mb .bar{height:4px;border-radius:2px;background:var(--line2);margin-top:4px;overflow:hidden}.nu-mb .bar i{display:block;height:4px;background:rgba(200,241,53,.75)}.nu-mb.over .bar i{background:var(--warning)}
+.nu-ed{display:grid;gap:8px}.nu-ed .m{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.nu-ed .mh{display:flex;align-items:center;gap:8px;padding:7px 10px;background:rgba(255,255,255,.02);border-bottom:1px solid var(--line)}.nu-ed .mh b{font-size:13.5px}
+.nu-ed .it{display:grid;grid-template-columns:minmax(0,1fr) 72px 92px 56px 24px;gap:8px;align-items:center;padding:5px 10px;border-bottom:1px solid var(--line);font-size:13px}
+.nu-ed .it input{width:100%;height:28px;border-radius:7px;border:1px solid var(--line);background:var(--field);color:var(--fg);font:inherit;font-family:var(--mono);font-size:12.5px;padding:0 6px;text-align:right}
+.nu-ed .it .c{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nu-ed .it .k{font-family:var(--mono);font-size:12px;color:var(--fg2);text-align:right}
+.nu-ed .it button,.nu-ed .add{border:0;background:none;color:var(--muted);cursor:pointer;font:inherit}
+.nu-ed .add{padding:6px 10px;font-size:12px;font-weight:600;color:var(--primary);display:flex;align-items:center;gap:4px}
+.nu-fs{display:grid;gap:2px;max-height:180px;overflow:auto;padding:4px 10px 8px}.nu-fs button{display:flex;justify-content:space-between;gap:8px;padding:5px 6px;border-radius:6px;border:0;background:none;color:var(--fg);font:inherit;font-size:12.5px;text-align:left;cursor:pointer}.nu-fs button:hover{background:var(--field)}.nu-fs span{color:var(--muted);font-family:var(--mono);font-size:11.5px}
+.modal.nu-modal{width:min(760px,96%);padding:18px}
+.nu-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.nu-form label{font-size:11.5px;color:var(--muted)}.nu-form input{display:block;width:100%;height:34px;margin-top:3px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--fg);font:inherit;font-family:var(--mono);font-size:13px;padding:0 8px}
+.nu-ta{width:100%;min-height:80px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--fg);font:inherit;font-size:13px;padding:8px 10px;margin-top:4px;resize:vertical}
+.nu-tri{display:inline-flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden;flex-shrink:0}.nu-tri button{height:30px;padding:0 10px;border:0;background:none;color:var(--fg2);font:inherit;font-size:12px;font-weight:600;cursor:pointer}.nu-tri button+button{border-left:1px solid var(--line2)}
+.nu-tri button.Y{background:var(--success-s);color:var(--success)}.nu-tri button.H{background:var(--warning-s);color:var(--warning)}.nu-tri button.N{background:rgba(239,68,68,.12);color:var(--danger)}
+.nu-water{display:flex;gap:4px;flex-wrap:wrap}.nu-water button{width:26px;height:32px;border-radius:6px;border:1px solid var(--line2);background:none;cursor:pointer;color:var(--muted);display:flex;align-items:center;justify-content:center}.nu-water button.on{background:rgba(56,189,248,.15);border-color:rgba(56,189,248,.5);color:#38BDF8}
+.nu-disc{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:10px}
+.nu-sw{display:flex;align-items:center;gap:10px;font-size:13px}.nu-sw input{width:16px;height:16px;accent-color:var(--primary)}
+/* App del alumno */
+.a-nm{border-top:1px solid rgba(255,255,255,.07);padding:10px 0}.a-nm:first-of-type{border-top:0}
+.a-nm .h{display:flex;align-items:center;gap:8px}.a-nm .h b{font-size:14.5px;color:#FAFAFA}.a-nm .h .t{font-family:var(--mono);font-size:11.5px;color:#71717A}
+.a-nm ul{margin:5px 0 8px;padding:0;list-style:none;font-size:12.5px;color:#A1A1AA;line-height:1.6}
+.a-nm .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.a-nm .tri button{height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:none;color:#D4D4D8;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.a-nm .tri button.Y{background:rgba(34,197,94,.15);border-color:rgba(34,197,94,.5);color:#22C55E}.a-nm .tri button.H{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.5);color:#F59E0B}.a-nm .tri button.N{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.5);color:#EF4444}
+.a-dots{display:flex;gap:4px}.a-dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.12)}.a-dots i.Y{background:#22C55E}.a-dots i.H{background:#F59E0B}.a-dots i.N{background:#EF4444}
+@media(max-width:1100px){.nu-ag{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.nu-g{grid-template-columns:1fr}.nu-g>.nu-det.dsk{display:none}.nu-inl{padding:10px;border-bottom:1px solid var(--line);background:rgba(11,11,15,.4)}}
+@media(max-width:640px){.nu-ag{grid-template-columns:1fr}.nu-form{grid-template-columns:1fr 1fr}.nu-mbar{grid-template-columns:1fr 1fr}.nu-ed .it{grid-template-columns:minmax(0,1fr) 64px 50px 22px}.nu-ed .it .c{display:none}.nu-items{margin-left:0}.modal.nu-modal{width:100%;height:100%;max-height:100%;border-radius:0;top:0;left:0;transform:none}}
+.nu-seg button{padding:0 12px;height:32px}
+@media(max-width:640px){.nu-seg button{padding:0 8px;font-size:12px}}
+.nu-slot .nu-who small{display:block}
+.side .rolebox .seg{display:grid;grid-template-columns:repeat(4,auto)}.side .rolebox .seg button{padding-left:4px;padding-right:4px;font-size:12px}
+.nu-inl .nu-hd h2,.nu-inl .nu-hd .pill{display:none}
+@media(max-width:900px){.nu-dk{grid-template-columns:1fr 1fr!important}}
+@media(max-width:640px){.nu-kp{grid-template-columns:repeat(3,minmax(0,1fr))!important}.nu-kp .hs-k:nth-child(n+4){display:none}.nu-plusb{display:none}.nu-fsel{max-width:5.6rem!important;font-size:12px!important}.nu-seg button{padding:0 7px}}
+.nu-gw{grid-template-columns:minmax(0,1fr) 320px}@media(max-width:900px){.nu-gw{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -820,6 +882,7 @@ button.libre{cursor:pointer} button.libre em{display:none;font-style:normal} but
     <button data-m="web" onclick="go('#web-inicio')"><span data-ic="laptop"></span><span>Alumno<span class="long"> · Web</span></span></button>
     <button data-m="profeweb" onclick="state.role='profe';go('#dueno-alumnos')"><span data-ic="laptop"></span><span>Profe<span class="long"> · Web</span></span></button>
     <button data-m="profe" onclick="go('#profe-clases')"><span data-ic="phone"></span><span>Profe<span class="long"> · App</span></span></button>
+    <button data-m="nutriweb" onclick="state.role='nutri';go('#dueno-nutricion')"><span data-ic="laptop"></span><span>Nutri<span class="long">cionista · Web</span></span></button>
   </div>
   <div class="sp"></div>
   <span class="tag">Muestra · datos ficticios · nada de lo que toques se guarda</span>
@@ -877,6 +940,8 @@ chevl:'<path d="m15 18-6-6 6-6"/>',
 shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
 flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
 trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+apple:'<path d="M12 6.5c-1.5-1.3-4.5-1.8-6.3.2C3.5 9.2 4.4 14.6 7 18c1.3 1.8 2.8 3 4.2 2.4.5-.2.9-.2 1.6 0 1.4.6 2.9-.6 4.2-2.4 2.6-3.4 3.5-8.8 1.3-11.3-1.8-2-4.8-1.5-6.3-.2Z"/><path d="M12 6.5c0-2 1-3.5 3-4"/>',
+drop:'<path d="M12 2.7 6.3 9.2a7 7 0 1 0 11.4 0Z"/>',
 heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
 wifi:'<path d="M12 20h.01M2 8.82a15 15 0 0 1 20 0M5 12.86a10 10 0 0 1 14 0M8.5 16.43a5 5 0 0 1 7 0"/>',
 refresh:'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
@@ -970,12 +1035,12 @@ const NAMES=['Carlos Méndez','Ana Ruiz','María Fernández','Diego Morales','So
 
 /* ===== v2: tipo de negocio, packs, cancelaciones ===== */
 const BIZ={
- GYM:{label:'Gimnasio',name:'Palermo Soho',desc:'Sala de musculación, molinete, kiosco y clases.',mods:['ACCESS','ROUTINES','EQUIPMENT','POS','CLASSES','CAMERAS']},
- BOX:{label:'Box',name:'Box Núñez',desc:'CrossFit, Hyrox y funcional con cupo, packs y rutina del día.',mods:['CLASSES','CLASS_PACKS','CLASS_ROUTINES','ROUTINES','PENALTIES','CAMERAS']},
- STUDIO:{label:'Estudio',name:'Estudio Belgrano',desc:'Pilates, yoga y spinning por turnos, sin molinete.',mods:['CLASSES','CLASS_PACKS','PENALTIES']},
- PT:{label:'Personal trainer',name:'Laura Gómez PT',desc:'Alumnos particulares y grupos reducidos, con rutina y seguimiento.',mods:['CLASSES','CLASS_PACKS','ROUTINES']},
+ GYM:{label:'Gimnasio',name:'Palermo Soho',desc:'Sala de musculación, molinete, kiosco y clases.',mods:['ACCESS','ROUTINES','EQUIPMENT','POS','CLASSES','CAMERAS','NUTRITION']},
+ BOX:{label:'Box',name:'Box Núñez',desc:'CrossFit, Hyrox y funcional con cupo, packs y rutina del día.',mods:['CLASSES','CLASS_PACKS','CLASS_ROUTINES','ROUTINES','PENALTIES','CAMERAS','NUTRITION']},
+ STUDIO:{label:'Estudio',name:'Estudio Belgrano',desc:'Pilates, yoga y spinning por turnos, sin molinete.',mods:['CLASSES','CLASS_PACKS','PENALTIES','NUTRITION']},
+ PT:{label:'Personal trainer',name:'Laura Gómez PT',desc:'Alumnos particulares y grupos reducidos, con rutina y seguimiento.',mods:['CLASSES','CLASS_PACKS','ROUTINES','NUTRITION']},
 };
-const MOD_INFO=[['ACCESS','Molinete y control de acceso','door','Ingreso con huella, rostro o QR.'],['CLASSES','Clases con cupo y reservas','cal','Horario fijo, lista de espera y asistencia.'],['CLASS_PACKS','Packs de clases','ticket','Créditos que vencen; cada reserva descuenta una clase.'],['PENALTIES','Cancelaciones y penalizaciones','alert','Plazo para cancelar y reglas por ausencias.'],['ROUTINES','Rutinas por alumno','dumbbell','Rutina, carga de series y progreso.'],['CLASS_ROUTINES','Rutina del día por clase (WOD)','clip','La misma rutina para toda la clase.'],['EQUIPMENT','Máquinas con QR','qr','Cómo regular cada máquina y avisos de fuera de servicio.'],['POS','Kiosco','cart','Venta de bebidas y suplementos con stock.'],['CAMERAS','Cámaras en vivo','video','Dahua y Hikvision en el panel.']];
+const MOD_INFO=[['ACCESS','Molinete y control de acceso','door','Ingreso con huella, rostro o QR.'],['CLASSES','Clases con cupo y reservas','cal','Horario fijo, lista de espera y asistencia.'],['CLASS_PACKS','Packs de clases','ticket','Créditos que vencen; cada reserva descuenta una clase.'],['PENALTIES','Cancelaciones y penalizaciones','alert','Plazo para cancelar y reglas por ausencias.'],['ROUTINES','Rutinas por alumno','dumbbell','Rutina, carga de series y progreso.'],['CLASS_ROUTINES','Rutina del día por clase (WOD)','clip','La misma rutina para toda la clase.'],['EQUIPMENT','Máquinas con QR','qr','Cómo regular cada máquina y avisos de fuera de servicio.'],['POS','Kiosco','cart','Venta de bebidas y suplementos con stock.'],['CAMERAS','Cámaras en vivo','video','Dahua y Hikvision en el panel.'],['NUTRITION','Nutrición','apple','Planes de alimentación, consultas y medidas. Dato de salud.']];
 function mods(){return state.mods||BIZ[state.biz].mods}
 function has(m){return mods().includes(m)}
 const DNAME={GYM:{},BOX:{Crossfit:'CrossFit',Zumba:'Hyrox',Yoga:'Movilidad',Spinning:'Halterofilia',Pilates:'Calistenia',Funcional:'Funcional'},STUDIO:{Crossfit:'Reformer',Zumba:'Barre',Yoga:'Yoga',Spinning:'Spinning',Pilates:'Pilates mat',Funcional:'Stretching'},PT:{Crossfit:'Sesión personal',Zumba:'Grupo reducido',Yoga:'Sesión personal',Spinning:'Grupo reducido',Pilates:'Sesión personal',Funcional:'Grupo reducido'}};
@@ -1120,7 +1185,7 @@ function render(){
  const sc0=document.querySelector('.content'),keepY=sc0&&window._lastHash===location.hash?sc0.scrollTop:null;
  stopCams();
  const {mode,sub}=route();
- const segM=mode==='dueno'&&state.role==='profe'?'profeweb':mode;document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===segM));{const ob=document.querySelector('#modeSeg button.on');if(ob)ob.scrollIntoView({block:'nearest',inline:'nearest'})}
+ const segM=mode==='dueno'&&state.role==='profe'?'profeweb':mode==='dueno'&&state.role==='nutri'?'nutriweb':mode;document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===segM));{const ob=document.querySelector('#modeSeg button.on');if(ob)ob.scrollIntoView({block:'nearest',inline:'nearest'})}
  const app=$('#app');
  state.navOpen=false;
  if(mode==='dueno')app.innerHTML=renderPanel(sub||'dashboard');
@@ -1142,7 +1207,7 @@ function renderCover(){return `<div class="cover">
  <span class="pill lime" style="margin-bottom:22px"><span class="dot"></span>Gimnasios, boxes, estudios y personal trainers</span>
  <h1>TU GIMNASIO,<br><span>ORDENADO Y EN VIVO</span></h1>
  <p class="lead">Socios, cuotas, clases con cupo, packs de clases, molinete, kiosco, rutinas y cámaras en un solo panel. Y una app para que cada alumno reserve sus clases, entrene con su rutina y vea cómo progresa, y para que cada profe tome asistencia y vea a sus alumnos.</p>
- <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:-16px 0 30px">${['Profe en la app y la web','Alumno también en la web','Tipo de negocio','Horario fijo y turnos fijos','Packs que vencen','Cancelaciones y penalizaciones','Ejercicios por tiempo','Menú colapsable'].map(t=>`<span class="pill gray">${ic('sparkle',12)}${t}</span>`).join('')}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:-16px 0 30px">${['Nutrición','Profe en la app y la web','Alumno también en la web','Tipo de negocio','Horario fijo y turnos fijos','Packs que vencen','Cancelaciones y penalizaciones','Ejercicios por tiempo','Menú colapsable'].map(t=>`<span class="pill gray">${ic('sparkle',12)}${t}</span>`).join('')}</div>
  <h2 class="step">Elegí tu tipo de negocio para entrar</h2>
  <div class="bizpick">${Object.entries(BIZ).map(([k,b])=>`<div class="bizc"><div class="ico" data-ic="${{GYM:'dumbbell',BOX:'flame',STUDIO:'cal',PT:'user'}[k]}"></div><h3>${b.label.toUpperCase()}</h3><p>${b.desc}</p><small>Ejemplo: “${b.name}”</small><div class="bb"><button class="p" onclick="enterBiz('${k}','#dueno-dashboard')">${ic('layout',15)}Panel</button><button onclick="enterBiz('${k}','#alumno-inicio')">${ic('phone',15)}App</button></div></div>`).join('')}</div>
  <div class="foot">Adentro podés cambiar de tipo de negocio cuando quieras. Todos los nombres, DNI y montos son inventados.</div>
@@ -1225,19 +1290,200 @@ function exRender(){const L=exList(),E=state.ex;const sel=L.find(e=>e.s===E.sel)
  exChips();const ow=L.filter(e=>e.own).length;$('#excount').innerHTML=`${L.length} ejercicio${L.length===1?'':'s'}${ow?` · ${ow} propios`:''}${hid?` · ${hid} piden equipo que no tenés`:''}${state.eq?'':` · <a href="#" style="color:var(--primary)" onclick="eqOpen();return false">Cargá tu equipamiento</a>`}`;
  l.innerHTML=L.map(e=>`<div class="exrow ${sel&&e.s===sel.s?'on':''}" data-ex="${e.s}" onclick="exTap('${e.s}')"><b>${esc(e.n)}</b>${e.own?' <span class="pill lime" style="padding:1px 7px;font-size:10px">Propio</span>':''}<small>${exAlias(e)}${e.z} · ${e.q.slice(0,2).join(', ')} · ${e.d}</small></div>${mob&&E.open&&sel&&e.s===sel.s?`<div class="card exinl">${exDetail(sel)}</div>`:''}`).join('');
  const d=$('#exdet');d.innerHTML=exDetail(sel);hydrateIcons(l);hydrateIcons(d)}
+/* ============ Nutrición (nutricionista, dueño y alumno) ============ */
+// Alimentos: [nombre, kcal, proteínas, carbohidratos, grasas (cada 100 g), medida casera, gramos de la medida]
+const FOODS={
+ avena:['Avena arrollada',375,13,60,7,'taza',80],leche:['Leche descremada',35,3.4,5,.1,'taza',200],banana:['Banana',89,1.1,23,.3,'unidad',120],
+ huevo:['Huevo',143,12.6,.7,9.5,'unidad',50],pan:['Pan integral',250,9,45,3.5,'rebanada',30],queso:['Queso untable descremado',120,11,4,6,'cda',15],
+ pollo:['Pechuga de pollo',165,31,0,3.6,'porción',150],arroz:['Arroz integral cocido',123,2.7,25.6,1,'taza',160],ensalada:['Ensalada de hojas y tomate',20,1,3.5,.2,'plato',150],
+ aceite:['Aceite de oliva',884,0,0,100,'cda',10],yogur:['Yogur descremado',45,4.5,6,.1,'pote',190],granola:['Granola sin azúcar',420,10,62,14,'cda',10],
+ manzana:['Manzana',52,.3,14,.2,'unidad',150],carne:['Carne magra (nalga)',150,22,0,6.5,'porción',150],papa:['Papa hervida',87,1.9,20,.1,'unidad',150],
+ calabaza:['Calabaza al horno',40,1,9,.1,'porción',150],merluza:['Merluza',90,18,0,1.5,'filet',150],fideos:['Fideos integrales cocidos',140,5.5,27,1,'taza',140],
+ almendras:['Almendras',580,21,22,50,'puñado',20],mani:['Pasta de maní',590,25,20,50,'cda',15],atun:['Atún al natural',110,25,0,1,'lata',120],
+ lentejas:['Lentejas cocidas',116,9,20,.4,'taza',200],tofu:['Tofu',145,15,3,8.5,'porción',120],palta:['Palta',160,2,8.5,14.7,'media',80],
+ batata:['Batata al horno',90,2,21,.2,'unidad',150],ricota:['Ricota descremada',90,10,4,4,'cda',30],naranja:['Naranja',47,.9,12,.1,'unidad',180],
+ quinoa:['Quinoa cocida',120,4.4,21,1.9,'taza',185],cerdo:['Lomo de cerdo',143,21,0,6,'porción',150],mandarina:['Mandarina',53,.8,13,.3,'unidad',100],
+};
+const NU_MEALS=[['des','Desayuno','08:00'],['alm','Almuerzo','13:00'],['pre','Merienda · pre entreno','17:30'],['cen','Cena','21:30'],['col','Colación','libre']];
+const NU_PLAN0={goal:'Descenso de grasa sin perder músculo',kcal:1900,p:140,c:200,g:60,from:'15/11/2026',to:'15/01/2027',
+ meals:{des:[[['avena',60],['leche',250],['banana',120]],[['pan',60],['queso',30],['huevo',100]]],
+  alm:[[['pollo',180],['arroz',160],['ensalada',150],['aceite',10]],[['carne',160],['papa',250],['ensalada',150],['aceite',10]]],
+  pre:[[['yogur',190],['granola',30],['manzana',150]],[['pan',60],['mani',15],['banana',120]]],
+  cen:[[['merluza',200],['calabaza',250],['ensalada',150],['aceite',10]],[['fideos',200],['atun',120],['ensalada',150],['aceite',10]]],
+  col:[[['almendras',20]],[['mandarina',200]]]}};
+const NU_STAFF={vp:{n:'Lic. Valeria Paz',m:'MN 4521',ext:false},ms:{n:'Lic. Martín Sosa',m:'MP 1187',ext:true}};
+// [alumno, objetivo, kg hoy, kg al inicio, % grasa, cumplimiento 7 d, próxima consulta, nutricionista, estado del plan, notas clínicas]
+const NU_P=[
+ ['Carlos Méndez','Descenso de grasa',84.2,88.0,21.5,82,'Jue 18/12 · 18:30','vp','Vigente hasta 15/01','Ansiedad a la noche: se suma volumen a la cena (más verduras). Buena adherencia en semana, cuesta el fin de semana. Pedir análisis de sangre para febrero.'],
+ ['Ana Ruiz','Ganancia muscular',58.4,56.9,24.0,91,'Lun 22/12 · 10:00','vp','Vigente hasta 30/01','Sube bien de peso. Agregar colación post entreno los días de pierna.'],
+ ['María Fernández','Mantenimiento · vegetariana',63.0,63.4,27.0,74,'Mié 17/12 · 17:00','vp','Vigente hasta 10/01','Vegetariana. Revisar hierro y B12 con su médica. Prefiere legumbres a tofu.'],
+ ['Sofía Benítez','Rendimiento Hyrox',61.2,60.5,22.0,88,'Vie 19/12 · 11:00','ms','Vigente hasta 20/02','Competencia en marzo. Carga de hidratos los días de doble turno.'],
+ ['Joaquín Herrera','Descenso de peso',97.5,104.0,29.0,46,'Mar 16/12 · 19:30','vp','Vigente hasta 05/01','Trabaja de noche. Le cuesta el almuerzo: simplificar con opciones para llevar.'],
+ ['Camila Ríos','Descenso de grasa',70.1,72.0,30.0,63,'Sin turno','ms','Vence en 5 días','Pidió un plan más flexible para las fiestas.'],
+ ['Tomás Vera','Primera consulta',79.0,79.0,null,null,'Vie 19/12 · 09:30','vp','Sin plan',''],
+ ['Paula Ledesma','Sin objetivo cargado',null,null,null,null,'Sin turno','vp','Sin plan',''],
+];
+function nuS(){return state.nu||(state.nu={sel:0,tab:'pac',q:'',f:'',open:false,opt:{},adh:{des:'Y',alm:'H'},water:5,share:false,wkg:84.2,ed:null,fq:'',fadd:null})}
+function nuWeights(i){const p=NU_P[i];if(p[2]==null||p[3]===p[2])return[];let s=i*97+13;const r=()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296};return Array.from({length:10},(_,k)=>+(p[3]+(p[2]-p[3])*(k/9)+(k&&k<9?(r()-.5)*.8:0)).toFixed(1))}
+function nuMine(){const r=state.role;return NU_P.map((p,i)=>({p,i})).filter(({p})=>r!=='nutri'||p[7]==='vp')}
+function nuG(k,g){const f=FOODS[k];return{kcal:f[1]*g/100,p:f[2]*g/100,c:f[3]*g/100,f:f[4]*g/100}}
+function nuSum(items){return items.reduce((a,[k,g])=>{const n=nuG(k,g);a.kcal+=n.kcal;a.p+=n.p;a.c+=n.c;a.f+=n.f;return a},{kcal:0,p:0,c:0,f:0})}
+function nuDay(plan,opt){const t={kcal:0,p:0,c:0,f:0};NU_MEALS.forEach(([m])=>{const s=nuSum(plan.meals[m][(opt&&opt[m])||0]);for(const k in t)t[k]+=s[k]});return t}
+function nuCas(k,g){const f=FOODS[k],n=Math.round(g/f[6]*2)/2;const lbl={unidad:'unidad',taza:'taza',rebanada:'rebanada',cda:'cda',porción:'porción',plato:'plato',pote:'pote',filet:'filet',puñado:'puñado',lata:'lata',media:'media'}[f[5]];
+ const pl=n===1||f[5]==='cda'?lbl:lbl==='unidad'?'unidades':lbl==='porción'?'porciones':lbl==='media'?'medias':lbl+'s';return `${String(n).replace('.',',')} ${pl}`}
+function nuItems(items){return items.map(([k,g])=>`${esc(FOODS[k][0])} <span>· ${nuCas(k,g)} (${g} g)</span>`).join('<br>')}
+function nuSpark(arr,w=320,h=90,col='#C8F135'){if(arr.length<2)return '';const mn=Math.min(...arr)-.5,mx=Math.max(...arr)+.5,x=i=>8+i*(w-16)/(arr.length-1),y=v=>h-14-(v-mn)/(mx-mn)*(h-28);
+ return `<svg class="nu-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Evolución del peso"><polyline fill="none" stroke="${col}" stroke-width="2" points="${arr.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>${arr.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="${i===arr.length-1?3.5:2}" fill="${col}"/>`).join('')}<text x="8" y="${h-2}" fill="#71717A" font-size="10">${String(arr[0]).replace('.',',')} kg</text><text x="${w-8}" y="${h-2}" fill="#71717A" font-size="10" text-anchor="end">${String(arr[arr.length-1]).replace('.',',')} kg</text></svg>`}
+const nuN=v=>Math.round(v).toLocaleString('es-AR');
+const nuKg=v=>v==null?'—':String(v.toFixed(1)).replace('.',',');
+function nuAdh(v){return v==null?'<span style="color:var(--muted)">—</span>':`<span class="nu-adh ${v<60?'low':''}"><i><em style="width:${v}%"></em></i>${v}%</span>`}
+function nuPlanOf(i){return i===0?NU_PLAN0:(NU_P[i][8]==='Sin plan'?null:NU_PLAN0)}
+
+function nuPage(){
+ const S=nuS(),r=state.role,own=r==='nutri';
+ const tabs=own?[['pac','Pacientes'],['ag','Consultas'],['tpl','Plantillas']]:[['pac','Pacientes'],['ag','Consultas']];
+ if(!tabs.some(t=>t[0]===S.tab))S.tab='pac';
+ const seg=`<div class="exseg nu-seg" style="flex-shrink:0;grid-template-columns:repeat(${tabs.length},auto);height:40px;align-content:center">${tabs.map(([k,l])=>`<button class="${S.tab===k?'on':''}" onclick="state.nu.tab='${k}';render()">${l}</button>`).join('')}</div>`;
+ const bar=`<div class="extb"><div class="exrow1"><h1>NUTRICIÓN</h1>${seg}
+  ${S.tab==='pac'?`<label class="libsearch">${ic('search',16)}<input value="${esc(S.q)}" placeholder="Buscar paciente…" oninput="state.nu.q=this.value;nuListDraw()"></label>
+  <select class="hs-sel nu-fsel" style="height:40px;border-radius:12px;max-width:11rem" aria-label="Filtro" onchange="state.nu.f=this.value;render()">${[['','Todos'],['plan','Con plan'],['sin','Sin plan'],['vence','Plan por vencer'],['bajo','Cumplimiento bajo']].map(([v,l])=>`<option value="${v}" ${S.f===v?'selected':''}>${l}</option>`).join('')}</select>`:'<div style="flex:1"></div>'}
+  ${own?`<button class="exb pri nu-plusb" onclick="nuEdit(${S.sel})">${ic('plus',15)}<span class="lbl">Plan</span></button>`:''}</div></div>`;
+ const body=S.tab==='ag'?nuAgenda():S.tab==='tpl'?nuTemplates():nuPatients();
+ return `<div class="page">${bar}${body}</div>`;
+}
+function nuFilt(){const S=nuS(),q=S.q.trim().toLowerCase();return nuMine().filter(({p})=>(!q||p[0].toLowerCase().includes(q))&&(!S.f||(S.f==='plan'&&p[8]!=='Sin plan')||(S.f==='sin'&&p[8]==='Sin plan')||(S.f==='vence'&&/Vence/.test(p[8]))||(S.f==='bajo'&&p[5]!=null&&p[5]<60)))}
+function nuPatients(){
+ const S=nuS(),L=nuMine(),r=state.role;
+ const withPlan=L.filter(({p})=>p[8]!=='Sin plan'),adh=withPlan.filter(({p})=>p[5]!=null);
+ const kp=(l,v,t='')=>`<div class="hs-k" title="${t}"><small>${l}</small><b>${v}</b></div>`;
+ const kpis=`<div class="hs-kpis nu-kp" style="grid-template-columns:repeat(5,minmax(0,1fr))">${kp('Pacientes',L.length)}${kp('Con plan',withPlan.length)}${kp('Cumplimiento 7 d',Math.round(adh.reduce((a,{p})=>a+p[5],0)/adh.length)+'%','Promedio de comidas cumplidas en los últimos 7 días')}${kp('Consultas del mes',r==='nutri'?17:23)}${kp('Por vencer',L.filter(({p})=>/Vence/.test(p[8])).length)}</div>`;
+ setTimeout(nuListDraw);
+ return `${kpis}<div class="nu-g"><div><div class="nu-list" id="nulist"></div>${r==='dueno'?`<p class="hs-note" style="margin-top:8px">${ic('lock',12)} Ves plan, objetivo y cumplimiento. Las notas clínicas solo las ve el nutricionista.</p>`:''}</div><div class="nu-det dsk" id="nudet"></div></div>`;
+}
+function nuListDraw(){const S=nuS(),l=$('#nulist');if(!l)return;const L=nuFilt(),mob=innerWidth<900;
+ if(!L.some(x=>x.i===S.sel)&&L.length)S.sel=L[0].i;
+ l.innerHTML=L.length?L.map(({p,i})=>`<button class="nu-row ${i===S.sel?'on':''}" data-nu="${i}" onclick="nuTap(${i})"><b>${esc(p[0])}</b><span class="r">${p[2]!=null&&p[3]!==p[2]?`${nuKg(p[2])} kg <span style="color:${p[2]<p[3]===!/Ganancia/.test(p[1])?'var(--success)':'var(--warning)'}">${p[2]-p[3]>0?'+':''}${nuKg(p[2]-p[3])}</span>`:p[2]!=null?nuKg(p[2])+' kg':'—'}</span><small>${esc(p[1])} · ${esc(p[8])}${state.role==='dueno'?` · ${NU_STAFF[p[7]].n.replace('Lic. ','')}${NU_STAFF[p[7]].ext?' (externo)':''}`:''}</small><span class="r" style="font-family:var(--sans)">${nuAdh(p[5])}</span></button>${mob&&S.open&&i===S.sel?`<div class="nu-inl">${nuDetail(i)}</div>`:''}`).join(''):`<div class="nu-lock">${ic('search',14)}No hay pacientes con ese filtro.</div>`;
+ hydrateIcons(l);const d=$('#nudet');if(d&&!mob){d.innerHTML=L.length?nuDetail(S.sel):'';hydrateIcons(d)}}
+function nuTap(i){const S=nuS(),row=()=>document.querySelector(`[data-nu="${i}"]`),y=row()?.getBoundingClientRect().top;S.open=!(S.open&&S.sel===i);S.sel=i;S.opt={};nuListDraw();
+ const r2=row(),sc=document.querySelector('.content');if(innerWidth<900&&r2&&sc&&y!=null)sc.scrollTop+=r2.getBoundingClientRect().top-y}
+function nuMealsHtml(plan,optSt,onOpt){return NU_MEALS.map(([m,n,t])=>{const o=optSt[m]||0,it=plan.meals[m][o],s=nuSum(it);
+ return `<div class="nu-meal"><div class="nu-mh"><span class="t">${t}</span><b>${n}</b>${plan.meals[m].length>1?`<span class="nu-opt">${plan.meals[m].map((_,j)=>`<button class="${j===o?'on':''}" onclick="${onOpt}('${m}',${j})">${'AB'[j]}</button>`).join('')}</span>`:''}<span class="k">${nuN(s.kcal)} kcal</span></div><div class="nu-items">${nuItems(it)}</div></div>`}).join('')}
+function nuOpt(m,j){nuS().opt[m]=j;nuListDraw()}
+function nuDetail(i){
+ const S=nuS(),p=NU_P[i],plan=nuPlanOf(i),own=state.role==='nutri',W=nuWeights(i),st=NU_STAFF[p[7]];
+ const tot=plan?nuDay(plan,S.opt):null;
+ const mb=(l,v,t,u)=>{const pc=Math.min(100,v/t*100),over=v>t*1.08;return `<div class="nu-mb ${over?'over':''}"><small>${l}</small><b>${nuN(v)}</b><span style="color:var(--muted);font-size:11px"> / ${nuN(t)} ${u}</span><div class="bar"><i style="width:${pc}%"></i></div></div>`};
+ return `<div class="nu-hd"><h2>${esc(p[0])}</h2><span class="pill ${p[8]==='Sin plan'?'gray':/Vence/.test(p[8])?'warn':'ok'}">${esc(p[8])}</span><span class="sp"></span>
+  ${own?`<button class="btn sm" onclick="nuConsult(${i})">${ic('clip',14)}Consulta</button>${plan?`<button class="btn pri sm" onclick="nuEdit(${i})">${ic('edit',14)}Editar plan</button>`:`<button class="btn pri sm" onclick="nuEdit(${i})">${ic('plus',14)}Armar plan</button>`}`
+   :`<select class="hs-sel" aria-label="Nutricionista" onchange="toast('Paciente reasignado: el nutricionista nuevo ya lo ve en su lista')">${Object.entries(NU_STAFF).map(([k,s])=>`<option ${k===p[7]?'selected':''}>${s.n}${s.ext?' · externo':''}</option>`).join('')}</select>`}</div>
+ <div class="hs-kpis nu-dk" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+  <div class="hs-k"><small>Peso</small><b>${nuKg(p[2])}</b>${p[2]!=null&&p[2]!==p[3]?`<i style="color:${p[2]<p[3]===!/Ganancia/.test(p[1])?'var(--success)':'var(--warning)'}">${p[2]-p[3]>0?'+':''}${nuKg(p[2]-p[3])} kg</i>`:''}</div>
+  <div class="hs-k"><small>% grasa</small><b>${p[4]==null?'—':String(p[4]).replace('.',',')}</b></div>
+  <div class="hs-k" title="Comidas cumplidas en los últimos 7 días"><small>Cumplimiento</small><b>${p[5]==null?'—':p[5]+'%'}</b></div>
+  <div class="hs-k" title="Promedio diario según su reloj (Health Connect)"><small>Gasto reloj</small><b>${i===0?'2.240':i===3?'2.610':'—'}</b>${i===0||i===3?'<i style="color:var(--muted)">kcal/día</i>':''}</div></div>
+ <div class="hs-meta" style="padding:0 2px 8px">${esc(p[1])} · ${st.n} (${st.m})${st.ext?' · externo':''} · Próxima consulta: <b style="font-family:var(--sans)">${esc(p[6])}</b></div>
+ ${plan?`<div class="hs-s"><div class="hs-sh"><h2>Plan vigente · ${plan.from} al ${plan.to}</h2><span style="font-size:11px;color:var(--muted)">Elegí opción A o B para ver el total</span></div>
+  <div style="padding:0 12px"><div class="nu-mbar">${mb('Kcal',tot.kcal,plan.kcal,'')}${mb('Proteínas',tot.p,plan.p,'g')}${mb('Carbohidratos',tot.c,plan.c,'g')}${mb('Grasas',tot.f,plan.g,'g')}</div></div>
+  ${nuMealsHtml(plan,S.opt,'nuOpt')}</div>`:`<div class="hs-s"><div class="nu-lock">${ic('info',14)}${p[2]==null?'Todavía no tuvo la primera consulta.':'Primera consulta hecha: falta armar el plan.'}${own?' Podés partir de una plantilla.':''}</div></div>`}
+ <div class="hs-g" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+  <div class="hs-s"><div class="hs-sh"><h2>Peso · últimas 10 semanas</h2></div><div style="padding:6px 8px">${W.length?nuSpark(W):'<div class="nu-lock">Sin mediciones todavía.</div>'}</div></div>
+  <div class="hs-s"><div class="hs-sh"><h2>Notas clínicas</h2>${ic('lock',13)}</div>${own?`<div class="nu-notes">${p[9]?esc(p[9]):'<span style="color:var(--muted)">Sin notas.</span>'}</div><div class="nu-lock" style="padding-top:0">${ic('shield',13)}Solo las ves vos. Ni el dueño ni el profe las ven.</div>`:`<div class="nu-lock">${ic('lock',14)}Solo las ve ${st.n}. Es secreto profesional.</div>`}</div></div>
+ <p class="hs-note">${ic('shield',12)} Dato de salud: el alumno dio su consentimiento. ${i===0?'Autorizó a su profe a ver objetivo y cumplimiento.':'No autorizó a su profe a ver el resumen.'} Cada lectura queda registrada.</p>`;
+}
+function nuAgenda(){
+ const own=state.role==='nutri',days=[['Mar 16/12'],['Mié 17/12'],['Jue 18/12'],['Vie 19/12']];
+ const book={'Mar 16/12 19:30':[4,'Control'],'Mié 17/12 17:00':[2,'Control'],'Mié 17/12 18:00':[1,'Control'],'Jue 18/12 18:30':[0,'Control'],'Vie 19/12 09:30':[6,'Primera consulta'],'Vie 19/12 11:00':[3,'Control']};
+ const hrs={'Mar 16/12':['17:30','18:30','19:30'],'Mié 17/12':['17:00','18:00','19:00'],'Jue 18/12':['17:30','18:30','19:30'],'Vie 19/12':['09:30','10:30','11:00','12:00']};
+ return `<div class="nu-ag">${days.map(([d])=>`<div class="nu-day"><h3>${d}</h3>${hrs[d].map(h=>{const b=book[d+' '+h];if(b&&own&&NU_P[b[0]][7]!=='vp')return `<div class="nu-slot free"><span class="h">${h}</span>Otro nutricionista</div>`;
+  return b?`<div class="nu-slot"><span class="h">${h}</span><div class="nu-who"><b>${esc(NU_P[b[0]][0])}</b><small>${b[1]}${state.role==='dueno'?' · '+NU_STAFF[NU_P[b[0]][7]].n.replace('Lic. ',''):''}</small></div>${own?`<button class="btn ghost sm" onclick="nuConsult(${b[0]})">Cargar</button>`:''}</div>`:`<div class="nu-slot free"><span class="h">${h}</span>Libre</div>`}).join('')}</div>`).join('')}</div>
+ <p class="hs-note" style="margin-top:8px">Los turnos los da recepción o los pide el alumno desde la app, igual que una clase con cupo 1. Recepción ve “Consulta nutrición”, sin ningún dato de salud.</p>`;
+}
+function nuTemplates(){
+ const T=[['Descenso de grasa',1800,140,180,55,12],['Mantenimiento',2200,120,260,70,8],['Ganancia muscular',2800,160,350,80,6],['Vegetariana',2000,100,250,65,4],['Rendimiento · doble turno',2600,130,340,70,3]];
+ return `<div class="nu-tpl">${T.map(([n,k,p,c,g,u])=>`<div class="card"><h3>${n}</h3><div class="hs-meta" style="padding:0 0 8px"><span><b>${nuN(k)}</b> kcal</span><span>P <b>${p}</b></span><span>C <b>${c}</b></span><span>G <b>${g}</b></span></div><div style="font-size:12px;color:var(--muted);margin-bottom:10px">5 comidas · 2 opciones cada una · usada ${u} veces</div><div style="display:flex;gap:6px"><button class="btn sm" onclick="toast('Se abre la plantilla para editarla')">${ic('edit',14)}Editar</button><button class="btn pri sm" onclick="nuEdit(nuS().sel)">Usar</button></div></div>`).join('')}
+ <div class="card" style="display:flex;align-items:center;justify-content:center;border-style:dashed;cursor:pointer;color:var(--muted)" onclick="toast('En la versión real se arma una plantilla nueva desde cero o copiando un plan')">${ic('plus',16)} Nueva plantilla</div></div>`;
+}
+/* Editor del plan */
+function nuEdit(i){const S=nuS();S.sel=i;const base=nuPlanOf(i)||NU_PLAN0;S.ed={i,goal:base.goal,kcal:base.kcal,p:base.p,c:base.c,g:base.g,o:{},meals:JSON.parse(JSON.stringify(base.meals))};S.fadd=null;S.fq='';
+ openLayer('<div id="nued"></div>','modal nu-modal');nuEdDraw()}
+function nuEdDraw(){const S=nuS(),E=S.ed,box=$('#nued');if(!box)return;const p=NU_P[E.i];
+ box.innerHTML=`<h3 style="font-size:16px;margin:0 28px 2px 0">Plan de ${esc(p[0])}</h3><p style="font-size:12px;color:var(--muted);margin:0 0 10px">${NU_STAFF.vp.n} · ${NU_STAFF.vp.m} · vigencia 16/12/2026 al 15/02/2027</p>
+ <div class="nu-form"><label style="grid-column:1/-1">Objetivo<input style="font-family:var(--sans);text-align:left" value="${esc(E.goal)}" oninput="nuS().ed.goal=this.value"></label>${[['kcal','Kcal objetivo'],['p','Proteínas (g)'],['c','Carbohidratos (g)'],['g','Grasas (g)']].map(([k,l])=>`<label>${l}<input type="number" value="${E[k]}" oninput="nuS().ed['${k}']=+this.value||0;nuEdTot()"></label>`).join('')}</div>
+ <div class="nu-mbar" id="nuedtot"></div>
+ <div class="nu-ed">${NU_MEALS.map(([m,n,t])=>{const o=E.o[m]||0,it=E.meals[m][o];return `<div class="m"><div class="mh"><span class="mono" style="font-size:11.5px;color:var(--muted)">${t}</span><b>${n}</b><span class="nu-opt">${E.meals[m].map((_,j)=>`<button class="${j===o?'on':''}" onclick="nuS().ed.o['${m}']=${j};nuEdDraw()">${'ABC'[j]}</button>`).join('')}${E.meals[m].length<3?`<button title="Agregar opción" onclick="nuEdOpt('${m}')">+</button>`:''}</span><span class="mono" style="margin-left:auto;font-size:12px;color:var(--fg2)" id="nuk-${m}"></span></div>
+  ${it.map(([k,g],x)=>`<div class="it"><span>${esc(FOODS[k][0])}</span><input type="number" min="0" step="5" value="${g}" aria-label="Gramos" oninput="nuS().ed.meals['${m}'][${o}][${x}][1]=+this.value||0;nuEdTot()"><span class="c" id="nuc-${m}-${x}">${nuCas(k,g)}</span><span class="k" id="nui-${m}-${x}">${nuN(nuG(k,g).kcal)}</span><button title="Quitar" onclick="nuS().ed.meals['${m}'][${o}].splice(${x},1);nuEdDraw()">${ic('x',13)}</button></div>`).join('')}
+  ${S.fadd===m?`<div style="padding:6px 10px 0"><label class="libsearch" style="height:34px">${ic('search',14)}<input id="nufq" value="${esc(S.fq)}" placeholder="Buscar alimento…" oninput="nuS().fq=this.value;nuFsDraw('${m}')"></label></div><div class="nu-fs" id="nufs"></div><div style="font-size:11px;color:var(--muted);padding:0 10px 8px">Base de alimentos: ARGENFOODS · Universidad Nacional de Luján. Valores de esta muestra aproximados.</div>`:`<button class="add" onclick="nuS().fadd='${m}';nuS().fq='';nuEdDraw();setTimeout(()=>$('#nufq')&&$('#nufq').focus())">${ic('plus',13)}Agregar alimento</button>`}</div>`}).join('')}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn sm" onclick="toast('En la versión real subís tu plan en PDF y el alumno lo ve igual en la app')">${ic('clip',14)}Subir PDF en su lugar</button><button class="btn sm" onclick="toast('Guardado como plantilla')">${ic('copy',14)}Guardar como plantilla</button><span style="flex:1"></span><button class="btn ghost sm" onclick="closeLayer()">Cancelar</button><button class="btn pri sm" onclick="closeLayer();toast('Plan guardado: ${esc(p[0].split(' ')[0])} ya lo ve en la app y en la web')">Guardar plan</button></div>`;
+ hydrateIcons(box);nuEdTot();if(S.fadd)nuFsDraw(S.fadd)}
+function nuEdOpt(m){const E=nuS().ed;E.meals[m].push(JSON.parse(JSON.stringify(E.meals[m][E.o[m]||0])));E.o[m]=E.meals[m].length-1;nuEdDraw();toast('Opción nueva copiada de la anterior: cambiala como quieras')}
+function nuFsDraw(m){const S=nuS(),q=S.fq.trim().toLowerCase(),b=$('#nufs');if(!b)return;const L=Object.entries(FOODS).filter(([,f])=>!q||f[0].toLowerCase().includes(q)).slice(0,10);
+ b.innerHTML=L.map(([k,f])=>`<button onclick="nuFsAdd('${m}','${k}')">${esc(f[0])}<span>${f[1]} kcal · 100 g</span></button>`).join('')||'<div style="color:var(--muted);font-size:12px;padding:6px">No está en la base. En la versión real lo cargás como alimento propio.</div>'}
+function nuFsAdd(m,k){const S=nuS(),E=S.ed;E.meals[m][E.o[m]||0].push([k,FOODS[k][6]]);S.fadd=null;nuEdDraw()}
+function nuEdTot(){const S=nuS(),E=S.ed,t=nuDay(E,E.o),el=$('#nuedtot');if(!el)return;
+ const mb=(l,v,tg,u)=>`<div class="nu-mb ${v>tg*1.08?'over':''}"><small>${l}</small><b>${nuN(v)}</b><span style="color:var(--muted);font-size:11px"> / ${nuN(tg)} ${u}</span><div class="bar"><i style="width:${Math.min(100,v/(tg||1)*100)}%"></i></div></div>`;
+ el.innerHTML=mb('Kcal del día',t.kcal,E.kcal,'')+mb('Proteínas',t.p,E.p,'g')+mb('Carbohidratos',t.c,E.c,'g')+mb('Grasas',t.f,E.g,'g');
+ NU_MEALS.forEach(([m])=>{const it=E.meals[m][E.o[m]||0],k=$('#nuk-'+m);if(k)k.textContent=nuN(nuSum(it).kcal)+' kcal';it.forEach(([f,g],x)=>{const a=$(`#nui-${m}-${x}`),c=$(`#nuc-${m}-${x}`);if(a)a.textContent=nuN(nuG(f,g).kcal);if(c)c.textContent=nuCas(f,g)})})}
+/* Consulta */
+function nuConsult(i){const p=NU_P[i];openLayer(`<h3 style="font-size:16px;margin:0 28px 2px 0">Consulta · ${esc(p[0])}</h3><p style="font-size:12px;color:var(--muted);margin:0 0 12px">Hoy · ${NU_STAFF.vp.n}. Las medidas se suman al gráfico de evolución.</p>
+ <div class="nu-form">${[['Peso (kg)',p[2]==null?'':nuKg(p[2]-.4)],['% grasa',p[4]==null?'':String(p[4]-.3).replace('.',',')],['Cintura (cm)','91'],['Cadera (cm)','102']].map(([l,v])=>`<label>${l}<input value="${v}"></label>`).join('')}</div>
+ <label style="display:block;font-size:11.5px;color:var(--muted);margin-top:10px">Notas clínicas · solo las ves vos<textarea class="nu-ta" placeholder="Cómo viene, qué cambia…"></textarea></label>
+ <label class="nu-sw" style="margin-top:10px"><input type="checkbox" checked>Ajustar el plan al guardar</label>
+ <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn ghost sm" onclick="closeLayer()">Cancelar</button><button class="btn pri sm" onclick="closeLayer();toast('Consulta guardada');nuEdit(${i})">Guardar</button></div>`,'modal nu-modal')}
+
+/* Alumno: estado del día */
+function nuDone(){const a=nuS().adh;return NU_MEALS.filter(([m])=>a[m]).length}
+function nuMark(m,v,web){const S=nuS();S.adh[m]=S.adh[m]===v?undefined:v;if(web)render();else aRefresh()}
+function nuWater(n,web){const S=nuS();S.water=S.water===n?n-1:n;if(web)render();else aRefresh()}
+function nuWeightSheet(web){const S=nuS();const html=`<div class="a-h1" style="font-size:20px">Cargar mi peso</div><div class="a-sub">Mejor en ayunas, siempre a la misma hora.</div><input id="nuwkg" type="number" step="0.1" value="${S.wkg}" style="width:100%;height:52px;margin-top:14px;border-radius:14px;border:1px solid rgba(255,255,255,.15);background:#0B0B0F;color:#FAFAFA;font:inherit;font-family:var(--mono);font-size:24px;text-align:center"><button class="a-btn" style="margin-top:12px" onclick="nuS().wkg=+$('#nuwkg').value||nuS().wkg;${web?'closeLayer();render()':'aClose();aRefresh()'};toast('Peso guardado: lo ve tu nutricionista')">GUARDAR</button>`;
+ if(web)openLayer(html.replace('a-h1" style="font-size:20px"','a-h1" style="font-size:20px;color:var(--fg)"'));else aSheet(html)}
+function nuHomeCard(){if(!has('NUTRITION'))return '';const S=nuS(),a=S.adh;
+ return `<div class="a-card" onclick="aGo('nutricion')" style="cursor:pointer"><div class="a-row" style="justify-content:space-between"><span class="a-lbl" style="display:flex;gap:6px;align-items:center;color:${C.lime}">${ic('apple',14)}Comidas de hoy</span><span style="color:${C.muted};font-size:12px">${nuDone()} de ${NU_MEALS.length}</span></div>
+ <div class="a-row" style="margin-top:10px;justify-content:space-between"><div class="a-dots">${NU_MEALS.map(([m])=>`<i class="${a[m]||''}"></i>`).join('')}</div><span style="display:flex;gap:5px;align-items:center;color:#38BDF8;font-size:12.5px;font-weight:600">${ic('drop',14)}${S.water} de 8 vasos</span></div>
+ <div style="color:${C.muted};font-size:12.5px;margin-top:8px">Sigue: <b style="color:#FAFAFA">Merienda · pre entreno</b> · 17:30</div></div>`}
+function nuApp(){
+ if(!has('NUTRITION'))return `<button class="a-back" onclick="aGo('inicio')">${ic('chevl',18)}Inicio</button><div class="a-h1">Mi plan</div><div class="a-card" style="color:${C.muted}">Tu gimnasio no tiene el servicio de nutrición.</div>`;
+ const S=nuS(),a=S.adh,W=nuWeights(0).slice(0,-1).concat([S.wkg]);
+ return `<button class="a-back" onclick="aGo('inicio')">${ic('chevl',18)}Inicio</button><div class="a-h1">Mi plan</div><div class="a-sub">${NU_PLAN0.goal} · ${NU_STAFF.vp.n}</div>
+ <div class="a-card" style="padding:12px 14px"><div class="a-row" style="justify-content:space-between"><span class="a-lbl">Hoy</span><span style="color:${C.muted};font-size:12px">${nuDone()} de ${NU_MEALS.length} comidas</span></div>
+  <div class="a-row" style="margin-top:10px;justify-content:space-between;flex-wrap:wrap;gap:8px"><span style="display:flex;gap:5px;align-items:center;color:#38BDF8;font-size:12.5px;font-weight:600">${ic('drop',14)}Agua</span><div class="nu-water">${Array.from({length:8},(_,k)=>`<button class="${k<S.water?'on':''}" aria-label="${k+1} vasos" onclick="nuWater(${k+1})">${ic('drop',13)}</button>`).join('')}</div></div>
+  <div style="color:${C.dim};font-size:11.5px;margin-top:8px">Tu reloj: 1.480 kcal gastadas hasta ahora · objetivo del plan ${nuN(NU_PLAN0.kcal)} kcal</div></div>
+ <div class="a-card" style="padding:4px 14px">${NU_MEALS.map(([m,n,t])=>{const o=S.opt[m]||0,it=NU_PLAN0.meals[m][o];return `<div class="a-nm"><div class="h"><span class="t">${t}</span><b>${n}</b><span style="margin-left:auto" class="nu-opt">${NU_PLAN0.meals[m].map((_,j)=>`<button class="${j===o?'on':''}" onclick="nuS().opt['${m}']=${j};aRefresh()">${'AB'[j]}</button>`).join('')}</span></div>
+  <ul>${it.map(([k,g])=>`<li>${esc(FOODS[k][0])} · ${nuCas(k,g)}</li>`).join('')}</ul>
+  <div class="tri">${[['Y','Cumplí'],['H','A medias'],['N','No']].map(([v,l])=>`<button class="${a[m]===v?v:''}" onclick="nuMark('${m}','${v}')">${l}</button>`).join('')}</div></div>`}).join('')}</div>
+ <div class="a-card"><div class="a-row" style="justify-content:space-between"><span class="a-lbl">Mi peso</span><button style="color:${C.lime};font-size:12.5px;font-weight:600" onclick="nuWeightSheet()">Cargar peso</button></div>
+  <div style="margin-top:6px"><span style="font-size:28px;font-weight:800;color:#FAFAFA;font-family:var(--mono)">${nuKg(S.wkg)}</span> <span style="color:${C.muted};font-size:13px">kg · ${nuKg(S.wkg-NU_P[0][3])} desde el inicio</span></div>${nuSpark(W,300,80)}</div>
+ <div class="a-card"><div class="a-lbl">Próxima consulta</div><div style="display:flex;align-items:center;gap:10px;margin-top:8px"><div style="flex:1"><b style="color:#FAFAFA;font-size:14px">Jueves 18/12 · 18:30</b><div style="color:${C.muted};font-size:12px">${NU_STAFF.vp.n} · Control</div></div><button class="a-btn out" style="width:auto;height:36px;padding:0 12px;font-size:12.5px" onclick="toast('Turno cambiado al lunes 22/12 · 18:00')">Cambiar</button></div></div>
+ <div class="nu-disc" style="color:${C.dim}">Tu plan lo armó tu nutricionista y no reemplaza una consulta médica. Solo lo ven vos, tu nutricionista y el dueño (sin las notas de la consulta). Recepción no lo ve.</div><div style="height:10px"></div>`;
+}
+function nuWeb(){
+ if(!has('NUTRITION'))return `<h1 class="wh1">MI PLAN</h1><p class="wsub">Tu gimnasio no tiene el servicio de nutrición.</p>`;
+ const S=nuS(),a=S.adh,W=nuWeights(0).slice(0,-1).concat([S.wkg]),tot=nuDay(NU_PLAN0,S.opt);
+ return `<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px"><h1 class="wh1" style="font-size:32px">MI PLAN</h1><p class="wsub" style="margin:0">${NU_PLAN0.goal} · ${NU_STAFF.vp.n} · vigente hasta ${NU_PLAN0.to}</p></div>
+ <div class="nu-g nu-gw" style="margin-top:12px"><div>
+  <div class="hs-s"><div class="hs-sh"><h2>Hoy · ${nuDone()} de ${NU_MEALS.length} comidas</h2><span style="font-size:11.5px;color:var(--muted)">${nuN(tot.kcal)} kcal con las opciones elegidas</span></div>
+  ${NU_MEALS.map(([m,n,t])=>{const o=S.opt[m]||0,it=NU_PLAN0.meals[m][o];return `<div class="nu-meal"><div class="nu-mh" style="flex-wrap:wrap"><span class="t">${t}</span><b>${n}</b><span class="nu-opt">${NU_PLAN0.meals[m].map((_,j)=>`<button class="${j===o?'on':''}" onclick="nuS().opt['${m}']=${j};render()">${'AB'[j]}</button>`).join('')}</span><span style="margin-left:auto" class="nu-tri">${[['Y','Cumplí'],['H','A medias'],['N','No']].map(([v,l])=>`<button class="${a[m]===v?v:''}" onclick="nuMark('${m}','${v}',1)">${l}</button>`).join('')}</span></div><div class="nu-items">${nuItems(it)}</div></div>`}).join('')}</div>
+  <p class="nu-disc">Tu plan lo armó tu nutricionista y no reemplaza una consulta médica. Lo ven vos, tu nutricionista y el dueño (sin las notas de la consulta). Recepción no lo ve.</p></div>
+ <div style="display:grid;gap:10px">
+  <div class="hs-s"><div class="hs-sh"><h2>Agua</h2><span style="font-size:12px;color:#38BDF8;font-weight:600">${S.water} de 8 vasos</span></div><div style="padding:10px 12px" class="nu-water">${Array.from({length:8},(_,k)=>`<button class="${k<S.water?'on':''}" aria-label="${k+1} vasos" onclick="nuWater(${k+1},1)">${ic('drop',13)}</button>`).join('')}</div></div>
+  <div class="hs-s"><div class="hs-sh"><h2>Mi peso</h2><button class="btn ghost sm" style="height:26px" onclick="nuWeightSheet(1)">Cargar</button></div><div class="hs-meta" style="padding-bottom:4px"><span><b>${nuKg(S.wkg)}</b> kg</span><span><b>${nuKg(S.wkg-NU_P[0][3])}</b> desde el inicio</span></div><div style="padding:0 8px 6px">${nuSpark(W,300,80)}</div></div>
+  <div class="hs-s"><div class="hs-sh"><h2>Próxima consulta</h2></div><div style="padding:10px 12px;font-size:13.5px"><b>Jueves 18/12 · 18:30</b><div style="color:var(--muted);font-size:12px;margin-top:2px">${NU_STAFF.vp.n} · Control</div><button class="btn sm" style="margin-top:8px" onclick="toast('Turno cambiado al lunes 22/12 · 18:00')">Cambiar turno</button></div></div>
+  <div class="hs-s"><div class="hs-sh"><h2>Privacidad</h2></div><div style="padding:10px 12px"><label class="nu-sw"><input type="checkbox" ${S.share?'checked':''} onchange="nuS().share=this.checked;toast(this.checked?'Tu profe ve tu objetivo y tu cumplimiento, no el plan completo':'Tu profe ya no ve el resumen')">Mi profe puede ver mi objetivo y cumplimiento</label></div></div>
+ </div></div>`;
+}
+
 /* ============ Panel del dueño ============ */
 const NAV=[
  {g:'Operación',items:[['dashboard','Dashboard','layout',{hideFor:['profe']}],['socios','Socios','users'],['accesos','Control de acceso','door',{mod:'ACCESS',hideFor:['profe']}],['kiosco','Kiosco y POS','cart',{mod:'POS',hideFor:['profe']}]]},
- {g:'Entrenamiento',items:[['clases','Clases y reservas','cal',{mod:'CLASSES'}],['wod','WOD del día','flame',{hideFor:['recepcion'],mod:'CLASS_ROUTINES',isNew:true}],['rutinas','Rutinas y progreso','dumbbell',{hideFor:['recepcion'],mod:'ROUTINES'}],['historial','Historial','trend',{hideFor:['recepcion'],isNew:true}],['ejercicios','Ejercicios','book',{hideFor:['recepcion']}],['maquinas','Máquinas','qr',{isNew:true}]]},
+ {g:'Entrenamiento',items:[['clases','Clases y reservas','cal',{mod:'CLASSES'}],['wod','WOD del día','flame',{hideFor:['recepcion'],mod:'CLASS_ROUTINES',isNew:true}],['rutinas','Rutinas y progreso','dumbbell',{hideFor:['recepcion'],mod:'ROUTINES'}],['historial','Historial','trend',{hideFor:['recepcion'],isNew:true}],['nutricion','Nutrición','apple',{hideFor:['recepcion','profe'],mod:'NUTRITION',isNew:true}],['ejercicios','Ejercicios','book',{hideFor:['recepcion']}],['maquinas','Máquinas','qr',{isNew:true}]]},
  {g:'Administración',items:[['cobros','Cobranzas','card',{hideFor:['recepcion','profe']}],['camaras','Cámaras en vivo','video',{hideFor:['recepcion','profe'],mod:'CAMERAS'}],['negocio','Tipo de negocio','gear',{hideFor:['recepcion','profe'],isNew:true}],['caja','Caja y AFIP','receipt',{soon:true}],['personal','Profes y personal','brief',{hideFor:['recepcion','profe'],isNew:true}],['mensajes','Mensajes','msg',{soon:true}],['reportes','Reportes','chart',{soon:true}]]},
 ];
-const ROLE={dueno:{name:GYM.owner,label:'Dueño · Admin'},recepcion:{name:'Brenda Quiroga',label:'Recepción'},profe:{get name(){return profeName()},label:'Profe'}};
+const ROLE={dueno:{name:GYM.owner,label:'Dueño · Admin'},recepcion:{name:'Brenda Quiroga',label:'Recepción'},profe:{get name(){return profeName()},label:'Profe'},nutri:{name:'Lic. Valeria Paz',label:'Nutricionista'}};
 function renderPanel(sub){
  const r=state.role,B=BIZ[state.biz];
  const item=NAV.flatMap(g=>g.items).find(i=>i[0]===sub);
- const hidden=item&&item[3]?.hideFor?.includes(r);
+ const hidden=item&&(item[3]?.hideFor?.includes(r)||r==='nutri'&&sub!=='nutricion');
  const off=item&&item[3]?.mod&&!has(item[3].mod);
- const nav=NAV.map(g=>{const its=g.items.filter(([,, ,o={}])=>!o.mod||has(o.mod));if(!its.length)return '';return `<h6>${g.g}</h6>`+its.map(([k,n,i,o={}])=>{
+ const nav=NAV.map(g=>{const its=g.items.filter(([k,, ,o={}])=>(!o.mod||has(o.mod))&&(r!=='nutri'||k==='nutricion'));if(!its.length)return '';return `<h6>${g.g}</h6>`+its.map(([k,n,i,o={}])=>{
    if(o.hideFor?.includes(r))return `<a class="locked" title="${n}: ${ROLE[r].label} no tiene acceso">${ic(i)}<span class="lbl">${n}</span><span class="soon">${ic('lock',11)}</span></a>`;
    return `<a class="${k===sub||k==='socios'&&sub==='alumnos'?'on':''}" title="${n}" ${o.soon?`onclick="toast('Módulo en desarrollo: llega en una próxima versión')"`:`href="#dueno-${k}"`}>${ic(i)}<span class="lbl">${n}</span>${o.soon?'<span class="soon">PRONTO</span>':''}${o.isNew?'<span class="new">NUEVO</span><i class="ndot"></i>':''}</a>`}).join('')}).join('');
  const body=hidden?`<div class="page"><div class="empty">${ic('lock',28)}<h3 style="margin:10px 0 6px">Sin acceso con el rol ${ROLE[r].label}</h3><p>${r==='profe'?'El profe no ve cobros, caja, kiosco, accesos ni cámaras.':'Este módulo tiene datos sensibles.'} Cambiá a “Dueño” en el menú.</p></div></div>`
@@ -1253,8 +1499,8 @@ function renderPanel(sub){
   <div class="rolebox">Tipo de negocio:
    <div class="biz">${Object.entries(BIZ).map(([k,b])=>`<button class="${state.biz===k?'on':''}" onclick="setBiz('${k}')">${b.label}</button>`).join('')}</div>
    Ver el panel como:
-   <div class="seg"><button class="${r==='dueno'?'on':''}" onclick="setRole('dueno')">Dueño</button><button class="${r==='recepcion'?'on':''}" onclick="setRole('recepcion')">Recepción</button><button class="${r==='profe'?'on':''}" onclick="setRole('profe')">Profe</button></div>
-   <div style="margin-top:8px;color:var(--muted);font-size:11px;line-height:1.4">${r==='profe'?'El profe entra desde la compu con su DNI y su clave: ve sus alumnos, clases, WOD, rutinas y máquinas.':'Recepción no ve lesiones, rutinas, cobranzas ni cámaras.'}</div>
+   <div class="seg"><button class="${r==='dueno'?'on':''}" onclick="setRole('dueno')">Dueño</button><button class="${r==='recepcion'?'on':''}" onclick="setRole('recepcion')">Recepción</button><button class="${r==='profe'?'on':''}" onclick="setRole('profe')">Profe</button><button class="${r==='nutri'?'on':''}" onclick="setRole('nutri')">Nutri</button></div>
+   <div style="margin-top:8px;color:var(--muted);font-size:11px;line-height:1.4">${r==='nutri'?'El nutricionista entra con su matrícula: solo ve Nutrición y solo a sus pacientes.':r==='profe'?'El profe entra desde la compu con su DNI y su clave: ve sus alumnos, clases, WOD, rutinas y máquinas.':'Recepción no ve lesiones, rutinas, cobranzas ni cámaras.'}</div>
   </div>
   <button class="collapse" onclick="toggleNav()" title="Colapsar o expandir el menú">${ic('chevsl')}<span class="lbl">Colapsar menú</span></button>
  </aside>
@@ -1273,13 +1519,14 @@ function toggleNav(){const p=document.querySelector('.panel');if(!p)return;if(in
 function enterBiz(k,h){if(state.biz!==k){state.biz=k;state.mods=null;CLASSES=k==='BOX'?boxClasses(state.boxRooms||1):CLASSES_BASE;state.wodSel=null;state.clsView=null;state.p.cls=null}go(h)}
 function setBiz(k){state.biz=k;state.mods=null;CLASSES=k==='BOX'?boxClasses(state.boxRooms||1):CLASSES_BASE;state.wodSel=null;state.clsView=null;state.p.cls=null;render();toast(`Ahora el panel es de un ${BIZ[k].label.toLowerCase()}: el menú muestra solo sus módulos`)}
 function toggleMod(m){const cur=[...mods()];const i=cur.indexOf(m);i>=0?cur.splice(i,1):cur.push(m);state.mods=cur;render();toast(i>=0?'Módulo apagado: sale del menú':'Módulo prendido: ya aparece en el menú')}
-function setRole(r){state.role=r;const {sub}=route();const it=NAV.flatMap(g=>g.items).find(i=>i[0]===(sub||'dashboard'));if(r==='profe'&&it&&it[3]?.hideFor?.includes('profe'))go('#dueno-clases');else render();toast(r==='recepcion'?'Ahora ves el panel como Recepción':r==='profe'?'Ahora ves el panel como Profe, desde la compu':'Ahora ves el panel como Dueño')}
+function setRole(r){state.role=r;const {sub}=route();const it=NAV.flatMap(g=>g.items).find(i=>i[0]===(sub||'dashboard'));if(r==='nutri')go('#dueno-nutricion');else if(r==='profe'&&it&&it[3]?.hideFor?.includes('profe'))go('#dueno-clases');else render();toast(r==='nutri'?'Ahora ves el panel como Nutricionista':r==='recepcion'?'Ahora ves el panel como Recepción':r==='profe'?'Ahora ves el panel como Profe, desde la compu':'Ahora ves el panel como Dueño')}
 function ph(title,desc,acts='',bar=''){const tip=String(desc||'').replace(/<[^>]+>/g,'').replace(/"/g,'&quot;');return `<div class="ph"><div class="pht"><h1 title="${tip}">${title}</h1></div><div class="acts">${acts}</div>${bar?`<div style="flex-basis:100%">${bar}</div>`:''}</div>`}
 function qsOpen(){openLayer(`<h3 style="font-size:16px;margin-bottom:10px">Buscar socio</h3><label class="search" style="max-width:none">${ic('search',16)}<input id="qsIn" placeholder="DNI o nombre…" oninput="qsDraw(this.value)" onkeydown="if(event.key==='Enter'){const f=document.querySelector('#qsRes button');if(f)f.click()}"></label><div id="qsRes" style="margin-top:8px"></div>`);setTimeout(()=>{const i=$('#qsIn');if(i)i.focus()},30)}
 function qsDraw(q){const n=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();q=n(q.trim());const R=q.length<2?[]:SOCIOS.filter(x=>n(x.name).includes(q)||x.dni.includes(q.replace(/\./g,''))).slice(0,6);$('#qsRes').innerHTML=R.map(x=>`<button class="qsr" onclick="state.socioQ='${x.dni}';closeLayer();go('#dueno-socios')"><span class="av" style="width:30px;height:30px;font-size:11px">${ini(x.name)}</span><b>${x.name}</b><span class="mono">${x.dni.replace(/(\d{2})(\d{3})(\d{3})/,'$1.$2.$3')}</span></button>`).join('')||(q.length>=2?`<p style="color:var(--muted);font-size:13px;padding:8px 2px">Nadie coincide.</p>`:'')}
 document.addEventListener('keydown',e=>{const t=e.target;if((e.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(t.tagName))||(e.key.toLowerCase()==='k'&&(e.ctrlKey||e.metaKey))){if(route().mode==='dueno'){e.preventDefault();qsOpen()}}});
 
 const OWNER={
+nutricion(){return nuPage()},
 historial(){
  const H=hsInit(),L=hsStudents();H.me=false;
  if(!L.length)return `<div class="page"><div class="empty">${ic('users',28)}<h3 style="margin:10px 0 6px">No tenés alumnos asignados</h3><p>Cuando el dueño te asigne alumnos, vas a ver su historial acá.</p></div></div>`;
@@ -2079,7 +2326,7 @@ perfil(){
 };
 
 /* ============ Alumno en la web ============ */
-const W_TABS=[['inicio','Inicio','home'],['rutina','Mi rutina','clip'],['clases','Clases','cal'],['progreso','Progreso','trend'],['cuenta','Mi cuenta','user']];
+const W_TABS=[['inicio','Inicio','home'],['rutina','Mi rutina','clip'],['clases','Clases','cal'],['nutricion','Mi plan','apple'],['progreso','Progreso','trend'],['cuenta','Mi cuenta','user']];
 function renderWeb(sub){
  const cur=W_TABS.some(t=>t[0]===sub)?sub:'inicio';
  return `<div class="wstage"><div class="wexp"><span class="pill lime"><span class="dot"></span>Nuevo</span><h2>EL ALUMNO TAMBIÉN ENTRA DESDE LA WEB</h2><p>Con el mismo DNI y la misma clave de la app entra a la web del gimnasio, desde la compu o desde el navegador del celular. Ve su rutina, reserva clases, sigue su progreso y ve sus pagos. Las series las sigue anotando en la app mientras entrena.</p></div>
@@ -2091,12 +2338,14 @@ function wBook(k){aBook(k);render()}
 function wCancel(k){const c=aCls().find(x=>x.key===k),late=c.day==='hoy'&&NOW>=minus(c.h,state.cancelH);
  openLayer(`<h3 class="disp" style="font-size:26px">¿CANCELAR ${dn(c.t).toUpperCase()} ${c.h}?</h3><p style="color:${late?'var(--warning)':'var(--fg2)'};margin:8px 0 18px;line-height:1.5">${late?`Faltan menos de ${state.cancelH} h: la clase no se devuelve al pack y puede contar para una penalización.`:'Cancelás a tiempo: se te devuelve la clase al pack.'}</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeLayer()">Mantener</button><button class="btn ${late?'danger':'pri'}" onclick="closeLayer();aDoCancel('${k}',${late});render()">Cancelar reserva</button></div>`)}
 const WSCR={
+nutricion(){return nuWeb()},
 inicio(){
  const a=state.a,nx=aCls().filter(c=>a.bk[c.key]==='C'&&!(c.day==='hoy'&&c.h<NOW)).slice(0,4),w=wodSet()[(aCls().find(c=>c.day==='hoy'&&a.bk[c.key]==='C')||{}).t];
  return `<h1 class="wh1">HOLA, CARLOS</h1><p class="wsub">${TODAY.label}</p>
  <div class="wgrid"><div class="card"><div class="glbl">Mi membresía</div><div style="display:flex;gap:8px;align-items:center;margin-top:10px"><b style="font-size:17px">${PLANS.libre.name}</b><span class="pill ok"><span class="dot"></span>Al día</span></div><p style="color:var(--fg2);margin-top:6px;font-size:13.5px">Vence el ${a.paid?'15/01/2027':'15/12/2026'}</p><p style="color:var(--fg2);margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13.5px">Te quedan <b style="color:var(--fg)">${a.credits} clases</b> del pack (3 vencen el 05/12).</p></div>
  <div class="card"><div style="display:flex;justify-content:space-between"><div class="glbl">Mis próximas clases</div><a href="#web-clases" style="color:var(--primary);font-size:12px;font-weight:600">Reservar</a></div>${nx.length?nx.map(c=>`<div class="wrow">${ic('cal',15)}<div><b>${dn(c.t)}</b><small>${A_DAYS.find(d=>d.k===c.day).label} · ${c.h}${c.fijo?' · turno fijo':''}</small></div></div>`).join(''):`<p style="color:var(--fg2);margin-top:10px">No tenés clases reservadas.</p>`}</div></div>
  ${w?`<div class="card" style="margin-top:16px;border-color:rgba(200,241,53,.3)"><div style="display:flex;gap:8px;align-items:center">${ic('flame',16)}<b>WOD de hoy · ${esc(w.t)}</b></div><div style="margin-top:8px;color:var(--fg2);font-size:13.5px;line-height:1.7">${wodKeys(w).map(k=>`<b style="color:var(--fg)">${EXS[k].n}</b> · ${exTarget(EXS[k])}`).join('<br>')}</div></div>`:''}
+ ${has('NUTRITION')?`<a class="card wlink" href="#web-nutricion">${ic('apple',22)}<div style="flex:1"><b>Mi plan de alimentación</b><small>${nuDone()} de ${NU_MEALS.length} comidas cumplidas hoy · ${NU_STAFF.vp.n}</small></div>${ic('chevr',16)}</a>`:''}
  <a class="card wlink" href="#web-rutina">${ic('clip',22)}<div style="flex:1"><b>${ROUTINE.name}</b><small>Ver la rutina · armada por ${ROUTINE.coach}</small></div>${ic('chevr',16)}</a>
  <div class="card wnote">${ic('phone',18)}<p>Desde la web ves tu rutina, reservás clases y seguís tu progreso. Para anotar las series mientras entrenás, usá la app del celular: entrás con el mismo DNI y la misma clave.</p></div>`;
 },
@@ -2256,9 +2505,10 @@ const A_SCREENS={
  clases:{t:'Clases',k:'Reservas y pack',h:'RESERVA SU LUGAR Y VE SU PACK',p:'Ve las clases de los próximos días con el cupo en tiempo real y reserva con un toque. Cada reserva descuenta una clase de su pack.',li:['Turno fijo: queda anotado todas las semanas sin reservar.','Si está lleno, se anota en la lista de espera y le avisa si se libera un lugar.','Cancelar a tiempo devuelve la clase; tarde (menos de 2 h) no, y puede sumar una penalización. Probá cancelar la de las 18:00.','Arriba ve el WOD de su clase con la variante de cada nivel, lo anota en Modo Vivo y al terminar marca si lo hizo RX, Escalado o Principiante.']},
  perfil:{t:'Perfil',k:'Perfil y cuota',h:'SU CUOTA, SU ACCESO Y SUS AJUSTES',p:'Estado de la cuota con pago por Mercado Pago, QR para entrar por el molinete, lesiones y el interruptor del modo RIR.',li:['Paga la cuota desde la app y el molinete lo deja pasar al instante.','El modo RIR es opcional: pensado para avanzados o quienes buscan progresar.','Sus lesiones solo las ven él, sus profes y el dueño.']},
  cuota:{t:'Mi cuota',k:'Pago de la cuota',h:'PAGA LA CUOTA SIN IR AL MOSTRADOR',p:'Ve cuándo vence, el historial de pagos y paga con Mercado Pago. Puede adherirse al débito automático.',li:['El pago impacta en el panel del dueño en el momento.','Recibe la factura por WhatsApp.']},
+ nutricion:{t:'Mi plan',k:'Nutrición',h:'SU PLAN DE ALIMENTACIÓN, COMIDA POR COMIDA',p:'Ve lo que le armó su nutricionista para hoy, elige entre las opciones de cada comida y marca si la cumplió. Toma segundos.',li:['Cumplí, a medias o no: el nutricionista ve el cumplimiento de la semana sin pedirle que cuente calorías.','Vasos de agua y peso con su gráfico de evolución.','Si tiene reloj conectado, ve lo que gastó en el día al lado del objetivo del plan.','Dato de salud: lo ven él, su nutricionista y el dueño (sin las notas de la consulta). Recepción no.']},
  lesiones:{t:'Mis lesiones',k:'Salud',h:'LESIONES: DATO PRIVADO',p:'El alumno carga sus lesiones y el profe las revisa. La rutina evita los movimientos que duelen y suma ejercicios de recuperación.',li:['Recepción no ve esta información.','Puede registrar dolor durante un ejercicio desde el Modo Vivo.']},
 };
-const A_JUMPS=['inicio','clases','rutina','vivo','progreso','perfil','cuota'];
+const A_JUMPS=['inicio','clases','rutina','vivo','progreso','nutricion','perfil','cuota'];
 function renderStage(){
  const a=state.a,cur=a.screen||a.tab,sc=A_SCREENS[cur];
  return `<div class="stage">
@@ -2279,6 +2529,7 @@ function aClose(){const l=$('#alayer');if(l)l.innerHTML=''}
 const C={lime:'#C8F135',green:'#22C55E',red:'#EF4444',sky:'#38BDF8',amber:'#F59E0B',muted:'#A1A1AA',dim:'#71717A'};
 function aScreen(k){return (ASCR[k]||ASCR.inicio)()}
 const ASCR={
+nutricion(){return nuApp()},
 inicio(){
  const a=state.a,day=ROUTINE.days.find(d=>d.id==='B');
  const hours=[['07',30],['08',45],['10',25],['12',55],['14',20],['16',40],['18',85],['19',95],['20',80],['21',45]];
@@ -2296,6 +2547,7 @@ inicio(){
   <button class="a-btn" onclick="state.a.live=null;state.a.wod=null;aGo('vivo')">${ic('play',16)}EMPEZAR EN MODO VIVO</button>
   <button class="a-btn out" style="margin-top:8px;height:44px" onclick="aSheet(laterSheet())">Ya entrené, cargar después</button>
   <div style="color:${C.dim};font-size:11.5px;margin-top:10px;text-align:center">La última vez que hiciste el Día B fue hace 5 días</div></div>
+ ${nuHomeCard()}
  ${(()=>{const nx=aCls().find(c=>a.bk[c.key]==='C'&&!(c.day==='hoy'&&c.h<'17:20'));return `<div class="a-card"><div class="a-row" style="justify-content:space-between"><span class="a-lbl">Tu próxima clase</span><button style="color:${C.lime};font-size:12.5px;font-weight:600" onclick="aGo('clases')">Ver clases</button></div>
   ${nx?`<div class="acls" style="--c:${CTYPES[nx.t]}"><span class="hh">${nx.h}</span><div style="min-width:0"><b>${nx.t}</b><small>${A_DAYS.find(d=>d.k===nx.day).label} · ${nx.c}</small><small style="color:${C.green}">Anotado${nx.fijo?' · turno fijo':''}</small></div></div>`:`<div style="color:${C.muted};font-size:13px;margin-top:10px">No tenés clases reservadas.</div>`}
   <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:12.5px;color:${C.muted}"><span>${ic('ticket',14)} Pack: te quedan <b style="color:#FAFAFA">${a.credits}</b> clases</span><span>3 vencen el 05/12</span></div></div>`})()}`;
