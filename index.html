@@ -2011,9 +2011,9 @@ const ROLE={dueno:{name:GYM.owner,label:'Dueño · Admin'},recepcion:{name:'Bren
 function renderPanel(sub){
  const r=state.role,B=BIZ[state.biz];
  const item=NAV.flatMap(g=>g.items).find(i=>i[0]===sub);
- const hidden=item&&(item[3]?.hideFor?.includes(r)||r==='nutri'&&sub!=='nutricion'&&sub!=='dashboard'&&sub!=='reportes'||r==='kine'&&sub!=='kinesio'&&sub!=='dashboard'&&sub!=='reportes');
+ const hidden=item&&(item[3]?.hideFor?.includes(r)||r==='nutri'&&sub!=='nutricion'&&sub!=='dashboard'&&sub!=='reportes'&&sub!=='mensajes'||r==='kine'&&sub!=='kinesio'&&sub!=='dashboard'&&sub!=='reportes'&&sub!=='mensajes');
  const off=item&&item[3]?.mod&&!has(item[3].mod);
- const nav=NAV.map(g=>{const its=g.items.filter(([k,, ,o={}])=>(!o.mod||has(o.mod))&&(r!=='nutri'||k==='nutricion'||k==='dashboard'||k==='reportes')&&(r!=='kine'||k==='kinesio'||k==='dashboard'||k==='reportes'));if(!its.length)return '';return `<h6>${g.g}</h6>`+its.map(([k,n,i,o={}])=>{
+ const nav=NAV.map(g=>{const its=g.items.filter(([k,, ,o={}])=>(!o.mod||has(o.mod))&&(r!=='nutri'||k==='nutricion'||k==='dashboard'||k==='reportes'||k==='mensajes')&&(r!=='kine'||k==='kinesio'||k==='dashboard'||k==='reportes'||k==='mensajes'));if(!its.length)return '';return `<h6>${g.g}</h6>`+its.map(([k,n,i,o={}])=>{
    if(o.hideFor?.includes(r))return `<a class="locked" title="${n}: ${ROLE[r].label} no tiene acceso">${ic(i)}<span class="lbl">${n}</span><span class="soon">${ic('lock',11)}</span></a>`;
    return `<a class="${k===sub||k==='socios'&&sub==='alumnos'?'on':''}" title="${n}" ${o.soon?`onclick="toast('Módulo en desarrollo: llega en una próxima versión')"`:`href="#dueno-${k}"`}>${ic(i)}<span class="lbl">${n}</span>${o.soon?'<span class="soon">PRONTO</span>':''}${o.isNew?'<span class="new">NUEVO</span><i class="ndot"></i>':''}</a>`}).join('')}).join('');
  const body=hidden?`<div class="page"><div class="empty">${ic('lock',28)}<h3 style="margin:10px 0 6px">Sin acceso con el rol ${ROLE[r].label}</h3><p>${r==='profe'?'El profe no ve cobros, caja, kiosco, accesos ni cámaras.':'Este módulo tiene datos sensibles.'} Cambiá a “Dueño” en el menú.</p></div></div>`
@@ -5174,6 +5174,410 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 @media(max-width:900px){.em-pu{display:none}.em-tr{grid-template-columns:130px minmax(0,1fr);gap:8px}.em-pl{grid-column:1/-1;text-align:left;margin:-4px 0 6px}.em-tr.em-th{grid-template-columns:130px minmax(0,1fr)}.em-nm .av{display:none}.em-k{grid-template-columns:1fr}.em-qr{width:180px;height:180px}}
 @media(max-width:640px){.em-ct td small,.em-et td small{display:none}.em-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.em-tr,.em-tr.em-th{grid-template-columns:96px minmax(0,1fr)}.em-nm small{display:none}.em-g .nm{min-width:110px;max-width:120px}.em-g td.nm small{display:none}.em-dr{grid-template-columns:64px 1fr auto;font-size:12px}.em-dr .hh,.em-dr>span:last-child:not(.pill){display:none}.em-fx b{font-size:18px}.em-li{flex-wrap:wrap}.em-li .em-bt{width:100%;justify-content:flex-end}.em-lg{display:none}.em-mline .btn .lbl{display:none}}
 @media print{.em-chips{display:none}}
+</style>`);
+
+/* ============ Mensajes (2026-12-17): chats 1 a 1, grupos, avisos masivos, automáticos, plantillas y horario de atención ============
+   Unifica lo que ya existía: campanita, aviso del dueño al equipo, aviso a la clase del profe, cancelación de clase con motivo
+   y pedidos del nutri y del kine al profe. Privacidad: los chats del nutri y del kine con sus pacientes son clínicos:
+   no los ve recepción ni el dueño. Cada uno ve solo sus chats; recepción y el dueño comparten la bandeja "Recepción". */
+Object.assign(IC,{
+ send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+ mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10a7 7 0 0 1-14 0"/><path d="M12 19v3"/>',
+ img:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+ mega:'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+ zap:'<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+ mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+ wa:'<path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9.5 9.5c0 3 2 5 5 5l1-1.5-2-1-1 .8c-1-.4-1.9-1.3-2.3-2.3l.8-1-1-2Z"/>',
+ ck2:'<path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/>',
+ mute:'<path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5"/><path d="M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="m2 2 20 20"/>',
+ tpl:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M8 12h8M8 16h5"/>'});
+const MG_AL=['carlos','ana','sofia','joaquin','maria'],MG_STAFF=['dueno','recep','profe','profe2','nutri','kine','emp'];
+function mgProfe(){return state.biz==='BOX'?'Rodrigo Pérez':state.biz==='PT'?'Laura Gómez':'Diego Morales'}
+const MG_PP={dueno:()=>[GYM.owner,'Dueño'],recep:()=>['Brenda Quiroga','Recepción'],profe:()=>[mgProfe(),'Profe'],profe2:()=>[mgProfe()==='Laura Gómez'?'Diego Morales':'Laura Gómez','Profe'],nutri:()=>['Lic. Valeria Paz','Nutricionista'],kine:()=>[KI_STAFF.jf.n,'Kinesiólogo'],emp:()=>['Jorge Acosta','Limpieza'],carlos:()=>['Carlos Méndez','Alumno'],ana:()=>['Ana Ruiz','Alumna'],sofia:()=>['Sofía Benítez','Alumna'],joaquin:()=>['Joaquín Herrera','Alumno'],maria:()=>['María Fernández','Alumna']};
+const mgN=k=>MG_PP[k]?MG_PP[k]()[0]:k,mgR=k=>MG_PP[k]?MG_PP[k]()[1]:'',mgF=k=>mgN(k).replace(/^Lic\. /,'').split(' ')[0],mgIni=k=>ini(mgN(k).replace(/^Lic\. /,''));
+/* horario de atención (martes 16/12, 17:20): la nutri no atiende los martes y la otra profe es de la mañana */
+const MG_HRS={profe:{t:'Lun a sáb · 8 a 21 h',open:true},profe2:{t:'Lun a vie · 7 a 13 h',open:false,next:'mañana a las 7:00'},nutri:{t:'Lun, mié y vie · 9 a 18 h',open:false,next:'el miércoles a las 9:00'},kine:{t:'Mar a jue 17 a 20 h · vie 9 a 12 h',open:true},recep:{t:'Todos los días · 7 a 22 h',open:true},dueno:{t:'Sin horario fijo',open:true},emp:{t:'Su turno · 17:30 a 23 h',open:true}};
+function mgMe(){const m=route().mode;if(m==='dueno')return {dueno:'dueno',recepcion:'recep',profe:'profe',nutri:'nutri',kine:'kine'}[state.role]||'dueno';return {profe:'profe',duenoapp:'dueno',alumno:'carlos',web:'carlos',nutriapp:'nutri',kineapp:'kine',empapp:'emp'}[m]||'dueno'}
+const mgStaff=(me=mgMe())=>MG_STAFF.includes(me);
+function mgS(){if(state.mg)return state.mg;const P2=mgF('profe2');
+ const C=[
+ {id:'c1',ty:'dm',m:['profe','carlos'],u:{profe:2},L:[
+  {d:'Hoy',f:'carlos',h:'16:02',t:'Profe, ¿el press inclinado lo hago con mancuernas o en la Smith? A esta hora siempre está ocupada',rd:1},
+  {f:'profe',h:'16:10',t:'Con mancuernas, mismas series. Bajá 2 kg por mano la primera semana 💪',rd:1},
+  {f:'carlos',h:'16:11',au:'0:18',rd:1},
+  {f:'carlos',h:'17:12',img:'La polea alta hace un ruido raro'},
+  {f:'carlos',h:'17:12',t:'¿La sigo usando o espero a que la revisen?'}]},
+ {id:'c2',ty:'dm',clin:1,m:['nutri','carlos'],u:{carlos:1},L:[
+  {d:'Vie 12/12',f:'nutri',h:'10:05',t:'Carlos, ¿cómo te fue con las colaciones esta semana?',rd:1},
+  {f:'carlos',h:'13:40',img:'Mi almuerzo de hoy',rd:1},
+  {f:'carlos',h:'13:40',t:'Así lo armé, ¿va bien?',rd:1},
+  {f:'nutri',h:'14:02',t:'¡Muy bien! Sumale una fruta a la media tarde y estás perfecto 🍎',rd:1},
+  {f:'carlos',h:'23:14',t:'¿Puedo cambiar la cena por la opción 2 los días que entreno tarde?',rd:1,held:'Fuera de su horario: le llegó el lunes a las 9:00'},
+  {d:'Lun 15/12',f:'nutri',h:'09:20',t:'Sí, la opción 2 está pensada para eso. Ya te la marqué en el plan.'}]},
+ {id:'c3',ty:'dm',clin:1,m:['kine','carlos'],L:[
+  {d:'Mié 10/12',f:'kine',h:'18:30',t:'Carlos, ¿cómo sigue el hombro con las elevaciones laterales?',rd:1},
+  {f:'carlos',h:'18:45',t:'Molestia 3 de 10 al final de la serie',rd:1},
+  {f:'kine',h:'19:02',t:'Bajamos a 6 kg y sumamos rotación externa con banda. Tu profe lo ve como restricción, sin el diagnóstico.',rd:1}]},
+ {id:'c4',ty:'rec',m:['carlos','recep'],L:[
+  {d:'Ayer',f:'carlos',h:'10:12',t:'¿Puedo pagar la cuota en efectivo el jueves?',rd:1},
+  {f:'recep',h:'10:20',t:'Sí, hasta el jueves a las 20 h sin recargo 👍',rd:1}]},
+ {id:'c5',ty:'rec',m:['ana','recep'],u:{recep:1},L:[
+  {d:'Hoy',f:'ana',h:'17:01',t:'Hola, me olvidé una campera negra en el vestuario de mujeres. ¿La guardaron?'}]},
+ {id:'c6',ty:'dm',m:['dueno','profe'],u:{profe:1},L:[
+  {d:'Hoy',f:'dueno',h:'15:40',t:`${mgF('profe')}, ¿podés cubrir Funcional del sábado a las 9? ${P2} está de licencia`,rd:1},
+  {f:'profe',h:'15:52',t:'Dale, la tomo',rd:1},
+  {f:'dueno',h:'15:53',t:'Gracias 🙌 Ya la paso a tu nombre en la agenda'}]},
+ {id:'c7',ty:'dm',m:['nutri','profe'],L:[
+  {d:'Dom 14/12',f:'nutri',h:'11:00',card:{ty:'ped',t:'Ana Ruiz · bajar volumen de piernas',b:'Esta semana está en déficit. Mantené la intensidad y sacá una serie por ejercicio.',btn:'Ver ficha'},rd:1},
+  {f:'profe',h:'12:30',t:'Hecho, ya le saqué una serie',rd:1}]},
+ {id:'c8',ty:'dm',m:['kine','profe'],u:{profe:1},L:[
+  {d:'Hoy',f:'kine',h:'11:15',card:{ty:'ped',t:'María Fernández · evitar sentadilla profunda',b:'Fase 2 de rodilla. Con precaución: prensa hasta 90°. Te propongo una rutina completa.',btn:'Ver propuesta'}}]},
+ {id:'c9',ty:'grp',team:1,ti:'Equipo',sub:'Dueño, recepción, profes, nutri, kine y personal',m:MG_STAFF.slice(),u:{profe:1,profe2:1,nutri:1,kine:1},L:[
+  {d:'Hoy',f:'dueno',h:'17:00',card:{ty:'aviso',t:'Sábado limpieza profunda de la sala 1',b:'De 8 a 10 no se usa la sala 1. Pasen las clases de funcional al salón 2.'},seen:'Lo vieron 3 de 6'},
+  {f:'recep',h:'17:04',t:'Anotado, pongo el cartel en recepción'},
+  {f:'emp',h:'17:06',t:'El sábado llego 7:30 para arrancar'}]},
+ {id:'c10',ty:'grp',cls:'Funcional 18:00',ti:'Funcional 18:00',sub:'Lun a vie · 12 alumnos',only:1,m:['profe','carlos','ana','sofia'],u:{carlos:1},L:[
+  {d:'Ayer',f:'profe',h:'20:10',card:{ty:'aviso',t:'Mañana traigan soga',b:'Arrancamos 5 minutos antes con la entrada en calor.'},seen:'Lo vieron 11 de 12'},
+  {d:'Hoy',sys:1,f:'profe',h:'08:30',card:{ty:'cx',t:'Jueves 18/12 · 18:00 cancelada',b:'Motivo: mantenimiento del salón. Te devolvimos la clase al pack.'}}]},
+ {id:'c11',ty:'dm',m:['dueno','emp'],L:[
+  {d:'Hoy',f:'dueno',h:'13:10',t:'Jorge, mañana entrá a las 18 que hay evento en el salón 2',rd:1},
+  {f:'emp',h:'13:25',t:'Ok, ahí estoy',rd:1}]},
+ {id:'c12',ty:'dm',m:['profe','sofia'],L:[
+  {d:'Hoy',f:'profe',h:'15:00',t:'Sofi, hace 19 días que no venís, ¿todo bien? Si querés te paso la rutina a la mañana'}]},
+ {id:'c13',ty:'dm',clin:1,m:['nutri','ana'],L:[
+  {d:'Lun 15/12',f:'ana',h:'12:10',t:'Hoy no llegué a la colación de la mañana, ¿la paso para la tarde?',rd:1},
+  {f:'nutri',h:'12:40',t:'Sí, sin problema. Que no pasen más de 4 horas entre comidas.',rd:1}]},
+ {id:'c14',ty:'dm',clin:1,m:['kine','maria'],u:{kine:1},L:[
+  {d:'Hoy',f:'maria',h:'16:20',t:'¿Hoy puedo hacer bici o la dejo para la semana que viene?'}]},
+ {id:'c15',ty:'dm',m:['profe','joaquin'],L:[
+  {d:'Lun 15/12',f:'joaquin',h:'19:30',au:'0:32',rd:1},
+  {f:'profe',h:'19:45',t:'Sí, mañana lo vemos en la clase',rd:1}]},
+ {id:'c16',ty:'rec',m:['joaquin','recep'],L:[
+  {d:'Hoy',f:'joaquin',h:'15:30',t:'¿Hay lugar para dejar la bici?',rd:1},
+  {f:'recep',h:'15:34',t:'Sí, en el subsuelo, al lado de la escalera',rd:1}]}];
+ const A=[
+  {id:'a1',t:'Feriado: el jueves 25 y el viernes 26 cerramos',b:'Volvemos el sábado 27 a las 9. ¡Felices fiestas!',aud:'Todos los socios',n:342,ch:['app','mail'],at:'Hoy 11:00',rd:214,by:'dueno'},
+  {id:'a2',t:'Sábado limpieza profunda de la sala 1',b:'De 8 a 10 no se usa la sala 1. Pasen las clases de funcional al salón 2.',aud:'Equipo',n:6,ch:['app'],at:'Hoy 17:00',rd:3,by:'dueno',team:1},
+  {id:'a3',t:'Funcional jue 18/12 18:00 cancelada',b:'Motivo: mantenimiento del salón. Se devolvió la clase al pack.',aud:'Funcional 18:00',n:12,ch:['app','wa'],at:'Hoy 08:30',rd:10,by:'profe',cx:1,auto:1},
+  {id:'a4',t:'Mañana traigan soga',b:'Arrancamos 5 minutos antes con la entrada en calor.',aud:'Funcional 18:00',n:12,ch:['app'],at:'Ayer 20:10',rd:11,by:'profe'},
+  {id:'a5',t:'Nueva clase de Hyrox los sábados a las 10',b:'Cupo de 16. Ya se puede reservar desde la app.',aud:'Actividad: Funcional y Crossfit',n:96,ch:['app','wa'],at:'Vie 12/12',rd:71,by:'dueno'},
+  {id:'a6',t:'Tu cuota está vencida',b:'Podés pagarla desde la app con Mercado Pago o en recepción.',aud:'Cuota vencida',n:23,ch:['wa'],at:'Jue 11/12',rd:19,by:'recep'}];
+ const R=[
+  {i:'card',n:'Cuota por vencer',w:'3 días antes del vencimiento',ch:['app','wa'],on:1,s:41,t:'Hola {nombre}, tu cuota vence el {vence}. Podés pagarla desde la app.'},
+  {i:'alert',n:'Cuota vencida',w:'Al día siguiente de vencer',ch:['wa'],on:0,s:0,t:'Hola {nombre}, tu cuota venció el {vence}. Si ya pagaste, no hace falta que hagas nada.'},
+  {i:'cal',n:'Recordatorio de clase',w:'2 h antes de cada reserva',ch:['app'],on:1,s:1284,t:'Hoy tenés {clase} a las {hora}. Si no podés venir, cancelá desde la app y liberás el lugar.'},
+  {i:'clock',n:'Recordatorio de turno (nutri y kine)',w:'24 h antes del turno',ch:['app','wa'],on:1,s:64,t:'Mañana tenés turno a las {hora} con {profesional}.',x:'No dice de qué es el turno: es un dato de salud.'},
+  {i:'x',n:'Clase cancelada',w:'Apenas se cancela, con el motivo',ch:['app','wa'],on:1,s:9,t:'Se canceló {clase} del {día} a las {hora}. Motivo: {motivo}. Te devolvimos la clase al pack.',x:'Llega siempre, aunque el alumno haya silenciado los avisos.'},
+  {i:'users',n:'Se liberó un lugar',w:'Al instante, a la lista de espera',ch:['app'],on:1,s:37,t:'¡Se liberó un lugar en {clase} de las {hora}! Reservalo antes que otro.'},
+  {i:'sparkle',n:'Cumpleaños',w:'El día del cumpleaños, a las 9',ch:['app'],on:1,s:18,t:'¡Feliz cumple, {nombre}! 🎂 Hoy tenés un batido de regalo en el kiosco.'},
+  {i:'heart',n:'Hace 2 semanas que no venís',w:'A los 14 días sin venir',ch:['app','mail'],on:1,s:27,t:'¡Te extrañamos, {nombre}! Hace {días} días que no venís. ¿Te guardo un lugar esta semana?',x:'También le avisa a su profe, en “Para revisar”.'},
+  {i:'userplus',n:'Bienvenida',w:'Al darse de alta',ch:['app','mail'],on:1,s:12,t:'¡Bienvenido a {gimnasio}, {nombre}! Bajate la app y reservá tu primera clase.'}];
+ const T=[
+  {n:'Clase cancelada',t:'Hoy se suspende {clase} de las {hora} por {motivo}. Te devolvimos la clase al pack.',w:'Equipo'},
+  {n:'Rutina nueva',t:'Hola {nombre}, te cargué la rutina nueva. Mirala en la app y cualquier duda me escribís.',w:'Profes'},
+  {n:'Te extrañamos',t:'Hola {nombre}, hace un tiempo que no te vemos. ¿Te guardo un lugar esta semana?',w:'Todos'},
+  {n:'Cuota por vencer',t:'Hola {nombre}, te recordamos que tu cuota vence el {vence}. Podés pagar desde la app.',w:'Recepción'},
+  {n:'Objeto perdido',t:'Hola {nombre}, sí, lo tenemos en recepción. Lo podés retirar cuando vengas.',w:'Recepción'},
+  {n:'Confirmar turno',t:'Hola {nombre}, te confirmo el turno del {día} a las {hora}.',w:'Nutri y kine'},
+  {n:'Feriado',t:'El {día} el gimnasio permanece cerrado. ¡Nos vemos el {vuelta}!',w:'Dueño'}];
+ return state.mg={C,A,R,T,sec:'chats',asec:'chats',q:'',f:'',open:null,bc:0,clk:20,nf:null,
+  mute:{gym:0,promo:1,clase:0,cuota:0,cumple:0},chn:{app:1,mail:1,wa:0},
+  hrs:{days:[1,1,1,1,1,1,0],from:'08:00',to:'21:00',hold:1,lic:1,auto:0}}}
+function mgLayer(h){if(!$('#layer')){const d=document.createElement('div');d.id='layer';$('#app').appendChild(d)}openLayer(h)}
+const mgC=id=>mgS().C.find(c=>c.id===id);
+function mgClock(){const S=mgS();S.clk=Math.min(59,S.clk+1);return '17:'+pad(S.clk)}
+function mgDayN(d){return d==='Hoy'?16:d==='Ayer'?15:+((d||'').match(/(\d+)\//)||[0,16])[1]}
+function mgLastD(c){let d='Hoy';c.L.forEach(m=>{if(m.d)d=m.d});return d}
+function mgKey(c){const l=c.L[c.L.length-1];if(!l)return (c.bump||0)*1e6;return (c.bump||0)*1e6+mgDayN(mgLastD(c))*1440+(+l.h.slice(0,2))*60+(+l.h.slice(3))}
+const mgVis=(c,me=mgMe())=>c.ty==='rec'&&(me==='recep'||me==='dueno')||c.m.includes(me);
+const mgUk=(c,k)=>c.ty==='rec'&&MG_STAFF.includes(k)?'recep':k;
+const mgUn=(c,me=mgMe())=>(c.u||{})[mgUk(c,me)]||0;
+function mgList(me=mgMe()){return mgS().C.filter(c=>mgVis(c,me)).sort((a,b)=>mgKey(b)-mgKey(a))}
+function mgUnT(me=mgMe()){return mgList(me).reduce((a,c)=>a+mgUn(c,me),0)}
+function mgOther(c,me){return c.m.find(k=>k!==me&&k!=='recep')||c.m.find(k=>k!==me)}
+function mgTi(c,me=mgMe()){return c.ty==='grp'?c.ti:c.ty==='rec'&&!mgStaff(me)?'Recepción':mgN(mgOther(c,me))}
+function mgSub(c,me=mgMe()){if(c.ty==='grp')return c.sub;if(c.ty==='rec')return mgStaff(me)?'Le escribió a recepción':'Brenda y el equipo de recepción';return mgR(mgOther(c,me))}
+function mgAv(c,me=mgMe(),sz=36){const st=`width:${sz}px;height:${sz}px`;if(c.ty==='grp')return `<span class="mg-av g" style="${st}">${ic(c.cls?'cal':'users',Math.round(sz*.46))}</span>`;if(c.ty==='rec'&&!mgStaff(me))return `<span class="mg-av s" style="${st}">${ic('door',Math.round(sz*.46))}</span>`;const o=mgOther(c,me);return `<span class="mg-av ${MG_AL.includes(o)?'':'s'}" style="${st}">${mgIni(o)}</span>`}
+function mgKind(c){return c.ty==='grp'?'grupos':c.m.some(k=>MG_AL.includes(k))?'alumnos':'equipo'}
+function mgMineMsg(m,c,me){return m.f===me||(c.ty==='rec'&&mgStaff(me)&&m.f==='recep')}
+function mgPrevTxt(m,c,me){if(!m)return 'Todavía no hay mensajes';const who=mgMineMsg(m,c,me)&&!m.sys?'Vos: ':c.ty==='grp'&&!m.sys?mgF(m.f)+': ':'';return esc(who+(m.card?(m.card.ty==='cx'?'Clase cancelada · ':m.card.ty==='ped'?'Pedido · ':'Aviso · ')+m.card.t:m.img?'📷 Foto':m.au?'🎤 Audio '+m.au:m.t))}
+const mgChIc=k=>`<span class="mg-ch" title="${{app:'App (notificación)',mail:'Mail',wa:'WhatsApp'}[k]}">${ic({app:'phone',mail:'mail',wa:'wa'}[k],13)}</span>`;
+const mgSecs=(me,app)=>me==='carlos'?[['chats','Chats'],['avisos','Avisos'],['ajustes','Ajustes']]
+ :app?[['chats','Chats'],...(['dueno','recep','profe','emp'].includes(me)?[['avisos','Avisos']]:[]),...(me==='dueno'?[['auto','Automáticos']]:[]),['ajustes','Ajustes']]
+ :[['chats','Chats'],...(['dueno','recep','profe','emp'].includes(me)?[['avisos','Avisos']]:[]),...(me==='dueno'?[['auto','Automáticos']]:[]),...(me!=='emp'?[['plantillas','Plantillas']]:[]),['horario','Horario de atención']];
+const mgCanAviso=me=>['dueno','recep','profe'].includes(me);
+const mgApp=()=>!['dueno','web'].includes(route().mode);
+
+/* ---------- burbujas, hilo y escribir ---------- */
+function mgCard(k,c){const L={aviso:c&&c.team?'AVISO AL EQUIPO':'AVISO',cx:'CLASE CANCELADA',ped:'PEDIDO AL PROFE'}[k.ty];return `<div class="mg-card ${k.ty}"><div class="k">${ic(k.ty==='cx'?'x':k.ty==='ped'?'clip':'mega',12)}${L}</div><b>${esc(k.t)}</b>${k.b?`<p>${esc(k.b)}</p>`:''}${k.btn?`<button class="mg-cb" onclick="toast('Abre la ficha del alumno con el pedido. El profe no ve el diagnóstico')">${k.btn}</button>`:''}</div>`}
+const MG_BARS=[6,10,15,8,12,17,9,5,11,16,7,13,10,6,12,8,14,9,6,11];
+function mgMsgs(c,me){let d0=null,f0=null;if(!c.L.length)return `<div class="mg-first">${ic('msg',22)}<span>Todavía no hay mensajes. Escribí el primero.</span></div>`;
+ return c.L.map(m=>{let h='';const d=m.d||d0;if(d!==d0){h+=`<div class="mg-day"><span>${d}</span></div>`;d0=d;f0=null}
+  if(m.sys){f0=null;return h+`<div class="mg-sys">${mgCard(m.card,c)}<span class="mg-tm">${m.h} · automático</span></div>`}
+  const mine=mgMineMsg(m,c,me),lab=f0!==m.f&&(c.ty==='grp'&&!mine||c.ty==='rec'&&mine&&m.f!==me);f0=m.f;
+  const body=m.card?mgCard(m.card,c):m.img?`<div class="mg-img">${ic('img',24)}<small>${esc(m.img)}</small></div>`:m.au?`<div class="mg-au"><button onclick="toast('Reproduce el audio')" aria-label="Reproducir">${ic('play',13)}</button><i>${MG_BARS.map(x=>`<b style="height:${x}px"></b>`).join('')}</i><small>${m.au}</small></div>`:`<p>${esc(m.t)}</p>`;
+  return h+`<div class="mg-b ${mine?'me':''} ${m.card?'cd':''}">${lab?`<small class="mg-who">${esc(c.ty==='rec'?mgF(m.f)+' · recepción':mgN(m.f))}</small>`:''}${body}<span class="mg-tm">${m.seen&&mine?`<span class="mg-seen">${m.seen}</span>`:''}${m.h}${mine?`<span class="mg-ck ${m.rd?'rd':''}" title="${m.rd?'Leído':'Enviado'}">${ic(m.rd?'ck2':'check',13)}</span>`:''}</span></div>${m.held?`<div class="mg-held ${mine?'me':''}">${ic('clock',12)}${esc(m.held)}</div>`:''}`}).join('')}
+function mgRead(c,me){const k=mgUk(c,me);if(c.u&&c.u[k])c.u[k]=0;c.L.forEach(m=>{if(!mgMineMsg(m,c,me)&&!m.held)m.rd=1})}
+function mgHours(o){return o&&MG_HRS[o]}
+function mgComposer(c,me){
+ if(c.only&&!['profe','dueno'].includes(me))return `<div class="mg-lock">${ic('mega',14)}<span>En este grupo solo escribe ${esc(mgF('profe'))}. Para una consulta, escribile por privado.</span></div>`;
+ const o=c.ty==='dm'?mgOther(c,me):null,H=mgHours(o),off=H&&!H.open&&!mgStaff(me);
+ return `${off?`<div class="mg-off">${ic('clock',13)}<span>${esc(mgF(o))} atiende ${H.t.toLowerCase()}. Si escribís ahora, le llega ${H.next}.</span></div>`:''}<div class="mg-cmp">${mgStaff(me)?`<button class="mg-ib" title="Plantillas" aria-label="Plantillas" onclick="mgTpl('${c.id}')">${ic('tpl',18)}</button>`:''}<button class="mg-ib" title="Foto" aria-label="Foto" onclick="mgPost('${c.id}',{img:'Foto de la galería'})">${ic('img',18)}</button><input id="mgIn" placeholder="Escribí un mensaje…" autocomplete="off" onkeydown="if(event.key==='Enter')mgSend('${c.id}')"><button class="mg-ib" title="Audio" aria-label="Audio" onclick="mgPost('${c.id}',{au:'0:0'+(4+Math.floor(Math.random()*5))})">${ic('mic',18)}</button><button class="mg-send" title="Enviar" aria-label="Enviar" onclick="mgSend('${c.id}')">${ic('send',17)}</button></div>`}
+function mgThread(c,me,app){mgRead(c,me);const o=c.ty==='dm'?mgOther(c,me):null,H=mgHours(o);
+ const tags=[c.clin?`<span class="pill mg-pc">${ic('lock',11)}Clínico · solo ustedes dos</span>`:'',c.only?`<span class="pill gray">${ic('mega',11)}Solo escribe el profe</span>`:'',H&&!mgStaff(me)?`<span class="pill ${H.open?'ok':'gray'}">${H.open?'Atiende ahora':'Fuera de horario'}</span>`:''].join('');
+ const back=app?`<button class="mg-bk on" aria-label="Volver" onclick="go('#${route().mode}-mensajes')">${ic('chevl',20)}</button>`:`<button class="mg-bk" aria-label="Volver" onclick="mgS().open=null;render()">${ic('chevl',20)}</button>`;
+ const act=c.ty==='grp'&&['profe','dueno'].includes(me)&&c.cls?`<button class="mg-ib" title="Quién escribe en el grupo" onclick="mgOnly('${c.id}')">${ic('gear',17)}</button>`:o&&MG_AL.includes(o)&&mgStaff(me)?`<button class="mg-ib" title="Ver ficha" onclick="toast('Abre la ficha de ${esc(mgN(o))}')">${ic('user',17)}</button>`:'';
+ return `<div class="mg-thh">${back}${mgAv(c,me,app?34:38)}<div class="mg-tt"><b>${esc(mgTi(c,me))}${c.clin&&app?` ${ic('lock',12)}`:''}</b><small>${esc(mgSub(c,me))}${H?' · '+H.t:''}</small></div>${app?'':`<div class="mg-tags">${tags}</div>`}${act}</div>${app&&(c.clin||c.only)?`<div class="mg-atag">${c.clin?`${ic('lock',12)}Chat clínico: solo ${esc(mgF(o))} y vos. Ni el dueño ni recepción lo ven.`:`${ic('mega',12)}Grupo de la clase: avisos y cancelaciones.`}</div>`:''}
+ <div class="mg-msgs">${mgMsgs(c,me)}</div>${mgComposer(c,me)}`}
+function mgPush(c,m){c.L.push({d:mgLastD(c)==='Hoy'&&c.L.length?undefined:'Hoy',h:mgClock(),...m});const S=mgS();c.bump=++S.bc;c.u=c.u||{};c.m.forEach(k=>{if(k!==m.f){const uk=mgUk(c,k);c.u[uk]=(c.u[uk]||0)+1}});return c.L[c.L.length-1]}
+function mgSend(id){const i=$('#mgIn'),t=(i&&i.value||'').trim();if(!t){if(i)i.focus();return}mgPost(id,{t})}
+function mgPost(id,x){const c=mgC(id),me=mgMe(),o=c.ty==='dm'?mgOther(c,me):null,H=mgHours(o),held=H&&!H.open&&!mgStaff(me);
+ const m=mgPush(c,{f:me,...x,rd:0});if(held){m.held=`En espera: le llega ${H.next}, en su horario`;toast(`${mgF(o)} no está atendiendo: le llega ${H.next}`)}
+ mgRe();if(!held&&!c.only)setTimeout(()=>{m.rd=1;mgRe(1)},1700)}
+function mgOnly(id){const c=mgC(id);c.only=!c.only;mgRe();toast(c.only?'Ahora solo escribís vos: los alumnos leen y responden por privado':'Ahora todos los del grupo pueden escribir')}
+/* re-dibuja sin perder lo que se está escribiendo */
+function mgRe(soft){const i=$('#mgIn'),val=i?i.value:'',foc=i&&document.activeElement===i;
+ if(mgApp()){const v=$('#aview'),sub=route().sub,m=route().mode;if(!v||!['chat','mensajes'].includes(sub))return;const st=v.scrollTop;v.innerHTML=m==='alumno'?aScreen(state.a.screen||state.a.tab):m==='nutriapp'?NSCR[sub]():m==='kineapp'?KSCR[sub]():m==='empapp'?ESCR[sub]():PSCR[sub]();hydrateIcons(v);v.scrollTop=sub==='chat'?v.scrollHeight:st}
+ else if(soft){const b=$('#mgTh');const c=mgC(mgS().open)||mgList()[0];if(b&&c){b.innerHTML=mgThread(c,mgMe(),0);hydrateIcons(b)}const l=$('#mgLst');if(l){l.innerHTML=mgRows(mgMe());hydrateIcons(l)}}
+ else render();
+ mgBottom();const j=$('#mgIn');if(j){j.value=soft?val:'';if(foc||!soft)j.focus({preventScroll:true})}}
+function mgBottom(){const el=$('.mg-msgs');if(el&&!mgApp())el.scrollTop=el.scrollHeight;if(mgApp()&&route().sub==='chat'){const v=$('#aview');if(v)v.scrollTop=v.scrollHeight}}
+function mgFill(t){const i=$('#mgIn');if(i){i.value=t;i.focus()}}
+function mgTpl(id){const c=mgC(id),me=mgMe(),o=c.ty!=='grp'?mgOther(c,me):null,nm=o&&MG_AL.includes(o)?mgF(o):'{nombre}';
+ const L=mgS().T.map((t,i)=>{const tx=t.t.replace('{nombre}',nm).replace('{vence}','19/12').replace('{día}','jueves 18').replace('{hora}','18:00').replace('{clase}','Funcional').replace('{motivo}','mantenimiento del salón').replace('{vuelta}','sábado 27');return `<button class="mg-tr" onclick="${mgApp()?'aClose()':'closeLayer()'};mgFill(this.dataset.t)" data-t="${esc(tx)}"><b>${esc(t.n)}</b><small>${esc(tx)}</small></button>`}).join('');
+ if(mgApp())aSheet(`<div class="a-h1" style="font-size:20px">Plantillas</div><div class="a-sub">Tocá una y queda lista para enviar, con el nombre puesto.</div><div class="mg-tl">${L}</div>`);
+ else mgLayer(`<h3 style="font-size:16px;margin-bottom:4px">${ic('tpl',16)} Plantillas</h3><p style="color:var(--muted);font-size:12.5px;margin-bottom:10px">Tocá una y queda lista para enviar, con el nombre puesto. Las editás en Plantillas.</p><div class="mg-tl">${L}</div>`)}
+
+/* ---------- lista de chats ---------- */
+function mgFilt(me){const S=mgS(),q=(S.q||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');return mgList(me).filter(c=>(!S.f||(S.f==='unread'?mgUn(c,me)>0:mgKind(c)===S.f))&&(!q||(mgTi(c,me)+' '+c.L.map(m=>m.t||'').join(' ')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q)))}
+function mgRow(c,me,on,app){const l=c.L[c.L.length-1],n=mgUn(c,me),d=mgLastD(c),tm=!l?'':d==='Hoy'?l.h:d==='Ayer'?'Ayer':d.split(' ')[1];
+ return `<button class="mg-row ${on?'on':''} ${n?'un':''}" onclick="${app?`mgS().open='${c.id}';go('#${route().mode}-chat')`:`mgS().open='${c.id}';mgRe()`}">${mgAv(c,me,app?40:36)}<div class="mg-rt"><div class="a"><b>${esc(mgTi(c,me))}</b>${c.clin?ic('lock',11):''}${c.ty==='rec'&&mgStaff(me)?'<span class="mg-rtag">Recepción</span>':''}<span class="tm">${tm}</span></div><div class="b"><small>${mgPrevTxt(l,c,me)}</small>${n?`<i class="mg-n">${n}</i>`:''}</div></div></button>`}
+function mgRows(me,cur){const L=mgFilt(me),o=cur||mgC(mgS().open);return L.map(c=>mgRow(c,me,o&&o.id===c.id)).join('')||`<div class="mg-none">Ningún chat coincide.</div>`}
+function mgFOpts(me){const S=mgS(),n=mgList(me).filter(c=>mgUn(c,me)).length,al=['nutri','kine'].includes(me)?'Pacientes':'Alumnos';
+ return [['','Todos'],['unread',`Sin leer${n?' ('+n+')':''}`],...(mgStaff(me)?[['alumnos',al],['equipo','Equipo'],['grupos','Grupos']]:[])].map(([v,l])=>`<option value="${v}" ${S.f===v?'selected':''}>${l}</option>`).join('')}
+function mgPriv(me){const t=me==='dueno'?'Cada uno ve solo sus chats. Los del nutricionista y el kinesiólogo con sus pacientes son clínicos: no los ven ni el dueño ni recepción.':me==='recep'?'Ves la bandeja de Recepción y tus chats. Los chats clínicos (nutri y kine) no los ve recepción.':['nutri','kine'].includes(me)?'Tus chats con pacientes son clínicos: solo vos y el paciente. Ni el dueño ni recepción los ven.':'';return t?`<div class="mg-priv">${ic('lock',13)}<span>${t}</span></div>`:''}
+function mgChatsWeb(){const S=mgS(),me=mgMe();let cur=mgC(S.open);if(cur&&!mgVis(cur,me))cur=null;const show=cur||(innerWidth>760?mgFilt(me)[0]||mgList(me)[0]:null);if(show&&!cur&&innerWidth>760)S.open=show.id;
+ return `<div class="mg-in ${cur&&innerWidth<=760?'open':''}"><aside class="mg-ls"><div class="mg-lh"><label class="libsearch">${ic('search',15)}<input value="${esc(S.q)}" placeholder="Buscar chat o mensaje…" oninput="mgS().q=this.value;const l=$('#mgLst');l.innerHTML=mgRows(mgMe());hydrateIcons(l)"></label><select class="mg-fs" aria-label="Filtrar" onchange="mgS().f=this.value;const l=$('#mgLst');l.innerHTML=mgRows(mgMe());hydrateIcons(l)">${mgFOpts(me)}</select></div><div class="mg-lst" id="mgLst">${mgRows(me,show)}</div>${mgPriv(me)}</aside><section class="mg-th" id="mgTh">${show?mgThread(show,me,0):`<div class="mg-empty">${ic('msg',28)}<p>Elegí un chat</p></div>`}</section></div>`}
+
+/* ---------- avisos masivos ---------- */
+function mgAvList(me){const A=mgS().A;return me==='dueno'||me==='recep'?A:me==='profe'?A.filter(a=>a.by==='profe'||a.team):me==='carlos'?A.filter(a=>!a.team&&a.by!=='recep'):A.filter(a=>a.team)}
+function mgAvWeb(){const me=mgMe(),L=mgAvList(me);
+ return `<div class="mg-note">${ic('mega',14)}<span>${me==='profe'?'Lo que avisás o cancelás en tus clases queda acá y en el grupo de cada clase. Los avisos del dueño al equipo también.':'Todo lo que se avisó: lo que mandaste vos, los avisos de los profes a sus clases y las cancelaciones con motivo. Respetan lo que cada alumno silenció, salvo las cancelaciones.'}</span></div>
+ <div class="card np"><table class="tbl mg-avt"><thead><tr><th>Aviso</th><th>Para</th><th>Por</th><th>Enviado</th><th>Leído</th></tr></thead><tbody>${L.map(a=>`<tr onclick="mgAvOpen('${a.id}')" style="cursor:pointer"><td><div class="mg-avn"><span class="mg-avi ${a.cx?'bad':''}">${ic(a.cx?'x':'mega',15)}</span><div><b>${esc(a.t)}</b><small>${esc(a.b||'')}</small></div></div></td><td><span class="pill gray">${esc(a.aud)}</span><div class="mg-chs">${a.ch.map(mgChIc).join('')}</div></td><td>${a.auto?'Automático':esc(mgF(a.by))}</td><td class="mono">${a.at}</td><td><div class="mg-rdb"><i style="width:${Math.round(a.rd/a.n*100)}%"></i></div><small class="mono">${a.rd}/${a.n}</small></td></tr>`).join('')}</tbody></table></div>`}
+function mgAvOpen(id){const a=mgS().A.find(x=>x.id===id),me=mgMe(),pc=Math.round(a.rd/a.n*100),sil=a.team||a.cx?0:Math.round(a.n*.08);
+ const body=`<div class="mg-avd"><div><small>Enviado a</small><b class="mono">${a.n}</b></div><div><small>Lo leyeron</small><b class="mono">${a.rd} · ${pc}%</b></div><div><small>Silenciado</small><b class="mono">${sil}</b></div></div><p class="mg-avb">${esc(a.b||'')}</p><div class="mg-avm">${a.ch.map(k=>`<span class="pill gray">${ic({app:'phone',mail:'mail',wa:'wa'}[k],12)}${{app:'App',mail:'Mail',wa:'WhatsApp'}[k]}</span>`).join('')}<span class="pill gray">${esc(a.aud)}</span><span style="color:var(--muted);font-size:12px">${a.at} · ${a.auto?'automático':'por '+esc(mgN(a.by))}</span></div>${a.team?`<div class="mg-avm" style="margin-top:8px">${AD_COACHES().concat(['Brenda Quiroga','Lic. Valeria Paz','Jorge Acosta']).slice(0,6).map((n,i)=>`<span class="pill ${i<a.rd?'ok':'gray'}">${i<a.rd?'✓ ':''}${esc(n.replace(/^Lic\. /,'').split(' ')[0])}</span>`).join('')}</div>`:''}${sil?`<p style="color:var(--muted);font-size:12px;margin-top:10px">${sil} socios silenciaron estos avisos: lo ven en Mensajes, sin notificación.</p>`:''}`;
+ if(mgApp())aSheet(`<div class="a-h1" style="font-size:19px">${esc(a.t)}</div>${body}<button class="a-btn" onclick="aClose()">LISTO</button>`);else mgLayer(`<h3 style="font-size:17px;margin-bottom:12px;padding-right:30px">${esc(a.t)}</h3>${body}`)}
+const MG_TO_ALL=[['todos','Todos los socios',342],['plan','Por plan'],['act','Por actividad'],['venc','Cuota vencida',23],['clase','Una clase'],['equipo','Equipo',6]];
+const MG_TO_SUB={plan:['Pase Libre Musculación (128)','3 Veces por Semana (96)','Trimestral Pase Libre (41)','Pack 8 clases (77)'],act:['Funcional y Crossfit (96)','Pilates (44)','Spinning (31)','Musculación (171)'],clase:['Funcional 18:00 (12)','Pilates 19:00 (15)','Spinning 20:00 (14)'],mis:['Mis alumnos (18)']};
+function mgNf(){const S=mgS(),me=mgMe();if(!S.nf||S.nf.me!==me)S.nf={me,to:me==='profe'?'clase':'todos',sub:0,ch:{app:1,mail:0,wa:0},t:'',b:''};return S.nf}
+function mgAvForm(){const F=mgNf(),me=mgMe(),app=mgApp(),TO=me==='profe'?[['clase','Una de mis clases'],['mis','Mis alumnos',18]]:MG_TO_ALL,sub=MG_TO_SUB[F.to],n=sub?+sub[F.sub].match(/\((\d+)\)/)[1]:TO.find(t=>t[0]===F.to)[2],sil=F.to==='equipo'?0:Math.round(n*.08);
+ return `<div class="mg-fl">Para</div><div class="mg-tos">${TO.map(([v,l,c])=>`<button class="${F.to===v?'on':''}" onclick="mgNf().to='${v}';mgNf().sub=0;mgAvNew()">${l}${c?` <span>${c}</span>`:''}</button>`).join('')}</div>
+ ${sub?`<select class="mg-sel" onchange="mgNf().sub=+this.value;mgAvNew()">${sub.map((s,i)=>`<option value="${i}" ${F.sub===i?'selected':''}>${s}</option>`).join('')}</select>`:''}
+ <div class="mg-fl">Por dónde</div><div class="mg-tos">${[['app','App (notificación)','phone'],['mail','Mail','mail'],['wa','WhatsApp','wa']].map(([k,l,i])=>`<button class="${F.ch[k]?'on':''}" onclick="mgNf().ch.${k}=mgNf().ch.${k}?0:1;mgAvNew()">${ic(i,13)}${l}</button>`).join('')}</div>${F.ch.wa?`<div class="mg-hint">${ic('info',12)}WhatsApp sale por la cuenta de WhatsApp Business del gimnasio y Meta cobra cada mensaje.</div>`:''}
+ <input class="mg-inp" placeholder="Título (ej.: El jueves 25 cerramos)" value="${esc(F.t)}" oninput="mgNf().t=this.value"><textarea class="mg-inp" rows="3" placeholder="Mensaje (opcional)" oninput="mgNf().b=this.value">${esc(F.b)}</textarea>
+ <div class="mg-sum">${ic('users',14)}<span>Les llega a <b>${n}</b> ${F.to==='equipo'?'personas del equipo':'socios'}${sil?` · ${sil} silenciaron estos avisos y lo ven en Mensajes sin notificación`:''}.</span></div>
+ <div class="mg-fb"><button class="${app?'a-btn out':'btn ghost'}" onclick="toast('Elegís día y hora, y sale solo')">${ic('clock',15)}Programar</button><button class="${app?'a-btn':'btn pri'}" onclick="mgAvSend()">${ic('send',15)}Enviar</button></div>`}
+function mgAvNew(){const me=mgMe(),t=me==='profe'?'Aviso a una clase':'Aviso masivo';if(mgApp()){const l=$('#alayer .sheet'),y=l?l.scrollTop:0;aSheet(`<div class="a-h1" style="font-size:20px">${t}</div>${mgAvForm()}`);if(l){document.querySelectorAll('#alayer .sheet,#alayer .pscrim').forEach(e=>e.style.animation='none');$('#alayer .sheet').scrollTop=y}}
+ else{const was=$('#layer .modal.mg-mod');mgLayer(`<h3 style="font-size:17px;margin-bottom:6px">${ic('mega',16)} ${t}</h3>${mgAvForm()}`);const m=$('#layer .modal');m.classList.add('mg-mod');if(was)document.querySelectorAll('#layer .modal,#layer .scrim').forEach(e=>e.style.animation='none')}}
+function mgAvSend(){const F=mgNf(),me=mgMe(),t=(F.t||'').trim();if(!t){toast('Poné un título');return}const ch=Object.keys(F.ch).filter(k=>F.ch[k]);if(!ch.length){toast('Elegí por dónde sale');return}
+ const TO=me==='profe'?[['clase','Una de mis clases'],['mis','Mis alumnos',18]]:MG_TO_ALL,sub=MG_TO_SUB[F.to],lbl=sub?sub[F.sub].replace(/ \(\d+\)/,''):TO.find(x=>x[0]===F.to)[1],n=sub?+sub[F.sub].match(/\((\d+)\)/)[1]:TO.find(x=>x[0]===F.to)[2];
+ mgS().A.unshift({id:'a'+Date.now(),t,b:(F.b||'').trim(),aud:F.to==='plan'?'Plan: '+lbl:F.to==='act'?'Actividad: '+lbl:lbl,n,ch,at:'Hoy '+mgClock(),rd:0,by:me,team:F.to==='equipo'?1:0});
+ if(F.to==='equipo')mgTeamPost(t,(F.b||'').trim(),me);
+ if(F.to==='clase'){const g=mgClsGroup(lbl);mgPush(g,{f:me==='dueno'?'dueno':'profe',card:{ty:'aviso',t,b:(F.b||'').trim()},seen:'Lo vieron 0 de '+n})}
+ mgS().nf=null;if(mgApp())aClose();else closeLayer();mgS().sec='avisos';mgS().asec='avisos';mgRe();toast(`Aviso enviado a ${n} ${F.to==='equipo'?'personas del equipo':'socios'}`)}
+/* el aviso al equipo de siempre (campanita) ahora también queda en el grupo Equipo */
+function mgTeamPost(t,b,from='dueno'){mgPush(mgC('c9'),{f:from,card:{ty:'aviso',t,b},seen:'Lo vieron 0 de 6'});const r0=state.role;['profe','recepcion'].forEach(r=>{state.role=r;adNotes().unshift({t,b:b||null,a:'recién',u:true,o:true})});state.role=r0}
+function mgClsGroup(name){const S=mgS();let g=S.C.find(c=>c.cls===name);if(!g){g={id:'g'+Date.now(),ty:'grp',cls:name,ti:name,sub:'Grupo de la clase · lo arma solo la agenda',only:1,m:['profe','dueno','ana','sofia'],L:[]};S.C.push(g)}return g}
+function mgCancelPost(c,motivo,from='profe'){const name=`${c.name} ${c.h}`,g=mgClsGroup(name),dd=`${WEEK[c.d].d.slice(0,3)} ${WEEK[c.d].n}`;mgPush(g,{sys:1,f:from,card:{ty:'cx',t:`${dd} · ${c.h} cancelada`,b:`Motivo: ${motivo}. Te devolvimos la clase al pack.`}});mgS().A.unshift({id:'a'+Date.now(),t:`${name} ${dd} cancelada`,b:`Motivo: ${motivo}. Se devolvió la clase al pack.`,aud:name,n:c.b||10,ch:['app','wa'],at:'Hoy '+mgClock(),rd:0,by:from,cx:1,auto:1})}
+
+/* ---------- automáticos, plantillas, horario y ajustes del alumno ---------- */
+function mgAutoWeb(){const R=mgS().R;return `<div class="mg-note">${ic('zap',14)}<span>Salen solos, con el nombre de cada socio. Respetan lo que cada alumno silenció, salvo la clase cancelada, que llega siempre.</span></div><div class="card np mg-aul">${R.map((r,i)=>`<div class="mg-aur"><span class="mg-avi">${ic(r.i,15)}</span><div class="t" onclick="mgAuEdit(${i})"><b>${r.n}</b><small>${r.w}${r.x?' · '+r.x:''}</small></div><span class="mg-chs">${r.ch.map(mgChIc).join('')}</span><span class="dt">${r.on?r.s.toLocaleString('es-AR')+' este mes':'Apagado'}</span><button class="toggle ${r.on?'on':''}" aria-label="Prender o apagar ${r.n}" onclick="mgS().R[${i}].on=mgS().R[${i}].on?0:1;mgRe();toast(mgS().R[${i}].on?'Prendido: sale solo':'Apagado')"></button></div>`).join('')}</div>`}
+function mgFillVars(t){return t.replace(/\{nombre\}/g,'Carlos').replace(/\{vence\}/g,'19/12').replace(/\{clase\}/g,'Funcional').replace(/\{hora\}/g,'18:00').replace(/\{día\}/g,'jueves 18').replace(/\{días\}/g,'15').replace(/\{motivo\}/g,'mantenimiento del salón').replace(/\{profesional\}/g,'Lic. Julián Ferraro').replace(/\{gimnasio\}/g,BIZ[state.biz].name)}
+function mgAuEdit(i){const r=mgS().R[i],hl=esc(r.t).replace(/\{[^}]+\}/g,m=>`<span class="mg-var">${m}</span>`);
+ const b=`<p style="color:var(--muted);font-size:12.5px;margin:2px 0 10px">${r.w}${r.x?' · '+r.x:''}</p><div class="mg-fl">Texto</div><div class="mg-txv">${hl}</div><div class="mg-fl">Así le llega a Carlos</div><div class="mg-prv"><div class="mg-b"><p>${esc(mgFillVars(r.t))}</p><span class="mg-tm">09:00</span></div></div><div class="mg-avm" style="margin-top:10px">${r.ch.map(k=>`<span class="pill gray">${ic({app:'phone',mail:'mail',wa:'wa'}[k],12)}${{app:'App',mail:'Mail',wa:'WhatsApp'}[k]}</span>`).join('')}</div>`;
+ if(mgApp())aSheet(`<div class="a-h1" style="font-size:20px">${r.n}</div>${b}<button class="a-btn" onclick="aClose();toast('Guardado')">LISTO</button>`);else mgLayer(`<h3 style="font-size:17px">${ic(r.i,16)} ${r.n}</h3>${b}<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px"><button class="btn ghost" onclick="closeLayer()">Cerrar</button><button class="btn pri" onclick="closeLayer();toast('Texto guardado')">Guardar</button></div>`)}
+function mgTplWeb(){const me=mgMe();return `<div class="mg-note">${ic('tpl',14)}<span>Lo que escribís siempre, listo para mandar desde cualquier chat con el botón de plantillas. ${me==='dueno'?'Las del gimnasio las ve todo el equipo.':'Podés usar las del gimnasio y armar las tuyas.'}</span></div><div class="card np mg-aul">${mgS().T.map((t,i)=>`<div class="mg-aur"><span class="mg-avi">${ic('tpl',15)}</span><div class="t" onclick="toast('Editás el texto y las variables, como {nombre}')"><b>${esc(t.n)}</b><small>${esc(t.t)}</small></div><span class="pill gray">${t.w}</span><button class="btn ghost sm" onclick="toast('Editás el texto y las variables, como {nombre}')">${ic('edit',14)}</button></div>`).join('')}</div><button class="btn ghost" style="margin-top:10px" onclick="toast('Le ponés nombre y texto. Variables: {nombre}, {clase}, {hora}…')">${ic('plus',15)}Nueva plantilla</button>`}
+function mgHrsBox(){const H=mgS().hrs,me=mgMe(),D=['L','M','M','J','V','S','D'];
+ return `<div class="mg-days">${D.map((d,i)=>`<button class="${H.days[i]?'on':''}" onclick="mgS().hrs.days[${i}]=mgS().hrs.days[${i}]?0:1;mgRe()">${d}</button>`).join('')}<label>De <input value="${H.from}" onchange="mgS().hrs.from=this.value"></label><label>a <input value="${H.to}" onchange="mgS().hrs.to=this.value"></label></div>
+ ${[['hold','Fuera de horario no me llega nada','Los mensajes quedan en espera y te llegan al abrir. El alumno lo ve antes de escribir.'],['lic','En licencia o vacaciones, tampoco','Sale de Empleados: si estás de vacaciones, el alumno lo ve y puede escribir a recepción.'],['auto','Respuesta automática fuera de horario','“Hola, te respondo mañana a partir de las 8.”']].filter(x=>me!=='dueno'||x[0]!=='lic').map(([k,t,s])=>`<div class="mg-swr"><div><b>${t}</b><small>${s}</small></div><button class="toggle ${H[k]?'on':''}" aria-label="${t}" onclick="mgS().hrs.${k}=mgS().hrs.${k}?0:1;mgRe()"></button></div>`).join('')}`}
+function mgHorWeb(){const me=mgMe();return `<div class="mg-hg"><div class="card"><h3 class="mg-h3">${me==='dueno'?'Tu horario':'Mi horario de atención'}</h3>${mgHrsBox()}</div>
+ ${['dueno','recep'].includes(me)?`<div class="card np"><h3 class="mg-h3" style="padding:14px 14px 4px">Horario del equipo</h3>${['profe','profe2','nutri','kine','recep','emp'].map(k=>`<div class="mg-aur"><span class="mg-av s" style="width:30px;height:30px;font-size:11px">${mgIni(k)}</span><div class="t"><b>${esc(mgN(k))}</b><small>${mgR(k)} · ${MG_HRS[k].t}</small></div><span class="pill ${MG_HRS[k].open?'ok':'gray'}">${MG_HRS[k].open?'Atiende ahora':'Fuera de horario'}</span></div>`).join('')}<div class="mg-priv" style="border:0">${ic('info',13)}<span>Si un alumno escribe fuera de horario por algo urgente, la app le muestra el teléfono de recepción.</span></div></div>`:''}</div>`}
+const MG_MUTE=[['gym','Avisos del gimnasio','Feriados, cambios de horario, novedades'],['clase','Recordatorio de clase','2 h antes de cada reserva'],['cuota','Cuota por vencer','3 días antes'],['promo','Promociones','Descuentos, eventos, kiosco'],['cumple','Saludo de cumpleaños','']];
+function mgAjAl(app){const S=mgS();return `${app?'':`<div class="mg-note">${ic('mute',14)}<span>Elegís qué avisos te llegan y por dónde. Lo que silencies lo seguís viendo en Avisos, sin notificación.</span></div>`}
+ <div class="${app?'a-card':'card'} mg-aj">${MG_MUTE.map(([k,t,s])=>`<div class="mg-swr"><div><b>${t}</b>${s?`<small>${s}</small>`:''}</div><button class="toggle ${S.mute[k]?'':'on'}" aria-label="${t}" onclick="mgS().mute.${k}=mgS().mute.${k}?0:1;mgRe();toast(mgS().mute.${k}?'Silenciado: lo ves en Avisos, sin notificación':'Te vuelve a llegar')"></button></div>`).join('')}<div class="mg-swr dis"><div><b>Clase cancelada</b><small>Llega siempre: no se puede silenciar</small></div><button class="toggle on" disabled aria-label="Clase cancelada"></button></div></div>
+ <div class="mg-fl" style="margin-top:14px">Por dónde me llegan</div><div class="mg-tos">${[['app','App','phone'],['mail','Mail','mail'],['wa','WhatsApp','wa']].map(([k,l,i])=>`<button class="${S.chn[k]?'on':''}" onclick="mgS().chn.${k}=mgS().chn.${k}?0:1;mgRe()">${ic(i,13)}${l}</button>`).join('')}</div>
+ <div class="mg-priv" style="border:0;padding:12px 2px">${ic('lock',13)}<span>Te pueden escribir tu profe, tu nutricionista, tu kinesiólogo y recepción. Tus chats con la nutri y el kine son privados: no los ve nadie más del gimnasio.</span></div>`}
+function mgAvAl(app){const L=mgAvList('carlos'),A=[{t:'Hoy tenés Funcional a las 18:00',b:'Si no podés venir, cancelá desde la app.',at:'Hoy 16:00',auto:1,i:'cal'},{t:'Tu cuota vence el 19/12',b:'Podés pagarla desde la app.',at:'Mar 16/12 09:00',auto:1,i:'card'}];
+ const it=(i,t,b,s,f,bad)=>app?`<div class="a-card mg-aa" ${f?`onclick="${f}"`:''}><div class="mg-avn"><span class="mg-avi ${bad?'bad':''}">${ic(i,15)}</span><div><b>${esc(t)}</b><small>${esc(b)}</small><small class="s">${s}</small></div></div></div>`:`<div class="mg-aur" ${f?`onclick="${f}" style="cursor:pointer"`:''}><span class="mg-avi ${bad?'bad':''}">${ic(i,15)}</span><div class="t"><b>${esc(t)}</b><small>${esc(b)}</small></div><span class="dt">${s}</span></div>`;
+ const h=[...A.map(a=>it(a.i,a.t,a.b,a.at+' · automático')),...L.map(a=>it(a.cx?'x':'mega',a.t,a.b,`${a.at} · ${a.by==='profe'?esc(mgF('profe'))+' · '+esc(a.aud):BIZ[state.biz].name}`,`mgAvOpenAl('${a.id}')`,a.cx))].join('');
+ return app?h:`<div class="card np mg-aul">${h}</div>`}
+function mgAvOpenAl(id){const a=mgS().A.find(x=>x.id===id);toast(a.cx?'Te devolvimos la clase al pack':'Aviso de '+(a.by==='profe'?mgF('profe'):BIZ[state.biz].name))}
+const MG_WEB={chats:mgChatsWeb,avisos:()=>mgMe()==='carlos'?mgAvAl(0):mgAvWeb(),auto:mgAutoWeb,plantillas:mgTplWeb,horario:mgHorWeb,ajustes:()=>mgAjAl(0)};
+
+/* ---------- nuevo chat ---------- */
+function mgWho(me){return me==='carlos'?[['Tu equipo',['profe','nutri','kine','recep']]]:me==='profe'?[['Mis alumnos',['carlos','ana','sofia','joaquin','maria']],['Equipo',['dueno','recep','profe2','nutri','kine']]]:me==='nutri'?[['Mis pacientes',['carlos','ana']],['Equipo',['profe','dueno','kine']]]:me==='kine'?[['Mis pacientes',['carlos','maria']],['Equipo',['profe','dueno','nutri']]]:me==='emp'?[['Equipo',['dueno','recep']]]:[['Equipo',MG_STAFF.filter(k=>k!==me)],['Socios',MG_AL]]}
+function mgNew(){const me=mgMe(),app=mgApp(),G=mgWho(me).map(([g,L])=>`<div class="mg-fl">${g}</div><div class="mg-tl">${L.map(k=>`<button class="mg-tr row" onclick="mgStart('${k}')"><span class="mg-av ${MG_AL.includes(k)?'':'s'}" style="width:32px;height:32px;font-size:11px">${k==='recep'&&me==='carlos'?ic('door',15):mgIni(k)}</span><div><b>${k==='recep'&&me==='carlos'?'Recepción':esc(mgN(k))}</b><small>${mgR(k)}${MG_HRS[k]?' · '+MG_HRS[k].t:''}</small></div></button>`).join('')}</div>`).join('')+(['profe','dueno'].includes(me)?`<button class="${app?'a-btn out':'btn ghost'}" style="margin-top:12px;width:100%" onclick="toast('Elegís a quiénes y le ponés nombre. Los grupos de cada clase se arman solos con la agenda')">${ic('users',15)}Grupo nuevo</button>`:'');
+ if(app)aSheet(`<div class="a-h1" style="font-size:20px">Nuevo chat</div><div style="max-height:56vh;overflow:auto">${G}</div>`);else mgLayer(`<h3 style="font-size:17px;margin-bottom:4px">${ic('msg',16)} Nuevo chat</h3>${G}`)}
+function mgStart(k){const me=mgMe(),S=mgS();let c=k==='recep'&&!mgStaff(me)?S.C.find(c=>c.ty==='rec'&&c.m.includes(me)):S.C.find(c=>c.ty==='dm'&&c.m.length===2&&c.m.includes(me)&&c.m.includes(k));
+ if(!c){c={id:'n'+Date.now(),ty:k==='recep'&&!mgStaff(me)?'rec':'dm',m:[me,k],clin:['nutri','kine'].includes(me)&&MG_AL.includes(k)||['nutri','kine'].includes(k)&&MG_AL.includes(me)?1:0,L:[]};S.C.push(c)}
+ S.open=c.id;S.sec='chats';if(mgApp()){aClose();go('#'+route().mode+'-chat')}else{closeLayer();mgRe()}}
+
+/* ---------- página web (panel: dueño, recepción, profe, nutri, kine · web del alumno) ---------- */
+function mgPage(){const S=mgS(),me=mgMe(),secs=mgSecs(me),k=secs.some(x=>x[0]===S.sec)?S.sec:'chats',body=MG_WEB[k](),n=mgUnT(me);
+ return `<div class="${me==='carlos'?'':'page '}mg-page"><div class="extb"><div class="exrow1"><h1>MENSAJES</h1><div class="mg-chips">${secs.map(([v,l])=>`<button class="adchip ${k===v?'on':''}" onclick="mgS().sec='${v}';render()">${l}${v==='chats'&&n?`<b class="em-n">${n}</b>`:''}</button>`).join('')}</div><span class="mg-sp"></span>${mgCanAviso(me)?`<button class="exb" onclick="mgAvNew()" title="${me==='profe'?'Aviso a una clase':'Aviso masivo'}">${ic('mega',15)}<span class="lbl">${me==='profe'?'Aviso a una clase':'Aviso masivo'}</span></button>`:''}<button class="exb pri" onclick="mgNew()" title="Nuevo chat">${ic('plus',15)}<span class="lbl">Nuevo chat</span></button></div></div><div id="mgBody">${body}</div></div>`}
+
+/* ---------- app (todos los perfiles) ---------- */
+function mgTopBtn(){const n=mgUnT();return `<button class="nbtn" aria-label="Mensajes" title="Mensajes" onclick="go('#${route().mode}-mensajes')">${ic('msg',18)}${n?`<i class="mg-tb">${n}</i>`:''}</button>`}
+const mgInj=h=>h.replace('<button class="nbtn" aria-label="Avisos"',mgTopBtn()+'<button class="nbtn" aria-label="Avisos"');
+function mgAppList(){const S=mgS(),me=mgMe(),secs=mgSecs(me,1),k=secs.some(s=>s[0]===S.asec)?S.asec:'chats';
+ const top=`<div class="ntop"><div class="a-h1" style="margin:0">Mensajes</div><span style="flex:1"></span>${mgCanAviso(me)?`<button class="nbtn" aria-label="Aviso masivo" onclick="mgAvNew()">${ic('mega',17)}</button>`:''}<button class="nbtn" aria-label="Nuevo chat" onclick="mgNew()">${ic('plus',18)}</button></div>`;
+ const seg=`<div class="pseg mg-pseg">${secs.map(([v,l])=>`<button class="${k===v?'on':''}" onclick="mgS().asec='${v}';mgRe()">${l}${v==='chats'&&mgUnT(me)?` · ${mgUnT(me)}`:''}</button>`).join('')}</div>`;
+ let b='';
+ if(k==='chats'){const F=[['','Todos'],['unread','Sin leer'],...(mgStaff(me)?[['alumnos',['nutri','kine'].includes(me)?'Pacientes':'Alumnos'],['equipo','Equipo'],['grupos','Grupos']]:[])];
+  b=`<label class="psearch mg-ps">${ic('search',16)}<input value="${esc(S.q)}" placeholder="Buscar chat…" oninput="mgS().q=this.value;const l=$('#mgAL');l.innerHTML=mgFilt(mgMe()).map(c=>mgRow(c,mgMe(),0,1)).join('')||'<div class=&quot;mg-none&quot;>Nada coincide.</div>';hydrateIcons(l)"></label><div class="nu-chips mg-fc">${F.map(([v,l])=>`<button class="${S.f===v?'on':''}" onclick="mgS().f='${v}';mgRe()">${l}</button>`).join('')}</div><div class="mg-al" id="mgAL">${mgFilt(me).map(c=>mgRow(c,me,0,1)).join('')||'<div class="mg-none">Nada coincide.</div>'}</div>${mgPriv(me)}`}
+ else if(k==='avisos'){b=me==='carlos'?mgAvAl(1):`${mgCanAviso(me)?`<button class="a-btn" style="margin-top:12px" onclick="mgAvNew()">${ic('mega',16)}${me==='profe'?'AVISO A UNA CLASE':'AVISO MASIVO'}</button>`:''}${mgAvList(me).map(a=>`<div class="a-card mg-aa" onclick="mgAvOpen('${a.id}')"><div class="mg-avn"><span class="mg-avi ${a.cx?'bad':''}">${ic(a.cx?'x':'mega',15)}</span><div><b>${esc(a.t)}</b><small>${esc(a.aud)} · ${a.at}</small><div class="mg-rdl"><div class="mg-rdb"><i style="width:${Math.round(a.rd/a.n*100)}%"></i></div><small class="mono">${a.rd}/${a.n}</small>${a.ch.map(mgChIc).join('')}</div></div></div></div>`).join('')}`}
+ else if(k==='auto')b=`<div class="a-sub" style="margin-top:10px">Salen solos, con el nombre de cada socio.</div><div class="a-card" style="padding:2px 14px">${S.R.map((r,i)=>`<div class="mg-swr"><div onclick="mgAuEdit(${i})" style="cursor:pointer"><b>${r.n}</b><small>${r.w}${r.on?' · '+r.s.toLocaleString('es-AR')+' este mes':''}</small></div><button class="toggle ${r.on?'on':''}" aria-label="${r.n}" onclick="mgS().R[${i}].on=mgS().R[${i}].on?0:1;mgRe()"></button></div>`).join('')}</div>`;
+ else b=me==='carlos'?mgAjAl(1):`<div class="pday">Mi horario de atención</div><div class="a-card">${mgHrsBox()}</div>${me!=='emp'?`<div class="pday">Plantillas</div><div class="a-card a-list" style="padding-top:0">${S.T.slice(0,5).map(t=>aIt('tpl',esc(t.n),esc(t.t),"toast('Editás el texto y las variables')")).join('')}</div>`:''}`;
+ return top+seg+b}
+function mgAppChat(){const S=mgS(),me=mgMe();let c=mgC(S.open);if(!c||!mgVis(c,me)){c=mgList(me).find(x=>x.ty!=='grp')||mgList(me)[0];S.open=c.id}return `<div class="mg-ach">${mgThread(c,me,1)}</div>`}
+const MG_SCR_TXT={
+ profe:{mensajes:{t:'Mensajes',k:'Mensajes',h:'SUS CHATS, SUS GRUPOS Y LOS AVISOS',p:'Chats con sus alumnos y con el equipo, el grupo de cada clase y los avisos del dueño, en un solo lugar. Fotos, audios y tildes de leído.',li:['Lo que avisa o cancela en una clase queda en el grupo de esa clase, con el motivo.','Los pedidos del nutri y del kine le llegan como chat, sin diagnóstico.','Fuera de su horario no le llega nada: los mensajes quedan en espera.']},chat:{t:'Chat con un alumno',k:'Chat 1 a 1',h:'RESPONDE CON UN TOQUE',p:'Texto, foto o audio, con plantillas para lo que escribe siempre. Ve si el alumno lo leyó.',li:['Plantillas con el nombre ya puesto: “Rutina nueva”, “Te extrañamos”…','El alumno ve el horario del profe antes de escribir.']}},
+ alumno:{mensajes:{t:'Mensajes',k:'Mensajes del alumno',h:'HABLA CON SU PROFE, SU NUTRI Y RECEPCIÓN',p:'Chats con su profe, su nutricionista, su kinesiólogo y recepción, y el grupo de su clase con los avisos y las cancelaciones.',li:['Nadie más del gimnasio ve sus chats con la nutri y el kine.','Elige qué avisos silenciar y por dónde le llegan: app, mail o WhatsApp.','La clase cancelada le llega siempre, con el motivo.']},chat:{t:'Chat con su profe',k:'Chat 1 a 1',h:'UNA DUDA, UNA FOTO, UN AUDIO',p:'Le pregunta a su profe sin buscar su número. Si escribe fuera del horario de atención, el mensaje queda en espera y se lo dice antes de mandarlo.',li:['Tildes de leído.','Fotos y audios.']}},
+ nutri:{mensajes:{t:'Mensajes',k:'Mensajes',h:'SUS PACIENTES Y EL EQUIPO',p:'Chats clínicos con cada paciente y con los profes. Los chats clínicos no los ve el dueño ni recepción.',li:['Fuera de su horario de atención los mensajes quedan en espera.','Lo que le pide al profe le llega a él como chat, sin diagnóstico.']},chat:{t:'Chat con un paciente',k:'Chat clínico',h:'PRIVADO: SOLO ELLA Y EL PACIENTE',p:'El paciente le manda la foto del plato o una duda del plan. Nadie más del gimnasio lo ve.',li:['Plantillas: “Confirmar turno” y las suyas.']}},
+ kine:{mensajes:{t:'Mensajes',k:'Mensajes',h:'SUS PACIENTES Y LOS PROFES',p:'Chats clínicos con cada paciente y pedidos a los profes. Los chats clínicos no los ve el dueño ni recepción.',li:['Las restricciones le llegan al profe siempre, sin diagnóstico.','Fuera de su horario los mensajes quedan en espera.']},chat:{t:'Chat con un paciente',k:'Chat clínico',h:'PRIVADO: SOLO ÉL Y EL PACIENTE',p:'El paciente le cuenta cómo sigue y cuánto le duele. Nadie más del gimnasio lo ve.',li:['Fotos y audios.']}},
+ emp:{mensajes:{t:'Mensajes',k:'Mensajes',h:'EL EQUIPO Y LOS AVISOS',p:'El grupo del equipo, el chat con el dueño y con recepción, y los avisos al equipo.',li:['Fuera de su turno no le llega nada.']},chat:{t:'Chat con el dueño',k:'Chat 1 a 1',h:'TODO POR ESCRITO',p:'Cambios de horario y pedidos quedan en el chat.',li:['Tildes de leído.']}}};
+Object.assign(P_SCREENS,MG_SCR_TXT.profe);PSCR.mensajes=mgAppList;PSCR.chat=mgAppChat;P_JUMPS.splice(P_JUMPS.indexOf('perfil'),0,'mensajes','chat');
+Object.assign(A_SCREENS,MG_SCR_TXT.alumno);ASCR.mensajes=mgAppList;ASCR.chat=mgAppChat;A_JUMPS.splice(A_JUMPS.indexOf('perfil'),0,'mensajes','chat');
+Object.assign(N_SCREENS,MG_SCR_TXT.nutri);NSCR.mensajes=mgAppList;NSCR.chat=mgAppChat;N_JUMPS.splice(N_JUMPS.indexOf('perfil'),0,'mensajes','chat');
+Object.assign(K_SCREENS,MG_SCR_TXT.kine);KSCR.mensajes=mgAppList;KSCR.chat=mgAppChat;K_JUMPS.splice(K_JUMPS.indexOf('perfil'),0,'mensajes','chat');
+Object.assign(E_SCREENS,MG_SCR_TXT.emp);ESCR.mensajes=mgAppList;ESCR.chat=mgAppChat;E_JUMPS.push('mensajes','chat');
+/* botón de mensajes en la barra de arriba de cada app, al lado de la campanita */
+{const o1=pTop;pTop=function(){return mgInj(o1.apply(this,arguments))};const o2=naTop;naTop=function(){return mgInj(o2.apply(this,arguments))};const o3=kaTop;kaTop=function(){return mgInj(o3.apply(this,arguments))};
+ ['fichar','horas','turnos','pedidos'].forEach(k=>{const f=ESCR[k];ESCR[k]=function(){return mgInj(f.apply(this,arguments))}});
+ const ai=ASCR.inicio;ASCR.inicio=function(){return ai().replace('<span style="flex:1"></span>','<span style="flex:1"></span>'+mgTopBtn())}}
+/* campanita: arriba de todo, los mensajes sin leer */
+function mgBellRow(){const me=mgMe(),n=mgUnT(me),L=mgList(me).filter(c=>mgUn(c,me)).slice(0,3).map(c=>mgTi(c,me));return `<div class="mg-bell" onclick="${mgApp()?'aClose()':'closeLayer()'};go('#${route().mode==='dueno'?'dueno':route().mode}-mensajes')"><span class="mg-av s" style="width:32px;height:32px">${ic('msg',16)}</span><div><b>${n?n+' mensaje'+(n>1?'s':'')+' sin leer':'Mensajes'}</b><small>${n?esc(L.join(', ')):'Estás al día'} · los avisos también quedan ahí</small></div>${ic('chevr',16)}</div>`}
+{const b0=adBell;adBell=function(){b0();const m=$('#layer .modal');if(m&&m.children[1])m.children[1].insertAdjacentHTML('afterend',mgBellRow());hydrateIcons(m)};
+ [['pBell'],['naBell'],['kaBell']].forEach(([k])=>{const f=window[k];window[k]=function(){f.apply(this,arguments);const s=$('#alayer .sheet');if(s&&s.children[1]){s.children[1].insertAdjacentHTML('afterend',mgBellRow());hydrateIcons(s)}}})}
+/* aviso al equipo (web y app del dueño), aviso a la clase y cancelación del profe: todo queda en Mensajes */
+{const so=adSendOk;adSendOk=function(){const t=($('#adMt')||{}).value?.trim(),b=($('#adMb')||{}).value?.trim();so();if(t){mgTeamPost(t,b,'dueno');mgS().A.unshift({id:'a'+Date.now(),t,b,aud:'Equipo',n:6,ch:['app'],at:'Hoy '+mgClock(),rd:0,by:'dueno',team:1})}}}
+pMsgTeam=function(){aSheet(`<div class="a-h1" style="font-size:20px">Aviso al equipo</div><div class="a-sub">Les llega a profes, recepción y personal, y queda en el grupo Equipo de Mensajes.</div><textarea class="nta" id="pmt" placeholder="Ej.: el sábado cerramos a las 14 h"></textarea><button class="a-btn" onclick="mgTeamApp()">ENVIAR</button>`)};
+function mgTeamApp(){const t=($('#pmt').value||'').trim();if(!t){toast('Escribí el aviso');return}mgTeamPost(t,'','dueno');mgS().A.unshift({id:'a'+Date.now(),t,b:'',aud:'Equipo',n:6,ch:['app'],at:'Hoy '+mgClock(),rd:0,by:'dueno',team:1});aClose();pRefresh();toast('Aviso enviado a todo el equipo. Queda en el grupo Equipo')}
+pNotify=function(ci){const c=cls(ci);aSheet(`<div class="a-h1" style="font-size:20px">Aviso a la clase</div><div class="a-sub">${c.name} ${c.h} · les llega a los ${c.b} anotados y queda en el grupo de la clase</div><textarea class="nta" id="pnTx" placeholder="Ej.: hoy traigan soga, arrancamos 5 min antes"></textarea><button class="a-btn" onclick="mgClsAviso(${ci})">ENVIAR</button>`)};
+function mgClsAviso(ci){const c=cls(ci),t=($('#pnTx').value||'').trim()||'Aviso de la clase',name=`${c.name} ${c.h}`;mgPush(mgClsGroup(name),{f:'profe',card:{ty:'aviso',t,b:''},seen:'Lo vieron 0 de '+c.b});mgS().A.unshift({id:'a'+Date.now(),t,b:'',aud:name,n:c.b,ch:['app'],at:'Hoy '+mgClock(),rd:0,by:'profe'});aClose();pRefresh();toast(`Aviso enviado a los ${c.b} anotados. Queda en el grupo de la clase`)}
+pCancel=function(ci){const c=cls(ci);aSheet(`<div class="a-h1" style="font-size:20px">Cancelar ${c.name} ${c.h}</div><div class="a-sub">Les avisamos a los ${c.b} anotados con el motivo y se les devuelve el crédito. Queda en el grupo de la clase.</div><div class="rchips">${REASONS.map(r=>`<button onclick="$('#pcr').value='${r}'">${r}</button>`).join('')}</div><input id="pcr" class="pinp" placeholder="Motivo"><button class="a-btn" style="background:${C.red};color:#fff" onclick="const r=$('#pcr').value||'Sin motivo';pS().cx[${ci}]=r;mgCancelPost(cls(${ci}),r);aClose();pRefresh();toast('Clase cancelada: les avisamos con el motivo')">CANCELAR CLASE</button>`)};
+{const cm=cancelModal;cancelModal=function(ci){cm(ci);const b=$('#layer .btn.danger');if(b)b.addEventListener('click',()=>{const r=state.cancelled&&state.cancelled[ck(ci)];if(r)mgCancelPost(cls(ci),r,state.role==='profe'?'profe':'dueno')})}}
+/* lo que el nutri y el kine le piden al profe también llega como chat */
+{const nr=nuRecSend;nuRecSend=function(web){const F=window._nuR;nr(web);if(F)mgPush(mgC('c7'),{f:'nutri',card:{ty:'ped',t:`${NU_P[F.i][0]} · nueva recomendación`,b:F.note||'Ajustes de entrenamiento por su plan de alimentación.',btn:'Ver ficha'}})};
+ const kr=kiRecSend;kiRecSend=function(web){const F=window._kiR;kr(web);if(F)mgPush(mgC('c8'),{f:'kine',card:{ty:'ped',t:`${KI_P[F.i].n} · nueva propuesta`,b:F.note||'Restricciones y ejercicios sugeridos. Sin diagnóstico.',btn:'Ver propuesta'}})}}
+/* web del alumno */
+W_TABS.splice(W_TABS.findIndex(t=>t[0]==='cuenta'),0,['mensajes','Mensajes','msg']);WSCR.mensajes=mgPage;
+{const rw=renderWeb;renderWeb=function(sub){const n=mgUnT('carlos');return rw(sub).replace(/(href="#web-mensajes">Mensajes)<\/a>/,`$1${n?`<i class="mg-wn">${n}</i>`:''}</a>`)}}
+/* panel web: menú, badge y botón de mensajes en la barra */
+(()=>{NAV.forEach(g=>{const i=g.items.findIndex(x=>x[0]==='mensajes');if(i>=0)g.items.splice(i,1)});const op=NAV[0].items,j=op.findIndex(x=>x[0]==='reportes');op.splice(j>=0?j+1:1,0,['mensajes','Mensajes','msg',{isNew:true}])})();
+OWNER.mensajes=()=>mgPage();
+{const rp=renderPanel;renderPanel=function(sub){let h=rp(sub);const n=mgUnT();h=h.replace(/(href="#dueno-mensajes"><svg[\s\S]*?<span class="lbl">Mensajes<\/span>)<span class="new">NUEVO<\/span><i class="ndot"><\/i>/,`$1${n?`<span class="mg-nb">${n}</span>`:'<span class="new">NUEVO</span>'}`);
+ return h.replace('<button class="btn ghost sm" onclick="adBell()" aria-label="Avisos"',`<button class="btn ghost sm" onclick="go('#dueno-mensajes')" aria-label="Mensajes" title="Mensajes" style="position:relative">${ic('msg')}${n?'<i class="bdot"></i>':''}</button><button class="btn ghost sm" onclick="adBell()" aria-label="Avisos"`)}}
+/* visores de inicio: Mensajes */
+function mgWdgWeb(){const me=mgMe(),L=mgList(me).slice(0,4),n=mgUnT(me),h=route().mode==='web'?'#web-mensajes':'#dueno-mensajes';return wCard('MENSAJES',`${n?n+' sin leer':'Estás al día'}`,`<div class="list">${L.map(c=>wRow(mgAv(c,me,34),esc(mgTi(c,me)),mgPrevTxt(c.L[c.L.length-1],c,me),mgUn(c,me)?`<i class="mg-n">${mgUn(c,me)}</i>`:'',`mgS().open='${c.id}';mgS().sec='chats';go('${h}')`)).join('')}</div>`,`<a class="btn ghost sm" href="${h}" onclick="mgS().sec='chats'">Ver ${ic('chevr',14)}</a>`)}
+function mgWdgApp(){const me=mgMe(),L=mgList(me).slice(0,3),n=mgUnT(me);return aDay(`Mensajes${n?' · '+n+' sin leer':''}`)+`<div class="a-card" style="padding:2px 8px">${L.map(c=>mgRow(c,me,0,1)).join('')}</div>`}
+DASH_W.mg={n:'Mensajes',d:'Chats sin leer y lo último que te escribieron.',r:mgWdgWeb};Object.values(DASH_DEF).forEach(a=>a.splice(Math.min(2,a.length),0,'mg'));
+['profe-web','nutri-web','kine-web','alumno-web'].forEach(k=>{if(BDK[k]){BDK[k].w.mg={n:'Mensajes',d:'Chats sin leer y lo último que te escribieron.',r:mgWdgWeb};BDK[k].def.splice(2,0,'mg')}});
+['profe-app','dueno-app','nutri-app','kine-app','alumno-app'].forEach(k=>{if(BDK[k]){BDK[k].w.mg={n:'Mensajes',d:'Chats sin leer y lo último que te escribieron.',r:mgWdgApp};BDK[k].def.splice(k==='alumno-app'?1:2,0,'mg')}});
+/* después de dibujar: el chat abierto queda abajo de todo */
+{const r0=render;render=function(){r0();mgBottom()}}
+window.addEventListener('resize',()=>{if(route().sub==='mensajes'&&route().mode==='dueno'){clearTimeout(window._mgRz);window._mgRz=setTimeout(render,200)}});
+document.head.insertAdjacentHTML('beforeend',`<style>
+.mg-page .exrow1{gap:10px}.mg-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0}.mg-chips::-webkit-scrollbar{display:none}.mg-chips .adchip{flex:none;height:30px;gap:6px}.mg-sp{flex:1}
+.mg-nb{margin-left:auto;min-width:18px;height:18px;border-radius:9px;background:var(--primary);color:#0A0A0B;font-size:10.5px;font-weight:700;display:grid;place-items:center;padding:0 5px}.collapsed .mg-nb{position:absolute;top:4px;right:6px;margin:0}
+.mg-wn{font-style:normal;display:inline-grid;place-items:center;min-width:16px;height:16px;border-radius:8px;background:var(--primary);color:#0A0A0B;font-size:10px;font-weight:700;margin-left:5px;padding:0 4px;vertical-align:1px}
+.mg-tb{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;border-radius:9px;background:var(--primary);color:#0B0B0F;font:700 10px/17px var(--sans);font-style:normal;text-align:center;padding:0 4px}
+.mg-in{display:grid;grid-template-columns:330px minmax(0,1fr);height:calc(100vh - 148px);min-height:460px;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.mg-ls{display:flex;flex-direction:column;border-right:1px solid var(--line);min-height:0;min-width:0}
+.mg-lh{display:flex;gap:6px;padding:10px;border-bottom:1px solid var(--line)}.mg-lh .libsearch{height:36px;padding:0 10px;gap:8px;border-radius:10px}.mg-lh .libsearch input{min-width:0;width:100%;font-size:13px}
+.mg-fs,.mg-sel{height:36px;border-radius:10px;border:1px solid var(--line2);background:var(--field);color:var(--fg);font:inherit;font-size:12.5px;padding:0 8px;flex:none;max-width:118px}.mg-sel{max-width:none;width:100%;margin-top:8px}
+.mg-lst{flex:1;overflow:auto;min-height:0}
+.mg-row{display:flex;gap:10px;align-items:center;width:100%;padding:9px 12px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--fg);text-align:left;cursor:pointer;font:inherit}
+.mg-row:hover{background:rgba(255,255,255,.025)}.mg-row.on{background:rgba(200,241,53,.06);box-shadow:inset 3px 0 0 var(--primary)}
+.mg-rt{flex:1;min-width:0}.mg-rt .a{display:flex;align-items:center;gap:5px}.mg-rt .a b{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mg-rt .a svg{color:var(--info);flex:none}.mg-rt .tm{margin-left:auto;font:11px var(--mono);color:var(--muted);flex:none;padding-left:6px}
+.mg-rt .b{display:flex;align-items:center;gap:6px;margin-top:2px}.mg-rt .b small{flex:1;min-width:0;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mg-row.un .a b{font-weight:800}.mg-row.un .b small{color:var(--fg2)}.mg-row.un .tm{color:var(--primary)}
+.mg-rtag{font-size:10px;font-weight:600;color:var(--muted);border:1px solid var(--line2);border-radius:6px;padding:0 5px;flex:none}
+.mg-n{font-style:normal;min-width:18px;height:18px;border-radius:9px;background:var(--primary);color:#0A0A0B;font:700 10.5px/18px var(--sans);text-align:center;padding:0 5px;flex:none}
+.mg-av{border-radius:50%;display:grid;place-items:center;background:#27272A;color:#E4E4E7;font-size:12px;font-weight:700;flex:none;letter-spacing:.02em}.mg-av.s{background:rgba(200,241,53,.13);color:var(--primary)}.mg-av.g{border-radius:30%;background:#1F1F25;color:var(--fg2);border:1px solid var(--line2)}
+.mg-priv{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);line-height:1.45}.mg-priv svg{flex:none;margin-top:1px;color:var(--info)}
+.mg-none{padding:18px 12px;color:var(--muted);font-size:13px;text-align:center}
+.mg-th{display:flex;flex-direction:column;min-width:0;min-height:0;background:#0F0F13}
+.mg-thh{display:flex;align-items:center;gap:10px;padding:9px 12px 9px 14px;border-bottom:1px solid var(--line);background:var(--surface);min-height:58px}
+.mg-tt{min-width:0;flex:1}.mg-tt b{display:flex;gap:5px;align-items:center;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mg-tt b svg{color:var(--info)}.mg-tt small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mg-tags{display:flex;gap:6px;flex:none}.mg-tags .pill{font-size:11px;padding:3px 9px;gap:4px}.mg-pc{background:rgba(56,189,248,.1);color:var(--info);border-color:rgba(56,189,248,.3)}
+.mg-bk{display:none;width:32px;height:32px;border-radius:9px;place-items:center;color:var(--fg);background:none;border:0;cursor:pointer;flex:none;margin-left:-6px}.mg-bk.on{display:grid}
+.mg-msgs{flex:1;overflow:auto;padding:12px 18px 16px;display:flex;flex-direction:column;gap:5px;min-height:0}
+.mg-day{text-align:center;margin:10px 0 4px}.mg-day span{font:600 10px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--surface);border:1px solid var(--line);padding:3px 10px;border-radius:999px}
+.mg-b{align-self:flex-start;max-width:min(74%,520px);background:#1C1C22;border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:7px 10px 5px;font-size:13.5px;line-height:1.42;color:var(--fg)}
+.mg-b.me{align-self:flex-end;background:#232A12;border-color:rgba(200,241,53,.22);border-radius:14px 14px 4px 14px}
+.mg-b p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.mg-who{display:block;font-size:11px;font-weight:700;color:var(--info);margin-bottom:2px}.mg-b.me .mg-who{color:var(--primary)}
+.mg-tm{display:flex;justify-content:flex-end;align-items:center;gap:4px;font:10.5px var(--mono);color:var(--muted);margin-top:2px}
+.mg-ck{display:inline-flex;color:var(--muted)}.mg-ck.rd{color:var(--info)}.mg-seen{font-family:var(--sans);margin-right:auto;padding-right:10px;color:var(--fg2)}
+.mg-held{align-self:flex-start;font-size:11px;color:var(--warning);display:flex;gap:4px;align-items:center;margin:-1px 4px 4px}.mg-held.me{align-self:flex-end}
+.mg-img{width:210px;max-width:100%;height:130px;border-radius:10px;background:linear-gradient(135deg,#34343c,#18181c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#A1A1AA;margin:2px 0}.mg-img small{font-size:11.5px;padding:0 10px;text-align:center}
+.mg-au{display:flex;align-items:center;gap:8px;min-width:190px;padding:3px 0}.mg-au button{width:30px;height:30px;border-radius:50%;background:var(--primary);color:#0A0A0B;display:grid;place-items:center;border:0;cursor:pointer;flex:none}.mg-au i{display:flex;align-items:center;gap:2px;flex:1;height:20px}.mg-au i b{width:3px;border-radius:2px;background:var(--fg2);opacity:.55}.mg-au small{font:11px var(--mono);color:var(--muted)}
+.mg-card{border-left:3px solid var(--primary);padding:2px 0 2px 10px;min-width:min(230px,100%)}.mg-card .k{font:700 10px var(--sans);letter-spacing:.09em;color:var(--primary);display:flex;gap:5px;align-items:center}.mg-card b{display:block;font-size:14px;margin-top:3px}.mg-card p{color:var(--fg2);font-size:12.5px;margin-top:2px}
+.mg-card.cx{border-color:var(--danger)}.mg-card.cx .k{color:var(--danger)}.mg-card.ped{border-color:var(--info)}.mg-card.ped .k{color:var(--info)}
+.mg-cb{margin-top:8px;height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--line2);background:none;color:var(--fg);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.mg-sys{align-self:center;width:min(92%,440px);background:var(--surface);border:1px solid var(--line2);border-radius:12px;padding:10px 12px 6px;margin:4px 0}
+.mg-first{margin:auto;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:13px;text-align:center}
+.mg-cmp{display:flex;align-items:center;gap:4px;padding:9px 10px;border-top:1px solid var(--line);background:var(--surface)}
+.mg-cmp input{flex:1;min-width:0;height:40px;border-radius:20px;border:1px solid var(--line2);background:var(--field);color:var(--fg);padding:0 14px;font:inherit;font-size:14px;margin:0 4px}
+.mg-ib{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--fg2);background:none;border:0;cursor:pointer;flex:none}.mg-ib:hover{background:rgba(255,255,255,.06);color:var(--fg)}
+.mg-send{width:40px;height:40px;border-radius:50%;background:var(--primary);color:#0A0A0B;display:grid;place-items:center;border:0;cursor:pointer;flex:none}
+.mg-off{display:flex;gap:8px;align-items:center;padding:7px 14px;font-size:12px;color:var(--warning);background:rgba(245,158,11,.07);border-top:1px solid rgba(245,158,11,.25)}.mg-off span{color:var(--fg2)}
+.mg-lock{display:flex;gap:8px;align-items:center;justify-content:center;padding:13px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);background:var(--surface);text-align:center}
+.mg-empty{flex:1;display:grid;place-content:center;justify-items:center;gap:8px;color:var(--muted)}
+.mg-note{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--fg2);margin:0 0 10px;line-height:1.45}.mg-note svg{flex:none;margin-top:2px;color:var(--primary)}
+.mg-avt td{vertical-align:middle}.mg-avt td:last-child,.mg-avt td:nth-child(4){white-space:nowrap}.mg-avn{display:flex;gap:10px;align-items:flex-start;min-width:0}.mg-avn b{display:block;font-size:13.5px}.mg-avn small{display:block;font-size:12px;color:var(--muted);max-width:420px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mg-avi{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(200,241,53,.1);color:var(--primary);flex:none}.mg-avi.bad{background:rgba(239,68,68,.1);color:var(--danger)}
+.mg-ch{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--field);color:var(--fg2)}.mg-chs{display:inline-flex;gap:3px;margin-top:4px;vertical-align:middle}
+.mg-rdb{height:5px;width:70px;border-radius:3px;background:var(--line2);overflow:hidden;display:inline-block;vertical-align:middle;margin-right:6px}.mg-rdb i{display:block;height:100%;background:var(--primary)}
+.mg-avd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mg-avd>div{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:9px 12px}.mg-avd small{display:block;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.mg-avd b{font-size:18px}
+.mg-avb{color:var(--fg2);font-size:13.5px;margin:12px 0 10px}.mg-avm{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.mg-avm .pill{gap:5px}
+.mg-aul{padding:0}.mg-aur{display:flex;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}.mg-aur:last-child{border-bottom:0}.mg-aur .t{flex:1;min-width:0;cursor:pointer}.mg-aur .t b{display:block;font-size:13.5px}.mg-aur .t small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mg-aur .dt{font:11.5px var(--mono);color:var(--muted);white-space:nowrap;min-width:96px;text-align:right}.mg-aur .mg-chs{margin:0}
+.mg-hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}.mg-h3{font-size:14px;margin:0 0 10px}
+.mg-days{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.mg-days button{width:32px;height:32px;border-radius:9px;border:1px solid var(--line2,rgba(255,255,255,.14));background:none;color:var(--fg2,#A1A1AA);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}.mg-days button.on{background:rgba(200,241,53,.12);border-color:rgba(200,241,53,.5);color:var(--primary)}
+.mg-days label{display:flex;gap:5px;align-items:center;font-size:12.5px;color:var(--muted,#71717A);margin-left:6px}.mg-days input{width:62px;height:32px;border-radius:9px;border:1px solid var(--line2,rgba(255,255,255,.14));background:var(--field,#1E1E24);color:var(--fg,#FAFAFA);font:12.5px var(--mono);text-align:center}
+.mg-swr{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:11px 0;border-top:1px solid var(--line,rgba(255,255,255,.08))}.mg-swr:first-child{border-top:0}.mg-swr b{display:block;font-size:13.5px;color:var(--fg,#FAFAFA)}.mg-swr small{display:block;font-size:12px;color:var(--muted,#71717A);margin-top:1px;line-height:1.4}.mg-swr.dis{opacity:.6}.mg-days+.mg-swr{border-top:1px solid var(--line,rgba(255,255,255,.08))}
+.mg-aj{padding-top:4px;padding-bottom:4px}
+.mg-fl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#71717A);margin:12px 0 6px}
+.mg-tos{display:flex;flex-wrap:wrap;gap:6px}.mg-tos button{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--line2,rgba(255,255,255,.14));background:none;color:#D4D4D8;font:inherit;font-size:12.5px;cursor:pointer}.mg-tos button span{color:var(--muted,#71717A);font-family:var(--mono);font-size:11px}.mg-tos button.on{background:rgba(200,241,53,.12);border-color:rgba(200,241,53,.55);color:#C8F135;font-weight:600}
+.mg-hint{display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--muted,#71717A);margin-top:6px}
+.mg-inp{display:block;width:100%;margin-top:10px;border-radius:10px;border:1px solid var(--line2,rgba(255,255,255,.14));background:var(--field,#1E1E24);color:var(--fg,#FAFAFA);font:inherit;font-size:14px;padding:10px 12px;resize:vertical}input.mg-inp{height:42px;padding:0 12px}
+.mg-sum{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:12.5px;color:var(--fg2,#A1A1AA);line-height:1.45}.mg-sum svg{flex:none;margin-top:2px;color:var(--primary)}.mg-sum b{color:var(--fg,#FAFAFA)}
+.mg-fb{display:flex;gap:8px;margin-top:14px;justify-content:flex-end}.mg-fb .a-btn{flex:1;height:46px}.modal.mg-mod{width:min(560px,94vw)}
+.mg-tl{display:grid;gap:6px}.mg-tr{display:block;width:100%;text-align:left;padding:9px 12px;border-radius:11px;border:1px solid var(--line2,rgba(255,255,255,.14));background:var(--field,#1E1E24);color:var(--fg,#FAFAFA);font:inherit;cursor:pointer}.mg-tr b{display:block;font-size:13.5px}.mg-tr small{display:block;font-size:12px;color:var(--muted,#71717A);margin-top:2px;line-height:1.4}.mg-tr:hover{border-color:rgba(200,241,53,.5)}
+.mg-tr.row{display:flex;gap:10px;align-items:center}
+.mg-var{color:var(--primary);font-family:var(--mono);font-size:12.5px}.mg-txv{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.5}.mg-prv{background:#0F0F13;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex}.mg-prv .mg-b{max-width:90%}
+.mg-bell{display:flex;gap:10px;align-items:center;padding:10px 12px;margin:6px 0 4px;border-radius:12px;background:rgba(200,241,53,.07);border:1px solid rgba(200,241,53,.25);cursor:pointer}.mg-bell>div{flex:1;min-width:0}.mg-bell b{display:block;font-size:13.5px;color:var(--fg,#FAFAFA)}.mg-bell small{display:block;font-size:11.5px;color:var(--muted,#71717A);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* app */
+.wbody .mg-in{height:620px}.wbody .mg-page .extb{position:static;margin:0;padding:0 0 10px;background:none}
+.view:has(.mg-ach){padding:0!important}
+.mg-ach{display:flex;flex-direction:column;min-height:100%}.mg-ach .mg-thh{position:sticky;top:0;z-index:3;background:#0B0B0F;border-color:#27272A;padding:8px 12px;min-height:54px}.mg-ach .mg-msgs{overflow:visible;padding:10px 12px 12px;flex:1}
+.mg-ach .mg-b{max-width:82%;font-size:13.5px}.mg-ach .mg-cmp{position:sticky;bottom:0;z-index:3;background:#0B0B0F;border-color:#27272A;padding:8px}.mg-ach .mg-cmp input{height:38px;font-size:13.5px;background:#16161A;border-color:#27272A}.mg-ach .mg-ib{width:32px}.mg-ach .mg-send{width:38px;height:38px}
+.mg-ach .mg-off,.mg-ach .mg-lock{position:sticky;bottom:54px;z-index:3}.mg-ach .mg-lock{bottom:0}.mg-ach .mg-off{background:#1d160a}
+.mg-atag{display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--info);padding:7px 14px;background:rgba(56,189,248,.07);border-bottom:1px solid rgba(56,189,248,.18)}
+.mg-ach .mg-img{width:190px;height:118px}.mg-ach .mg-au{min-width:170px}
+.mg-pseg{margin-top:12px}.mg-pseg button{font-size:12px}.mg-ps{margin-top:10px;height:40px}.mg-ps input{background:none;border:0;color:#FAFAFA;font:inherit;font-size:13.5px;flex:1;min-width:0;outline:0}
+.mg-fc{margin-top:8px}.mg-fc button{height:30px}
+.mg-al{margin:6px -18px 0}.mg-al .mg-row,.a-card .mg-row{border-color:rgba(255,255,255,.06);padding:10px 18px}.a-card .mg-row{padding:10px 6px}.a-card .mg-row:last-child{border-bottom:0}
+.scr .mg-priv{border:0;padding:12px 0;color:#71717A}
+.mg-aa{cursor:pointer;margin-top:10px}.mg-aa .mg-avn small{white-space:normal;max-width:none}.mg-aa .mg-avn small.s{color:#52525B;margin-top:3px}.mg-aa b{color:#FAFAFA;font-size:13.5px}
+.mg-rdl{display:flex;align-items:center;gap:4px;margin-top:6px}.mg-rdl small{font-size:11px!important;margin-right:4px}.mg-rdl .mg-ch{background:#27272A;width:20px;height:20px}
+.scr .mg-days input{background:#0B0B0F}.scr .mg-days button{width:30px;height:30px}
+@media(max-width:1100px){.mg-in{grid-template-columns:280px minmax(0,1fr)}.mg-tags{display:none}.mg-hg{grid-template-columns:1fr}}
+@media(max-width:900px){.mg-page .exb .lbl{display:none}.mg-avt th:nth-child(3),.mg-avt td:nth-child(3){display:none}}
+@media(max-width:760px){.mg-page .exrow1{flex-wrap:nowrap}.mg-chips{flex:1}.mg-sp{display:none}
+ .mg-in{grid-template-columns:1fr;height:calc(100dvh - 168px);min-height:420px}.mg-in .mg-th{display:none}.mg-in.open .mg-ls{display:none}.mg-in.open .mg-th{display:flex}.mg-in .mg-bk{display:grid}
+ .mg-b{max-width:84%}.mg-msgs{padding:10px 12px}.mg-avt th:nth-child(4),.mg-avt td:nth-child(4){display:none}.mg-avn small{max-width:46vw}.mg-aur .dt{display:none}.mg-avd b{font-size:15px}}
 </style>`);
 
 render();
