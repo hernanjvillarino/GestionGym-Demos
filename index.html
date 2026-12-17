@@ -602,7 +602,7 @@ select.fld option{background:#16161A}
 .wodcell:hover{border-color:var(--line2)}.wodcell.on{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary) inset}
 .wodcell.empty{border-style:dashed;background:none;color:var(--muted)}.wodcell small{color:var(--muted);font-size:10.5px;font-family:var(--mono)}
 .wodg td,.wodg th{padding:10px 8px}.wodg td:first-child,.wodg th:first-child{padding-left:20px}
-.cview{display:grid;grid-template-columns:320px 1fr;gap:18px;align-items:start}
+.cview{display:grid;grid-template-columns:320px 1fr;gap:18px;align-items:start}.cview.nowod{grid-template-columns:1fr}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .coachc{padding:14px}.coachc.inj{border-color:rgba(245,158,11,.45)}.coachc.gone{opacity:.5}
 .coachc .who{display:flex;gap:10px;align-items:center}.coachc .who small{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}
@@ -1480,11 +1480,12 @@ const WOD_CF={t:'Fuerza + metcon',note:'Metcon: 3 rondas por tiempo (tope 15 min
 const WOD_FUN={t:'Circuito',note:'4 rondas, 40 s de trabajo y 20 s de pausa',warm:['bici'],ex:['w_wb','w_bur','h_lun'],cool:['plancha']};
 const WODS_BOX={Crossfit:WOD_CF,Funcional:WOD_FUN,
  Zumba:{t:'Estaciones Hyrox',note:'Simulación: 4 estaciones seguidas',warm:['w_remo'],ex:['h_ski','h_lun','w_wb','w_bur'],cool:['w_mov']},
- Spinning:{t:'Técnica de arranque',note:'Subí de a 2,5 kg si la técnica sale limpia',warm:['w_mov'],ex:['l_sn','l_cj','l_fs'],cool:[]},
- Pilates:{t:'Empuje y core',note:'Pausa de 90 s entre series',warm:['movi'],ex:['w_pull','c_dip','c_hl'],cool:['plancha']},
- Yoga:{t:'Movilidad general',note:'',warm:[],ex:['y_flow','movi'],cool:[]}};
-const WODS_GYM={Crossfit:WOD_CF,Funcional:WOD_FUN,Spinning:{t:'Intervalos',note:'Cadencia alta en los intervalos',warm:['s_warm'],ex:['s_int','s_up'],cool:['s_cool']}};
-const wodSet=()=>state.biz==='GYM'?WODS_GYM:WODS_BOX;
+};
+const WODS_GYM={Crossfit:WOD_CF,Funcional:WOD_FUN};
+/* El WOD solo existe en clases de CrossFit, Funcional e Hyrox (pedido de Hernan 2026-12-17). Yoga, Pilates, Spinning, etc. no tienen WOD */
+const WOD_ACTS=['crossfit','funcional','hyrox'];
+const usesWod=t=>WOD_ACTS.includes(String(dn(t)).toLowerCase());
+const wodSet=()=>{const B=state.biz==='GYM'?WODS_GYM:WODS_BOX,o={};Object.keys(B).forEach(k=>{if(usesWod(k))o[k]=B[k]});return o};
 /* ===== Biblioteca y armado al azar ===== */
 Object.assign(EXS,{
  g_kbs:{n:'Kettlebell swing',m:'Piernas',sets:1,r:'15',kg:24,reps:15,rest:0,step:4,lv:{RX:'24 / 16 kg',SC:'16 / 12 kg',BG:'Swing ruso 8 kg'},f:['LEGS','PULL'],eq:'KB'},
@@ -1523,7 +1524,7 @@ const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','di
 const DOW=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
 const daysAgo=n=>{const x=new Date(TODAY.key+'T12:00:00');x.setDate(x.getDate()+n);return x};
 const normTxt=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const curWod=(W,t,d)=>(state.wodOv||{})[t+d]||W[t];
+const curWod=(W,t,d)=>usesWod(t)?((state.wodOv||{})[t+d]||W[t]):undefined;
 const wodKeys=w=>[...w.warm,...w.ex,...w.cool];
 const lvLine=(e,col)=>e.lv?LV.filter(([k])=>e.lv[k]).map(([k,l])=>`<b style="color:${col||'var(--fg)'}">${l}</b> ${esc(e.lv[k])}`).join(' · '):'';
 const timed=e=>e.type==='TIME'||e.type==='DIST';
@@ -2098,22 +2099,22 @@ wod(){
 },
 clase(){
  if(state.role==='recepcion')return `<div class="page"><div class="empty">${ic('lock',28)}<h3 style="margin:10px 0 6px">Sin acceso con el rol Recepción</h3><p>La vista de la clase muestra avisos de lesión.</p></div></div>`;
- const ci=state.clsView??CLASSES.findIndex(c=>c[0]===TODAY_I),c=cls(ci),W=wodSet(),w=W[c.t];
+ const ci=state.clsView??CLASSES.findIndex(c=>c[0]===TODAY_I),c=cls(ci),W=wodSet(),w=curWod(W,c.t,c.d),uw=usesWod(c.t);
  const ppl=NAMES.slice(ci%5,ci%5+c.b);const past=c.d<TODAY_I||(c.d===TODAY_I&&c.h<'17:20');const att=state.att[ci]||(state.att[ci]={});
  if(past&&!Object.keys(att).length)ppl.forEach((n,i)=>att[i]=i===2&&ppl.length>3?'bad':'ok');
  const main=w?w.ex:[];
  const mark=(k,i)=>{const e=EXS[k];if(i%6===5)return '<span style="color:var(--muted)">primera vez</span>';if(e.type==='TIME')return fmtClock(e.dur+(i%3)*5);if(e.type==='DIST')return `${nf.format(e.dist)} m · ${fmtClock(e.dur+(i%4)*4)}`;if(e.kg)return `${fmtKg(Math.max(e.step,e.kg+((i*7)%5-2)*e.step))} kg × ${e.reps}`;return `${Math.max(3,e.reps-(i%4))} reps`};
- const lvl=i=>past&&att[i]!=='bad'?[ 'RX','Escalado','Principiante',null][i%4]:null;
+ const lvl=i=>uw&&past&&att[i]!=='bad'?[ 'RX','Escalado','Principiante',null][i%4]:null;
  const present=Object.values(att).filter(v=>v==='ok').length,logged=ppl.filter((n,i)=>lvl(i)).length;
  const cards=ppl.map((n,i)=>{const inj=i===1?{reg:'Hombro der.',aff:main.filter(k=>EXS[k].caution),shared:false}:i===4?{reg:'Rodilla izq.',aff:main.filter(k=>['w_wb','w_bur','h_lun','l_fs','w_thr'].includes(k)),shared:true,det:'Dolor 3/10 · condromalacia rotuliana · le duele: saltar y estocadas'}:null;
-  const avoid=inj&&inj.aff.length,lv=lvl(i),extra=n==='Sofía Benítez'?'50 burpees al inicio de la clase':null;
+  const avoid=inj&&inj.aff.length,lv=lvl(i),extra=uw&&n==='Sofía Benítez'?'50 burpees al inicio de la clase':null;
   return `<div class="card coachc ${inj?'inj':''} ${att[i]==='bad'?'gone':''}"><div class="ch" style="margin-bottom:10px"><div class="who"><div class="av" style="width:34px;height:34px;font-size:11px">${ini(n)}</div><div><b>${n}</b><small>${att[i]==='ok'?'<span style="color:var(--primary)">Presente</span>':att[i]==='bad'?'<span style="color:var(--danger)">Ausente</span>':'Anotado'}${lv?` · <span style="color:var(--info)">lo anotó en ${lv}</span>`:''}</small></div></div><div class="r tg" style="display:flex;gap:4px"><button class="${att[i]==='ok'?'ok':''}" onclick="state.att[${ci}][${i}]='ok';render()">${ic('check',14)}</button><button class="${att[i]==='bad'?'bad':''}" onclick="state.att[${ci}][${i}]='bad';render();${has('PENALTIES')?`toast('${n}: ausente. Cuenta para las penalizaciones.')`:''}">${ic('x',14)}</button></div></div>
    ${inj?`<div class="injbox"><b>${ic('alert',13)} Precaución: ${inj.reg}</b>${avoid?`<div>En este WOD: ${inj.aff.map(k=>EXS[k].n).join(', ')}</div>`:''}<div style="color:var(--muted)">${inj.shared?inj.det:`${ic('lock',11)} El detalle lo ve solo si el alumno lo comparte desde la app`}</div></div>`:''}
    ${extra?`<div style="color:var(--warning);font-size:12px;margin-top:6px">Debe ejercicios extra: ${extra}</div>`:''}
    ${main.length?`<table class="marks">${main.map(k=>`<tr><td>${EXS[k].n}</td><td>${mark(k,i)}</td></tr>`).join('')}</table>`:''}</div>`}).join('');
- return `<div class="page"><a class="btn ghost sm" style="margin-bottom:10px" href="#dueno-wod">${ic('chevl',14)}WOD del día</a>
- <div class="ph"><div><span class="pill" style="color:${CTYPES[c.t]};border-color:${CTYPES[c.t]}55;background:${CTYPES[c.t]}18">${c.name}</span><h1 style="margin-top:8px">${WEEK[c.d].d} ${WEEK[c.d].n} · ${c.h}</h1><p>${c.coach} · ${c.min} minutos · vista para tener en una tablet durante la clase</p></div><div class="acts">${[[`${c.b}/${c.cap}`,'Anotados'],[present,'Presentes'],[logged,'Lo anotaron']].map(([v,l])=>`<div class="card" style="padding:10px 16px;text-align:center"><b class="mono" style="font-size:20px">${v}</b><div style="font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase">${l}</div></div>`).join('')}</div></div>
- <div class="cview"><div class="card" style="height:fit-content"><h3 style="display:flex;gap:8px;align-items:center">${ic('flame',18)}WOD</h3>${w?`<div class="sub" style="margin-bottom:12px">${esc(w.t)}${w.note?' · '+esc(w.note):''}</div>${BLOCKS(w).map(([bn,ks])=>`<div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:10px 0 6px">${bn}</div>`+ks.map(k=>{const e=EXS[k];return `<div class="wodex"><div style="display:flex;justify-content:space-between;gap:8px"><b>${e.n}</b><span class="mono" style="color:var(--fg2);font-size:12px">${exTarget(e)}</span></div>${e.lv?`<div style="font-size:11.5px;color:var(--fg2);margin-top:3px">${lvLine(e)}</div>`:''}</div>`}).join('')).join('')}`:'<p style="color:var(--muted)">Esta clase no tiene WOD cargado.</p>'}</div>
+ return `<div class="page"><a class="btn ghost sm" style="margin-bottom:10px" href="#dueno-${uw?'wod':'clases'}">${ic('chevl',14)}${uw?'WOD del día':'Clases y reservas'}</a>
+ <div class="ph"><div><span class="pill" style="color:${CTYPES[c.t]};border-color:${CTYPES[c.t]}55;background:${CTYPES[c.t]}18">${c.name}</span><h1 style="margin-top:8px">${WEEK[c.d].d} ${WEEK[c.d].n} · ${c.h}</h1><p>${c.coach} · ${c.min} minutos · vista para tener en una tablet durante la clase${uw?'':' · esta clase no lleva WOD'}</p></div><div class="acts">${[[`${c.b}/${c.cap}`,'Anotados'],[present,'Presentes'],...(uw?[[logged,'Lo anotaron']]:[])].map(([v,l])=>`<div class="card" style="padding:10px 16px;text-align:center"><b class="mono" style="font-size:20px">${v}</b><div style="font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase">${l}</div></div>`).join('')}</div></div>
+ <div class="cview${uw?'':' nowod'}">${uw?`<div class="card" style="height:fit-content"><h3 style="display:flex;gap:8px;align-items:center">${ic('flame',18)}WOD</h3>${w?`<div class="sub" style="margin-bottom:12px">${esc(w.t)}${w.note?' · '+esc(w.note):''}</div>${BLOCKS(w).map(([bn,ks])=>`<div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:10px 0 6px">${bn}</div>`+ks.map(k=>{const e=EXS[k];return `<div class="wodex"><div style="display:flex;justify-content:space-between;gap:8px"><b>${e.n}</b><span class="mono" style="color:var(--fg2);font-size:12px">${exTarget(e)}</span></div>${e.lv?`<div style="font-size:11.5px;color:var(--fg2);margin-top:3px">${lvLine(e)}</div>`:''}</div>`}).join('')).join('')}`:'<p style="color:var(--muted)">Esta clase no tiene WOD cargado.</p>'}</div>`:''}
  <div class="cgrid">${cards}</div></div></div>`;
 },
 personal(){
@@ -2586,7 +2587,7 @@ function openClass(ci){const c=cls(ci);const ppl=NAMES.slice(ci%5,ci%5+c.b);cons
  openLayer(`<span class="pill" style="color:${CTYPES[c.t]};border-color:${CTYPES[c.t]}55;background:${CTYPES[c.t]}18">${c.name}</span><h3 class="disp" style="font-size:30px;margin-top:10px">${WEEK[c.d].d} ${WEEK[c.d].n} · ${c.h}</h3><p style="color:var(--fg2)">${c.coach} · ${c.min} minutos · ${c.b} de ${c.cap} lugares</p>
  <div class="sect"><h4>Anotados (${c.b}) · ${past?'marcá el presente':'la asistencia se marca al empezar'}</h4><div id="attList">${attHTML(ci,ppl,past)}</div></div>
  ${c.w?`<div class="sect"><h4>Lista de espera (${c.w})</h4>${NAMES.slice(14,14+c.w).map((n,i)=>`<div class="att"><span class="mono" style="color:var(--muted)">#${i+1}</span>${n}</div>`).join('')}<div class="note" style="margin-top:8px">${ic('bell',16)}<div>Si alguien cancela, la app le avisa al primero de la lista y tiene 15 minutos para confirmar.</div></div></div>`:''}
- ${has('CLASS_ROUTINES')&&state.role!=='recepcion'?`<div class="sect"><button class="btn sm" style="width:100%;justify-content:center;color:var(--primary);border-color:rgba(200,241,53,.35)" onclick="closeLayer();state.clsView=${ci};go('#dueno-clase')">${ic('flame',14)}Vista del coach: WOD, marcas y avisos de lesión</button></div>`:''}
+ ${has('CLASS_ROUTINES')&&state.role!=='recepcion'?`<div class="sect"><button class="btn sm" style="width:100%;justify-content:center;color:var(--primary);border-color:rgba(200,241,53,.35)" onclick="closeLayer();state.clsView=${ci};go('#dueno-clase')">${ic(usesWod(c.t)?'flame':'users',14)}Vista del coach: ${usesWod(c.t)?'WOD, marcas y avisos de lesión':'asistencia y avisos de lesión'}</button></div>`:''}
  <div class="sect" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri sm" onclick="toast(${c.b>=c.cap?"'Quedó en lista de espera'":"'Anotado en la clase: se descontó 1 clase de su pack'"})">${ic('userplus',14)}Anotar alumno</button><button class="btn sm danger" onclick="cancelModal(${ci})">Cancelar clase</button></div>
  <p style="color:var(--muted);font-size:12px;margin-top:12px">Pueden cancelar sin cargo hasta ${state.cancelH} h antes. Después, la clase no se devuelve al pack y cuenta para las penalizaciones.</p>`)}
 /* ===== v3: Dashboard editable (pizarrón con visores) ===== */
@@ -2647,16 +2648,16 @@ function dashAddModal(){const free=dashAvailable().filter(a=>!dashLayout().some(
 /* Dashboard: WOD de hoy (box) */
 function dashWod(){
  const W=wodSet(),pub=state.wodPub;
- const today=CLASSES.map((c,ci)=>[c,ci]).filter(([c])=>c[0]===TODAY_I);
- const types=[...new Set(today.map(([c])=>c[2]))];
- const tomorrow=[...new Set(CLASSES.filter(c=>c[0]===TODAY_I+1).map(c=>c[2]))];
+ const today=CLASSES.map((c,ci)=>[c,ci]).filter(([c])=>c[0]===TODAY_I&&usesWod(c[2]));
+ const types=[...new Set(today.map(([c])=>c[2]))].filter(usesWod);
+ const tomorrow=[...new Set(CLASSES.filter(c=>c[0]===TODAY_I+1).map(c=>c[2]))].filter(usesWod);
  const missing=tomorrow.filter(t=>!W[t]);
  const rows=types.map(t=>{const w=W[t],cs=today.filter(([c])=>c[2]===t);
   return `<div class="dwod" style="--c:${CTYPES[t]}"><div class="dwh"><span class="pill" style="color:${CTYPES[t]};border-color:${CTYPES[t]}55;background:${CTYPES[t]}18">${dn(t)}</span>${w?`<b>${esc(w.t)}</b><span class="pill ok" style="font-size:10px;padding:1px 7px">Publicado</span>`:`<span style="color:var(--warning);font-size:12.5px">Sin WOD cargado</span>`}</div>
   ${w?`<div class="dwex">${w.ex.map(k=>`<span>${EXS[k].n} <small class="mono">${exTarget(EXS[k])}</small></span>`).join('')}</div>`:''}
   <div class="dwcls">${cs.map(([c,ci])=>{const x=cls(ci);const past=x.h<'17:20';return `<button class="btn sm" onclick="state.clsView=${ci};go('#dueno-clase')">${x.h} · ${x.b}/${x.cap}${past?' · terminó':''} ${ic('chevr',13)}</button>`}).join('')}</div></div>`}).join('');
  return `<div class="card" style="border-color:rgba(200,241,53,.3)"><div class="ch"><div><h3 style="display:flex;gap:8px;align-items:center">${ic('flame',18)}WOD DE HOY</h3><div class="sub">Lo que entrena cada clase. Tocá un horario para ver anotados, marcas y avisos de lesión.</div></div><a class="r btn ghost sm" href="#dueno-wod">Ver la semana ${ic('chevr',14)}</a></div>
-  ${rows||'<p style="color:var(--muted)">Hoy no hay clases.</p>'}
+  ${rows||'<p style="color:var(--muted)">Hoy no hay clases con WOD.</p>'}
   <div class="note" style="margin-top:12px">${ic('clock',16)}<div><b style="color:var(--fg)">Mañana:</b> ${tomorrow.length-missing.length} de ${tomorrow.length} clases con WOD, se publican hoy a las ${pub.time}.${missing.length?` <a href="#dueno-wod" style="color:var(--warning)">Falta cargar ${missing.map(dn).join(', ')}.</a>`:''}</div></div></div>`;
 }
 function wodApply(w,msg){const s=state.wodSel;state.wodOv=state.wodOv||{};state.wodOv[s.t+s.d]=JSON.parse(JSON.stringify(w));closeLayer();render();toast(msg)}
@@ -2824,7 +2825,7 @@ clases(){
  :`<div class="a-card" style="color:${C.muted};font-size:13px">No tenés clases asignadas en los próximos días. El dueño o recepción te asignan como profe de cada clase en la agenda.</div>`}`;
 },
 clase(){
- const ci=state.p.cls,c=cls(ci),w=wodSet()[c.t],ppl=NAMES.slice(ci%5,ci%5+Math.min(c.b,15));
+ const ci=state.p.cls,c=cls(ci),uw=usesWod(c.t),w=wodSet()[c.t],ppl=NAMES.slice(ci%5,ci%5+Math.min(c.b,15));
  const att=state.att[ci]||(state.att[ci]={}),main=w?w.ex:[];
  const present=Object.values(att).filter(v=>v==='ok').length,pend=ppl.filter((n,i)=>!att[i]).length;
  const day=c.d===TODAY_I?'Hoy':c.d===TODAY_I+1?'Mañana':WEEK[c.d].d+' '+WEEK[c.d].n;
@@ -2832,11 +2833,11 @@ clase(){
  return `<button class="pback" onclick="go('#${pm()}-clases')">${ic('chevl',16)}Mis clases</button>
  <div class="a-h1">${c.name}</div><div class="a-sub">${day} · ${c.h} · ${c.min} min${c.room?' · '+c.room:''}</div>
  <div class="pstats">${[[`${c.b}/${c.cap}`,'Anotados'],[present,'Presentes'],[warn,'Avisos']].map(([v,l],i)=>`<div><b style="${i===2&&warn?'color:'+C.amber:''}">${v}</b><small>${l}</small></div>`).join('')}</div>
- <div class="a-card" style="border-color:rgba(200,241,53,.3)"><div class="a-row" style="gap:8px"><span style="color:${C.lime}">${ic('flame',17)}</span><b style="color:#FAFAFA;font-size:15px;flex:1">${w?esc(w.t):'Sin WOD cargado'}</b></div>
-  ${w?`${w.note?`<div style="color:${C.muted};font-size:12px;margin-top:2px">${esc(w.note)}</div>`:''}${BLOCKS(w).map(([bn,ks])=>`<div class="pday" style="margin:10px 0 2px">${bn}</div>`+ks.map(k=>{const e=EXS[k];return `<div style="padding:5px 0;font-size:13px"><div style="display:flex;justify-content:space-between;gap:8px"><b style="color:#E4E4E7">${e.n}</b><span class="mono" style="color:${C.muted};font-size:11.5px">${exTarget(e)}</span></div>${e.lv?`<div style="color:${C.muted};font-size:11px;margin-top:2px">${lvLine(e,'#E4E4E7')}</div>`:''}</div>`}).join('')).join('')}`:`<div style="color:${C.muted};font-size:12.5px;margin-top:6px">Lo podés cargar desde la web, en WOD del día.</div>`}</div>
+ ${uw?`<div class="a-card" style="border-color:rgba(200,241,53,.3)"><div class="a-row" style="gap:8px"><span style="color:${C.lime}">${ic('flame',17)}</span><b style="color:#FAFAFA;font-size:15px;flex:1">${w?esc(w.t):'Sin WOD cargado'}</b></div>
+  ${w?`${w.note?`<div style="color:${C.muted};font-size:12px;margin-top:2px">${esc(w.note)}</div>`:''}${BLOCKS(w).map(([bn,ks])=>`<div class="pday" style="margin:10px 0 2px">${bn}</div>`+ks.map(k=>{const e=EXS[k];return `<div style="padding:5px 0;font-size:13px"><div style="display:flex;justify-content:space-between;gap:8px"><b style="color:#E4E4E7">${e.n}</b><span class="mono" style="color:${C.muted};font-size:11.5px">${exTarget(e)}</span></div>${e.lv?`<div style="color:${C.muted};font-size:11px;margin-top:2px">${lvLine(e,'#E4E4E7')}</div>`:''}</div>`}).join('')).join('')}`:`<div style="color:${C.muted};font-size:12.5px;margin-top:6px">Lo podés cargar desde la web, en WOD del día.</div>`}</div>`:''}
  <div class="a-row" style="justify-content:space-between;margin-top:16px"><span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#71717A;font-weight:700">Asistencia</span>${pend?`<button style="color:${C.lime};font-size:12.5px;font-weight:700" onclick="pAllOk(${ci},${ppl.length})">Marcar todos presentes</button>`:''}</div>
  ${ppl.map((n,i)=>{const inj=PINJ[i],aff=inj?(inj.keys?main.filter(k=>inj.keys.includes(k)):main.filter(k=>EXS[k].caution)):[];const st=att[i];const e0=main[0]&&EXS[main[0]];
-  return `<div class="a-card pstu ${inj?'inj':''}"><div class="a-row"><div style="flex:1;min-width:0" onclick="state.p.stu=${NAMES.indexOf(n)};go('#${pm()}-alumno')"><b style="color:#FAFAFA;font-size:14.5px">${n}</b><small style="display:block;color:${C.dim};font-size:11.5px">${st==='ok'?`<span style="color:${C.green}">Presente</span>`:st==='bad'?`<span style="color:${C.red}">Ausente</span>`:'Anotado'}${i%4===1&&st==='ok'?' · anotó el WOD en RX':''}</small></div>
+  return `<div class="a-card pstu ${inj?'inj':''}"><div class="a-row"><div style="flex:1;min-width:0" onclick="state.p.stu=${NAMES.indexOf(n)};go('#${pm()}-alumno')"><b style="color:#FAFAFA;font-size:14.5px">${n}</b><small style="display:block;color:${C.dim};font-size:11.5px">${st==='ok'?`<span style="color:${C.green}">Presente</span>`:st==='bad'?`<span style="color:${C.red}">Ausente</span>`:'Anotado'}${uw&&i%4===1&&st==='ok'?' · anotó el WOD en RX':''}</small></div>
    <button class="pm ok ${st==='ok'?'on':''}" onclick="pMark(${ci},${i},'ok')" aria-label="Presente">${ic('check',16)}</button><button class="pm bad ${st==='bad'?'on':''}" onclick="pMark(${ci},${i},'bad')" aria-label="Ausente">${ic('x',16)}</button></div>
    ${inj?`<div class="pinj"><b>${ic('alert',13)} Precaución: ${inj.reg}</b>${aff.length?`<div>Cuidar: ${aff.map(k=>EXS[k].n).join(', ')}</div>`:''}<div style="color:${C.muted}">${inj.shared?inj.det:`${ic('lock',11)} No compartió el detalle de su lesión`}</div></div>`:''}
    ${e0&&e0.kg&&i%6!==5?`<div style="color:${C.dim};font-size:11.5px;margin-top:6px">Última marca: ${e0.n} ${fmtKg(Math.max(e0.step,e0.kg+((i*7)%5-2)*e0.step))} kg × ${e0.reps}</div>`:''}</div>`}).join('')}`;
@@ -2902,7 +2903,7 @@ function pTmReset(){const T=pS().tm;T.run=false;T.el=0;clearInterval(pTmI);pRefr
 function pScore(v){const m=String(v||'').match(/(\d+)(?:\s*[+:]\s*(\d+))?/);return m?(+m[1])*100+(+(m[2]||0)):-1}
 /* ---- WOD ---- */
 function pWodApply(w,msg){const S=pS(),s=S.wsel;if(!s){toast('Elegí primero la clase');return}state.wodOv=state.wodOv||{};state.wodOv[s.t+s.d]=JSON.parse(JSON.stringify(w));S.we={t:s.t,d:s.d,w:JSON.parse(JSON.stringify(w))};toast(msg);go('#'+pm()+'-wodedit')}
-function pWodEdit(t,d){const S=pS(),w=curWod(wodSet(),t,d)||{t:'WOD nuevo',note:'',warm:[],ex:[],cool:[]};S.wsel={t,d};S.we={t,d,w:JSON.parse(JSON.stringify({warm:[],cool:[],...w}))};go('#'+pm()+'-wodedit')}
+function pWodEdit(t,d){if(!usesWod(t)){toast('El WOD es solo para clases de CrossFit, Funcional e Hyrox');return}const S=pS(),w=curWod(wodSet(),t,d)||{t:'WOD nuevo',note:'',warm:[],ex:[],cool:[]};S.wsel={t,d};S.we={t,d,w:JSON.parse(JSON.stringify({warm:[],cool:[],...w}))};go('#'+pm()+'-wodedit')}
 function pWeMv(b,j,dd){const A=pS().we.w[b],k=j+dd;if(k<0||k>=A.length)return;[A[j],A[k]]=[A[k],A[j]];pRefresh()}
 function pWeAdd(b){pS().weB=b;aSheet(`<div class="a-h1" style="font-size:20px">Agregar ejercicio</div><label class="psearch">${ic('search',16)}<input id="pweq" placeholder="Buscar en el catálogo…" oninput="pWeDraw(this.value)"></label><div id="pwel" style="max-height:42vh;overflow:auto;margin-top:8px"></div>`);pWeDraw('');setTimeout(()=>$('#pweq')&&$('#pweq').focus())}
 function pWeDraw(q){const t=normTxt(q.trim()),L=Object.entries(EXS).filter(([,e])=>e.n&&(!t||normTxt(e.n).includes(t))).slice(0,14);$('#pwel').innerHTML=L.map(([k,e])=>`<button class="nfood" style="width:100%;text-align:left" onclick="pS().we.w[pS().weB].push('${k}');aClose();pRefresh()"><b>${esc(e.n)}</b><span>${esc(e.m||'')}</span></button>`).join('')||`<div style="color:${C.muted};font-size:12.5px;padding:8px 0">No está: agregalo como ejercicio propio en Catálogo.</div>`}
@@ -2910,7 +2911,7 @@ function pWeSave(){const S=pS(),E=S.we;state.wodOv=state.wodOv||{};state.wodOv[E
 function pCopy(t,d){aSheet(`<div class="a-h1" style="font-size:20px">Copiar a otro día</div><div class="nday" style="margin-top:10px">${WEEK.slice(0,6).map((w,k)=>`<button onclick="state.wodOv=state.wodOv||{};state.wodOv['${t}'+${k}]=JSON.parse(JSON.stringify(curWod(wodSet(),'${t}',${d})));aClose();pRefresh();toast('Copiado al ${w.d} ${w.n}: lo podés editar antes de que se publique')">${w.d[0]+w.d.slice(1).toLowerCase()}<b>${w.n}</b></button>`).join('')}</div><div style="height:6px"></div>`)}
 function pPub(){const P=state.wodPub;aSheet(`<div class="a-h1" style="font-size:20px">¿Cuándo ven el WOD los alumnos?</div><div class="pseg"><button class="${!P.days?'on':''}" onclick="state.wodPub.days=0;pPub()">El mismo día</button><button class="${P.days?'on':''}" onclick="state.wodPub.days=1;pPub()">El día anterior</button></div><label class="nfld" style="margin-top:10px"><small>A partir de las</small><input value="${P.time}" onchange="state.wodPub.time=this.value"></label><button class="a-btn" onclick="aClose();toast('Listo: cambia para todos los WODs')">GUARDAR</button>`)}
 function pWodBlocks(w){return BLOCKS({warm:[],cool:[],...w}).map(([bn,ks])=>`<div class="pday" style="margin:8px 0 0">${bn}</div>`+ks.map(k=>{const e=EXS[k];return e?`<div class="pwx"><b>${e.n}</b><span>${exTarget(e)}</span></div>${e.lv?`<div class="pwlv">${lvLine(e,'#E4E4E7')}</div>`:''}`:''}).join('')).join('')}
-function pLibFilter(){const S=pS(),T=[...new Set(LIB.map(x=>x.t))];aSheet(`<div class="a-h1" style="font-size:20px">Filtrar por disciplina</div><div class="a-card a-list" style="margin-top:8px">${[['','Todas'],...T.map(t=>[t,dn(t)])].map(([v,l])=>`<div class="it" style="cursor:pointer" onclick="pS().lt='${v}';aClose();pRefresh()"><div><b>${l}</b></div><span class="r" style="color:${C.lime}">${S.lt===v?'✓':''}</span></div>`).join('')}</div>`)}
+function pLibFilter(){const S=pS(),T=[...new Set(LIB.map(x=>x.t))].filter(usesWod);aSheet(`<div class="a-h1" style="font-size:20px">Filtrar por disciplina</div><div class="a-card a-list" style="margin-top:8px">${[['','Todas'],...T.map(t=>[t,dn(t)])].map(([v,l])=>`<div class="it" style="cursor:pointer" onclick="pS().lt='${v}';aClose();pRefresh()"><div><b>${l}</b></div><span class="r" style="color:${C.lime}">${S.lt===v?'✓':''}</span></div>`).join('')}</div>`)}
 function pGenSwap(id){const g=state.gen,cur=g.res.slots.find(x=>x[0]===id);const used=new Set(g.res.slots.map(x=>x[2]));const pool=id==='s'?GEN_POOL.str:id[0]==='w'?GEN_POOL.warm:id==='c'?GEN_POOL.cool:GEN_POOL.met;const k=genPick(pool,used,id[0]==='m'?g.foc:'FULL');if(k)cur[2]=k;pRefresh()}
 function pGenUse(){const r=state.gen.res,by=sec=>r.slots.filter(x=>x[1]===sec).map(x=>x[2]);pWodApply({t:r.t,note:r.note,warm:by('Entrada en calor'),ex:[...by('Fuerza'),...by('Metcon')],cool:by('Vuelta a la calma')},'Listo: revisalo y guardalo')}
 /* ---- Alumnos ---- */
@@ -2979,10 +2980,10 @@ clases(){
   return `<div class="a-card npac ${on?'on':''} ${cx?'pcx':''}" data-k="pc${x.ci}"><button class="nrow" onclick="pTog('open',${x.ci},event,'pc${x.ci}')"><span class="hh2 ${now?'now':''}">${x.h}</span><span class="t"><b>${x.name}${cx?' · cancelada':''}</b><small>${[x.room,x.coach!==me?x.coach:null,now?'<span style="color:'+C.lime+'">Ahora</span>':null,cx?esc(cx):null].filter(Boolean).join(' · ')||x.min+' min'}</small></span><span class="kg">${ic('users',12)} ${x.b}/${x.cap}${pres?`<em style="color:${C.green}">${pres} pres.</em>`:''}</span>${ic(on?'chevd':'chevr',16)}</button>
   ${on?`<div class="nfic">${w?`<div class="pwod" onclick="pS().wday=${x.d};pS().wopen='${x.t}'+${x.d};go('#${pm()}-wod')"><span style="color:${C.lime}">${ic('flame',15)}</span><b>${esc(w.t)}</b><small>${esc(w.note||'')}</small></div>`:''}
    ${cx?`<div class="nnote">${ic('info',13)}<span>Cancelada: ${esc(cx)}. Ya les avisamos a los anotados.</span></div><button class="a-btn out" style="margin-top:10px" onclick="delete pS().cx[${x.ci}];pRefresh();toast('Clase reactivada')">Reactivar</button>`
-   :`<div class="pgrid">${pIcoBtn('check','Asistencia',`state.p.cls=${x.ci};go('#${pm()}-clase')`)}${pIcoBtn('timer','Cronómetro',`state.p.cls=${x.ci};go('#${pm()}-timer')`)}${pIcoBtn('trophy','Resultados',`state.p.cls=${x.ci};go('#${pm()}-resultados')`)}${pIcoBtn('msg','Aviso',`pNotify(${x.ci})`)}${pIcoBtn('swap','Reemplazo',`pSub(${x.ci})`)}${pIcoBtn('x','Cancelar',`pCancel(${x.ci})`)}</div>`}</div>`:''}</div>`}).join('')
+   :`<div class="pgrid">${pIcoBtn('check','Asistencia',`state.p.cls=${x.ci};go('#${pm()}-clase')`)}${pIcoBtn('timer','Cronómetro',`state.p.cls=${x.ci};go('#${pm()}-timer')`)}${usesWod(x.t)?pIcoBtn('trophy','Resultados',`state.p.cls=${x.ci};go('#${pm()}-resultados')`):''}${pIcoBtn('msg','Aviso',`pNotify(${x.ci})`)}${pIcoBtn('swap','Reemplazo',`pSub(${x.ci})`)}${pIcoBtn('x','Cancelar',`pCancel(${x.ci})`)}</div>`}</div>`:''}</div>`}).join('')
  :`<div class="a-card" style="color:${C.muted};font-size:13px">${S.mine&&!pOwner()?'No tenés clases este día. Tocá “Mías” para ver todas.':'No hay clases este día.'}</div>`}`;
 },
-clase(){return PSCR_OLD.clase().replace(`Mis clases</button>`,`Clases</button>`).replace(/<div class="pstats">/,`<div class="pgrid" style="margin:10px 0 0">${pIcoBtn('timer','Cronómetro',`go('#${pm()}-timer')`)}${pIcoBtn('trophy','Resultados',`go('#${pm()}-resultados')`)}${pIcoBtn('msg','Aviso',`pNotify(state.p.cls)`)}</div><div class="pstats">`).replace('Lo podés cargar desde la web, en WOD del día.',`<button style="color:${C.lime};font-weight:700" onclick="const c=cls(state.p.cls);pWodEdit(c.t,c.d)">Cargar el WOD ahora</button>`)},
+clase(){return PSCR_OLD.clase().replace(`Mis clases</button>`,`Clases</button>`).replace(/<div class="pstats">/,`<div class="pgrid" style="margin:10px 0 0">${pIcoBtn('timer','Cronómetro',`go('#${pm()}-timer')`)}${usesWod(cls(state.p.cls).t)?pIcoBtn('trophy','Resultados',`go('#${pm()}-resultados')`):''}${pIcoBtn('msg','Aviso',`pNotify(state.p.cls)`)}</div><div class="pstats">`).replace('Lo podés cargar desde la web, en WOD del día.',`<button style="color:${C.lime};font-weight:700" onclick="const c=cls(state.p.cls);pWodEdit(c.t,c.d)">Cargar el WOD ahora</button>`)},
 timer(){
  const T=pS().tm,st=pTmState(),c=state.p.cls!=null?cls(state.p.cls):null;if(T.run&&!pTmI)pTmI=setInterval(pTmTick,250);
  return `<button class="pback" onclick="go('#${pm()}-clases')">${ic('chevl',16)}Clases</button><div class="a-h1">Cronómetro</div><div class="a-sub">${c?c.name+' · '+c.h:''}</div>
@@ -3002,15 +3003,15 @@ resultados(){
  <button class="a-btn" onclick="toast('Resultados guardados: cada alumno los ve en su historial')">GUARDAR RESULTADOS</button>`;
 },
 wod(){
- const S=pS(),d=S.wday,W=wodSet(),L=CLASSES.map((c,ci)=>({ci,...cls(ci)})).filter(x=>x.d===d).sort((a,b)=>a.h.localeCompare(b.h)),P=state.wodPub,pubd=P.days?d<=TODAY_I+1:d<=TODAY_I;
+ const S=pS(),d=S.wday,W=wodSet(),L=CLASSES.map((c,ci)=>({ci,...cls(ci)})).filter(x=>x.d===d&&usesWod(x.t)).sort((a,b)=>a.h.localeCompare(b.h)),P=state.wodPub,pubd=P.days?d<=TODAY_I+1:d<=TODAY_I;
  return `${pTop('WOD',`<button class="nbtn" aria-label="Biblioteca" onclick="go('#${pm()}-biblioteca')">${ic('book',17)}</button><button class="nbtn" aria-label="Al azar" onclick="go('#${pm()}-azar')">${ic('sparkle',17)}</button><button class="nbtn" aria-label="Publicación" onclick="pPub()">${ic('clock',17)}</button>`)}
  ${pDays('wday')}
  ${L.map(x=>{const w=curWod(W,x.t,x.d),k=x.t+x.d,on=S.wopen===k;return `<div class="a-card npac ${on?'on':''}" data-k="pw${x.ci}"><button class="nrow" onclick="pTog('wopen','${k}',event,'pw${x.ci}')"><span class="hh2">${x.h}</span><span class="t"><b>${x.name}</b><small>${w?esc(w.t):'<span style="color:'+C.amber+'">Sin WOD</span>'}</small></span>${w?`<span class="ppill ${pubd?'ok':''}">${pubd?'Publicado':'Programado'}</span>`:''}${ic(on?'chevd':'chevr',16)}</button>
   ${on?`<div class="nfic">${w?`${w.note?`<div style="color:${C.muted};font-size:12px;margin-top:8px">${esc(w.note)}</div>`:''}${pWodBlocks(w)}`:`<div style="color:${C.muted};font-size:12.5px;margin-top:8px">Todavía no tiene WOD.</div>`}
-   <div class="pgrid">${pIcoBtn('edit',w?'Editar':'Cargar',`pWodEdit('${x.t}',${x.d})`)}${pIcoBtn('book','Biblioteca',`pS().wsel={t:'${x.t}',d:${x.d}};go('#${pm()}-biblioteca')`)}${pIcoBtn('sparkle','Al azar',`pS().wsel={t:'${x.t}',d:${x.d}};go('#${pm()}-azar')`)}${w?pIcoBtn('copy','Copiar',`pCopy('${x.t}',${x.d})`):''}${pIcoBtn('maximize','Pantalla',`toast('Se muestra en la tele del box, con letra grande')`)}</div></div>`:''}</div>`}).join('')||`<div class="a-card" style="color:${C.muted};font-size:13px">No hay clases este día.</div>`}`;
+   <div class="pgrid">${pIcoBtn('edit',w?'Editar':'Cargar',`pWodEdit('${x.t}',${x.d})`)}${pIcoBtn('book','Biblioteca',`pS().wsel={t:'${x.t}',d:${x.d}};go('#${pm()}-biblioteca')`)}${pIcoBtn('sparkle','Al azar',`pS().wsel={t:'${x.t}',d:${x.d}};go('#${pm()}-azar')`)}${w?pIcoBtn('copy','Copiar',`pCopy('${x.t}',${x.d})`):''}${pIcoBtn('maximize','Pantalla',`toast('Se muestra en la tele del box, con letra grande')`)}</div></div>`:''}</div>`}).join('')||`<div class="a-card" style="color:${C.muted};font-size:13px">No hay clases de CrossFit, Funcional ni Hyrox este día.</div>`}`;
 },
 wodedit(){
- const S=pS();if(!S.we){const c=cls(pDefaultCls());pS().wsel={t:c.t,d:c.d};const w=curWod(wodSet(),c.t,c.d)||{t:'WOD nuevo',note:'',warm:[],ex:[],cool:[]};S.we={t:c.t,d:c.d,w:JSON.parse(JSON.stringify({warm:[],cool:[],...w}))}}
+ const S=pS();if(!S.we){let c=cls(pDefaultCls());if(!usesWod(c.t)){const k=CLASSES.findIndex(x=>usesWod(x[2]));if(k>=0)c=cls(k)}pS().wsel={t:c.t,d:c.d};const w=curWod(wodSet(),c.t,c.d)||{t:'WOD nuevo',note:'',warm:[],ex:[],cool:[]};S.we={t:c.t,d:c.d,w:JSON.parse(JSON.stringify({warm:[],cool:[],...w}))}}
  const E=S.we,B=[['warm','Entrada en calor'],['ex','Principal'],['cool','Vuelta a la calma']];
  return `<button class="pback" onclick="go('#${pm()}-wod')">${ic('chevl',16)}WOD</button><div class="a-sub" style="margin:0">${dn(E.t)} · ${WEEK[E.d].d} ${WEEK[E.d].n}</div>
  <input class="pinp big" value="${esc(E.w.t)}" aria-label="Nombre del WOD" oninput="pS().we.w.t=this.value"><input class="pinp" value="${esc(E.w.note||'')}" placeholder="Formato: AMRAP 12, 3 rondas por tiempo…" oninput="pS().we.w.note=this.value">
@@ -3018,7 +3019,7 @@ wodedit(){
  <div class="nacts"><button class="a-btn out" onclick="pS().wsel={t:'${E.t}',d:${E.d}};go('#${pm()}-biblioteca')">${ic('book',15)}Biblioteca</button><button class="a-btn" onclick="pWeSave()">GUARDAR</button></div><div style="height:8px"></div>`;
 },
 biblioteca(){
- const S=pS(),t=normTxt(S.lq.trim()),L=LIB.map((x,i)=>({...x,i})).filter(x=>(!S.lt||x.t===S.lt)&&(!t||normTxt(x.w.t+' '+wodKeys({warm:[],cool:[],...x.w}).map(k=>EXS[k]?EXS[k].n:'').join(' ')).includes(t)));
+ const S=pS(),t=normTxt(S.lq.trim()),L=LIB.map((x,i)=>({...x,i})).filter(x=>usesWod(x.t)&&(!S.lt||x.t===S.lt)&&(!t||normTxt(x.w.t+' '+wodKeys({warm:[],cool:[],...x.w}).map(k=>EXS[k]?EXS[k].n:'').join(' ')).includes(t)));
  return `<button class="pback" onclick="go('#${pm()}-wod')">${ic('chevl',16)}WOD</button><div class="a-h1">Biblioteca</div>${S.wsel?`<div class="a-sub">Para ${dn(S.wsel.t)} · ${WEEK[S.wsel.d].d} ${WEEK[S.wsel.d].n}</div>`:''}
  <div class="nline"><label class="psearch" style="flex:1">${ic('search',16)}<input value="${esc(S.lq)}" placeholder="Nombre o ejercicio…" oninput="pS().lq=this.value;clearTimeout(window.pLT);window.pLT=setTimeout(()=>{pRefresh();const i=document.querySelector('#aview .psearch input');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},250)"></label><button class="nbtn sq ${S.lt?'on':''}" aria-label="Filtros" onclick="pLibFilter()">${ic('sliders',18)}</button></div>
  ${S.lt?`<div class="nchips"><button onclick="pS().lt='';pRefresh()">${dn(S.lt)} ${ic('x',12)}</button><span>${L.length} WODs</span></div>`:''}
@@ -3166,7 +3167,7 @@ function wCancel(k){const c=aCls().find(x=>x.key===k),late=c.day==='hoy'&&NOW>=m
 const WSCR={
 nutricion(){return nuWeb()},
 inicio(){
- const a=state.a,nx=aCls().filter(c=>a.bk[c.key]==='C'&&!(c.day==='hoy'&&c.h<NOW)).slice(0,4),w=wodSet()[(aCls().find(c=>c.day==='hoy'&&a.bk[c.key]==='C')||{}).t];
+ const a=state.a,nx=aCls().filter(c=>a.bk[c.key]==='C'&&!(c.day==='hoy'&&c.h<NOW)).slice(0,4),w=wodSet()[(aCls().find(c=>c.day==='hoy'&&a.bk[c.key]==='C'&&usesWod(c.t))||{}).t];
  return `<h1 class="wh1">HOLA, CARLOS</h1><p class="wsub">${TODAY.label}</p>
  <div class="wgrid"><div class="card"><div class="glbl">Mi membresía</div><div style="display:flex;gap:8px;align-items:center;margin-top:10px"><b style="font-size:17px">${PLANS.libre.name}</b><span class="pill ok"><span class="dot"></span>Al día</span></div><p style="color:var(--fg2);margin-top:6px;font-size:13.5px">Vence el ${a.paid?'15/01/2027':'15/12/2026'}</p><p style="color:var(--fg2);margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13.5px">Te quedan <b style="color:var(--fg)">${a.credits} clases</b> del pack (3 vencen el 05/12).</p></div>
  <div class="card"><div style="display:flex;justify-content:space-between"><div class="glbl">Mis próximas clases</div><a href="#web-clases" style="color:var(--primary);font-size:12px;font-weight:600">Reservar</a></div>${nx.length?nx.map(c=>`<div class="wrow">${ic('cal',15)}<div><b>${dn(c.t)}</b><small>${A_DAYS.find(d=>d.k===c.day).label} · ${c.h}${c.fijo?' · turno fijo':''}</small></div></div>`).join(''):`<p style="color:var(--fg2);margin-top:10px">No tenés clases reservadas.</p>`}</div></div>
@@ -3633,7 +3634,7 @@ progreso(){
 },
 clases(){
  const a=state.a,list=aCls().filter(c=>c.day===a.cday);
- const mine=aCls().filter(c=>(c.day==='hoy'||c.day==='mie')&&a.bk[c.key]==='C');
+ const mine=aCls().filter(c=>(c.day==='hoy'||c.day==='mie')&&a.bk[c.key]==='C'&&usesWod(c.t));
  const wodCards=mine.map(c=>{const w=wodSet()[c.t],col=CTYPES[c.t];const head=`<div class="a-row" style="gap:8px"><span style="color:${col}">${ic('flame',18)}</span><b style="color:#FAFAFA;font-size:15px;flex:1">WOD · ${c.day==='hoy'?'Hoy':'Mañana'} ${c.h} · ${dn(c.t)}</b></div>`;
   if(c.day!=='hoy')return `<div class="a-card" style="border-color:${col}66">${head}<div style="color:${C.muted};font-size:12.5px;margin-top:6px">${w?`Tu coach ya lo cargó: se publica hoy a las ${state.wodPub.time}.`:'Tu coach todavía no cargó el WOD de esta clase.'}</div></div>`;
   if(!w)return `<div class="a-card" style="border-color:${col}66">${head}<div style="color:${C.muted};font-size:12.5px;margin-top:6px">Tu coach todavía no cargó el WOD de esta clase.</div></div>`;
@@ -3844,7 +3845,7 @@ BDK['nutri-web']={def:['kpis','hoy','revisar','peso','semana','renovar'],full:['
 
 /* ---------- ALUMNO · WEB ---------- */
 function bdNext(n){const a=state.a;return aCls().filter(c=>a.bk[c.key]==='C'&&!(c.day==='hoy'&&c.h<NOW)).slice(0,n)}
-function bdWodHoy(){return wodSet()[(aCls().find(c=>c.day==='hoy'&&state.a.bk[c.key]==='C')||{}).t]}
+function bdWodHoy(){return wodSet()[(aCls().find(c=>c.day==='hoy'&&state.a.bk[c.key]==='C'&&usesWod(c.t))||{}).t]}
 const BD_1RM=[78,79,79.5,81,82,82,84,85,85.5,87,88,90.5];
 BDK['alumno-web']={def:['cuota','clases','hoy','wod','nutri','progreso','racha'],full:['wod'],w:{
  cuota:{n:'Mi membresía',d:'Plan, vencimiento y clases que te quedan del pack.',r(){const a=state.a;return `<div class="card"><div class="glbl">Mi membresía</div><div style="display:flex;gap:8px;align-items:center;margin-top:10px"><b style="font-size:17px">${PLANS.libre.name}</b><span class="pill ok"><span class="dot"></span>Al día</span></div><p style="color:var(--fg2);margin-top:6px;font-size:13.5px">Vence el ${a.paid?'15/01/2027':'15/12/2026'}</p><p style="color:var(--fg2);margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13.5px">Te quedan <b style="color:var(--fg)">${a.credits} clases</b> del pack (3 vencen el 05/12).</p></div>`}},
@@ -6104,7 +6105,7 @@ const CF_OPT={
  PENALTIES:[['regla','Regla de fábrica','sel','3 faltas en 30 días: 3 días sin reservar',['3 faltas en 30 días: 3 días sin reservar','3 faltas en 30 días: pierde 1 clase del pack','Sin penalizaciones automáticas']],['aviso','Avisar antes de aplicar una penalización','sw',true],['perdon','El staff puede perdonar una penalización','sw',true]],
  ACCESS:[['metodos','Cómo entran los socios','sel','Huella, rostro o QR',['Huella, rostro o QR','Solo huella','Solo QR']],['gracia','Días de gracia con la cuota vencida','num',3,'días'],['consent','Rostro solo con consentimiento firmado','lock','Dato biométrico: sin consentimiento no se registra.']],
  ROUTINES:[['cerradas','Rutinas asignadas cerradas: el alumno solo carga pesos y esfuerzo','sw',true],['avanz','Alumnos marcados “avanzados” editan su rutina','sw',true],['esfuerzo','Esfuerzo por serie (RIR o RPE)','sel','Lo elige cada alumno',['Lo elige cada alumno','Apagado para todos']]],
- CLASS_ROUTINES:[['pub','Cuándo ven el WOD los alumnos','sel','El día anterior a las 20 h',['El día anterior a las 20 h','El mismo día a las 6 h','Al empezar la clase']],['niveles','Variantes RX, Escalado y Principiante','sw',true],['pantalla','Pantalla del box para la TV','sw',true]],
+ CLASS_ROUTINES:[['acts','El WOD solo se carga en CrossFit, Funcional e Hyrox','lock','Yoga, Pilates, Spinning y el resto no llevan WOD.'],['pub','Cuándo ven el WOD los alumnos','sel','El día anterior a las 20 h',['El día anterior a las 20 h','El mismo día a las 6 h','Al empezar la clase']],['niveles','Variantes RX, Escalado y Principiante','sw',true],['pantalla','Pantalla del box para la TV','sw',true]],
  HISTORY:[['lesion','Marcar la lesión activa en cada sesión (solo profe y dueño)','sw',true],['export','El alumno descarga su historial en CSV','sw',true]],
  EQUIPMENT:[['qr','QR pegado en cada máquina','sw',true],['fuera','Avisar a los profes cuando una máquina queda fuera de servicio','sw',true]],
  RANKINGS:[['volunt','Participar es voluntario y se puede salir','lock','Nadie aparece en un ranking sin sumarse.'],['entrega','Entrega de premios al terminar','sel','La confirma el dueño',['La confirma el dueño','Automática']],['kilos','Nunca se muestran kilos ni lesiones','lock','Privacidad del alumno.']],
