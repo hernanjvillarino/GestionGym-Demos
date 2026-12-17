@@ -2803,7 +2803,7 @@ negocio(){
  return `<div class="a-h1">Hola, ${me.split(' ')[0]} 👋</div><div class="a-sub">${BIZ[state.biz].name} · Dueño</div>
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px">
   ${k('Socios activos','342','▲ 5 este mes',null,"toast('En la compu: Socios')")}${k('Cobros pendientes','$284 K','23 socios en mora',C.red,"toast('Recordatorio por WhatsApp a los morosos')")}
-  ${k(acc?'Ingresos hoy':'Presentes hoy','87',acc?'28 entrenando ahora':'3 clases en curso',null,"toast('Ingresos en vivo')")}${k('Cobrado hoy','$186 K','7 cobros',C.lime,"toast('Caja del día')")}
+  ${k(acc?'Ingresos hoy':'Presentes hoy','87',acc?'28 entrenando ahora':'3 clases en curso',null,"toast('Ingresos en vivo')")}${k('Cobrado hoy',cjMk(cjDay().ing),cjDay().n+' cobros',C.lime,"cjGoDay()")}
  </div>
  <div class="pday">Para decidir</div>
  <div class="a-card a-list">
@@ -3878,7 +3878,7 @@ const P_APP_W={
 };
 BDK['profe-app']={def:['proxima','revisar','avisos','wod','pedidos'],w:P_APP_W};
 BDK['dueno-app']={def:['kpis','decidir','hoy','wod'],w:{
- kpis:{n:'Indicadores del negocio',d:'Socios, cobros pendientes, ingresos y caja de hoy.',r(){const acc=has('ACCESS');return `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 10px">${aKpi('Socios activos','342','▲ 5 este mes',null,"toast('En la compu: Socios')")}${aKpi('Cobros pendientes','$284 K','23 socios en mora',C.red,"toast('Recordatorio por WhatsApp a los morosos')")}${aKpi(acc?'Ingresos hoy':'Presentes hoy','87',acc?'28 entrenando ahora':'3 clases en curso',null,"toast('Ingresos en vivo')")}${aKpi('Cobrado hoy','$186 K','7 cobros',C.lime,"toast('Caja del día')")}</div>`}},
+ kpis:{n:'Indicadores del negocio',d:'Socios, cobros pendientes, ingresos y caja de hoy.',r(){const acc=has('ACCESS');return `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 10px">${aKpi('Socios activos','342','▲ 5 este mes',null,"toast('En la compu: Socios')")}${aKpi('Cobros pendientes','$284 K','23 socios en mora',C.red,"toast('Recordatorio por WhatsApp a los morosos')")}${aKpi(acc?'Ingresos hoy':'Presentes hoy','87',acc?'28 entrenando ahora':'3 clases en curso',null,"toast('Ingresos en vivo')")}${aKpi('Cobrado hoy',cjMk(cjDay().ing),cjDay().n+' cobros',C.lime,"cjGoDay()")}</div>`}},
  decidir:{n:'Para decidir',d:'Pedidos de cambio de profe, máquinas rotas y aviso al equipo.',r(){const out=adMach().filter(m=>m.out).length,req=adReqs().length;return aDay('Para decidir')+`<div class="a-card a-list">${req?aIt('heart',`${req} pedido${req>1?'s':''} de cambio de profe`,'Aprobás o reasignás directo','pReqs()'):''}${out?aIt('alert',`${out} máquina${out>1?'s':''} fuera de servicio`,'Remo sentado · cable cortado',`go('#duenoapp-maquinas')`):''}${aIt('msg','Mandar un aviso al equipo','Les llega a profes y recepción','pMsgTeam()')}</div>`}},
  cobros:{n:'Cuotas que vencen',d:'Socios que vencen esta semana, con recordatorio.',r(){const v=SOCIOS.filter(s=>s.status==='soon');return aDay('Vencen esta semana')+`<div class="a-card a-list">${v.slice(0,3).map(s=>aIt('card',s.name,`${PLANS[s.plan].name} · vence ${s.vence.slice(0,5)}`,"toast('Recordatorio por WhatsApp')")).join('')}</div>`}},
  hoy:P_APP_W.hoy, wod:P_APP_W.wod, revisar:{...P_APP_W.revisar,n:'Mis alumnos para revisar',d:'Si también das clases: tus alumnos con algo pendiente.'}, avisos:P_APP_W.avisos, maquinas:P_APP_W.maquinas,
@@ -5580,6 +5580,431 @@ document.head.insertAdjacentHTML('beforeend',`<style>
  .mg-b{max-width:84%}.mg-msgs{padding:10px 12px}.mg-avt th:nth-child(4),.mg-avt td:nth-child(4){display:none}.mg-avn small{max-width:46vw}.mg-aur .dt{display:none}.mg-avd b{font-size:15px}}
 </style>`);
 
+/* ===== Caja y Facturación ARCA ===== */
+const CJ_MED={ef:['Efectivo','dollar'],deb:['Débito','card'],cre:['Crédito','card'],tr:['Transferencia','refresh'],mp:['Mercado Pago','qr'],da:['Débito automático','refresh']};
+const CJ_EGR=['Proveedor','Limpieza','Mantenimiento','Adelanto de sueldo','Retiro a caja fuerte','Devolución a socio','Otro'];
+const CJ_DEN=[20000,10000,2000,1000,500,200,100];
+const CJ_COD={A:['001','003'],B:['006','008'],C:['011','013']};
+const CJ_BASE={A:212,B:1834,C:4108};
+const CJ_FIS={mono:{n:'Monotributo',cat:'Categoría H',cuit:'20-12345678-9',rs:'Martín Ríos',fant:'GestionGym Palermo Soho'},ri:{n:'IVA Responsable Inscripto',cuit:'30-12345678-9',rs:'Palermo Soho Fitness S.R.L.',fant:'GestionGym Palermo Soho'}};
+const CJ_K={cuota:'Cuota',clase:'Clase suelta',matri:'Matrícula',kiosco:'Kiosco',egreso:'Egreso',otro:'Otro'};
+/* movimientos de hoy: m = turno ('m' mañana, cerrada · 't' tarde, abierta) */
+const CJ_MOV0=[
+ {h:'07:18',tu:'m',k:'cuota',c:'Pase Libre Musculación',w:'Sebastián Luna',doc:'DNI 33.418.552',m:'ef',a:38000},
+ {h:'07:42',tu:'m',k:'kiosco',c:'Bebida isotónica + Barra proteica',w:'',m:'ef',a:5300},
+ {h:'08:15',tu:'m',k:'cuota',c:'3 Veces por Semana',w:'Valentina Sosa',doc:'DNI 38.902.117',m:'mp',a:29000},
+ {h:'09:05',tu:'m',k:'clase',c:'Clase suelta · Funcional',w:'',m:'ef',a:6000},
+ {h:'10:30',tu:'m',k:'egreso',c:'Bidones de agua · Aguas del Sur',cat:'Proveedor',m:'ef',a:-12000,by:'Brenda Q.'},
+ {h:'11:12',tu:'m',k:'cuota',c:'Trimestral Pase Libre',w:'Federico Gómez',doc:'DNI 31.556.780',m:'cre',cuo:3,a:99000},
+ {h:'12:40',tu:'m',k:'kiosco',c:'Creatina 300 g',w:'',m:'deb',a:28000},
+ {h:'13:55',tu:'m',k:'cuota',c:'Funcional + Crossfit',w:'Micaela Ortiz',doc:'DNI 40.112.904',m:'ef',a:42000},
+ {h:'14:30',tu:'m',k:'cuota',c:'Pase Libre Musculación',w:'Tomás Herrera',doc:'DNI 35.774.210',m:'tr',a:38000},
+ {h:'15:12',tu:'t',k:'cuota',c:'Pase Libre Musculación',w:'Lucas Ferreyra',doc:'DNI 36.221.845',m:'deb',a:38000},
+ {h:'15:40',tu:'t',k:'clase',c:'Clase suelta · Spinning',w:'',m:'ef',a:6000},
+ {h:'15:58',tu:'t',k:'kiosco',c:'2× Agua mineral 500 ml',w:'',m:'ef',a:2400},
+ {h:'16:05',tu:'t',k:'cuota',c:'3 Veces por Semana',w:'Camila Rodríguez',doc:'DNI 39.004.611',m:'mp',a:29000},
+ {h:'16:20',tu:'t',k:'egreso',c:'Artículos de limpieza · Distribuidora Norte',cat:'Limpieza',m:'ef',a:-18500,by:'Sofía H.',tk:1},
+ {h:'16:31',tu:'t',k:'cuota',c:'Trimestral Pase Libre',w:'Julián Paz',doc:'DNI 32.870.443',m:'cre',cuo:3,a:99000},
+ {h:'16:48',tu:'t',k:'matri',c:'Matrícula + Funcional + Crossfit',w:'Agustina Molina',doc:'DNI 42.318.006',m:'ef',a:50000,cola:1},
+ {h:'17:02',tu:'t',k:'kiosco',c:'Creatina 300 g',w:'',m:'mp',a:28000},
+ {h:'17:15',tu:'t',k:'cuota',c:'Convenio empresa · 2 Pase Libre',w:'Estudio Contable Del Valle S.R.L.',doc:'CUIT 30-87654321-0',cli:'ri',m:'tr',a:76000},
+];
+const CJ_TURNOS0=[
+ {d:'16/12',tu:'Mañana',by:'Brenda Quiroga',ab:'07:00',ci:'15:04',fondo:20000,ing:280300,esp:127300,cont:126800,mot:'Vuelto mal dado a un socio',ret:106800,deja:20000},
+ {d:'15/12',tu:'Tarde',by:'Sofía Herrera',ab:'15:01',ci:'23:06',fondo:20000,ing:412500,esp:96400,cont:96400,ret:76400,deja:20000},
+ {d:'15/12',tu:'Mañana',by:'Brenda Quiroga',ab:'07:02',ci:'15:03',fondo:20000,ing:356800,esp:141200,cont:141200,ret:121200,deja:20000},
+ {d:'13/12',tu:'Sábado',by:'Sofía Herrera',ab:'09:00',ci:'14:02',fondo:20000,ing:118600,esp:58600,cont:58800,mot:'Sobrante: no se encontró el motivo',ret:38800,deja:20000},
+ {d:'12/12',tu:'Tarde',by:'Sofía Herrera',ab:'15:00',ci:'23:04',fondo:20000,ing:398200,esp:104300,cont:104300,ret:84300,deja:20000},
+ {d:'12/12',tu:'Mañana',by:'Brenda Quiroga',ab:'07:01',ci:'15:02',fondo:20000,ing:301900,esp:117900,cont:117900,ret:97900,deja:20000},
+ {d:'11/12',tu:'Tarde',by:'Sofía Herrera',ab:'15:03',ci:'23:05',fondo:20000,ing:377400,esp:88100,cont:86100,mot:'Faltan $2.000: se revisó con cámaras, error en un vuelto',ret:66100,deja:20000},
+ {d:'11/12',tu:'Mañana',by:'Brenda Quiroga',ab:'07:00',ci:'15:01',fondo:20000,ing:288000,esp:122500,cont:122500,ret:102500,deja:20000},
+];
+/* comprobantes anteriores (15/12) para la lista */
+const CJ_FX_PREV=[
+ {f:'15/12',h:'22:41',c:'Pase Libre Musculación',w:'Nicolás Benítez',doc:'DNI 37.640.019',a:38000},
+ {f:'15/12',h:'21:10',c:'Clase suelta · Crossfit',w:'Consumidor final',doc:'',a:6000},
+ {f:'15/12',h:'20:02',c:'Funcional + Crossfit',w:'Rocío Medina',doc:'DNI 41.205.336',a:42000},
+ {f:'15/12',h:'19:30',c:'Batido de proteína',w:'Consumidor final',doc:'',a:3500},
+ {f:'15/12',h:'18:00',c:'Débito automático · 11 cuotas',w:'Varios socios (11 comprobantes)',doc:'',a:402000,lote:11},
+ {f:'15/12',h:'17:44',c:'Trimestral Pase Libre',w:'Martina Acuña',doc:'DNI 39.880.214',a:99000,nc:{a:99000,mot:'Cobro duplicado',f:'15/12'}},
+];
+function cjS(){if(!state.cj){const M=CJ_MOV0.map((m,i)=>({...m,id:'m'+i,fx:m.k==='egreso'||m.cola?0:1}));
+ state.cj={sec:'hoy',fsec:'cbtes',q:'',med:'',tip:'',per:'hoy',cond:'mono',ciego:true,tol:1000,lim:30000,auto:'cobro',env:{wa:true,mail:true},amb:'prod',
+  M,T:JSON.parse(JSON.stringify(CJ_TURNOS0)),open:{tu:'Tarde',by:'Sofía Herrera',ab:'15:02',fondo:20000},nc:[],rech:[{id:'r1',h:'16:12',c:'Clase suelta · Pilates',w:'Consumidor final con DNI mal cargado',doc:'DNI 1.234',a:7000,err:'ARCA: el documento del receptor no es válido'}],asec:'hoy',rsec:'',f:null,aq:null,mes:'2026-12',lib:'2026-12'}}
+ return state.cj}
+const cjRol=()=>{const m=route().mode;return m==='recapp'?'recepcion':m==='duenoapp'?'dueno':state.role};
+const cjBlind=()=>cjS().ciego&&cjRol()==='recepcion';
+const cjApp=()=>['duenoapp','recapp'].includes(route().mode);
+const cjM=n=>(n<0?'−':'')+money(Math.abs(n));
+const cjMk=n=>{const a=Math.abs(n);return (n<0?'−':'')+'$ '+(a>=1e6?nf.format(+(a/1e6).toFixed(1))+' M':a>=1e4?nf.format(Math.round(a/1000))+' K':nf.format(a))};
+/* tipo de comprobante según condición del gym y del cliente */
+function cjTp(x){return cjS().cond==='mono'?'C':(x.cli==='ri'||x.cli==='mono')?'A':'B'}
+function cjFxAll(){const S=cjS(),L=[];
+ CJ_FX_PREV.forEach((p,i)=>{L.push({...p,id:'p'+i,st:'ok'});if(p.nc)L.push({id:'pn'+i,f:p.nc.f,h:'18:20',c:'Anula '+p.c,w:p.w,doc:p.doc,a:p.nc.a,isnc:1,ref:'p'+i,mot:p.nc.mot,st:'ok'})});
+ S.M.filter(m=>m.k!=='egreso'&&(m.fx||m.cola)).forEach(m=>L.push({id:m.id,f:'16/12',h:m.h,c:m.c,w:m.w||'Consumidor final',doc:m.doc||'',cli:m.cli,a:m.a,st:m.cola?'cola':'ok',m:m.m}));
+ S.nc.forEach(n=>L.push(n));
+ L.sort((a,b)=>(a.f+a.h).localeCompare(b.f+b.h));
+ const cnt={};L.forEach(x=>{const t=cjTp(x)+(x.isnc?'n':'');x.tp=cjTp(x);if(x.st==='cola'){x.n=null;return}cnt[t]=(cnt[t]||0)+(x.lote||1);x.n=(x.isnc?Math.round(CJ_BASE[x.tp]/30):CJ_BASE[x.tp])+cnt[t]});
+ return L.reverse()}
+const cjNum=x=>x.n?`${CJ_PV}-${String(x.n).padStart(8,'0')}`:'—';
+const cjTpL=x=>`${x.isnc?'NC':'FC'} ${x.tp}`;
+function cjCae(x){let h=7;for(const ch of x.id+x.c)h=(h*31+ch.charCodeAt(0))%1e9;return '76'+String(h).padStart(9,'0').slice(0,9)+String(h%1000).padStart(3,'0')}
+const CJ_PV='0003';
+/* totales del turno abierto */
+function cjTot(tu='t'){const S=cjS(),L=S.M.filter(m=>m.tu===tu),by={};let ing=0,egr=0;
+ L.forEach(m=>{if(m.a>0){ing+=m.a;by[m.m]=(by[m.m]||0)+m.a}else egr+=m.a});
+ const ef=L.filter(m=>m.m==='ef').reduce((a,m)=>a+m.a,0),fondo=tu==='t'&&S.open?S.open.fondo:20000;
+ return {L,ing,egr,by,ef,esp:fondo+ef,fondo}}
+function cjDay(){const S=cjS(),by={};let ing=0;S.M.forEach(m=>{if(m.a>0){ing+=m.a;by[m.m]=(by[m.m]||0)+m.a}});by.da=486000;ing+=486000;return {ing,by,n:S.M.filter(m=>m.a>0).length+14}}
+function cjFxPill(m){if(m.k==='egreso')return m.ap===false?`<span class="pill warn" ${cjRol()==='dueno'?`style="cursor:pointer" onclick="event.stopPropagation();cjApprove('${m.id}')"`:''}>A aprobar</span>`:m.tk?`<span class="pill gray">${ic('clip',11)} ticket</span>`:'';
+ if(m.cola)return `<span class="pill warn">En cola ARCA</span>`;if(!m.fx)return `<span class="pill gray">Sin factura</span>`;
+ const x=cjFxAll().find(f=>f.id===m.id);return x?`<span class="pill gray mono" style="cursor:pointer" onclick="event.stopPropagation();cjFx('${x.id}')">${cjTpL(x)} ${String(x.n).slice(-4)}</span>`:''}
+function cjRf(){const m=route().mode;if(m==='recapp')cjARef();else if(m==='duenoapp')pRefresh();else render()}
+function cjLay(h,wide){if(cjApp())aSheet(`<div class="cj-sh">${h}</div>`);else openLayer(`<div class="cj-md">${h}</div>`,wide?'modal cj-wide':'modal cj-mod')}
+function cjClose(){if(cjApp())aClose();else closeLayer()}
+function cjApprove(id){const m=cjS().M.find(x=>x.id===id);if(m){m.ap=true;cjRf();toast('Egreso aprobado')}}
+
+/* ---------- WEB: Caja ---------- */
+const CJ_SECS=[['hoy','Hoy'],['movs','Movimientos'],['turnos','Turnos y arqueos'],['ajustes','Ajustes']];
+function cjPage(){const S=cjS(),own=state.role==='dueno',secs=CJ_SECS.filter(x=>own||x[0]!=='ajustes');if(!secs.some(x=>x[0]===S.sec))S.sec='hoy';
+ return `<div class="page cj-page"><div class="extb"><div class="exrow1"><h1>CAJA</h1>
+ <label class="libsearch cj-q">${ic('search',16)}<input value="${esc(S.q)}" placeholder="Buscar socio, concepto o comprobante…" oninput="cjS().q=this.value;if(cjS().sec==='hoy')cjS().sec='movs';cjRe()"></label>
+ <span class="cj-st ${S.open?'on':''}" title="${S.open?'Caja abierta':'Caja cerrada'}"><i></i><span class="lbl">${S.open?`${S.open.tu} · ${S.open.by.split(' ')[0]} desde ${S.open.ab}`:'Caja cerrada'}</span></span>
+ ${S.open?`<button class="exb" onclick="cjEgr()">${ic('dollar',15)}<span class="lbl">Egreso</span></button><button class="exb" onclick="cjArq()">${ic('lock',15)}<span class="lbl">Cerrar caja</span></button>`:`<button class="exb" onclick="cjOpen()">${ic('unlock',15)}<span class="lbl">Abrir caja</span></button>`}
+ <button class="exb pri" onclick="cjCobro()">${ic('card',15)}<span class="lbl">Cobrar</span></button></div>
+ <div class="exchips cj-chips">${secs.map(([v,l])=>`<button class="adchip ${S.sec===v?'on':''}" onclick="cjS().sec='${v}';render()">${l}</button>`).join('')}</div></div>
+ <div id="cjBody">${CJ_WEB[S.sec]()}</div></div>`}
+function cjRe(){const b=$('#cjBody');if(b){b.innerHTML=CJ_WEB[cjS().sec]();hydrateIcons(b)}}
+const cjKp=(l,v,d='',c='')=>`<div class="hs-k"><small>${l}</small><b ${c?`style="color:${c}"`:''}>${v}</b>${d?`<i style="color:var(--muted);font-weight:500">${d}</i>`:''}</div>`;
+function cjRow(m){const md=CJ_MED[m.m];return `<div class="cj-r ${m.a<0?'neg':''}" onclick="cjMov('${m.id}')"><span class="hh mono">${m.h}</span><span class="ico">${ic(m.k==='egreso'?'dollar':m.k==='kiosco'?'cart':m.k==='clase'?'ticket':'card',15)}</span><div class="t"><b>${esc(m.c)}</b><small>${m.k==='egreso'?esc(m.cat)+' · '+esc(m.by||''):esc(m.w||'Consumidor final')} · ${md[0]}${m.cuo>1?' en '+m.cuo+' cuotas':''}</small></div><span class="fx">${cjFxPill(m)}</span><b class="mono am">${cjM(m.a)}</b></div>`}
+function cjBars(by,tot){const K=Object.keys(CJ_MED).filter(k=>by[k]);return K.sort((a,b)=>by[b]-by[a]).map(k=>`<div class="cj-bar"><span>${ic(CJ_MED[k][1],14)}${CJ_MED[k][0]}</span><i><em style="width:${Math.max(3,by[k]/tot*100)}%" class="${k==='ef'?'on':''}"></em></i><b class="mono">${cjMk(by[k])}</b></div>`).join('')}
+const CJ_WEB={
+ hoy(){const S=cjS(),T=cjTot(),D=cjDay(),bl=cjBlind(),cola=S.M.filter(m=>m.cola).length+S.rech.length,ap=S.M.filter(m=>m.ap===false).length;
+  return `<div class="cj-kpis">${cjKp('Efectivo en caja',bl?'— — —':money(T.esp),bl?'lo ves al cerrar':'fondo '+cjMk(T.fondo))}${cjKp('Cobrado del turno',money(T.ing),T.L.filter(m=>m.a>0).length+' cobros')}${cjKp('Egresos del turno',cjM(T.egr),T.L.filter(m=>m.a<0).length+' egresos')}${cjKp('Cobrado hoy',cjMk(D.ing),'con débito automático')}${cjKp('Facturas hoy',cjFxAll().filter(x=>x.f==='16/12'&&x.st==='ok').length,'ARCA al día','')}${cjKp('Para revisar',cola+ap,cola?cola+' en cola ARCA':'nada',cola+ap?'var(--warning)':'')}</div>
+  ${S.open?'':`<div class="em-warn">${ic('lock',16)}<span>La caja está cerrada. Abrila para cobrar en efectivo: los cobros con débito automático y Mercado Pago entran igual.</span><button class="btn sm pri" onclick="cjOpen()">Abrir caja</button></div>`}
+  <div class="grid cj-g">
+  <div class="card np"><div class="ch"><div><h3>${S.open?'MOVIMIENTOS DEL TURNO':'MOVIMIENTOS DE HOY'}</h3><div class="sub">${S.open?`Caja de la ${S.open.tu.toLowerCase()} · ${S.open.by} · abrió ${S.open.ab} con ${money(S.open.fondo)}`:'Todos los turnos'}</div></div><div class="r"><button class="btn ghost sm" onclick="cjS().sec='movs';render()">Ver todo ${ic('chevr',14)}</button></div></div>
+   <div class="cj-list">${(S.open?T.L:S.M).slice().reverse().map(cjRow).join('')||`<p class="em-empty">${ic('info',15)} Todavía no hay movimientos en este turno.</p>`}</div></div>
+  <div class="cj-side">
+   <div class="card"><div class="ch"><div><h3>POR MEDIO DE PAGO</h3><div class="sub">Hoy · todos los turnos</div></div><div class="r mono" style="font-size:18px">${cjMk(D.ing)}</div></div>${cjBars(D.by,D.ing)}
+    <div class="cj-ok">${ic('checkc',14)} Débito, crédito y Mercado Pago se concilian solos con el lote del POS y la cuenta de MP.</div></div>
+   <div class="card"><div class="ch"><div><h3>TURNOS DE HOY</h3><div class="sub">Arqueo al cerrar cada turno</div></div></div>
+    ${S.T.filter(t=>t.d==='16/12').map(t=>cjTuRow(t)).join('')}${S.open?`<div class="cj-tu"><div><b>${S.open.tu} · ${esc(S.open.by)}</b><small>Abierta desde ${S.open.ab}</small></div><span class="pill lime">Abierta</span></div>`:''}</div>
+  </div></div>`},
+ movs(){const S=cjS(),q=S.q.trim().toLowerCase(),L=S.M.filter(m=>(!S.med||m.m===S.med)&&(!S.tip||m.k===S.tip)&&(!q||(m.c+' '+(m.w||'')+' '+(m.doc||'')).toLowerCase().includes(q))).slice().reverse(),ing=L.filter(m=>m.a>0).reduce((a,m)=>a+m.a,0),egr=L.filter(m=>m.a<0).reduce((a,m)=>a+m.a,0);
+  return `<div class="cj-fl"><div class="em-ms pseg cj-seg">${[['hoy','Hoy'],['ayer','Ayer'],['sem','Semana'],['mes','Mes']].map(([v,l])=>`<button class="${S.per===v?'on':''}" onclick="${v==='hoy'?`cjS().per='hoy';cjRe()`:`toast('En la muestra solo hoy tiene el detalle de movimientos')`}">${l}</button>`).join('')}</div>
+   <select class="hs-pick" onchange="cjS().med=this.value;cjRe()"><option value="">Todos los medios</option>${Object.entries(CJ_MED).filter(([k])=>k!=='da').map(([k,v])=>`<option value="${k}" ${S.med===k?'selected':''}>${v[0]}</option>`).join('')}</select>
+   <select class="hs-pick" onchange="cjS().tip=this.value;cjRe()"><option value="">Todo</option>${Object.entries(CJ_K).filter(([k])=>k!=='otro').map(([k,v])=>`<option value="${k}" ${S.tip===k?'selected':''}>${v}</option>`).join('')}</select>
+   <span style="flex:1"></span><span class="cj-sum">Entró <b class="mono">${cjMk(ing)}</b> · salió <b class="mono">${cjMk(-egr)}</b></span>
+   <button class="exb" onclick="toast('Movimientos de hoy exportados a CSV')">${ic('copy',15)}<span class="lbl">CSV</span></button></div>
+  <div class="card np"><table class="tbl hs-tbl cj-tbl"><thead><tr><th>Hora</th><th>Concepto</th><th class="hm">Socio / cliente</th><th>Medio</th><th class="hm">Turno</th><th class="hm">Comprobante</th><th style="text-align:right">Monto</th></tr></thead><tbody>
+  ${L.map(m=>`<tr onclick="cjMov('${m.id}')" style="cursor:pointer"><td class="mono">${m.h}</td><td><b style="font-weight:500">${esc(m.c)}</b>${m.k==='egreso'?`<div class="cj-sm">${esc(m.cat)}</div>`:''}</td><td class="hm">${esc(m.w||(m.k==='egreso'?m.by||'':'Consumidor final'))}</td><td>${CJ_MED[m.m][0]}${m.cuo>1?` <span class="cj-sm">${m.cuo} c.</span>`:''}</td><td class="hm">${m.tu==='m'?'Mañana':'Tarde'}</td><td class="hm">${cjFxPill(m)}</td><td class="mono" style="text-align:right;${m.a<0?'color:var(--danger)':''}">${cjM(m.a)}</td></tr>`).join('')||`<tr><td colspan="7" class="em-empty">Nada con esos filtros.</td></tr>`}
+  </tbody></table></div>
+  <div class="cj-ok" style="margin-top:8px">${ic('info',14)} Más el débito automático de Mercado Pago: 14 cuotas por ${money(486000)}, se acreditan solas (no pasan por la caja).</div>`},
+ turnos(){const S=cjS(),sumD=S.T.reduce((a,t)=>a+(t.cont-t.esp),0);
+  return `<div class="cj-kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">${cjKp('Arqueos',S.T.length,'últimos 7 días')}${cjKp('Justos',S.T.filter(t=>t.cont===t.esp).length,'sin diferencia')}${cjKp('Con diferencia',S.T.filter(t=>t.cont!==t.esp).length,'con motivo')}${cjKp('Diferencia neta',cjM(sumD),'en la semana',sumD<0?'var(--danger)':'')}</div>
+  <div class="card np"><table class="tbl hs-tbl cj-tbl"><thead><tr><th>Día</th><th>Turno</th><th>Responsable</th><th class="hm">Abrió / cerró</th><th class="hm" style="text-align:right">Cobrado</th><th style="text-align:right">Efectivo esperado</th><th style="text-align:right">Contado</th><th>Diferencia</th></tr></thead><tbody>
+  ${S.T.map((t,i)=>`<tr style="cursor:pointer" onclick="cjTu(${i})"><td class="mono">${t.d}</td><td>${t.tu}</td><td>${esc(t.by)}</td><td class="hm mono">${t.ab} – ${t.ci}</td><td class="hm mono" style="text-align:right">${money(t.ing)}</td><td class="mono" style="text-align:right">${money(t.esp)}</td><td class="mono" style="text-align:right">${money(t.cont)}</td><td>${cjDif(t)}</td></tr>`).join('')}</tbody></table></div>
+  <div class="cj-ok" style="margin-top:8px">${ic('shield',14)} ${S.ciego?'Arqueo ciego: recepción cuenta la plata sin ver cuánto debería haber. La diferencia aparece después.':'Recepción ve el efectivo esperado mientras cuenta.'} Toda diferencia de más de ${money(S.tol)} pide motivo y te llega un aviso.</div>`},
+ ajustes(){const S=cjS(),sw=(on,f)=>`<button class="toggle ${on?'on':''}" onclick="${f};cjRe()"></button>`;
+  return `<div class="grid cj-aj">
+  <div class="card"><div class="ch"><div><h3>ARQUEO Y TURNOS</h3><div class="sub">Cómo se abre y se cierra la caja</div></div></div><div class="list">
+   <div class="row"><div style="flex:1"><b>Arqueo ciego</b><small>Recepción cuenta sin ver cuánto debería haber. Evita “acomodar” la diferencia.</small></div>${sw(S.ciego,'cjS().ciego=!cjS().ciego')}</div>
+   <div class="row"><div style="flex:1"><b>Fondo fijo para el próximo turno</b><small>Lo que queda en la caja para dar vuelto</small></div><b class="mono">${money(20000)}</b></div>
+   <div class="row"><div style="flex:1"><b>Tolerancia de diferencia</b><small>Por encima pide motivo y te avisa</small></div><select class="hs-pick" style="width:auto" onchange="cjS().tol=+this.value;cjRe()">${[0,500,1000,2000].map(v=>`<option value="${v}" ${S.tol===v?'selected':''}>${v?money(v):'Ninguna'}</option>`).join('')}</select></div>
+   <div class="row"><div style="flex:1"><b>Turnos de caja</b><small>Salen de los horarios de recepción en Empleados</small></div><span class="cj-sm">Mañana 07–15 · Tarde 15–23 · Sábado 09–14</span></div>
+  </div></div>
+  <div class="card"><div class="ch"><div><h3>MEDIOS DE PAGO Y PERMISOS</h3><div class="sub">Qué puede hacer recepción</div></div></div><div class="list">
+   <div class="row"><div style="flex:1"><b>Medios habilitados</b><small>Efectivo · Débito · Crédito (hasta 6 cuotas) · Transferencia · Mercado Pago (QR y link)</small></div>${ic('checkc',16)}</div>
+   <div class="row"><div style="flex:1"><b>Egresos de recepción sin aprobación</b><small>Arriba de ese monto te llega para aprobar</small></div><select class="hs-pick" style="width:auto" onchange="cjS().lim=+this.value;cjRe()">${[10000,30000,50000].map(v=>`<option value="${v}" ${S.lim===v?'selected':''}>hasta ${money(v)}</option>`).join('')}</select></div>
+   <div class="row"><div style="flex:1"><b>Anular un cobro</b><small>Solo el dueño. Si tenía factura, se hace la nota de crédito</small></div><span class="pill gray">Solo dueño</span></div>
+   <div class="row"><div style="flex:1"><b>Adelantos de sueldo</b><small>Se descuentan solos en el cierre del mes de Empleados</small></div>${ic('checkc',16)}</div>
+  </div></div></div>`}};
+function cjDif(t){const d=t.cont-t.esp;return d===0?'<span class="pill ok">Justo</span>':`<span class="pill ${d<0?'bad':'info'}" title="${esc(t.mot||'')}">${d<0?'Faltan':'Sobran'} ${money(Math.abs(d))}</span>`}
+function cjTuRow(t){const i=cjS().T.indexOf(t);return `<div class="cj-tu" onclick="cjTu(${i})"><div><b>${t.tu} · ${esc(t.by)}</b><small>${t.ab} – ${t.ci} · contó ${money(t.cont)}</small></div>${cjDif(t)}</div>`}
+function cjTu(i){const t=cjS().T[i],d=t.cont-t.esp;cjLay(`<h3 class="cj-h">Caja ${t.tu.toLowerCase()} · ${t.d}</h3><p class="cj-p">${esc(t.by)} · abrió ${t.ab}, cerró ${t.ci}</p>
+ <div class="cj-gr"><div><small>Fondo inicial</small><b>${money(t.fondo)}</b></div><div><small>Cobrado (todos los medios)</small><b>${money(t.ing)}</b></div><div><small>Efectivo esperado</small><b>${money(t.esp)}</b></div><div><small>Contado</small><b>${money(t.cont)}</b></div><div><small>Retiro a caja fuerte</small><b>${money(t.ret)}</b></div><div><small>Dejó para el turno siguiente</small><b>${money(t.deja)}</b></div></div>
+ <div class="cj-res ${d<0?'bad':d>0?'info':'ok'}">${d===0?'Arqueo justo':(d<0?'Faltaron ':'Sobraron ')+money(Math.abs(d))}${t.mot?`<small>Motivo: ${esc(t.mot)}</small>`:''}</div>
+ <div class="cj-acts"><button class="${cjApp()?'a-btn out':'btn ghost'}" onclick="toast('Resumen del turno en PDF')">${ic('copy',15)}PDF del cierre</button><button class="${cjApp()?'a-btn':'btn pri'}" onclick="cjClose()">Listo</button></div>`)}
+function cjMov(id){const S=cjS(),m=S.M.find(x=>x.id===id);if(!m)return;const x=cjFxAll().find(f=>f.id===id),own=cjRol()==='dueno';
+ cjLay(`<h3 class="cj-h">${m.k==='egreso'?'Egreso':CJ_K[m.k]} · ${cjM(m.a)}</h3><p class="cj-p">${esc(m.c)}</p>
+ <div class="cj-gr"><div><small>${m.k==='egreso'?'Motivo':'Socio / cliente'}</small><b>${esc(m.k==='egreso'?m.cat:m.w||'Consumidor final')}</b>${m.doc?`<span>${m.doc}</span>`:''}</div><div><small>Medio</small><b>${CJ_MED[m.m][0]}${m.cuo>1?' · '+m.cuo+' cuotas':''}</b></div><div><small>Hora y turno</small><b>${m.h} · ${m.tu==='m'?'mañana':'tarde'}</b></div><div><small>Cargó</small><b>${esc(m.by||(m.tu==='m'?'Brenda Q.':'Sofía H.'))}</b></div></div>
+ ${m.k==='egreso'?(m.tk?`<div class="cj-tk">${ic('clip',16)} Foto del ticket adjunta</div>`:''):m.cola?`<div class="cj-res warn">Factura en cola<small>ARCA no respondió a tiempo. GestionGym reintenta solo cada 5 minutos; el socio la recibe apenas sale.</small></div>`:x?`<div class="cj-fxl" onclick="cjFx('${x.id}')">${ic('receipt',16)}<div><b>${cjTpL(x)} ${cjNum(x)}</b><small>CAE ${cjCae(x)} · enviada por WhatsApp</small></div>${ic('chevr',16)}</div>`:''}
+ <div class="cj-acts">${m.k!=='egreso'&&own&&x?`<button class="${cjApp()?'a-btn out':'btn ghost'}" onclick="cjNc('${x.id}')">Anular con nota de crédito</button>`:''}${m.cola?`<button class="${cjApp()?'a-btn out':'btn ghost'}" onclick="cjRetry('${m.id}')">${ic('refresh',15)}Reintentar ahora</button>`:''}<button class="${cjApp()?'a-btn':'btn pri'}" onclick="cjClose()">Listo</button></div>`)}
+function cjRetry(id){const S=cjS();if(id){const m=S.M.find(x=>x.id===id);if(m){m.cola=0;m.fx=1}}else{S.M.forEach(m=>{if(m.cola){m.cola=0;m.fx=1}})}cjClose();cjRf();toast('ARCA respondió: CAE otorgado y factura enviada por WhatsApp')}
+
+/* ---------- Cobrar ---------- */
+function cjCobro(pre){const S=cjS();if(!S.open&&!cjApp()){}
+ if(!S.f||pre){const so=pre!=null?SOCIOS.find(s=>s.id===pre):null;S.f={k:'cuota',who:so?so.id:'',m:'ef',cuo:1,a:so?PLANS[so.plan].price:PLANS.libre.price,fx:true,plan:so?so.plan:'libre'}}
+ const f=S.f,so=f.who!==''&&f.who!=='cf'&&f.who!=='emp'?SOCIOS.find(s=>s.id==f.who):null,cli=f.who==='emp'?'ri':'cf',tp=cjTp({cli}),app=cjApp(),ef=f.m==='ef'&&!S.open;
+ const seg=(arr,cur,fn)=>`<div class="pseg cj-seg">${arr.map(([v,l])=>`<button class="${cur===v?'on':''}" onclick="${fn}('${v}')">${l}</button>`).join('')}</div>`;
+ cjLay(`<h3 class="cj-h">Cobrar</h3>
+ ${seg([['cuota','Cuota'],['clase','Clase suelta'],['matri','Matrícula'],['otro','Otro']],f.k,'cjFk')}
+ <label class="cj-fl2"><span>Quién paga</span><select onchange="cjFw(this.value)"><option value="">Elegí un socio…</option><option value="cf" ${f.who==='cf'?'selected':''}>Consumidor final (sin socio)</option><option value="emp" ${f.who==='emp'?'selected':''}>Empresa con CUIT (convenio)</option>${SOCIOS.slice().sort((a,b)=>(a.status==='bad'?0:1)-(b.status==='bad'?0:1)).map(s=>`<option value="${s.id}" ${String(f.who)===String(s.id)?'selected':''}>${s.name}${s.status==='bad'?' · debe':''}</option>`).join('')}</select></label>
+ ${f.k==='cuota'?`<label class="cj-fl2"><span>Plan</span><select onchange="cjFp(this.value)">${Object.entries(PLANS).map(([k,p])=>`<option value="${k}" ${f.plan===k?'selected':''}>${p.name} · ${money(p.price)}</option>`).join('')}</select></label>`:''}
+ <label class="cj-fl2"><span>Monto</span><input inputmode="numeric" value="${f.a}" onchange="cjS().f.a=+this.value.replace(/\\D/g,'')||0;cjCobro()"></label>
+ <div class="cj-lb">Medio de pago</div>${seg(Object.entries(CJ_MED).filter(([k])=>k!=='da').map(([k,v])=>[k,v[0].replace('Transferencia','Transf.').replace('Mercado Pago','MP')]),f.m,'cjFm')}
+ ${f.m==='cre'?`<div class="cj-lb">Cuotas</div>${seg([['1','1'],['3','3'],['6','6']],String(f.cuo),'cjFc')}`:''}
+ ${f.m==='mp'?`<div class="cj-tk">${ic('qr',16)} Se muestra el QR de Mercado Pago en la pantalla de recepción (o se manda el link por WhatsApp).</div>`:''}
+ ${ef?`<div class="cj-res warn">La caja está cerrada<small>Para cobrar en efectivo primero abrí la caja.</small></div>`:''}
+ <label class="cj-chk"><input type="checkbox" ${f.fx?'checked':''} onchange="cjS().f.fx=this.checked"><span><b>Factura ${tp} electrónica (ARCA)</b><small>${f.who==='emp'?'A nombre de la empresa, con su CUIT':so?`A nombre de ${esc(so.name)} · DNI`:'Consumidor final'} · ${S.cond==='mono'?'monotributo: siempre Factura C':tp==='A'?'cliente responsable inscripto':'IVA contenido (transparencia fiscal)'} · se manda por WhatsApp</small></span></label>
+ <div class="cj-acts">${app?'':`<button class="btn ghost" onclick="closeLayer()">Cancelar</button>`}<button class="${app?'a-btn':'btn pri'}" ${ef||f.who===''?'disabled style="opacity:.45"':''} onclick="cjCobOk()">${ic('check',16)}Cobrar ${money(f.a)}</button></div>`)}
+function cjFk(v){const f=cjS().f;f.k=v;f.a=v==='cuota'?PLANS[f.plan].price:v==='clase'?6000:v==='matri'?8000:f.a;cjCobro()}
+function cjFw(v){const f=cjS().f;f.who=v;const so=SOCIOS.find(s=>String(s.id)===v);if(so&&f.k==='cuota'){f.plan=so.plan;f.a=PLANS[so.plan].price}if(v==='emp'&&f.k==='cuota')f.a=PLANS[f.plan].price*2;cjCobro()}
+function cjFp(v){const f=cjS().f;f.plan=v;f.a=PLANS[v].price*(f.who==='emp'?2:1);cjCobro()}
+function cjFm(v){cjS().f.m=v;if(v!=='cre')cjS().f.cuo=1;cjCobro()}
+function cjFc(v){cjS().f.cuo=+v;cjCobro()}
+function cjNow(){const S=cjS(),L=S.M[S.M.length-1];let [h,m]=(L?L.h:'17:15').split(':').map(Number);m+=3;if(m>59){h++;m-=60}const t=`${pad(h)}:${pad(m)}`;return t<'17:20'?'17:20':t}
+function cjCobOk(){const S=cjS(),f=S.f,so=SOCIOS.find(s=>String(s.id)===String(f.who)),emp=f.who==='emp';
+ const c=f.k==='cuota'?(emp?'Convenio empresa · 2 ':'')+PLANS[f.plan].name:f.k==='clase'?'Clase suelta · Funcional':f.k==='matri'?'Matrícula':'Otro cobro';
+ const m={id:'m'+S.M.length+'n',h:cjNow(),tu:S.open?'t':'x',k:f.k,c,w:emp?'Estudio Contable Del Valle S.R.L.':so?so.name:'',doc:emp?'CUIT 30-87654321-0':so?'DNI '+fmtDni(so.dni):'',cli:emp?'ri':'cf',m:f.m,cuo:f.cuo,a:f.a,fx:f.fx?1:0,by:cjRol()==='dueno'?'Martín R.':'Sofía H.'};
+ if(m.tu==='x')m.tu='t';S.M.push(m);if(so&&f.k==='cuota'){so.status='ok';so.dias=31;so.vence='16/01/2027'}S.f=null;cjClose();cjRf();
+ toast(`Cobrado ${money(m.a)} en ${CJ_MED[m.m][0].toLowerCase()}${m.fx?` · Factura ${cjTp(m)} con CAE enviada por WhatsApp`:''}`)}
+
+/* ---------- Egreso ---------- */
+function cjEgr(){const S=cjS();if(!S.eg)S.eg={a:'',cat:'Proveedor',d:'',m:'ef',tk:false};const e=S.eg,rec=cjRol()==='recepcion',need=rec&&+e.a>S.lim;
+ cjLay(`<h3 class="cj-h">Egreso de caja</h3><p class="cj-p">Plata que sale: compras, pagos, adelantos o retiros.</p>
+ <label class="cj-fl2"><span>Monto</span><input inputmode="numeric" placeholder="$ 0" value="${e.a}" onchange="cjS().eg.a=this.value.replace(/\\D/g,'');cjEgr()"></label>
+ <label class="cj-fl2"><span>Motivo</span><select onchange="cjS().eg.cat=this.value;cjEgr()">${CJ_EGR.map(c=>`<option ${e.cat===c?'selected':''}>${c}</option>`).join('')}</select></label>
+ ${e.cat==='Adelanto de sueldo'?`<label class="cj-fl2"><span>Empleado</span><select>${emAll().filter(x=>!x.cl).map(x=>`<option>${esc(x.n)}</option>`).join('')}</select></label><div class="cj-tk">${ic('info',16)} Se descuenta solo en el cierre del mes de Empleados.</div>`:''}
+ ${e.cat==='Devolución a socio'?`<div class="cj-tk">${ic('info',16)} Si el cobro tenía factura, anulalo desde el movimiento: se hace la nota de crédito y el egreso juntos.</div>`:''}
+ <label class="cj-fl2"><span>Detalle</span><input placeholder="Ej.: bidones de agua · Aguas del Sur" value="${esc(e.d)}" onchange="cjS().eg.d=this.value"></label>
+ <label class="cj-chk"><input type="checkbox" ${e.tk?'checked':''} onchange="cjS().eg.tk=this.checked"><span><b>Adjuntar foto del ticket o factura</b><small>Queda guardada para el contador</small></span></label>
+ ${need?`<div class="cj-res warn">Necesita aprobación del dueño<small>Recepción puede sacar hasta ${money(S.lim)} sin aprobación. Le llega a Martín para aprobar.</small></div>`:''}
+ <div class="cj-acts">${cjApp()?'':`<button class="btn ghost" onclick="closeLayer()">Cancelar</button>`}<button class="${cjApp()?'a-btn':'btn pri'}" ${+e.a?'':'disabled style="opacity:.45"'} onclick="cjEgrOk()">Registrar egreso</button></div>`)}
+function cjEgrOk(){const S=cjS(),e=S.eg,rec=cjRol()==='recepcion';S.M.push({id:'m'+S.M.length+'e',h:cjNow(),tu:'t',k:'egreso',c:e.d||e.cat,cat:e.cat,m:'ef',a:-(+e.a),tk:e.tk,by:rec?'Sofía H.':'Martín R.',ap:rec&&+e.a>S.lim?false:undefined});S.eg=null;cjClose();cjRf();toast(rec&&+e.a>S.lim?'Egreso cargado: le llegó al dueño para aprobar':'Egreso registrado en la caja')}
+
+/* ---------- Abrir y cerrar caja (arqueo) ---------- */
+function cjOpen(){const S=cjS(),last=S.T[0];cjLay(`<h3 class="cj-h">Abrir caja</h3><p class="cj-p">Contá el fondo que dejó el turno anterior (${esc(last.by)}: ${money(last.deja)}).</p>
+ <label class="cj-fl2"><span>Fondo contado</span><input id="cjFo" inputmode="numeric" value="${last.deja}"></label>
+ <div class="cj-acts"><button class="${cjApp()?'a-btn':'btn pri'}" onclick="cjOpenOk()">${ic('unlock',15)}Abrir caja</button></div>`)}
+function cjOpenOk(){const S=cjS(),v=+(($('#cjFo')||{}).value||'20000').replace(/\D/g,'')||0,rec=cjRol()==='recepcion';S.open={tu:'Noche',by:rec?'Sofía Herrera':'Martín Ríos',ab:cjNow(),fondo:v};S.M.forEach(m=>{if(m.tu==='t')m.tu='t0'});cjClose();cjRf();toast(v===S.T[0].deja?'Caja abierta: el fondo coincide':`Caja abierta con ${money(v)}: no coincide con lo que dejaron, le avisamos al dueño`)}
+function cjFill(v){const c={};CJ_DEN.forEach(d=>{c[d]=Math.floor(v/d);v-=c[d]*d});return c}
+function cjArq(){const S=cjS(),T=cjTot();if(!S.aq)S.aq={c:cjFill(T.esp-1500),mon:0,step:cjBlind()?0:1,mot:'',deja:20000};const q=S.aq,bl=cjBlind();
+ cjLay(`<h3 class="cj-h">Cerrar caja · arqueo</h3><p class="cj-p">${esc(S.open.by)} · turno ${S.open.tu.toLowerCase()} · desde ${S.open.ab}. ${bl&&!q.step?'Contá la plata del cajón billete por billete.':''}</p>
+ <div class="cj-den">${CJ_DEN.map(d=>`<label><span class="mono">${money(d)}</span><input type="number" min="0" inputmode="numeric" value="${q.c[d]||''}" placeholder="0" oninput="cjS().aq.c[${d}]=+this.value||0;cjArqT()"><b class="mono" id="cjD${d}">${money(d*(q.c[d]||0))}</b></label>`).join('')}
+  <label><span>Monedas</span><input type="number" min="0" inputmode="numeric" value="${q.mon||''}" placeholder="$ 0" oninput="cjS().aq.mon=+this.value||0;cjArqT()"><b></b></label></div>
+ <div class="cj-tot"><span>Contado</span><b class="mono" id="cjCt">${money(cjArqSum())}</b></div>
+ <div id="cjArqR">${cjArqR()}</div>
+ <div class="cj-ok">${ic('checkc',14)} Débito ${money(T.by.deb||0)} y crédito ${money(T.by.cre||0)} coinciden con el lote del POS · Mercado Pago ${money(T.by.mp||0)} y transferencias ${money(T.by.tr||0)} ya están en la cuenta.</div>`)}
+function cjArqSum(){const q=cjS().aq;return CJ_DEN.reduce((a,d)=>a+d*(q.c[d]||0),0)+(q.mon||0)}
+function cjArqT(){const q=cjS().aq;CJ_DEN.forEach(d=>{const e=$('#cjD'+d);if(e)e.textContent=money(d*(q.c[d]||0))});$('#cjCt').textContent=money(cjArqSum());if(q.step){const r=$('#cjArqR');r.innerHTML=cjArqR();hydrateIcons(r)}}
+function cjArqR(){const S=cjS(),q=S.aq,T=cjTot(),c=cjArqSum(),d=c-T.esp,b=cjApp()?'a-btn':'btn pri';
+ if(!q.step)return `<div class="cj-acts"><button class="${b}" onclick="cjS().aq.step=1;const r=$('#cjArqR');r.innerHTML=cjArqR();hydrateIcons(r)">Ya conté · ver diferencia</button></div>`;
+ const over=Math.abs(d)>S.tol;return `<div class="cj-gr"><div><small>Efectivo esperado</small><b>${money(T.esp)}</b><span>fondo ${money(T.fondo)} + efectivo ${cjM(T.ef)}</span></div><div><small>Contado</small><b>${money(c)}</b></div></div>
+ <div class="cj-res ${d===0?'ok':Math.abs(d)<=S.tol?'info':'bad'}">${d===0?'Arqueo justo':(d<0?'Faltan ':'Sobran ')+money(Math.abs(d))}<small>${d===0?'Perfecto.':over?`Supera la tolerancia de ${money(S.tol)}: escribí el motivo. Le llega un aviso al dueño.`:`Dentro de la tolerancia de ${money(S.tol)}.`}</small></div>
+ ${over?`<label class="cj-fl2"><span>Motivo de la diferencia</span><input value="${esc(q.mot)}" placeholder="Ej.: vuelto mal dado" oninput="cjS().aq.mot=this.value;const k=$('#cjCl');if(k){k.disabled=!this.value.trim();k.style.opacity=this.value.trim()?1:.45}"></label>`:''}
+ <label class="cj-fl2"><span>Dejar para el próximo turno</span><input inputmode="numeric" value="${q.deja}" onchange="cjS().aq.deja=+this.value.replace(/\\D/g,'')||0;cjArqT()"></label>
+ <p class="cj-p" style="margin:6px 0 0">Va a la caja fuerte: <b class="mono">${money(Math.max(0,c-q.deja))}</b></p>
+ <div class="cj-acts"><button id="cjCl" class="${b}" ${over&&!q.mot.trim()?'disabled style="opacity:.45"':''} onclick="cjArqOk()">${ic('lock',15)}Cerrar caja</button></div>`}
+function cjArqOk(){const S=cjS(),q=S.aq,T=cjTot(),c=cjArqSum();S.T.unshift({d:'16/12',tu:S.open.tu,by:S.open.by,ab:S.open.ab,ci:cjNow(),fondo:T.fondo,ing:T.ing,esp:T.esp,cont:c,mot:c!==T.esp?q.mot||(Math.abs(c-T.esp)<=S.tol?'Dentro de la tolerancia':''):'',ret:Math.max(0,c-q.deja),deja:q.deja});
+ S.open=null;S.aq=null;cjClose();cjRf();toast(c===T.esp?'Caja cerrada: arqueo justo. El resumen le llegó al dueño':`Caja cerrada con diferencia de ${cjM(c-T.esp)}: le avisamos al dueño`)}
+
+/* ---------- WEB: Facturación ARCA ---------- */
+const CJ_FSECS=[['cbtes','Comprobantes'],['cola','Por facturar'],['libro','Libro de ventas'],['config','Conexión y datos fiscales']];
+function cjFxPage(){const S=cjS(),F=CJ_FIS[S.cond],n=S.M.filter(m=>m.cola).length+S.rech.length;
+ return `<div class="page cj-page"><div class="extb"><div class="exrow1"><h1>FACTURACIÓN</h1>
+ <label class="libsearch cj-q">${ic('search',16)}<input value="${esc(S.q)}" placeholder="Buscar cliente, DNI, CUIT o número…" oninput="cjS().q=this.value;cjS().fsec='cbtes';cjFRe()"></label>
+ <span class="cj-st on" title="Conectado a ARCA"><i></i><span class="lbl">ARCA · PV ${CJ_PV}</span></span>
+ <button class="exb ico" title="Conexión con ARCA y datos fiscales" onclick="cjS().fsec='config';render()">${ic('gear',16)}</button>
+ <button class="exb" onclick="cjSendAcc()">${ic('msg',15)}<span class="lbl">Al contador</span></button>
+ <button class="exb pri" onclick="cjCobro()">${ic('receipt',15)}<span class="lbl">Facturar</span></button></div>
+ <div class="exchips cj-chips">${CJ_FSECS.map(([v,l])=>`<button class="adchip ${S.fsec===v?'on':''}" onclick="cjS().fsec='${v}';render()">${v==='libro'&&S.cond==='ri'?'Libro IVA ventas':l}${v==='cola'&&n?` <b class="em-n" style="background:var(--warning)">${n}</b>`:''}</button>`).join('')}</div></div>
+ <div class="cj-strip">${ic('shield',15)}<span><b>${esc(F.rs)}</b> · CUIT ${F.cuit} · ${F.n}${F.cat?' · '+F.cat:''} · Punto de venta ${CJ_PV} (web services) · ${S.amb==='prod'?'Producción':'<b style="color:var(--warning)">Homologación (prueba)</b>'}</span></div>
+ <div id="cjFBody">${CJ_FWEB[S.fsec]()}</div></div>`}
+function cjFRe(){const b=$('#cjFBody');if(b){b.innerHTML=CJ_FWEB[cjS().fsec]();hydrateIcons(b)}}
+function cjMonth(){const S=cjS(),L=cjFxAll().filter(x=>x.st==='ok'),tod=L.filter(x=>x.f==='16/12'),todT=tod.reduce((a,x)=>a+(x.isnc?-x.a:x.a),0);
+ const days=[];let s=11;const r=()=>{s=(s*9301+49297)%233280;return s/233280};
+ for(let d=1;d<=16;d++){const dow=(d+1)%7;if(dow===0){continue}let n=d===16?tod.filter(x=>!x.isnc).length+14:Math.round((dow===6?5:10)+r()*6),t=d===16?todT+486000:Math.round(n*(26000+r()*6000)/100)*100,nc=d===16?tod.filter(x=>x.isnc).length:r()<.15?1:0;if(d===1){n+=80;t+=80*34600}if(d===2){n+=30;t+=30*35100}days.push({d:pad(d)+'/12',n,t,nc})}
+ return days.reverse()}
+const CJ_FWEB={
+ cbtes(){const S=cjS(),q=S.q.trim().toLowerCase(),L=cjFxAll().filter(x=>!q||(x.c+' '+x.w+' '+x.doc+' '+cjNum(x)).toLowerCase().includes(q)),M=cjMonth(),tot=M.reduce((a,x)=>a+x.t,0),cnt=M.reduce((a,x)=>a+x.n,0);
+  return `<div class="cj-kpis">${cjKp('Facturado dic.',cjMk(tot),'al 16/12')}${cjKp('Comprobantes',nf.format(cnt),'en el mes')}${cjKp('Notas de crédito',M.reduce((a,x)=>a+x.nc,0),'en el mes')}${cjKp('Hoy',L.filter(x=>x.f==='16/12'&&x.st==='ok').length,'emitidas')}${S.cond==='mono'?cjKp('Tope de la categoría','78 %','últimos 12 meses (ejemplo)'):cjKp('IVA débito del mes',cjMk(tot-tot/1.21),'21 % · ejemplo')}${cjKp('Por facturar',S.M.filter(m=>m.cola).length+S.rech.length,'en cola o rechazadas',S.M.some(m=>m.cola)||S.rech.length?'var(--warning)':'')}</div>
+  <div class="card np"><table class="tbl hs-tbl cj-tbl"><thead><tr><th class="hx">Fecha</th><th>Comprobante</th><th>Cliente</th><th class="hm">Concepto</th><th class="hm">CAE</th><th style="text-align:right">Total</th><th class="hx"></th></tr></thead><tbody>
+  ${L.map(x=>`<tr style="cursor:pointer" onclick="cjFx('${x.id}')"><td class="mono hx">${x.f} <span class="cj-sm">${x.h}</span></td><td><span class="cj-tp ${x.isnc?'nc':''}">${cjTpL(x)}</span> <span class="mono">${cjNum(x)}</span>${x.lote?` <span class="cj-sm">+${x.lote-1}</span>`:''}<div class="cj-sm cj-mo">${x.f} ${x.h}${x.st==='cola'?' · <span style="color:var(--warning)">en cola</span>':''}</div></td><td><b style="font-weight:500">${esc(x.w)}</b>${x.doc?`<div class="cj-sm">${x.doc}</div>`:''}</td><td class="hm">${esc(x.c)}</td><td class="hm mono cj-sm">${x.st==='ok'?cjCae(x):''}</td><td class="mono" style="text-align:right;${x.isnc?'color:var(--danger)':''}">${x.isnc?'−':''}${money(x.a)}</td><td class="hx" style="text-align:right">${x.st==='cola'?'<span class="pill warn">En cola</span>':'<span class="pill ok">Aprobada</span>'}</td></tr>`).join('')}
+  </tbody></table><div class="cj-more">Mostrando ${L.length} de ${nf.format(cnt)} de diciembre · <a onclick="toast('Se cargan los anteriores')">ver más</a></div></div>`},
+ cola(){const S=cjS(),Q=S.M.filter(m=>m.cola);
+  return `<div class="grid cj-aj"><div class="card np"><div class="ch"><div><h3>POR FACTURAR</h3><div class="sub">Cobros que todavía no tienen CAE</div></div>${Q.length||S.rech.length?`<div class="r"><button class="btn pri sm" onclick="cjRetry()">${ic('refresh',14)}Reintentar todo</button></div>`:''}</div>
+   <div class="cj-list">${Q.map(m=>`<div class="cj-r" onclick="cjMov('${m.id}')"><span class="hh mono">${m.h}</span><span class="ico" style="color:var(--warning)">${ic('cloudoff',15)}</span><div class="t"><b>${esc(m.c)} · ${esc(m.w||'Consumidor final')}</b><small>ARCA no respondió a tiempo · reintenta solo cada 5 min</small></div><span class="fx"><span class="pill warn">En cola</span></span><b class="mono am">${money(m.a)}</b></div>`).join('')}
+   ${S.rech.map(r=>`<div class="cj-r"><span class="hh mono">${r.h}</span><span class="ico" style="color:var(--danger)">${ic('alert',15)}</span><div class="t"><b>${esc(r.c)} · ${esc(r.w)}</b><small>${esc(r.err)}</small></div><span class="fx"><button class="btn sm" onclick="cjFixR('${r.id}')">Corregir</button></span><b class="mono am">${money(r.a)}</b></div>`).join('')}
+   ${!Q.length&&!S.rech.length?`<p class="em-empty">${ic('checkc',15)} Todo facturado. 👌</p>`:''}</div></div>
+   <div class="card"><div class="ch"><div><h3>CÓMO FUNCIONA</h3></div></div><div class="list">
+    <div class="row"><div><b>Cada cobro se factura en el momento</b><small>Al confirmar el cobro se pide el CAE a ARCA y el comprobante le llega al socio por WhatsApp o mail.</small></div></div>
+    <div class="row"><div><b>Si ARCA no responde</b><small>El cobro se hace igual y la factura queda en cola. GestionGym reintenta sola; si no sale en 24 h te avisa.</small></div></div>
+    <div class="row"><div><b>Débito automático</b><small>Las 14 cuotas de hoy se facturan cuando Mercado Pago las acredita (18:00).</small></div></div>
+    <div class="row"><div><b>Rechazadas</b><small>ARCA explica el motivo (por ejemplo un DNI mal cargado). Se corrige y se reintenta.</small></div></div></div></div></div>`},
+ libro(){const S=cjS(),M=cjMonth(),tot=M.reduce((a,x)=>a+x.t,0),ri=S.cond==='ri',n=M.reduce((a,x)=>a+x.n,0);
+  return `<div class="cj-fl"><div class="em-ms pseg cj-seg">${[['2026-12','Diciembre'],['2026-11','Noviembre']].map(([v,l])=>`<button class="${S.lib===v?'on':''}" onclick="${v==='2026-12'?`cjS().lib='${v}';cjFRe()`:`toast('Noviembre: ${ri?'libro IVA':'libro de ventas'} cerrado y enviado al contador el 01/12')`}">${l}</button>`).join('')}</div><span style="flex:1"></span>
+   <button class="exb" onclick="toast('${ri?'Libro IVA ventas':'Libro de ventas'} de diciembre exportado a CSV')">${ic('copy',15)}<span class="lbl">CSV</span></button>${ri?`<button class="exb" onclick="toast('Archivo para Libro IVA Digital (ventas) descargado')">${ic('copy',15)}<span class="lbl">Libro IVA Digital</span></button>`:''}<button class="exb pri" onclick="cjSendAcc()">${ic('msg',15)}<span class="lbl">Mandar al contador</span></button></div>
+  ${ri?`<div class="cj-kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">${cjKp('Total facturado',cjMk(tot))}${cjKp('Neto gravado',cjMk(tot/1.21))}${cjKp('IVA débito 21 %',cjMk(tot-tot/1.21),'el crédito lo suma el contador')}${cjKp('Comprobantes',nf.format(n),'A y B')}</div>`
+  :`<div class="card cj-tope"><div class="ch"><div><h3>MONOTRIBUTO · ${CJ_FIS.mono.cat.toUpperCase()}</h3><div class="sub">Facturado en los últimos 12 meses contra el tope de tu categoría (montos de ejemplo)</div></div><div class="r mono" style="font-size:18px">78 %</div></div><div class="cj-tb"><i style="width:78%"></i></div><div class="cj-sm" style="margin-top:6px">$ 68,1 M de $ 87,3 M · la próxima recategorización es en enero. Si te pasás del tope de la última categoría, tu contador te pasa a responsable inscripto.</div></div>`}
+  <div class="card np" style="margin-top:12px"><table class="tbl hs-tbl cj-tbl"><thead><tr><th>Día</th><th style="text-align:right">Comprobantes</th><th class="hm" style="text-align:right">Notas de crédito</th>${ri?'<th class="hm" style="text-align:right">Neto gravado</th><th class="hm" style="text-align:right">IVA 21 %</th>':''}<th style="text-align:right">Total</th></tr></thead><tbody>
+  ${M.map(x=>`<tr><td class="mono">${x.d}${x.d==='16/12'?' <span class="cj-sm">hoy</span>':''}</td><td class="mono" style="text-align:right">${x.n}</td><td class="hm mono" style="text-align:right">${x.nc||'–'}</td>${ri?`<td class="hm mono" style="text-align:right">${money(x.t/1.21)}</td><td class="hm mono" style="text-align:right">${money(x.t-x.t/1.21)}</td>`:''}<td class="mono" style="text-align:right">${money(x.t)}</td></tr>`).join('')}
+  <tr class="cj-trt"><td>Total</td><td class="mono" style="text-align:right">${nf.format(n)}</td><td class="hm"></td>${ri?`<td class="hm mono" style="text-align:right">${money(tot/1.21)}</td><td class="hm mono" style="text-align:right">${money(tot-tot/1.21)}</td>`:''}<td class="mono" style="text-align:right">${money(tot)}</td></tr></tbody></table></div>`},
+ config(){const S=cjS(),F=CJ_FIS[S.cond],own=state.role==='dueno',st=(ok,t,s)=>`<div class="row"><span class="cj-ck ${ok?'on':''}">${ic(ok?'check':'clock',13)}</span><div style="flex:1"><b>${t}</b><small>${s}</small></div></div>`;
+  return `<div class="grid cj-aj">
+  <div class="card"><div class="ch"><div><h3>DATOS FISCALES DEL GYM</h3><div class="sub">Salen de la constancia de inscripción de ARCA</div></div></div>
+   <div class="cj-cond"><span>Condición frente al IVA</span><div class="pseg cj-seg">${[['mono','Monotributo'],['ri','Responsable inscripto']].map(([v,l])=>`<button class="${S.cond===v?'on':''}" onclick="cjS().cond='${v}';render();toast('${v==='mono'?'Monotributo: todo se factura con Factura C':'Responsable inscripto: Factura B a consumidores finales y A a empresas'}')">${l}</button>`).join('')}</div></div>
+   <div class="cj-gr" style="margin:10px 0 0"><div><small>Razón social</small><b>${esc(F.rs)}</b></div><div><small>CUIT</small><b class="mono">${F.cuit}</b></div><div><small>Ingresos brutos</small><b>Convenio local CABA</b></div><div><small>Inicio de actividades</small><b class="mono">01/03/2019</b></div></div>
+   <div class="cj-tk" style="margin-top:12px">${ic('info',16)}<span>${S.cond==='mono'?'Monotributo: todo se factura con <b>Factura C</b>, sin discriminar IVA.':'Responsable inscripto: <b>Factura B</b> a socios (consumidor final, con el IVA contenido por transparencia fiscal) y <b>Factura A</b> a empresas o monotributistas que la pidan con CUIT.'} En la muestra podés cambiarlo para ver cómo factura cada uno.</span></div>
+   <div class="list" style="margin-top:6px">
+    <div class="row"><div style="flex:1"><b>Cuándo se factura</b><small>Cada cobro en el momento (recomendado), todo junto al final del día o solo cuando lo pedís</small></div><select class="hs-pick" style="width:auto" onchange="cjS().auto=this.value">${[['cobro','Al cobrar'],['dia','Al final del día'],['man','A mano']].map(([v,l])=>`<option value="${v}" ${S.auto===v?'selected':''}>${l}</option>`).join('')}</select></div>
+    <div class="row"><div style="flex:1"><b>Envío al socio</b><small>El PDF con el QR de ARCA le llega solo</small></div><span class="cj-sm">WhatsApp · mail · en su app</span></div>
+    <div class="row"><div style="flex:1"><b>Consumidor final sin datos</b><small>ARCA pide identificarlo desde ${money(10000000)} (RG 5700/2025). Igual, si es socio va su DNI.</small></div>${ic('checkc',16)}</div>
+   </div></div>
+  <div class="card"><div class="ch"><div><h3>CONEXIÓN CON ARCA</h3><div class="sub">Se hace una sola vez, con la clave fiscal del dueño</div></div><div class="r"><span class="pill ok">Conectado</span></div></div>
+   <div class="list">${st(1,'1. Delegar la facturación en GestionGym','En ARCA → Administrador de Relaciones de Clave Fiscal → Nueva relación → “Facturación electrónica” → CUIT de GestionGym.')}
+   ${st(1,'2. Crear el punto de venta','ARCA → Administración de puntos de venta y domicilios → tipo web services. Número: '+CJ_PV+'.')}
+   ${st(1,'3. Probar en homologación','Factura de prueba sin validez fiscal para chequear que todo sale bien.')}
+   ${st(1,'4. Pasar a producción','Desde acá cada cobro sale con CAE.')}</div>
+   <div class="cj-cond" style="margin-top:8px"><span>Ambiente</span><div class="pseg cj-seg">${[['prod','Producción'],['homo','Homologación']].map(([v,l])=>`<button class="${S.amb===v?'on':''}" onclick="cjS().amb='${v}';render()">${l}</button>`).join('')}</div></div>
+   <div class="cj-sm" style="margin-top:10px">¿Tu contador prefiere certificado propio? También se puede: GestionGym genera el pedido de certificado, lo subís en ARCA y lo cargás acá (dura 2 años y te avisamos antes de que venza).</div>
+   ${own?'':''}</div></div>`}};
+function cjFixR(id){const S=cjS(),r=S.rech.find(x=>x.id===id);cjLay(`<h3 class="cj-h">Corregir y reintentar</h3><p class="cj-p">${esc(r.err)}</p><label class="cj-fl2"><span>DNI del cliente</span><input value="" placeholder="Ej.: 30.123.456"></label><div class="cj-acts"><button class="${cjApp()?'a-btn':'btn pri'}" onclick="cjS().rech=cjS().rech.filter(x=>x.id!=='${id}');cjS().M.push({id:'mr${id}',h:'${r.h}',tu:'t',k:'clase',c:'${r.c}',w:'Consumidor final',m:'ef',a:${r.a},fx:1});cjClose();cjRf();toast('ARCA aprobó la factura: CAE otorgado')">Reintentar</button></div>`)}
+function cjSendAcc(){cjLay(`<h3 class="cj-h">Mandar al contador</h3><p class="cj-p">Diciembre hasta hoy: ${cjS().cond==='ri'?'Libro IVA ventas (CSV y Libro IVA Digital)':'libro de ventas en CSV'} + PDF de todos los comprobantes + movimientos de caja.</p><label class="cj-fl2"><span>Mail del contador</span><input value="contador@estudio-ejemplo.com.ar"></label><label class="cj-chk"><input type="checkbox" checked><span><b>Mandarlo solo el 1° de cada mes</b><small>Igual que los reportes programados</small></span></label><div class="cj-acts"><button class="${cjApp()?'a-btn':'btn pri'}" onclick="cjClose();toast('Enviado al contador')">${ic('msg',15)}Enviar</button></div>`)}
+/* comprobante: vista del PDF con QR */
+function cjFx(id){const x=cjFxAll().find(f=>f.id===id);if(!x)return;const S=cjS(),F=CJ_FIS[S.cond],tp=x.tp,code=CJ_COD[tp][x.isnc?1:0],net=tp==='A'?x.a/1.21:x.a,iva=x.a-x.a/1.21,ref=x.ref?cjFxAll().find(f=>f.id===x.ref):null,cola=x.st==='cola',b=cjApp()?'a-btn out':'btn ghost';
+ cjLay(`<div class="cj-inv"><div class="hd"><div><b class="nm">${esc(F.fant)}</b><small>${esc(F.rs)}<br>Av. Ejemplo 1234, CABA<br>${F.n}${F.cat?' · '+F.cat:''}</small></div><div class="lt"><b>${tp}</b><small>COD. ${code}</small></div><div class="rt"><b>${x.isnc?'NOTA DE CRÉDITO':'FACTURA'}</b><small>N° ${cjNum(x)}<br>Fecha ${x.f}/2026<br>CUIT ${F.cuit}<br>Inicio de actividades 01/03/2019</small></div></div>
+ <div class="cl"><div><small>Cliente</small><b>${esc(x.w)}</b>${x.doc?' · '+x.doc:''}</div><div><small>Condición IVA</small><b>${x.cli==='ri'?'IVA Responsable Inscripto':'Consumidor Final'}</b></div><div><small>Condición de venta</small><b>${x.m?CJ_MED[x.m][0]:'Contado'}</b></div></div>
+ ${ref?`<div class="cl"><div><small>Comprobante asociado</small><b>${cjTpL(ref)} ${cjNum(ref)}</b> · ${esc(x.mot||'')}</div></div>`:''}
+ <table><thead><tr><th>Descripción</th><th>Cant.</th><th>${tp==='A'?'Precio neto':'Precio'}</th><th>Subtotal</th></tr></thead><tbody><tr><td>${esc(x.c)}${x.lote?' (un comprobante por socio)':''}</td><td>${x.lote||1}</td><td>${money(net/(x.lote||1))}</td><td>${money(net)}</td></tr></tbody></table>
+ <div class="tt">${tp==='A'?`<div><span>Neto gravado</span><b>${money(net)}</b></div><div><span>IVA 21 %</span><b>${money(iva)}</b></div>`:''}<div class="big"><span>Total</span><b>${money(x.a)}</b></div>${tp==='B'?`<div class="tr"><span>Régimen de Transparencia Fiscal al Consumidor (Ley 27.743) · IVA contenido</span><b>${money(iva)}</b></div>`:''}</div>
+ <div class="ft">${cola?`<div class="cq">${ic('cloudoff',30)}</div><div><b>Esperando CAE</b><small>ARCA no respondió todavía. Se reintenta solo.</small></div>`:`${emQR('fx'+x.id).replace('class="em-qr"','class="qr"')}<div><b>Comprobante autorizado</b><small>CAE N° ${cjCae(x)}<br>Vto. CAE ${x.f==='16/12'?'26/12/2026':'25/12/2026'}<br>El QR lleva a la consulta de ARCA</small></div>`}</div></div>
+ <div class="cj-acts">${cola?`<button class="${b}" onclick="cjRetry('${x.id}')">${ic('refresh',15)}Reintentar</button>`:`<button class="${b}" onclick="toast('Reenviado por WhatsApp')">${ic('msg',15)}WhatsApp</button><button class="${b}" onclick="toast('PDF descargado')">${ic('copy',15)}PDF</button>${!x.isnc&&cjRol()==='dueno'&&!cjFxAll().some(n=>n.ref===x.id)?`<button class="${b}" onclick="cjNc('${x.id}')">Nota de crédito</button>`:''}`}<button class="${cjApp()?'a-btn':'btn pri'}" onclick="cjClose()">Listo</button></div>`,1)}
+function cjNc(id){const x=cjFxAll().find(f=>f.id===id),S=cjS();if(!S.ncf||S.ncf.id!==id)S.ncf={id,tot:true,a:x.a,mot:'Baja del socio',dev:'ef'};const n=S.ncf;
+ cjLay(`<h3 class="cj-h">Nota de crédito ${x.tp}</h3><p class="cj-p">Anula ${cjTpL(x)} ${cjNum(x)} · ${esc(x.w)} · ${money(x.a)}</p>
+ <div class="pseg cj-seg">${[[1,'Total'],[0,'Parcial']].map(([v,l])=>`<button class="${n.tot==v?'on':''}" onclick="cjS().ncf.tot=${v};cjS().ncf.a=${v}?${x.a}:Math.round(${x.a}/2);cjNc('${id}')">${l}</button>`).join('')}</div>
+ ${n.tot?'':`<label class="cj-fl2"><span>Monto</span><input inputmode="numeric" value="${n.a}" onchange="cjS().ncf.a=Math.min(${x.a},+this.value.replace(/\\D/g,'')||0);cjNc('${id}')"></label>`}
+ <label class="cj-fl2"><span>Motivo</span><select onchange="cjS().ncf.mot=this.value">${['Baja del socio','Cobro duplicado','Error en el monto','Devolución de producto'].map(m=>`<option ${n.mot===m?'selected':''}>${m}</option>`).join('')}</select></label>
+ <div class="cj-lb">Cómo se devuelve la plata</div><div class="pseg cj-seg">${[['ef','Efectivo de la caja'],['tr','Transferencia'],['mp','Devolución en MP'],['no','A cuenta']].map(([v,l])=>`<button class="${n.dev===v?'on':''}" onclick="cjS().ncf.dev='${v}';cjNc('${id}')">${l}</button>`).join('')}</div>
+ <div class="cj-acts"><button class="${cjApp()?'a-btn':'btn pri'}" onclick="cjNcOk()">Emitir nota de crédito por ${money(n.a)}</button></div>`)}
+function cjNcOk(){const S=cjS(),n=S.ncf,x=cjFxAll().find(f=>f.id===n.id);S.nc.push({id:'nc'+S.nc.length,f:'16/12',h:cjNow(),c:'Anula '+x.c,w:x.w,doc:x.doc,cli:x.cli,a:n.a,isnc:1,ref:x.id,mot:n.mot,st:'ok'});
+ if(n.dev==='ef'&&S.open)S.M.push({id:'m'+S.M.length+'d',h:cjNow(),tu:'t',k:'egreso',c:'Devolución · '+x.w,cat:'Devolución a socio',m:'ef',a:-n.a,by:'Martín R.'});S.ncf=null;cjClose();cjRf();toast(`Nota de crédito ${x.tp} con CAE${n.dev==='ef'?' · salió de la caja':''} · enviada a ${x.w.split(' ')[0]}`)}
+
+/* ---------- App del dueño: Caja y facturas ---------- */
+P_SCREENS.caja={t:'Caja y facturas',k:'La caja en el bolsillo',h:'CUÁNTO ENTRÓ, CUÁNTO SALIÓ Y SI CERRÓ JUSTO',p:'El dueño ve la caja abierta en vivo, cada cierre con su arqueo y las facturas de ARCA del mes, sin estar en el gym.',li:['Aviso en el momento si una caja cierra con diferencia.','Aprueba los egresos grandes de recepción.','Manda el libro de ventas al contador con un toque.']};
+function cjAKp(l,v,c){return `<div class="a-card"><div class="l">${l}</div><div class="v mono" ${c?`style="color:${c}"`:''}>${v}</div></div>`}
+function cjARow(m){return `<div class="rp-ali" onclick="cjMov('${m.id}')"><div class="ic">${ic(m.k==='egreso'?'dollar':m.k==='kiosco'?'cart':'card',14)}</div><div style="flex:1;min-width:0"><b>${esc(m.c)}</b><small>${m.h} · ${esc(m.k==='egreso'?m.cat:m.w||'Consumidor final')} · ${CJ_MED[m.m][0]}${m.cola?' · <span style="color:#F59E0B">en cola ARCA</span>':m.ap===false?' · <span style="color:#F59E0B">a aprobar</span>':''}</small></div><span class="v" style="${m.a<0?'color:#EF4444':''}">${cjM(m.a)}</span></div>`}
+function cjABars(by,tot){return `<div class="a-card cj-abars">${Object.keys(CJ_MED).filter(k=>by[k]).sort((a,b)=>by[b]-by[a]).map(k=>`<div><span>${CJ_MED[k][0]}</span><i><em style="width:${Math.max(3,by[k]/tot*100)}%" class="${k==='ef'?'on':''}"></em></i><b class="mono">${cjMk(by[k])}</b></div>`).join('')}</div>`}
+PSCR.caja=function(){const S=cjS(),k=S.asec,T=cjTot(),D=cjDay();let b='';
+ if(k==='hoy'){const ap=S.M.filter(m=>m.ap===false);b=`<div class="cj-aop">${S.open?`<i class="on"></i><span>Caja ${S.open.tu.toLowerCase()} abierta · ${esc(S.open.by.split(' ')[0])} desde ${S.open.ab}</span>`:'<i></i><span>Caja cerrada</span>'}</div>
+  <div class="rp-akp">${cjAKp('Cobrado hoy',cjMk(D.ing),C.lime)}${cjAKp('Efectivo en caja',S.open?cjMk(T.esp):'—')}${cjAKp('Egresos del turno',cjM(T.egr))}${cjAKp('En cola ARCA',S.M.filter(m=>m.cola).length+S.rech.length,S.M.some(m=>m.cola)?C.amber:'')}</div>
+  ${ap.length?aDay('Para aprobar')+`<div class="a-card" style="padding:4px 12px">${ap.map(m=>`<div class="rp-ali"><div style="flex:1;min-width:0"><b>${esc(m.c)} · ${cjM(m.a)}</b><small>${esc(m.by)} · ${esc(m.cat)}</small></div><button class="nmini" onclick="cjApprove('${m.id}')">Aprobar</button></div>`).join('')}</div>`:''}
+  ${aDay('Por medio de pago')}${cjABars(D.by,D.ing)}${aDay(S.open?'Movimientos del turno':'Movimientos de hoy')}<div class="a-card" style="padding:4px 12px">${(S.open?T.L:S.M).slice().reverse().slice(0,8).map(cjARow).join('')}</div>`}
+ else if(k==='cajas')b=aDay('Cierres de caja')+`<div class="a-card" style="padding:4px 12px">${S.T.map((t,i)=>`<div class="rp-ali" onclick="cjTu(${i})"><div style="flex:1;min-width:0"><b>${t.d} · ${t.tu}</b><small>${esc(t.by)} · contó ${money(t.cont)}</small></div>${cjDif(t).replace('class="pill','class="pill em-sm')}</div>`).join('')}</div><div style="color:${C.dim};font-size:12px;margin-top:8px">${S.ciego?'Arqueo ciego: recepción cuenta sin ver el esperado.':''}</div>`;
+ else{const M=cjMonth(),tot=M.reduce((a,x)=>a+x.t,0),L=cjFxAll().slice(0,8);b=`<div class="cj-aop"><i class="on"></i><span>ARCA conectado · PV ${CJ_PV} · ${S.cond==='mono'?'Factura C':'Facturas A y B'}</span></div>
+  <div class="rp-akp">${cjAKp('Facturado dic.',cjMk(tot))}${cjAKp('Comprobantes',nf.format(M.reduce((a,x)=>a+x.n,0)))}</div>
+  ${S.cond==='mono'?`<div class="a-card" style="margin-top:8px"><div style="display:flex;justify-content:space-between;font-size:12.5px;color:#A1A1AA"><span>Tope de la categoría H (ejemplo)</span><b class="mono" style="color:#FAFAFA">78 %</b></div><div class="cj-tb" style="margin-top:8px"><i style="width:78%"></i></div></div>`:''}
+  ${aDay('Últimos comprobantes')}<div class="a-card" style="padding:4px 12px">${L.map(x=>`<div class="rp-ali" onclick="cjFx('${x.id}')"><div style="flex:1;min-width:0"><b>${cjTpL(x)} ${x.n?String(x.n).slice(-4):'· en cola'} · ${esc(x.w)}</b><small>${x.f} ${x.h} · ${esc(x.c)}</small></div><span class="v" style="${x.isnc?'color:#EF4444':''}">${x.isnc?'−':''}${cjMk(x.a)}</span></div>`).join('')}</div>
+  <div class="nacts"><button class="a-btn out" onclick="cjS().cond=cjS().cond==='mono'?'ri':'mono';pRefresh()">${ic('swap',15)}${S.cond==='mono'?'Ver como RI':'Ver monotributo'}</button><button class="a-btn" onclick="cjSendAcc()">${ic('msg',15)}Al contador</button></div>`}
+ return pTop('Caja',`<button class="nbtn" aria-label="Cobrar" onclick="cjCobro()">${ic('card',17)}</button>`)+`<div class="nchips">${[['hoy','Hoy'],['cajas','Cierres'],['fx','Facturas']].map(([v,l])=>`<button class="${k===v?'':'off'}" onclick="cjS().asec='${v}';pRefresh()">${l}</button>`).join('')}</div>${b}`};
+P_JUMPS.splice(P_JUMPS.indexOf('equipo')+1,0,'caja');
+{const R=renderProfeStage;renderProfeStage=function(sub){const keep=P_JUMPS.slice(),own=route().mode==='duenoapp';if(!own){const i=P_JUMPS.indexOf('caja');if(i>=0)P_JUMPS.splice(i,1)}if(!own&&sub==='caja')sub='inicio';const h=R(sub);P_JUMPS.length=0;P_JUMPS.push(...keep);return h}}
+{const PP=PSCR.perfil;PSCR.perfil=function(){const h=PP();return pOwner()?h.replace('<div class="a-card a-list">',`<div class="a-card a-list">${aIt('receipt','Caja y facturas','Caja abierta, cierres y facturas de ARCA',"go('#duenoapp-caja')")}`):h}}
+
+/* ---------- App de recepción ---------- */
+const R_SCREENS={
+ caja:{t:'Caja',k:'App de recepción',h:'LA CAJA DEL MOSTRADOR, EN EL CELULAR',p:'Recepción abre la caja al llegar, cobra, carga egresos y cierra con el arqueo. Sirve en el celular o en una tablet en el mostrador.',li:['Arqueo ciego: cuenta billete por billete sin ver cuánto debería haber.','Lo que se cobra acá aparece en la caja de la compu y en la app del dueño.']},
+ cobrar:{t:'Cobrar',k:'Cuotas, clases y matrícula',h:'COBRA Y FACTURA EN UN TOQUE',p:'Elige el socio, el medio de pago y listo: la factura sale con CAE de ARCA y le llega al socio por WhatsApp.',li:['Los que deben aparecen primero.','Mercado Pago muestra el QR en la pantalla de recepción.']},
+ movs:{t:'Movimientos',k:'Su turno',h:'TODO LO QUE ENTRÓ Y SALIÓ',p:'Cada cobro y egreso del turno, con su factura.',li:['Los egresos grandes esperan la aprobación del dueño.']},
+ fichar:{t:'Fichar',k:'También ficha',h:'ENTRADA Y SALIDA',p:'La misma app sirve para fichar con el QR de recepción.',li:['Ver Empleados.']}};
+const RSCR={
+ caja(){const S=cjS(),T=cjTot(),bl=cjBlind();return emaTop('Caja')+`<div class="cj-aop">${S.open?`<i class="on"></i><span>Caja ${S.open.tu.toLowerCase()} abierta desde ${S.open.ab}</span>`:'<i></i><span>Caja cerrada</span>'}</div>
+  ${S.open?`<div class="rp-akp">${cjAKp('Cobrado',cjMk(T.ing),C.lime)}${cjAKp('Egresos',cjM(T.egr))}${cjAKp('Efectivo en caja',bl?'— —':cjMk(T.esp))}${cjAKp('Cobros',T.L.filter(m=>m.a>0).length)}</div>${bl?`<div style="color:${C.dim};font-size:11.5px;margin-top:6px">El efectivo esperado lo ves al cerrar, después de contar.</div>`:''}
+  <div class="nacts"><button class="a-btn" onclick="go('#recapp-cobrar')">${ic('card',16)}COBRAR</button><button class="a-btn out" onclick="cjEgr()">${ic('dollar',15)}Egreso</button></div>
+  ${aDay('Por medio de pago')}${cjABars(T.by,T.ing||1)}<button class="a-btn out" style="margin-top:12px" onclick="cjArq()">${ic('lock',15)}Cerrar caja y hacer arqueo</button>`
+  :`<div class="a-card" style="margin-top:12px;text-align:center;padding:20px"><div style="color:#A1A1AA;font-size:13px">Turno anterior: ${esc(S.T[0].by)} cerró ${S.T[0].ci} y dejó ${money(S.T[0].deja)}</div><button class="a-btn" style="margin-top:14px" onclick="cjOpen()">${ic('unlock',16)}ABRIR CAJA</button></div>`}`},
+ cobrar(){const S=cjS(),q=(S.rq||'').toLowerCase(),L=SOCIOS.filter(s=>!q||(s.name+' '+s.dni).toLowerCase().includes(q)).sort((a,b)=>(a.status==='bad'?0:1)-(b.status==='bad'?0:1)).slice(0,9);
+  return emaTop('Cobrar')+`<div class="a-card mg-ps cj-ps">${ic('search',16)}<input placeholder="Nombre o DNI" value="${esc(S.rq||'')}" onchange="cjS().rq=this.value;cjARef()"></div>
+  <div class="nacts"><button class="a-btn out" onclick="cjS().f=null;cjCobro();cjS().f.k='clase';cjFw('cf')">${ic('ticket',15)}Clase suelta</button><button class="a-btn out" onclick="go('#dueno-kiosco')">${ic('cart',15)}Kiosco</button></div>
+  ${aDay('Socios')}<div class="a-card" style="padding:4px 12px">${L.map(s=>`<div class="rp-ali" onclick="cjCobro(${s.id})"><div style="flex:1;min-width:0"><b>${esc(s.name)}</b><small>${PLANS[s.plan].name} · ${s.status==='bad'?`<span style="color:#EF4444">venció ${s.vence}</span>`:'vence '+s.vence}</small></div><span class="v">${cjMk(PLANS[s.plan].price)}</span></div>`).join('')}</div>`},
+ movs(){const S=cjS(),T=cjTot();return emaTop('Movimientos')+`<div class="a-sub">${S.open?'Turno '+S.open.tu.toLowerCase()+' · '+T.L.length+' movimientos':'Hoy'}</div><div class="a-card" style="padding:4px 12px">${(S.open?T.L:S.M).slice().reverse().map(cjARow).join('')||`<div style="color:${C.muted};font-size:13px;padding:10px 0">Sin movimientos todavía.</div>`}</div>`},
+ fichar(){return ESCR.fichar()}};
+const R_JUMPS=['caja','cobrar','movs','fichar'];
+function cjARef(){const v=$('#aview');if(!v)return;const st=v.scrollTop,{sub}=route();v.innerHTML=RSCR[R_SCREENS[sub]?sub:'caja']();hydrateIcons(v);v.scrollTop=st}
+function renderRecStage(sub){const cur=R_SCREENS[sub]?sub:'caja',sc=R_SCREENS[cur];
+ return `<div class="stage"><div class="explain"><div class="kicker">${sc.k}</div><h2>${sc.h}</h2><p>${sc.p}</p><ul>${sc.li.map(l=>`<li>${ic('checkc')}${l}</li>`).join('')}</ul></div>
+ <div class="phone"><div class="scr"><div class="island"></div><div class="sbar"><span>17:20</span><span class="icons">${ic('wifi',15)}<span class="bat"><i></i></span></span></div><div class="view" id="aview">${RSCR[cur]()}</div>
+ <nav class="tabbar">${[['caja','Caja','receipt'],['cobrar','Cobrar','card'],['movs','Movimientos','list'],['fichar','Fichar','qr']].map(([k,l,i])=>`<button class="${cur===k?'on':''}" onclick="go('#recapp-${k}')">${ic(i)}${l}</button>`).join('')}</nav><div class="homebar"></div><div id="alayer"></div></div></div>
+ <div class="jump"><h6>Recorrido de la app de recepción</h6>${R_JUMPS.map((k,i)=>`<button class="${cur===k?'on':''}" onclick="go('#recapp-${k}')"><span class="n">${pad(i+1)}</span>${R_SCREENS[k].t}</button>`).join('')}
+ <div class="note" style="margin-top:10px">${ic('info',16)}<div>Muestra con datos ficticios. Sofía Herrera, recepción de la tarde: abrió la caja a las 15:02.</div></div></div></div>`}
+{const E=emMe;emMe=function(){return route().mode==='recapp'?(emGet('sh')||E()):E()}}
+{const E=emRf;emRf=function(){if(route().mode==='recapp')return cjARef();return E()}}
+
+/* ---------- Menú, rutas, visores y conexiones ---------- */
+(()=>{NAV.forEach(g=>{const i=g.items.findIndex(x=>x[0]==='caja');if(i>=0)g.items.splice(i,1)});const ad=NAV.find(g=>g.g==='Administración')||NAV[NAV.length-1];ad.items.unshift(['caja','Caja','receipt',{hideFor:['profe','nutri','kine'],isNew:true}],['facturacion','Facturación','ticket',{hideFor:['recepcion','profe','nutri','kine'],isNew:true}])})();
+OWNER.caja=()=>cjPage();OWNER.facturacion=()=>cjFxPage();
+{const R=render;render=function(){const {mode,sub}=route();
+ if(mode==='recapp'){stopCams();const app=$('#app');app.innerHTML=renderRecStage(sub||'caja');hydrateIcons(app);document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m==='recapp'));modeLabel();window._lastHash=location.hash;return}
+ R();if(mode==='dueno'&&state.role==='recepcion'&&sub==='caja'){document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m==='recweb'));modeLabel()}}}
+(()=>{const m=$('#modeSeg');if(m)m.insertAdjacentHTML('beforeend',`<div class="mdd-r"><span>Recepción</span><button data-m="recweb" onclick="state.role='recepcion';go('#dueno-caja');modeDD(false)"><span data-ic="laptop"></span>Web</button><button data-m="recapp" onclick="go('#recapp-caja');modeDD(false)"><span data-ic="phone"></span>App</button></div>`);hydrateIcons(m)})();
+/* cobranzas y kiosco usan la misma caja */
+{const O=openCobro;openCobro=function(id){cjCobro(id)}}
+{const SL=sell;sell=function(t){const S=cjS(),it=Object.entries(state.cart).filter(([,q])=>q>0).map(([id,q])=>(q>1?q+'× ':'')+PRODUCTS.find(p=>p.id===id).n).join(' + ');if(state.pay!=='cuenta')S.M.push({id:'m'+S.M.length+'k',h:cjNow(),tu:'t',k:'kiosco',c:it||'Kiosco',w:'',m:state.pay==='mp'?'mp':'ef',a:t,fx:1,by:'Sofía H.'});SL(t);if(state.pay!=='cuenta')toast(`Venta de ${money(t)} en la caja · Factura ${cjTp({cli:'cf'})} con CAE`)}}
+{const K=OWNER.kiosco;OWNER.kiosco=function(){const S=cjS(),T=cjTot();return K().replace('Caja abierta 07:00 por Brenda Q.',S.open?`Caja ${S.open.tu.toLowerCase()} abierta ${S.open.ab} por ${S.open.by} · <a href="#dueno-caja" style="color:var(--primary)">ver caja</a>`:'Caja cerrada').replace(money(84300),money(S.M.filter(m=>m.k==='kiosco').reduce((a,m)=>a+m.a,0)))}}
+{const CB=OWNER.cobros;OWNER.cobros=function(){return CB().replace('<div class="glbl">Facturas AFIP</div><div class="val">412</div><div class="delta">Factura C emitidas este mes</div>',`<div class="glbl">Facturas ARCA</div><div class="val">412</div><div class="delta"><a href="#dueno-facturacion" style="color:inherit">Factura ${cjS().cond==='mono'?'C':'A y B'} en noviembre ${ic('chevr',12)}</a></div>`)}}
+/* "Cobrado hoy" de los inicios lleva a la caja */
+window.cjGoDay=function(){go(route().mode==='duenoapp'?'#duenoapp-caja':'#dueno-caja')};
+{const D=DASH_W;D.caja={n:'Caja de hoy',d:'Caja abierta, cobrado por medio de pago y último cierre.',hide:['profe'],r(){const S=cjS(),T=cjTot(),Dd=cjDay(),bl=state.role==='recepcion'&&S.ciego;return wCard('CAJA DE HOY',S.open?`${S.open.tu} abierta · ${S.open.by.split(' ')[0]} desde ${S.open.ab}`:'Caja cerrada',`<div class="cj-wk"><div><small>Cobrado hoy</small><b class="mono">${cjMk(Dd.ing)}</b></div><div><small>En caja</small><b class="mono">${bl||!S.open?'—':cjMk(T.esp)}</b></div><div><small>Último cierre</small>${cjDif(S.T[0])}</div></div>${cjBars(Dd.by,Dd.ing)}`,`<a class="btn ghost sm" href="#dueno-caja" onclick="cjS().sec='hoy'">Ver ${ic('chevr',14)}</a>`)}};Object.values(DASH_DEF).forEach(a=>a.splice(Math.min(1,a.length),0,'caja'))}
+if(BDK['dueno-app']){BDK['dueno-app'].w.caja={n:'Caja de hoy',d:'Cobrado hoy, caja abierta y último cierre.',r:()=>{const S=cjS(),T=cjTot(),D=cjDay();return aCard(`${ic('receipt',14)}Caja de hoy`,`<div class="rp-wk"><div><small>Cobrado</small><b class="mono" style="color:${C.lime}">${cjMk(D.ing)}</b></div><div><small>En caja</small><b class="mono">${S.open?cjMk(T.esp):'—'}</b></div><div><small>Cierre</small><b class="mono" style="font-size:13px">${S.T[0].cont===S.T[0].esp?'Justo':cjM(S.T[0].cont-S.T[0].esp)}</b></div></div>`,"go('#duenoapp-caja')")}};BDK['dueno-app'].def.splice(1,0,'caja')}
+
+document.head.insertAdjacentHTML('beforeend',`<style>
+.cj-q{flex:1;min-width:0;max-width:26rem}.cj-q input{min-width:0;width:100%;text-overflow:ellipsis}
+.cj-st{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--line2);font-size:12.5px;color:var(--fg2);white-space:nowrap;flex-shrink:0}.cj-st i{width:8px;height:8px;border-radius:50%;background:#52525B}.cj-st.on i{background:var(--primary);box-shadow:0 0 0 3px rgba(200,241,53,.18)}
+.cj-chips{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.cj-chips::-webkit-scrollbar{display:none}.cj-chips .adchip{flex:none}
+.cj-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:10px}.cj-kpis .hs-k i{display:block;margin:0}
+.cj-g{grid-template-columns:minmax(0,1fr) 360px;gap:12px;align-items:start}.cj-side{display:grid;gap:12px}.cj-aj{grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.cj-list{padding:0 4px 4px}.cj-r{display:grid;grid-template-columns:44px 26px minmax(0,1fr) auto 96px;gap:10px;align-items:center;min-height:46px;padding:4px 12px;border-bottom:1px solid var(--line);cursor:pointer}.cj-r:last-child{border-bottom:0}.cj-r:hover{background:rgba(255,255,255,.02)}
+.cj-r .hh{font-size:12px;color:var(--muted)}.cj-r .ico{width:26px;height:26px;border-radius:8px;background:var(--field);display:grid;place-items:center;color:var(--fg2)}.cj-r .t{min-width:0}.cj-r .t b{display:block;font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cj-r .t small{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cj-r .am{text-align:right;font-size:13.5px}.cj-r.neg .am{color:var(--danger)}.cj-r .pill,.cj-tbl .pill{font-size:11px;padding:2px 8px;white-space:nowrap}
+.cj-bar{display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr) 64px;gap:10px;align-items:center;padding:5px 16px;font-size:12.5px}.cj-bar span{display:flex;gap:6px;align-items:center;color:var(--fg2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cj-bar i{height:8px;border-radius:4px;background:var(--field);overflow:hidden}.cj-bar em{display:block;height:100%;background:rgba(255,255,255,.28);border-radius:4px}.cj-bar em.on{background:var(--primary)}.cj-bar b{text-align:right;font-size:12px;font-weight:500}
+.cj-ok{display:flex;gap:6px;align-items:flex-start;font-size:12px;color:var(--muted);padding:8px 16px 12px;line-height:1.45}.cj-ok svg{flex:none;margin-top:1px;color:var(--primary)}
+.cj-tu{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 16px;border-top:1px solid var(--line);cursor:pointer}.cj-tu b{display:block;font-size:13px;font-weight:600}.cj-tu small{display:block;font-size:11.5px;color:var(--muted)}.cj-tu .pill{font-size:11px;padding:2px 8px;white-space:nowrap}
+.cj-fl{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}.cj-fl .hs-pick{width:auto;height:36px}.cj-seg{margin:0;display:inline-flex;width:auto}.cj-seg button{padding:0 12px;white-space:nowrap;height:30px;font-size:12.5px}.cj-sum{font-size:12.5px;color:var(--muted)}.cj-sum b{color:var(--fg);font-weight:500}
+.cj-tbl th,.cj-tbl td{text-align:left;font-family:var(--sans)}.cj-tbl td{color:var(--fg);padding:8px 10px}.cj-tbl th{padding:8px 10px}.cj-tbl td.mono{font-family:var(--mono)}.cj-sm{font-size:11.5px;color:var(--muted)}.cj-tbl tbody tr:hover{background:rgba(255,255,255,.02)}.cj-trt td{font-weight:700;border-bottom:0}
+.cj-tp{display:inline-block;font:700 11px var(--mono);padding:2px 6px;border-radius:6px;border:1px solid var(--line2);color:var(--fg)}.cj-tp.nc{color:var(--danger);border-color:rgba(239,68,68,.4)}
+.cj-more{padding:10px 14px;font-size:12px;color:var(--muted)}.cj-more a{color:var(--primary);cursor:pointer}
+.cj-strip{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--muted);margin:0 0 10px}.cj-strip svg{color:var(--primary);flex:none}.cj-strip b{color:var(--fg);font-weight:600}
+.cj-tope{margin-bottom:0}.cj-tb{height:10px;border-radius:5px;background:var(--field,#1E1E24);overflow:hidden;margin:0 16px}.a-card .cj-tb{margin:0}.cj-tb i{display:block;height:100%;background:var(--primary);border-radius:5px}.cj-tope .cj-sm{padding:0 16px 14px}
+.cj-cond{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0;font-size:13px;color:var(--fg2);flex-wrap:wrap}
+.cj-ck{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--field);color:var(--muted);flex:none}.cj-ck.on{background:rgba(200,241,53,.15);color:var(--primary)}
+
+.cj-wk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px 8px}.cj-wk small{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.cj-wk b{font-size:17px}.cj-wk .pill{font-size:11px;padding:2px 8px;margin-top:3px;display:inline-block}
+/* ventanas: web y app */
+.modal.cj-mod{width:min(520px,94vw)}.modal.cj-wide{width:min(680px,96vw)}
+.cj-h{font-family:var(--disp,inherit);font-size:24px;margin:0 30px 2px 0;letter-spacing:.01em}.cj-sh .cj-h{font-size:20px;color:#FAFAFA;font-family:inherit;font-weight:800}
+.cj-p{color:var(--muted);font-size:13px;margin:0 0 12px}.cj-p b{color:var(--fg)}
+.cj-fl2{display:block;margin-top:10px}.cj-fl2>span{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}.cj-fl2 input,.cj-fl2 select{width:100%;height:40px;background:var(--field);border:1px solid var(--line2);border-radius:10px;padding:0 12px;color:var(--fg);font:inherit;font-size:14px}
+.cj-lb{font-size:12px;color:var(--muted);margin:12px 0 4px}.cj-md .cj-seg,.cj-sh .cj-seg{display:flex;width:100%;flex-wrap:wrap}.cj-md .cj-seg button,.cj-sh .cj-seg button{flex:1;min-width:0;padding:0 6px}
+.cj-chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:10px 12px;border:1px solid var(--line2);border-radius:12px;cursor:pointer}.cj-chk input{margin-top:3px;accent-color:var(--primary)}.cj-chk b{display:block;font-size:13.5px}.cj-chk small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.cj-acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}.cj-acts .btn{height:42px}.cj-sh .cj-acts .a-btn{flex:1;min-width:40%;height:44px;margin:0}
+.cj-gr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}.cj-gr>div{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-width:0}.cj-gr small{display:block;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.cj-gr b{display:block;font-size:15px;margin-top:2px;font-weight:600;overflow:hidden;text-overflow:ellipsis}.cj-gr span{display:block;font-size:11.5px;color:var(--muted)}
+.cj-res{border-radius:12px;padding:10px 12px;font-weight:700;font-size:15px;margin:8px 0;border:1px solid}.cj-res small{display:block;font-weight:400;font-size:12.5px;color:var(--fg2);margin-top:2px}
+.cj-res.ok{color:var(--primary);border-color:rgba(200,241,53,.35);background:rgba(200,241,53,.06)}.cj-res.bad{color:var(--danger);border-color:rgba(239,68,68,.35);background:rgba(239,68,68,.06)}.cj-res.info{color:var(--info);border-color:rgba(56,189,248,.35);background:rgba(56,189,248,.06)}.cj-res.warn{color:var(--warning);border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.06)}
+.cj-tk{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--fg2);background:var(--field);border-radius:10px;padding:9px 12px;margin-top:10px;line-height:1.45}.cj-tk svg{flex:none;margin-top:1px;color:var(--info)}
+.cj-fxl{display:flex;gap:10px;align-items:center;border:1px solid var(--line2);border-radius:12px;padding:10px 12px;cursor:pointer;margin-top:6px}.cj-fxl div{flex:1}.cj-fxl b{display:block;font-size:13.5px}.cj-fxl small{display:block;font-size:11.5px;color:var(--muted)}
+.cj-den{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}.cj-den label{display:grid;grid-template-columns:72px 64px 1fr;gap:8px;align-items:center;font-size:13px}.cj-den input{height:34px;border-radius:9px;border:1px solid var(--line2);background:var(--field);color:var(--fg);padding:0 8px;font:inherit;text-align:center;width:100%}.cj-den b{text-align:right;font-size:12px;color:var(--muted);font-weight:500}
+.cj-tot{display:flex;justify-content:space-between;align-items:center;margin:10px 0 4px;padding-top:10px;border-top:1px solid var(--line);font-size:14px}.cj-tot b{font-size:22px}
+.cj-md .cj-ok,.cj-sh .cj-ok{padding:8px 0 0}
+/* comprobante */
+.cj-inv{background:#fff;color:#18181B;border-radius:10px;padding:16px;font-size:12px;margin-top:26px}.cj-mo{display:none}.cj-inv small{color:#52525B;font-size:11px;line-height:1.45}
+.cj-inv .hd{display:grid;grid-template-columns:1fr 64px 1fr;gap:10px;border-bottom:1px solid #D4D4D8;padding-bottom:10px}.cj-inv .nm{display:block;font-size:15px}.cj-inv .lt{text-align:center;border:1.5px solid #18181B;border-radius:6px;padding:4px 0;align-self:start}.cj-inv .lt b{display:block;font-size:26px;line-height:1}.cj-inv .lt small{font-size:9px}.cj-inv .rt{text-align:right}.cj-inv .rt b{display:block;font-size:14px}
+.cj-inv .cl{display:flex;gap:16px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid #E4E4E7}.cj-inv .cl small{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.05em}
+.cj-inv table{width:100%;border-collapse:collapse;margin:8px 0}.cj-inv th{background:#F4F4F5;font-weight:600;text-align:left;padding:5px 6px;font-size:11px}.cj-inv td{padding:6px;border-bottom:1px solid #F4F4F5}.cj-inv th:not(:first-child),.cj-inv td:not(:first-child){text-align:right;white-space:nowrap}
+.cj-inv .tt{margin-left:auto;max-width:330px}.cj-inv .tt div{display:flex;justify-content:space-between;gap:10px;padding:2px 0}.cj-inv .tt .big{font-size:15px;font-weight:800;border-top:1px solid #D4D4D8;margin-top:4px;padding-top:5px}.cj-inv .tt .tr b{white-space:nowrap}.cj-inv .tt .tr{font-size:10.5px;color:#52525B;border-top:1px dashed #D4D4D8;margin-top:6px;padding-top:5px}
+.cj-inv .ft{display:flex;gap:12px;align-items:center;border-top:1px solid #D4D4D8;margin-top:10px;padding-top:10px}.cj-inv .qr{width:84px;height:84px;flex:none}.cj-inv .ft b{display:block;font-size:12.5px}.cj-inv .cq{width:84px;height:84px;display:grid;place-items:center;background:#F4F4F5;border-radius:8px;color:#A1A1AA}
+/* app */
+.cj-aop{display:flex;gap:8px;align-items:center;font-size:12.5px;color:#A1A1AA;margin-top:10px}.cj-aop i{width:8px;height:8px;border-radius:50%;background:#52525B;flex:none}.cj-aop i.on{background:var(--primary);box-shadow:0 0 0 3px rgba(200,241,53,.18)}
+.cj-abars{padding:10px 12px}.cj-abars>div{display:grid;grid-template-columns:112px minmax(0,1fr) 56px;gap:8px;align-items:center;font-size:12px;padding:4px 0;color:#A1A1AA}.cj-abars span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cj-abars i{height:7px;border-radius:4px;background:#27272A;overflow:hidden}.cj-abars em{display:block;height:100%;background:#52525B}.cj-abars em.on{background:var(--primary)}.cj-abars b{text-align:right;color:#E4E4E7;font-weight:500}
+.cj-sh .cj-p{color:#71717A}.cj-sh .cj-fl2 input,.cj-sh .cj-fl2 select,.cj-sh .cj-den input{background:#0B0B0F;border-color:#27272A;color:#FAFAFA}.cj-sh .cj-gr>div{background:#0B0B0F;border-color:#27272A}.cj-sh .cj-gr b{color:#FAFAFA}.cj-sh .cj-tk{background:#0B0B0F;color:#A1A1AA}.cj-sh .cj-chk{border-color:#27272A}.cj-sh .cj-chk b{color:#FAFAFA}.cj-sh .cj-tot{color:#E4E4E7;border-color:#27272A}.cj-sh .cj-tot b{font-size:20px}.cj-sh .cj-den{grid-template-columns:1fr}.cj-sh .cj-den label{color:#E4E4E7;grid-template-columns:76px 70px 1fr}.cj-sh .cj-fxl{border-color:#27272A}.cj-sh .cj-fxl b{color:#FAFAFA}.cj-sh .cj-res small{color:#A1A1AA}
+.cj-sh .cj-inv{padding:12px;font-size:11px}.cj-sh .cj-inv .hd{grid-template-columns:1fr 52px}.cj-sh .cj-inv .rt{grid-column:1/-1;text-align:left}.cj-sh .cj-inv .qr,.cj-sh .cj-inv .cq{width:70px;height:70px}
+.cj-ps{display:flex;gap:8px;align-items:center;padding:0 12px}.cj-ps input{background:none;border:0;color:#FAFAFA;font:inherit;font-size:13.5px;flex:1;min-width:0;outline:0;height:40px}
+@media(max-width:1200px){.cj-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.cj-g{grid-template-columns:1fr}}
+@media(max-width:900px){.cj-aj{grid-template-columns:1fr}.cj-page .exb .lbl,.cj-st .lbl{display:none}.cj-tbl .hm{display:none}}
+@media(max-width:640px){.cj-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.cj-kpis .hs-k{padding:6px 8px}.cj-kpis .hs-k small{font-size:9.5px}.cj-kpis .hs-k b{font-size:14px}.cj-kpis .hs-k i{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cj-tbl .hx{display:none}.cj-tbl td .mono{font-size:11.5px}.cj-tbl td{font-size:12.5px}.cj-tbl .cj-tp{font-size:10px;padding:1px 4px}.cj-mo{display:block}.cj-page .card.np{overflow-x:auto}.cj-g .ch .r{display:none}.cj-r{grid-template-columns:40px minmax(0,1fr) auto;gap:8px;padding:6px 10px}.cj-r .ico{display:none}.cj-r .fx{grid-column:2;grid-row:2;margin-top:-4px}.cj-r .am{grid-row:1/3;grid-column:3}
+ .cj-bar{grid-template-columns:7rem minmax(0,1fr) 56px;padding:5px 12px}.cj-den{grid-template-columns:1fr}.cj-gr b{font-size:14px}.cj-fl .cj-sum{display:none}.cj-strip span{font-size:11.5px}.cj-inv .hd{grid-template-columns:1fr 52px}.cj-inv .rt{grid-column:1/-1;text-align:left}.cj-tbl td,.cj-tbl th{padding:7px 8px}}
+</style>
+`);
 render();
 </script>
 </body>
