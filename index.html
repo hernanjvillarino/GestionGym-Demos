@@ -6070,9 +6070,9 @@ const CF_LOCK={
  nutri:{nutricion:{sc:'s',w:'Solo ve a sus pacientes.'},clinicas:{f:'vce|s',w:'Solo las suyas.'},kinesio:{f:'',w:'Las notas del kine son solo del kine.'}},
  kine:{kinesio:{sc:'s',w:'Solo ve a sus pacientes.'},clinicas:{f:'vce|s',w:'Solo las suyas.'},nutricion:{f:'',w:'El plan y las notas del nutri son solo del nutri.'}},
  empleado:{salud:{f:'',w:CF_NO_SALUD},historial:{f:'',w:'Tiene lesiones: solo profes y dueño.'},nutricion:{f:'',w:CF_NO_SALUD},kinesio:{f:'',w:CF_NO_SALUD},clinicas:{f:'',w:'Solo el profesional que las escribe.'}}};
-const CF_LOCK_ALL={mensajes:{sc:'s',w:'Cada uno ve solo sus chats (más grupos y bandeja de recepción). Los chats con nutri y kine son clínicos.'}};
+const CF_LOCK_ALL={config:{note:1,w:'Con permiso cambia módulos y opciones. Permisos, roles y candados: solo el dueño.'},mensajes:{sc:'s',w:'Cada uno ve solo sus chats (más grupos y bandeja de recepción). Los chats con nutri y kine son clínicos.'}};
 function cfS(){if(!state.cf){state.cf={size:{...CF_SIZE_DEF},adv:false,sec:'mods',role:'recepcion',q:'',opt:'CLASSES',aSec:'mods',perm:JSON.parse(JSON.stringify(CF_DEF)),roles:{enc:{n:'Encargado de turno',base:'recepcion'}},pr:{},pov:{},hasta:{},o:{},fab:{},wz:null,done:false};
-  const C=state.cf;C.perm.enc={...CF_DEF.recepcion,caja:'vcea',reportes:'v',personal:'v',socios:'vceb'}}
+  const C=state.cf;C.perm.enc={...CF_DEF.recepcion,caja:'vcea',reportes:'v',personal:'v',socios:'vceb',config:'ve'}}
  return state.cf}
 function cfBase(role){const C=cfS();return C.roles[role]?C.roles[role].base:role}
 function cfRoleName(role){const C=cfS();return C.roles[role]?C.roles[role].n:CF_BASE_ROLES[role]||role}
@@ -6239,7 +6239,7 @@ function cfSetRole(pid,r){cfS().pr[pid]=r;cfPersonOpen(pid,true);toast(`Ahora es
 function cfTeamBody(app){const C=cfS(),q=C.q.toLowerCase(),P=cfPeople().filter(p=>!q||p.n.toLowerCase().includes(q)||cfRoleName(p.role).toLowerCase().includes(q));
  if(cfSize()==='S0')return `<div class="${app?'a-card':'card'} cf-empty">${ic('user',24)}<b>Trabajás solo</b><p>Cuando sumes a alguien, elegís su rol y sus permisos ya vienen armados.</p><button class="${app?'a-btn':'btn pri'}" onclick="cfSetSize('S1')">${ic('userplus',15)}Sumar personas</button></div>`;
  return `<div class="${app?'a-card':'card'} cf-team">${P.map(p=>{const n=cfPovN(p.id);return `<div class="cf-tr" onclick="cfPersonOpen('${p.id}')"><div class="av ${p.role==='profe'?'lime':''}">${ini(p.n)}</div><div class="cf-tn"><b>${esc(p.n)}</b><small>${esc(p.p)}</small></div><span class="cf-role">${cfRoleName(p.role)}</span>${n?`<span class="cf-bd you">+${n} excepción${n>1?'es':''}</span>`:'<span class="cf-bd ghost">Como su rol</span>'}<span class="cf-chev">${ic('chevr',15)}</span></div>`}).join('')}</div>
- <div class="cf-note">${ic('shield',14)}<span>El dueño tiene todo, menos notas clínicas y chats de otros. Recepción nunca ve lesiones ni chats clínicos. Esto no se puede cambiar.</span></div>`}
+ <div class="cf-note">${ic('shield',14)}<span>El dueño tiene todo, menos notas clínicas y chats de otros. Recepción nunca ve lesiones ni chats clínicos. Si le das Configuración a alguien (por ejemplo al encargado), cambia módulos y opciones, pero permisos, roles y candados quedan solo para el dueño.</span></div>`}
 function cfRolesBody(){const C=cfS(),P=cfPeople(),R=cfRoles();
  return `<div class="card cf-roles">${R.map(r=>{const cust=!!C.roles[r],cnt=P.filter(p=>p.role===r).length,n=CF_RES.filter(x=>cfResOn(x)&&cfParse(cfRoleVal(r,x[0])).a).length;
   return `<div class="cf-tr"><span class="cf-ic">${ic(cust?'user':'shield',15)}</span><div class="cf-tn"><b>${cfRoleName(r)}</b><small>${cust?`Propio · basado en ${CF_BASE_ROLES[C.roles[r].base]}`:'Del sistema'} · ${cnt} persona${cnt===1?'':'s'} · accede a ${n} secciones</small></div><button class="btn sm ghost" onclick="cfS().role='${r}';cfS().sec='perm';render()">${ic('sliders',14)}<span class="lbl">Permisos</span></button><button class="btn sm ghost" onclick="cfDup('${r}')" title="Duplicar">${ic('copy',14)}</button>${cust?`<button class="btn sm ghost" onclick="cfDel('${r}')" title="Borrar">${ic('trash',14)}</button>`:''}</div>`}).join('')}</div>
