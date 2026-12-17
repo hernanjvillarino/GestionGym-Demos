@@ -1188,6 +1188,48 @@ tr:is([onclick],.click):hover>td{background:rgba(200,241,53,.035)!important;tran
 @media(max-width:1100px){.ki-exg{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.ki-restr{grid-template-columns:1fr}}
 @media(max-width:640px){.ki-tpl,.ki-exg{grid-template-columns:1fr}.ki-rom{grid-template-columns:minmax(0,7.5rem) minmax(0,1fr) 4.6rem}.ki-steps span{font-size:10px}.ki-evar{gap:3px}.ki-evar button{height:32px;font-size:12px}}
+/* ===== Reportes ===== */
+.rp-pick{max-width:20rem}
+.rp-one{flex:1;min-width:0;font-size:15px;font-weight:600;color:var(--fg)}
+.rp-sub{font-size:11px;color:var(--muted);white-space:nowrap}
+.rp-per{font-size:12px;color:var(--fg2);display:flex;align-items:center;gap:6px;margin:2px 0 6px}.rp-per span{color:var(--muted)}
+.rp-kpis{grid-template-columns:repeat(6,minmax(0,1fr))}
+.rp-g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.rp-g2 .hs-s{margin:0}
+.rp-svg{width:100%;height:auto;display:block;padding:8px 6px 0}
+.rp-lg{display:flex;flex-wrap:wrap;gap:4px 14px;padding:2px 12px 8px;font-size:11px;color:var(--fg2)}.rp-lg span{display:flex;align-items:center;gap:5px}.rp-lg i{width:9px;height:9px;border-radius:2px;display:inline-block}.rp-lg .d{color:var(--muted);margin-left:auto}
+.rp-bars{display:grid;gap:8px;padding:10px 12px;font-size:12px}
+.rp-bars>div{display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr) auto;gap:10px;align-items:center}
+.rp-bars .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--fg)}
+.rp-bars i{height:6px;border-radius:3px;background:var(--line2);display:block}.rp-bars b{display:block;height:6px;border-radius:3px;background:rgba(200,241,53,.7)}
+.rp-bars em{font-style:normal;font-family:var(--mono);color:var(--fg2);min-width:3.4rem;text-align:right}
+.rp-heat{display:grid;grid-template-columns:28px repeat(16,minmax(0,1fr));gap:3px;padding:10px 12px;font-size:10px;color:var(--muted)}
+.rp-heat i{height:22px;border-radius:4px;display:block}.rp-heat .h{text-align:center}.rp-heat .d{display:flex;align-items:center}
+.rp-heat.a{grid-template-columns:22px repeat(16,minmax(0,1fr));gap:2px;padding:4px 0 0}.rp-heat.a i{height:15px;border-radius:3px}
+.rp-li{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);color:var(--muted)}.rp-li:last-child{border:0}
+.rp-li .ic{width:28px;height:28px;border-radius:8px;background:var(--field);display:grid;place-items:center;flex-shrink:0;color:var(--fg2)}
+.rp-li .t{flex:1;min-width:0}.rp-li b{display:block;font-size:13px;font-weight:500;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rp-li small{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-oc{display:inline-flex;align-items:center;gap:8px;justify-content:flex-end}.rp-oc i{width:64px;height:6px;border-radius:3px;background:var(--line2);display:block}.rp-oc b{display:block;height:6px;border-radius:3px;background:rgba(200,241,53,.7)}
+.rp-tbl td small{display:inline;margin-left:4px}.rp-tbl .tx{text-align:left;font-family:var(--sans)}
+.rp-note{display:flex;gap:6px;align-items:flex-start}
+.rp-ptitle{display:none}
+.rp-wk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.rp-wk small{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#71717A}.rp-wk b{font-size:18px;color:#FAFAFA}.rp-wk.w b{color:var(--fg)}
+.rp-asec{overflow-x:auto;scrollbar-width:none;margin:10px -16px 0;padding:0 16px}.rp-asec::-webkit-scrollbar{display:none}
+.rp-aper{margin-top:10px}.rp-aper button{height:30px;font-size:12px}
+.rp-aplbl{font-size:11.5px;color:#71717A;margin:8px 2px 0}
+.rp-akp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.rp-akp .a-card{margin:0;padding:10px 12px;border-radius:14px}
+.rp-akp .l{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#71717A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rp-akp .v{font-size:19px;color:#FAFAFA;margin-top:2px;white-space:nowrap}.rp-akp .d{font-size:11px}.rp-akp .d i{font-style:normal;font-weight:600}
+.rp-ac{padding:12px 12px 8px;margin-top:10px}.rp-ac .rp-bars{padding:6px 0 4px}.rp-ac .rp-bars>div{grid-template-columns:minmax(0,7.5rem) minmax(0,1fr) auto}.rp-ac .rp-svg{padding:6px 0 0}.rp-ac .rp-lg{padding:2px 0 4px}
+.rp-al{display:flex;align-items:baseline;gap:6px;justify-content:space-between;margin-bottom:2px}.rp-al small{font-size:10.5px;letter-spacing:0;text-transform:none;color:#71717A;font-weight:400}
+.rp-ali{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);cursor:pointer}.rp-ali:last-of-type{border:0}
+.rp-ali .ic{width:26px;height:26px;border-radius:8px;background:#0B0B0F;display:grid;place-items:center;flex-shrink:0;color:#A1A1AA}
+.rp-ali b{display:block;font-size:13px;color:#FAFAFA;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rp-ali small{display:block;font-size:11px;color:#71717A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-ali .v{font-family:var(--mono);font-size:12px;color:#E4E4E7;flex-shrink:0}.rp-ali .v .rp-oc i{width:36px}
+.rp-anote{font-size:11px;color:#71717A;margin:10px 2px 0;line-height:1.45}
+.rp-sf .rkf{margin-top:12px}
+.rp-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.rp-chips::-webkit-scrollbar{display:none}.rp-chips .adchip{flex-shrink:0}
+@media(max-width:1100px){.rp-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.rp-g2{grid-template-columns:1fr}}
+@media(max-width:640px){.rp-fpop{position:fixed;left:12px;right:12px;top:118px;width:auto;max-height:70vh;overflow:auto}.rp-bars>div{grid-template-columns:minmax(0,7rem) minmax(0,1fr) auto}.rp-heat{grid-template-columns:22px repeat(16,minmax(0,1fr));gap:2px;padding:8px}.rp-heat i{height:16px}.rp-per{display:none}.rp-sub{display:none}.rp-pick{font-size:14px}.rp-oc i{width:34px}}
+@media print{.rp-ptitle{display:block;font-size:13px;margin:0 0 10px}.rp-per{display:none}}
 </style>
 </head>
 <body>
@@ -1969,9 +2011,9 @@ const ROLE={dueno:{name:GYM.owner,label:'Dueño · Admin'},recepcion:{name:'Bren
 function renderPanel(sub){
  const r=state.role,B=BIZ[state.biz];
  const item=NAV.flatMap(g=>g.items).find(i=>i[0]===sub);
- const hidden=item&&(item[3]?.hideFor?.includes(r)||r==='nutri'&&sub!=='nutricion'&&sub!=='dashboard'||r==='kine'&&sub!=='kinesio'&&sub!=='dashboard');
+ const hidden=item&&(item[3]?.hideFor?.includes(r)||r==='nutri'&&sub!=='nutricion'&&sub!=='dashboard'&&sub!=='reportes'||r==='kine'&&sub!=='kinesio'&&sub!=='dashboard'&&sub!=='reportes');
  const off=item&&item[3]?.mod&&!has(item[3].mod);
- const nav=NAV.map(g=>{const its=g.items.filter(([k,, ,o={}])=>(!o.mod||has(o.mod))&&(r!=='nutri'||k==='nutricion'||k==='dashboard')&&(r!=='kine'||k==='kinesio'||k==='dashboard'));if(!its.length)return '';return `<h6>${g.g}</h6>`+its.map(([k,n,i,o={}])=>{
+ const nav=NAV.map(g=>{const its=g.items.filter(([k,, ,o={}])=>(!o.mod||has(o.mod))&&(r!=='nutri'||k==='nutricion'||k==='dashboard'||k==='reportes')&&(r!=='kine'||k==='kinesio'||k==='dashboard'||k==='reportes'));if(!its.length)return '';return `<h6>${g.g}</h6>`+its.map(([k,n,i,o={}])=>{
    if(o.hideFor?.includes(r))return `<a class="locked" title="${n}: ${ROLE[r].label} no tiene acceso">${ic(i)}<span class="lbl">${n}</span><span class="soon">${ic('lock',11)}</span></a>`;
    return `<a class="${k===sub||k==='socios'&&sub==='alumnos'?'on':''}" title="${n}" ${o.soon?`onclick="toast('Módulo en desarrollo: llega en una próxima versión')"`:`href="#dueno-${k}"`}>${ic(i)}<span class="lbl">${n}</span>${o.soon?'<span class="soon">PRONTO</span>':''}${o.isNew?'<span class="new">NUEVO</span><i class="ndot"></i>':''}</a>`}).join('')}).join('');
  const body=hidden?`<div class="page"><div class="empty">${ic('lock',28)}<h3 style="margin:10px 0 6px">Sin acceso con el rol ${ROLE[r].label}</h3><p>${r==='profe'?'El profe no ve cobros, caja, kiosco, accesos ni cámaras.':'Este módulo tiene datos sensibles.'} Cambiá a “Dueño” en el menú.</p></div></div>`
@@ -4482,6 +4524,267 @@ render=function(){const {mode,sub}=route();
 window.removeEventListener('hashchange',KI_RENDER);window.addEventListener('hashchange',()=>render());
 /* fila en "Ver como ▾" */
 (()=>{const m=$('#modeSeg');if(m)m.insertAdjacentHTML('beforeend',`<div class="mdd-r"><span>Kinesiólogo</span><button data-m="kineweb" onclick="state.role='kine';go('#dueno-dashboard');modeDD(false)"><span data-ic="laptop"></span>Web</button><button data-m="kineapp" onclick="go('#kineapp-hoy');modeDD(false)"><span data-ic="phone"></span>App</button></div>`);hydrateIcons(m)})();
+
+
+/* ============ Reportes (2026-12-17): todo el negocio en un lugar, con filtros y exportar ============
+   Dueño: todas las secciones. Profe: solo lo suyo (sus clases, sus horas, sus alumnos, máquinas y rankings).
+   Nutricionista y kinesiólogo: el reporte de sus pacientes. Recepción no entra.
+   Nutrición y Kinesiología le llegan al dueño SOLO agregadas: sin nombres, sin notas clínicas, sin diagnósticos,
+   y los grupos de menos de 3 personas se muestran como "menos de 3". Las lesiones no aparecen en ningún reporte.
+   El detalle por alumno no se duplica: "Entrenamiento" lleva al Historial de cada alumno. */
+const RP_MES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const RP_BIZ={GYM:1,BOX:.37,STUDIO:.28,PT:.07};
+const RP_SEDES=[['todas','Todas las sedes',1],['palermo','Palermo Soho',.62],['vcrespo','Villa Crespo',.38]];
+const RP_PLAN_SH={libre:.41,tres:.27,trim:.14,func:.18};
+const RP_SECS=[['resumen','Resumen','layout'],['socios','Socios','users'],['cobranza','Cobranza e ingresos','card'],['asistencia','Asistencia','door'],['clases','Clases y salones','cal'],['profes','Profes y horas','brief'],['maquinas','Máquinas','qr'],['entrenamiento','Entrenamiento','dumbbell'],['rankings','Rankings','trophy'],['nutricion','Nutrición','apple'],['kinesio','Kinesiología','heart']];
+const RP_PER=[['mes','Este mes'],['ant','Mes pasado'],['3m','3 meses'],['anio','Este año']];
+const RP_VH=9500; // valor hora ficticio para la liquidación
+function rpToday(){const t=hsToday();return t>='2026-12-01'&&t<='2026-12-31'?t:'2026-12-16'}
+/* Serie mensual ficticia: 24 meses (ene 2025 a dic 2026). Nov 2026 cierra con 342 activos y $ 9,8 M cobrados, igual que el resto de la muestra. */
+const RP_D=(()=>{let s=11;const r=()=>((s=(s*1103515245+12345)%2147483648)/2147483648);
+ const se=[1.5,1.2,1.35,1,.9,.8,.7,.85,1,1.05,.95,.8],act=[],alt=[],baj=[],cuo=[],kio=[],vis=[],ocu=[],ent=[];
+ for(let m=0;m<24;m++){act[m]=m===22?342:m===23?345:Math.round(236+m*4.6+3*Math.sin(m*1.7));
+  const d=m?act[m]-act[m-1]:4;let a=Math.round(20*se[m%12]+r()*5),b=a-d;if(b<5){a+=5-b;b=5}alt[m]=a;baj[m]=b;
+  const inf=Math.pow(1.022,m-22);cuo[m]=act[m]*29540*.97*inf;kio[m]=act[m]*1650*inf*(m%12>=10||m%12<2?1.15:1);
+  vis[m]=Math.round(act[m]*7.4*(1+(se[m%12]-1)*.3));ocu[m]=Math.round(66+(se[m%12]-1)*14+m*.25+r()*3);ent[m]=Math.round(act[m]*.58*4.1*(1+(se[m%12]-1)*.25))}
+ return {act,alt,baj,cuo,kio,vis,ocu,ent}})();
+function rpS(){if(!state.rp){const t=rpToday();state.rp={sec:'resumen',per:'mes',from:t.slice(0,8)+'01',to:t,cmp:'prev',sede:'todas',profe:'',plan:'',act:'',f:false,more:{},sched:null}}return state.rp}
+function rpRole(){const m=route().mode;return m==='duenoapp'?'dueno':m==='profe'?'profe':state.role}
+function rpApp(){const m=route().mode;return m==='duenoapp'||m==='profe'}
+function rpAvail(k){return k==='clases'?has('CLASSES'):k==='maquinas'?(has('EQUIPMENT')||state.biz==='GYM'):k==='nutricion'?has('NUTRITION'):k==='kinesio'?has('KINESIO'):k==='entrenamiento'?(has('ROUTINES')||has('CLASS_ROUTINES')):true}
+function rpSecs(){const r=rpRole(),P={resumen:'Mi resumen',clases:'Mis clases',profes:'Mis horas',entrenamiento:'Mis alumnos'};
+ const ok=r==='dueno'?()=>true:r==='profe'?k=>k in P||k==='maquinas'||k==='rankings':r==='nutri'?k=>k==='nutricion':r==='kine'?k=>k==='kinesio':()=>false;
+ return RP_SECS.filter(([k])=>ok(k)&&rpAvail(k)).map(([k,l,i])=>[k,r==='profe'?P[k]||l:r==='nutri'||r==='kine'?'Mis pacientes':l,i])}
+function rpSec(){const S=rpS(),L=rpSecs();if(!L.some(x=>x[0]===S.sec))S.sec=L[0]?L[0][0]:'resumen';return S.sec}
+/* Período → pesos por mes (fracción de días de cada mes dentro del rango) */
+const rpD=k=>new Date(k+'T12:00:00Z'),rpK=d=>d.toISOString().slice(0,10),rpDays=(a,b)=>Math.round((rpD(b)-rpD(a))/864e5)+1;
+function rpRange(){const S=rpS(),t=rpToday();
+ return S.per==='mes'?[t.slice(0,8)+'01',t]:S.per==='ant'?['2026-11-01','2026-11-30']:S.per==='3m'?[hsAdd(t,-89),t]:S.per==='anio'?['2026-01-01',t]:[S.from,S.to]}
+function rpW(a,b){const w=Array(24).fill(0);for(let m=0;m<24;m++){const y=2025+Math.floor(m/12),mo=m%12,ms=rpK(new Date(Date.UTC(y,mo,1))),me=rpK(new Date(Date.UTC(y,mo+1,0)));const lo=a>ms?a:ms,hi=b<me?b:me;if(lo<=hi)w[m]=rpDays(lo,hi)/rpDays(ms,me)}return w}
+function rpPer(){const S=rpS(),[a,b]=rpRange(),n=rpDays(a,b);const [pa,pb]=S.cmp==='anio'?[hsAdd(a,-365),hsAdd(b,-365)]:[hsAdd(a,-n),hsAdd(a,-1)];
+ const mi=k=>(+k.slice(0,4)-2025)*12+(+k.slice(5,7))-1;
+ return {a,b,n,w:rpW(a,b),pw:rpW(pa,pb),end:Math.max(0,Math.min(23,mi(b))),pend:Math.max(0,Math.min(23,mi(pb))),wk:n/7,lbl:rpLbl(a,b),plbl:S.cmp==='anio'?'el mismo período de 2025':'el período anterior'}}
+const rpDS=k=>`${+k.slice(8)} ${RP_MES[+k.slice(5,7)-1].toLowerCase()}`;
+function rpLbl(a,b){const S=rpS();return S.per==='mes'?`Diciembre 2026 · al ${rpDS(b)}`:S.per==='ant'?'Noviembre 2026':S.per==='anio'?`2026 · al ${rpDS(b)}`:`${rpDS(a)} al ${rpDS(b)}`}
+const rpSum=(v,w)=>v.reduce((t,x,i)=>t+x*w[i],0);
+function rpF(scope){const S=rpS();let f=RP_BIZ[state.biz]*(RP_SEDES.find(x=>x[0]===S.sede)||RP_SEDES[0])[2];if(scope==='plan'&&S.plan)f*=RP_PLAN_SH[S.plan];return f}
+/* Formatos */
+const rpN=v=>nf.format(Math.round(v));
+const rpPc=v=>`${nf.format(Math.round(v))} %`;
+function rpM(v){return v>=995000?`$ ${(v/1e6).toFixed(1).replace('.',',')} M`:v>=1000?`$ ${nf.format(Math.round(v/1000))} K`:money(v)}
+function rpDl(a,b,inv,pts){if(b==null||!isFinite(b)||!b)return '';const d=pts?Math.round(a-b):Math.round((a-b)/b*100);if(!d)return `<i style="color:var(--muted)">=</i>`;const good=inv?d<0:d>0;return `<i style="color:var(${good?'--success':'--danger'})" title="Contra ${rpPer().plbl}">${d>0?'▲':'▼'} ${Math.abs(d)}${pts?' p':' %'}</i>`}
+const rpK2=(l,v,d='',t='')=>({l,v,d,t});
+const rpSmall=n=>n<3?'menos de 3':rpN(n);
+/* ---------- Datos por sección: {k:[indicadores], b:[bloques]} ---------- */
+function rpClsGroups(){const S=rpS(),me=profeName(),G={};
+ CLASSES.forEach((c,ci)=>{const x=cls(ci),room=x.room||({Spinning:'Sala de bicis',Yoga:'Sala 2',Pilates:'Sala 2'}[x.t]||'Salón principal'),k=x.name+'|'+x.h+'|'+x.coach+'|'+room;
+  (G[k]=G[k]||{n:x.name,t:x.t,h:x.h,coach:x.coach,room,cap:x.cap,min:x.min,days:[],b:0,w:0}).days.push(x.d);G[k].b+=x.b;G[k].w+=x.w});
+ let L=Object.values(G).map(g=>({...g,per:g.days.length,avg:g.b/g.days.length,oc:g.b/g.days.length/g.cap*100,aus:(3+((g.h.charCodeAt(1)+g.n.length)%7))}));
+ if(rpRole()==='profe')L=L.filter(g=>g.coach===me);else if(S.profe)L=L.filter(g=>g.coach===S.profe);
+ if(S.act)L=L.filter(g=>g.n===S.act);return L.sort((a,b)=>a.h.localeCompare(b.h)||a.n.localeCompare(b.n))}
+const RP_DOW=['Lu','Ma','Mi','Ju','Vi','Sá','Do'];
+const RP_DOW3=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+function rpDaysTxt(d){return d.length>=5&&d.every(x=>x<5)?'Lun a Vie':d.map(x=>RP_DOW3[x]).join(' · ')}
+function rpCoaches(){return [...new Set(CLASSES.map((c,ci)=>cls(ci).coach))]}
+function rpRisk(){return [...SOCIOS.filter(s=>s.risk||s.visitas===0).map(s=>({n:s.name,s:`${PLANS[s.plan].name} · último ingreso ${s.ult.toLowerCase()}`,id:s.id})),{n:'Paula Ledesma',s:'3 Veces por Semana · último ingreso hace 16 días'},{n:'Bruno Castro',s:'Pase Libre Musculación · último ingreso hace 19 días'},{n:'Rocío Ibarra',s:'Funcional + Crossfit · último ingreso hace 15 días'},{n:'Matías Luna',s:'Pase Libre Musculación · último ingreso hace 22 días'}]}
+const RP_SEC={
+resumen(P){const r=rpRole();if(r==='profe')return RP_SEC.resumenProfe(P);
+ const f=rpF(),A=RP_D,act=A.act[P.end]*f,pact=A.act[P.pend]*f,alt=rpSum(A.alt,P.w)*f,palt=rpSum(A.alt,P.pw)*f,baj=rpSum(A.baj,P.w)*f,pbaj=rpSum(A.baj,P.pw)*f,ing=rpSum(A.cuo,P.w)*f+(has('POS')?rpSum(A.kio,P.w)*f:0),ping=rpSum(A.cuo,P.pw)*f+(has('POS')?rpSum(A.kio,P.pw)*f:0),vis=rpSum(A.vis,P.w)*f,pvis=rpSum(A.vis,P.pw)*f,oc=rpSum(A.ocu,P.w)/Math.max(.01,P.w.reduce((a,b)=>a+b,0)),poc=rpSum(A.ocu,P.pw)/Math.max(.01,P.pw.reduce((a,b)=>a+b,0));
+ const G=rpClsGroups(),low=G.filter(g=>g.oc<50).sort((a,b)=>a.oc-b.oc)[0],out=adMach().find(m=>m.out);
+ return {k:[rpK2(has('ACCESS')?'Socios activos':'Alumnos activos',rpN(act),rpDl(act,pact),'Al final del período'),rpK2('Altas',rpN(alt),rpDl(alt,palt)),rpK2('Bajas',rpN(baj),rpDl(baj,pbaj,1)),rpK2('Ingresos',rpM(ing),rpDl(ing,ping)),rpK2(has('ACCESS')?'Visitas':'Asistencias',rpN(vis),rpDl(vis,pvis)),...(has('CLASSES')?[rpK2('Ocupación clases',rpPc(oc),rpDl(oc,poc,0,1),'Promedio de lugares ocupados')]:[])],
+ b:[{ty:'cols',w:'m',t:'Ingresos por mes',sub:has('POS')?'Cuotas y kiosco':'Cuotas',fmt:rpM,ser:[{n:'Cuotas',v:A.cuo.map(x=>x*f)},...(has('POS')?[{n:'Kiosco',v:A.kio.map(x=>x*f),dim:1}]:[])]},
+  {ty:'list',w:'s',t:'Para mirar',rows:[{i:'users',t:`${rpRisk().length} socios no vienen hace más de 14 días`,s:'Riesgo de baja: conviene escribirles',h:"rpGo('socios')"},
+   ...(low?[{i:'cal',t:`${low.n} ${low.h} llena el ${Math.round(low.oc)} %`,s:`${rpDaysTxt(low.days)} · ${low.coach}`,h:"rpGo('clases')"}]:[]),
+   {i:'card',t:`${Math.round(23*RP_BIZ[state.biz])||1} en mora · ${rpM(284000*RP_BIZ[state.biz])}`,s:'Hoy · 61 % paga con débito automático',h:"rpGo('cobranza')"},
+   ...(out&&rpAvail('maquinas')?[{i:'alert',t:`${out.n}: fuera de servicio`,s:out.out.why,h:"rpGo('maquinas')"}]:[]),
+   {i:'trend',t:'Retención a 3 meses: 78 %',s:'De los que se anotaron en agosto, siguen 78 de cada 100',h:"rpGo('socios')"}]},
+  {ty:'cols',w:'h',t:'Altas y bajas',sub:'Por mes',fmt:rpN,group:1,ser:[{n:'Altas',v:A.alt.map(x=>x*f)},{n:'Bajas',v:A.baj.map(x=>x*f),dim:1}]},
+  ...(has('CLASSES')?[{ty:'bars',w:'h',t:'Ocupación por actividad',rows:rpByAct(G)}]:[])]}},
+resumenProfe(P){const me=profeName(),G=rpClsGroups(),n=G.reduce((t,g)=>t+g.per,0)*P.wk,h=G.reduce((t,g)=>t+g.per*g.min/60,0)*P.wk,oc=G.length?G.reduce((t,g)=>t+g.oc,0)/G.length:0,St=adStudents().filter(s=>s.coach===me),rev=St.filter(s=>s.days>=10||s.rut&&s.rut.w>=8);
+ return {k:[rpK2('Clases dictadas',rpN(n)),rpK2('Horas',rpN(h)),rpK2('Ocupación',rpPc(oc)),rpK2('Mis alumnos',St.length),rpK2('Entrenaron',St.filter(s=>s.w30>0).length,'','Con al menos un entrenamiento en el período'),rpK2('Récords',Math.round(St.length*1.6*Math.min(3,P.wk/4.3)))],
+ b:[{ty:'bars',w:'m',t:'Ocupación de mis clases',rows:G.map(g=>[`${g.n} ${g.h}`,g.oc,rpPc(g.oc)]),max:100},
+  {ty:'list',w:'s',t:'Para revisar',rows:rev.slice(0,6).map(s=>({i:s.days>=10?'clock':'clip',t:s.n,s:s.days>=10?`No viene hace ${s.days} días`:`Rutina de hace ${s.rut.w} semanas`,h:`hsOpen(${s.i})`}))},
+  {ty:'note',t:'Ves solo tus clases, tus horas y tus alumnos. Los cobros y los datos de otros profes quedan para el dueño.'}]}},
+socios(P){const f=rpF('plan'),A=RP_D,act=A.act[P.end]*f,alt=rpSum(A.alt,P.w)*f,baj=rpSum(A.baj,P.w)*f,palt=rpSum(A.alt,P.pw)*f,pbaj=rpSum(A.baj,P.pw)*f,R=rpRisk();
+ const coh=[['Jun',24,92,81,72],['Jul',19,89,79,null],['Ago',22,91,78,null],['Sep',26,94,null,null],['Oct',25,92,null,null],['Nov',21,null,null,null]];
+ return {k:[rpK2('Activos',rpN(act),rpDl(act,A.act[P.pend]*f)),rpK2('Altas',rpN(alt),rpDl(alt,palt)),rpK2('Bajas',rpN(baj),rpDl(baj,pbaj,1)),rpK2('Neto',(alt-baj>=0?'+':'')+rpN(alt-baj)),rpK2('Retención 3 m',rpPc(78),'<i style="color:var(--danger)">▼ 3 p</i>','De cada 100 que se anotan, cuántos siguen a los 3 meses'),rpK2('En riesgo',R.length,'','Sin venir hace más de 14 días')],
+ b:[{ty:'cols',w:'m',t:'Altas y bajas por mes',fmt:rpN,group:1,ser:[{n:'Altas',v:A.alt.map(x=>x*f)},{n:'Bajas',v:A.baj.map(x=>x*f),dim:1}]},
+  {ty:'bars',w:'s',t:'Activos por plan',rows:Object.entries(PLANS).filter(([k])=>!rpS().plan||rpS().plan===k).map(([k,p])=>[p.name,act*(rpS().plan?1:RP_PLAN_SH[k]),rpN(act*(rpS().plan?1:RP_PLAN_SH[k]))])},
+  {ty:'table',w:'m',t:'Retención por mes de alta',head:['Se anotaron en','Altas','Al mes','A los 3 meses','A los 6 meses'],rows:coh.map(c=>[c[0]+' 2026',rpN(c[1]*f/RP_PLAN_SH.libre*.41),...c.slice(2).map(v=>v==null?'–':rpPc(v))]),hm:[4]},
+  {ty:'bars',w:'s',t:'Motivo de la baja',sub:'Lo que contestan al darse de baja',rows:[['El precio',31],['Horarios',22],['Se mudó',18],['Salud',12],['No contestó',17]].map(([l,v])=>[l,v,rpPc(v)]),max:100},
+  {ty:'list',w:'f',t:`En riesgo de baja (${R.length})`,sub:'Más de 14 días sin venir',rows:R.map(x=>({i:'user',t:x.n,s:x.s,h:x.id?`openSocio(${x.id})`:`toast('Abrís la ficha de ${x.n}')`,r:`<button class="btn wa sm" onclick="event.stopPropagation();toast('WhatsApp a ${x.n}: “Te extrañamos en el gym…”')">${ic('msg',14)}Escribir</button>`}))}]}},
+cobranza(P){const f=rpF('plan'),A=RP_D,pos=has('POS')&&!rpS().plan,cob=rpSum(A.cuo,P.w)*f,pcob=rpSum(A.cuo,P.pw)*f,fac=cob/.97,kio=pos?rpSum(A.kio,P.w)*f:0,pk=pos?rpSum(A.kio,P.pw)*f:0,pagos=rpSum(A.act,P.w)*f*.97;
+ const mora=284000*rpF('plan'),nm=Math.max(1,Math.round(23*rpF('plan')));
+ return {k:[rpK2('Cobrado',rpM(cob),rpDl(cob,pcob)),rpK2('Facturado',rpM(fac),'','Cuotas emitidas en el período'),rpK2('En mora hoy',rpM(mora),`<i style="color:var(--muted)">${nm} socios</i>`),rpK2('Débito automático',rpPc(61),'<i style="color:var(--success)">▲ 4 p</i>'),rpK2('Cuota promedio',rpM(cob/Math.max(1,pagos))),...(pos?[rpK2('Kiosco',rpM(kio),rpDl(kio,pk))]:[])],
+ b:[{ty:'cols',w:'m',t:'Ingresos por mes',sub:pos?'Cuotas y kiosco':'Cuotas',fmt:rpM,ser:[{n:'Cuotas',v:A.cuo.map(x=>x*f)},...(pos?[{n:'Kiosco',v:A.kio.map(x=>x*f),dim:1}]:[])]},
+  {ty:'bars',w:'s',t:'Medios de pago',rows:[['Débito automático MP',61],['Efectivo',21],['Transferencia',12],['Tarjeta en POS',6]].map(([l,v])=>[l,v,rpPc(v)]),max:100},
+  {ty:'table',w:'m',t:'Por plan',head:['Plan','Socios','Precio','Facturado','Cobrado','% cobrado'],rows:Object.entries(PLANS).filter(([k])=>!rpS().plan||rpS().plan===k).map(([k,p],i)=>{const sh=rpS().plan?1:RP_PLAN_SH[k],fa=fac*sh,pc=[97,94,99,95][i];return [p.name,rpN(A.act[P.end]*f*sh),money(p.price),rpM(fa),rpM(fa*pc/100),rpPc(pc)]}),hm:[2,3]},
+  {ty:'bars',w:'s',t:'Mora por antigüedad',sub:'Hoy',rows:[['1 a 15 días',.46],['16 a 30 días',.29],['31 a 60 días',.17],['Más de 60 días',.08]].map(([l,v])=>[l,mora*v,rpM(mora*v)])}]}},
+asistencia(P){const f=rpF(),A=RP_D,acc=has('ACCESS'),vis=rpSum(A.vis,P.w)*f,pv=rpSum(A.vis,P.pw)*f,soc=A.act[P.end]*f*.86,dd=Math.max(1,P.n*6/7);
+ const heat=RP_DOW.map((d,i)=>Array.from({length:16},(_,j)=>{const h=j+7;let v=h<=9?.55:h<=11?.3:h<=13?.4:h<=16?.22:h<=17?.5:h<=20?1:h===21?.55:.2;if(i===5)v=h>=9&&h<=12?.7:h>=17?.05:.15;if(i===6)v=h>=10&&h<=12?.3:.04;if(i===4&&h>=19)v*=.7;return Math.min(1,v*(1-.04*i*(i<5)))}));
+ return {k:[rpK2(acc?'Visitas':'Asistencias',rpN(vis),rpDl(vis,pv)),rpK2('Por día',rpN(vis/dd),'','Promedio de lunes a sábado'),rpK2(acc?'Socios que vinieron':'Alumnos que vinieron',rpN(soc)),rpK2('Veces por semana',fmtKg(Math.round(vis/soc/Math.max(1,P.wk)*10)/10)),rpK2('Hora pico','19 a 20 h'),...(acc?[rpK2('Rechazos molinete',rpN(vis*.012),'','Ingresos negados por cuota vencida')]:[])],
+ b:[{ty:'heat',w:'f',t:'Cuándo viene la gente',sub:'Más claro = más gente',m:heat},
+  {ty:'bars',w:'h',t:'Por día de la semana',rows:RP_DOW.slice(0,6).map((d,i)=>[['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'][i],[1,.96,.93,.9,.78,.52][i]*vis/Math.max(1,P.wk*5.1),rpN([1,.96,.93,.9,.78,.52][i]*vis/Math.max(1,P.wk*5.1))])},
+  {ty:'bars',w:'h',t:'Cuántas veces vienen',sub:'Socios activos en el período',rows:[['3 o más por semana',31],['2 por semana',29],['1 por semana',19],['Menos de 1',12],['No vinieron',9]].map(([l,v])=>[l,v,rpPc(v)]),max:100}]}},
+clases(P){const G=rpClsGroups(),wk=P.wk,n=G.reduce((t,g)=>t+g.per,0)*wk,res=G.reduce((t,g)=>t+g.b,0)*wk,cap=G.reduce((t,g)=>t+g.cap*g.per,0)*wk,wl=G.reduce((t,g)=>t+g.w,0)*wk;
+ const rooms={};G.forEach(g=>{const r=rooms[g.room]||(rooms[g.room]={b:0,c:0});r.b+=g.b;r.c+=g.cap*g.per});
+ return {k:[rpK2('Clases dictadas',rpN(n)),rpK2('Reservas',rpN(res)),rpK2('Ocupación',rpPc(cap?res/cap*100:0),'','Lugares reservados sobre cupo'),rpK2('Asistieron',rpPc(88),'','De los que reservaron'),rpK2('Faltaron sin avisar',rpN(res*.07)),rpK2('En lista de espera',rpN(wl))],
+ b:[{ty:'table',w:'f',t:`Por clase (${G.length})`,head:['Clase','Días','Profe','Salón','Cupo','Promedio','Ocupación','Faltan'],rows:G.map(g=>[`${g.n} · ${g.h}`,rpDaysTxt(g.days),g.coach,g.room,g.cap,fmtKg(Math.round(g.avg*10)/10),{bar:g.oc},rpPc(g.aus)]),hm:[1,3,4,5,7],tx:[1,2,3]},
+  {ty:'bars',w:'h',t:'Ocupación por salón',rows:Object.entries(rooms).map(([k,r])=>[k,r.b/r.c*100,rpPc(r.b/r.c*100)]),max:100},
+  {ty:'list',w:'h',t:'Clases canceladas y salones bloqueados',rows:[{i:'x',t:'Yoga 10:00 · jueves 3',s:'Cancelada · profe enfermo · se avisó a 11 alumnos'},{i:'lock',t:'Salón principal · 14 a 16 h',s:'Bloqueado · mantenimiento del piso'},{i:'x',t:'Spinning 06:30 · lunes 7',s:'Cancelada · corte de luz'}].filter((x,i)=>rpRole()!=='profe'||i===1)}]}},
+profes(P){const r=rpRole(),me=profeName(),S=rpS(),G=rpClsGroups(),St=adStudents(),wk=P.wk;
+ let C=rpCoaches();if(r==='profe')C=[me];else if(S.profe)C=[S.profe];
+ const rows=C.map((c,i)=>{const g=G.filter(x=>x.coach===c),n=g.reduce((t,x)=>t+x.per,0)*wk,h=g.reduce((t,x)=>t+x.per*x.min/60,0)*wk,al=St.filter(s=>s.coach===c).length||[6,9,4,7,5][i%5],oc=g.length?g.reduce((t,x)=>t+x.oc,0)/g.length:0;return {c,n,h,rep:Math.round(wk/4.3*[1,2,0,1,3][i%5]),rq:Math.round(wk/4.3*[0,1,1,0,1][i%5]),al,rut:Math.round(al*.6*Math.min(3,wk/4.3+.4)),oc}});
+ const H=rows.reduce((t,x)=>t+x.h,0),own=r==='dueno';
+ return {k:[rpK2('Horas dictadas',rpN(H)),rpK2('Clases',rpN(rows.reduce((t,x)=>t+x.n,0))),rpK2(own?'Reemplazos':'Cubrí a otros',rpN(rows.reduce((t,x)=>t+x.rep,0))),rpK2(own?'Alumnos con profe':'Mis alumnos',rpN(rows.reduce((t,x)=>t+x.al,0))),rpK2('Rutinas al día',rpN(rows.reduce((t,x)=>t+x.rut,0)),'','Rutinas armadas o actualizadas en el período'),own?rpK2('A liquidar',rpM(H*RP_VH),'',`Horas × ${money(RP_VH)} (valor hora de ejemplo)`):rpK2('Ocupación',rpPc(rows[0]?rows[0].oc:0))],
+ b:[{ty:'table',w:'f',t:own?'Horas por profe':'Mis horas',head:['Profe','Clases','Horas','Cubrió','Lo cubrieron','Alumnos','Rutinas','Ocupación',...(own?['A liquidar']:[])],rows:rows.map(x=>[x.c,rpN(x.n),rpN(x.h),x.rep,x.rq,x.al,x.rut,{bar:x.oc},...(own?[rpM(x.h*RP_VH)]:[])]),hm:[3,4,6]},
+  {ty:'cols',w:'h',t:'Horas por semana',fmt:rpN,weeks:1,ser:[{n:'Horas',v:Array.from({length:12},(_,j)=>H/Math.max(1,wk)*(j===11?.6:1-.05*Math.sin(j*1.3)))}]},
+  {ty:'note',w:'h',t:own?'La columna “A liquidar” usa un valor hora de ejemplo: cada dueño carga el suyo por profe. El CSV sale listo para el contador.':'Tus horas salen de las clases que diste. Si cubriste a alguien, suma en tus horas.'}]}},
+maquinas(P){const M=adMach(),k=P.wk/4.3,rows=M.map((m,i)=>({m,f:Math.round(([0,1,0,0,2,3,1,1,0][i%9])*Math.max(1,k)),d:m.out?9:[0,2,0,0,3,0,1,1,0][i%9],q:Math.round([140,88,61,95,210,120,176,302,280][i%9]*k)}));
+ const F=rows.reduce((t,x)=>t+x.f,0),D=rows.reduce((t,x)=>t+x.d,0);
+ return {k:[rpK2('Máquinas',M.length),rpK2('Fallas avisadas',F),rpK2('Fuera de servicio hoy',M.filter(m=>m.out).length),rpK2('Días paradas',D),rpK2('Arreglo promedio',`${fmtKg(Math.round(D/Math.max(1,rows.filter(x=>x.d).length)*10)/10)} d`),rpK2('Escaneos del QR',rpN(rows.reduce((t,x)=>t+x.q,0)),'','Veces que alguien abrió la ficha de la máquina')],
+ b:[{ty:'table',w:'m',t:'Por máquina',head:['Máquina','Zona','Fallas','Días parada','Estado'],rows:rows.map(x=>[`${x.m.n} <small>${x.m.c}</small>`,x.m.z,x.f,x.d,x.m.out?'<span class="pill bad">Fuera de servicio</span>':'<span class="pill ok">Anda</span>']),hm:[1],tx:[1]},
+  {ty:'bars',w:'s',t:'Más usadas',sub:'Escaneos del QR',rows:[...rows].sort((a,b)=>b.q-a.q).slice(0,6).map(x=>[x.m.n,x.q,rpN(x.q)])}]}},
+entrenamiento(P){const r=rpRole(),me=profeName(),S=rpS(),f=rpF(),A=RP_D;let St=adStudents();if(r==='profe')St=St.filter(s=>s.coach===me);else if(S.profe)St=St.filter(s=>s.coach===S.profe);
+ const sc=r==='profe'||S.profe?St.length/Math.max(1,A.act[22]*.58):1,e=rpSum(A.ent,P.w)*f*sc,pe=rpSum(A.ent,P.pw)*f*sc,k=Math.min(3,P.wk/4.3);
+ return {k:[rpK2('Entrenamientos',rpN(e),rpDl(e,pe),'Sesiones anotadas en la app'),rpK2('Entrenaron',rpN(r==='profe'||S.profe?St.filter(s=>s.w30).length:A.act[P.end]*f*.58)),rpK2('Con rutina',rpPc(St.filter(s=>s.rut).length/Math.max(1,St.length)*100)),rpK2('Rutinas viejas',St.filter(s=>s.rut&&s.rut.w>=8).length,'','Más de 8 semanas sin cambios'),rpK2('Récords',rpN(e*.11)),rpK2('Volumen',`${rpN(e*3.9)} t`,'','Peso × repeticiones de todas las series')],
+ b:[{ty:'cols',w:'m',t:'Entrenamientos por mes',fmt:rpN,ser:[{n:'Entrenamientos',v:A.ent.map(x=>x*f*sc)}]},
+  {ty:'bars',w:'s',t:'Ejercicios más hechos',rows:[['Sentadilla con barra',1],['Press plano con barra',.92],['Jalón al pecho',.81],['Peso muerto rumano',.7],['Remo sentado en polea',.66],['Prensa 45°',.6]].map(([l,v])=>[l,v*e*.31,rpN(v*e*.31)])},
+  {ty:'table',w:'f',t:`${r==='profe'?'Mis alumnos':'Por alumno'} (${St.length})`,sub:'Tocá un alumno para ver su historial completo',head:['Alumno',...(r==='profe'?[]:['Profe']),'Entrenos','Por semana','Rutina','Último'],rows:St.map(s=>({h:`hsOpen(${s.i})`,c:[s.n,...(r==='profe'?[]:[s.coach?s.coach.split(' ')[0]:'–']),rpN(s.weekly.reduce((a,b)=>a+b,0)*k/2),fmtKg(Math.round(s.weekly.slice(4).reduce((a,b)=>a+b,0)/4*10)/10),s.rut?`${s.rut.w} sem`:'Sin rutina',s.days?`hace ${s.days} d`:'hoy']})),hm:r==='profe'?[4]:[1,5],tx:r==='profe'?[]:[1]},
+  {ty:'note',t:'Las lesiones no aparecen en los reportes. El detalle de cada alumno (series, pesos, récords y lesiones, con su permiso) está en su Historial.'}]}},
+rankings(P){const L=rkList().filter(r=>r.st!=='draft'),live=L.filter(r=>r.st==='live'),ins=live.reduce((t,r)=>t+r.cnt,0),own=rpRole()==='dueno';
+ return {k:[rpK2('En curso',live.length),rpK2('Inscripciones',ins),rpK2('Participan',rpPc(31),'','Alumnos en al menos un ranking'),rpK2('Premios entregados',L.filter(r=>r.st==='done'&&(rkInit().conf[r.id]||r.give==='auto')).length+4),...(own?[rpK2('Descuentos dados',rpM(186000*RP_BIZ[state.biz]))]:[]),rpK2('Vienen más',`+38 %`,'','Asistencia de los que participan contra los que no')],
+ b:[{ty:'table',w:'m',t:'Rankings',head:['Ranking','Mide','Inscriptos','Estado'],rows:L.map(r=>({h:`rkInit().open=${r.id};go('#${rpApp()?pm():'dueno'}-rankings')`,c:[r.n,RK_MET[r.m].n,r.cnt,rkSt(r)[1]]})),hm:[1],tx:[1,3]},
+  {ty:'bars',w:'s',t:'Visitas por mes',sub:'Promedio por alumno',rows:[['Participan',13.4,'13,4'],['No participan',9.7,'9,7']]},
+  {ty:'note',t:'En los reportes de rankings no hay kilos ni lesiones: solo posiciones y participación.'}]}},
+nutricion(P){const k=Math.max(1,P.wk/4.3),own=rpRole()==='nutri',f=RP_BIZ[state.biz];
+ return {k:[rpK2('Pacientes activos',rpN(32*f)),rpK2('Consultas',rpN(41*k*f)),rpK2('Nuevos',rpN(6*k*f)),rpK2('Adherencia media',rpPc(74),'<i style="color:var(--success)">▲ 5 p</i>','Comidas cumplidas sobre las del plan'),rpK2('Llegaron al objetivo',rpN(9*f)),rpK2('Planes por vencer',rpN(5*f))],
+ b:[{ty:'bars',w:'h',t:'Por objetivo',rows:[['Bajar grasa',14],['Ganar músculo',9],['Rendimiento',5],['Salud general',4]].map(([l,v])=>[l,v*f,rpSmall(v*f)])},
+  {ty:'cols',w:'h',avg:1,t:'Adherencia media por mes',fmt:v=>rpPc(v),ser:[{n:'Adherencia',v:RP_D.ocu.map((x,i)=>Math.min(90,x+(i%3)-2))}]},
+  {ty:'note',t:own?'Datos de tus pacientes, sin notas clínicas. El detalle de cada paciente está en su ficha.':'Datos agregados: sin nombres, sin pesos de cada paciente y sin notas clínicas. Los grupos de menos de 3 personas se muestran como “menos de 3” para que nadie sea identificable.'}]}},
+kinesio(P){const k=Math.max(1,P.wk/4.3),own=rpRole()==='kine',f=RP_BIZ[state.biz];
+ return {k:[rpK2('En tratamiento',rpN(18*f)),rpK2('Sesiones',rpN(52*k*f)),rpK2('Altas',rpN(4*k*f)),rpK2('Hasta el alta',`${fmtKg(7.5)} sem`,'','Promedio de semanas entre la evaluación y el alta'),rpK2('Dolor medio','6,1 → 1,8','','Al empezar y al alta (0 a 10)'),rpK2('Propuestas al profe',rpN(11*k*f),'<i style="color:var(--muted)">82 % usadas</i>')],
+ b:[{ty:'bars',w:'h',t:'Por zona',rows:[['Rodilla',7],['Hombro',5],['Lumbar',4],['Tobillo',2],['Otras',2]].map(([l,v])=>[l,v*f,rpSmall(v*f)])},
+  {ty:'bars',w:'h',t:'Por fase',rows:[['Evaluación',3],['Fase 1',6],['Fase 2',5],['Fase 3',4]].map(([l,v])=>[l,v*f,rpSmall(v*f)])},
+  {ty:'note',t:own?'Datos de tus pacientes. Las notas clínicas nunca salen en reportes.':'Datos agregados: sin nombres, sin diagnósticos ni notas clínicas. Los grupos de menos de 3 personas se muestran como “menos de 3”.'}]}}
+};
+function rpByAct(G){const A={};G.forEach(g=>{const a=A[g.n]||(A[g.n]={b:0,c:0});a.b+=g.b;a.c+=g.cap*g.per});return Object.entries(A).map(([k,a])=>[k,a.b/a.c*100,rpPc(a.b/a.c*100)]).sort((a,b)=>b[1]-a[1])}
+function rpData(){const P=rpPer(),k=rpSec();return {P,...RP_SEC[k](P)}}
+/* ---------- Gráficos ---------- */
+function rpCols(b,P,app){const W=app===2?460:app?320:640,H=app===2?180:app?150:170,L=app?42:44,R=6,T=10,B=22;
+ const idx=b.weeks?Array.from({length:12},(_,j)=>j):Array.from({length:12},(_,j)=>P.end-11+j).filter(i=>i>=0),n=idx.length,bw=(W-L-R)/n;
+ const dec=+rpToday().slice(8)/31,val=(s,i)=>b.weeks||b.avg||i!==23?s.v[i]:s.v[i]*dec,tot=i=>b.group?Math.max(...b.ser.map(s=>val(s,i))):b.ser.reduce((t,s)=>t+val(s,i),0),mx=Math.max(1,...idx.map(tot)),y=v=>(H-T-B)*v/mx;
+ const lab=i=>b.weeks?(i===11?'esta':`−${11-i}`):RP_MES[i%12]+(i%12===0?` ${String(25+Math.floor(i/12))}`:'')+(i===23?'*':'');
+ const bars=idx.map((i,j)=>{const on=b.weeks?j===11||j>=12-Math.ceil(P.wk):P.w[i]>0,x0=L+j*bw;
+  if(b.group){const gw=bw*.76/b.ser.length;return b.ser.map((s,si)=>{const h=y(val(s,i));return `<rect x="${x0+bw*.12+si*gw}" y="${H-B-h}" width="${gw-1}" height="${h}" rx="2" fill="${s.dim?'rgba(161,161,170,'+(on?.55:.22)+')':'rgba(200,241,53,'+(on?.85:.25)+')'}"><title>${lab(i)} · ${s.n}: ${b.fmt(val(s,i))}</title></rect>`}).join('')}
+  let acc=0;return b.ser.map(s=>{const h=y(val(s,i)),yy=H-B-acc-h;acc+=h;return `<rect x="${x0+bw*.12}" y="${yy}" width="${bw*.76}" height="${h}" rx="2" fill="${s.dim?'rgba(161,161,170,'+(on?.55:.2)+')':'rgba(200,241,53,'+(on?.85:.25)+')'}"><title>${lab(i)} · ${s.n}: ${b.fmt(val(s,i))}</title></rect>`}).join('')}).join('');
+ const lg=b.ser.length>1?`<div class="rp-lg">${b.ser.map(s=>`<span><i style="background:${s.dim?'rgba(161,161,170,.6)':'rgba(200,241,53,.85)'}"></i>${s.n}</span>`).join('')}<span class="d">Claro = período elegido${b.weeks?'':' · *mes en curso'}</span></div>`:`<div class="rp-lg"><span class="d">Claro = período elegido${b.weeks?'':' · *mes en curso'}</span></div>`;
+ return `<svg viewBox="0 0 ${W} ${H}" class="rp-svg">${[0,.5,1].map(r=>{const yy=T+(1-r)*(H-T-B);return `<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.06)"/><text x="${L-5}" y="${yy+4}" text-anchor="end" font-size="10" fill="#71717A">${r?b.fmt(mx*r).replace('$ ','$'):'0'}</text>`}).join('')}${bars}
+ ${idx.map((i,j)=>j%(app===1?2:1)?'':`<text x="${L+j*bw+bw/2}" y="${H-6}" text-anchor="middle" font-size="10" fill="#71717A">${lab(i)}</text>`).join('')}</svg>${lg}`}
+function rpBars(b){const mx=b.max||Math.max(1,...b.rows.map(r=>r[1]));return `<div class="rp-bars">${b.rows.map(([l,v,d])=>`<div><span class="l">${esc(l)}</span><i><b style="width:${Math.max(2,Math.round(v/mx*100))}%"></b></i><em>${d??rpN(v)}</em></div>`).join('')}</div>`}
+function rpHeat(b,app){return `<div class="rp-heat ${app?'a':''}"><span></span>${Array.from({length:16},(_,j)=>`<span class="h">${(j+7)%(app?3:2)?'':j+7}</span>`).join('')}${b.m.map((r,i)=>`<span class="d">${RP_DOW[i]}</span>${r.map((v,j)=>`<i style="background:rgba(200,241,53,${(.06+v*.84).toFixed(2)})" title="${['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'][i]} ${j+7} h: ${v>.8?'lleno':v>.5?'bastante gente':v>.25?'tranquilo':'casi vacío'}"></i>`).join('')}`).join('')}</div>`}
+const rpCell=c=>c&&typeof c==='object'&&'bar' in c?`<span class="rp-oc"><i><b style="width:${Math.min(100,Math.round(c.bar))}%"></b></i>${rpPc(c.bar)}</span>`:c;
+/* ---------- Web ---------- */
+function rpBlockWeb(b,P,i){const S=rpS(),hd=`<div class="hs-sh"><h2>${b.t}</h2>${b.sub?`<span class="rp-sub">${b.sub}</span>`:''}</div>`;
+ if(b.ty==='note')return `<p class="hs-note rp-note">${ic('shield',13)} ${b.t}</p>`;
+ if(b.ty==='cols')return `<div class="hs-s">${hd}${rpCols(b,P,innerWidth<640?1:b.w==='h'?2:0)}</div>`;
+ if(b.ty==='bars')return `<div class="hs-s">${hd}${rpBars(b)}</div>`;
+ if(b.ty==='heat')return `<div class="hs-s">${hd}${rpHeat(b)}</div>`;
+ if(b.ty==='list'){const n=S.more[i]?99:6;return `<div class="hs-s">${hd}${b.rows.slice(0,n).map(x=>`<div class="rp-li" ${x.h?`onclick="${x.h}" style="cursor:pointer"`:''}><span class="ic">${ic(x.i||'info',15)}</span><div class="t"><b>${x.t}</b><small>${x.s}</small></div>${x.r||(x.h?ic('chevr',14):'')}</div>`).join('')}${b.rows.length>n?`<button class="hs-more" onclick="rpS().more[${i}]=1;render()">Ver ${b.rows.length-n} más</button>`:''}</div>`}
+ if(b.ty==='table'){const n=S.more[i]?999:10,R=b.rows.map(r=>Array.isArray(r)?{c:r}:r);return `<div class="hs-s">${hd}<div style="overflow-x:auto"><table class="hs-tbl rp-tbl"><thead><tr>${b.head.map((h,j)=>`<th class="${(b.hm||[]).includes(j)?'hm':''} ${(b.tx||[]).includes(j)?'tx':''}">${h}</th>`).join('')}</tr></thead><tbody>${R.slice(0,n).map(r=>`<tr ${r.h?`onclick="${r.h}"`:'style="cursor:default"'}>${r.c.map((c,j)=>`<td class="${(b.hm||[]).includes(j)?'hm':''} ${(b.tx||[]).includes(j)?'tx':''}">${rpCell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${R.length>n?`<button class="hs-more" onclick="rpS().more[${i}]=1;render()">Ver ${R.length-n} más</button>`:''}</div>`}
+ return ''}
+function rpLayout(B,P){let h='',i=0;while(i<B.length){const b=B[i],nx=B[i+1];
+  if(b.w==='m'&&nx&&nx.w==='s'){h+=`<div class="hs-g">${rpBlockWeb(b,P,i)}${rpBlockWeb(nx,P,i+1)}</div>`;i+=2;continue}
+  if(b.w==='h'&&nx&&nx.w==='h'){h+=`<div class="rp-g2">${rpBlockWeb(b,P,i)}${rpBlockWeb(nx,P,i+1)}</div>`;i+=2;continue}
+  h+=rpBlockWeb(b,P,i);i++}return h}
+function rpFiltN(){const S=rpS();return (S.sede!=='todas')+!!S.profe+!!S.plan+!!S.act+(S.cmp!=='prev')}
+function rpFiltPop(){const S=rpS(),r=rpRole(),sel=(k,opts)=>`<select onchange="rpSet('${k}',this.value)">${opts.map(([v,l])=>`<option value="${v}" ${S[k]===v?'selected':''}>${l}</option>`).join('')}</select>`;
+ return `<label>Período${sel('per',[...RP_PER,['fechas','Fechas a elección']])}</label>
+ ${S.per==='fechas'?`<div class="two"><label>Desde<input type="date" value="${S.from}" max="${S.to}" onchange="rpSet('from',this.value)"></label><label>Hasta<input type="date" value="${S.to}" max="${rpToday()}" onchange="rpSet('to',this.value)"></label></div>`:''}
+ <label>Comparar con${sel('cmp',[['prev','El período anterior'],['anio','El mismo período de 2025']])}</label>
+ ${r==='dueno'?`<label>Sede${sel('sede',RP_SEDES.map(([v,l])=>[v,l]))}</label><label>Profe${sel('profe',[['','Todos los profes'],...rpCoaches().map(c=>[c,c])])}</label>`:''}
+ ${r==='dueno'||r==='profe'?`<label>Actividad${sel('act',[['','Todas'],...[...new Set(CLASSES.map((c,ci)=>cls(ci).name))].map(n=>[n,n])])}</label>`:''}
+ ${r==='dueno'?`<label>Plan${sel('plan',[['','Todos los planes'],...Object.entries(PLANS).map(([k,p])=>[k,p.name])])}</label>`:''}
+ <div class="bt"><button onclick="rpClear()">Limpiar</button><button onclick="rpS().f=false;rpRf()" style="border-color:var(--primary);color:var(--primary)">Listo</button></div>`}
+function rpSet(k,v){const S=rpS();S[k]=v;if(k==='per'&&v==='fechas'){const [a,b]=rpRange();S.from=S.from||a;S.to=S.to||b}S.more={};rpRf()}
+function rpClear(){Object.assign(rpS(),{sede:'todas',profe:'',plan:'',act:'',cmp:'prev',more:{}});rpRf()}
+function rpGo(k){const S=rpS();S.sec=k;S.more={};if(rpApp()){pRefresh();const v=$('#aview');if(v)v.scrollTop=0}else{render();const c=document.querySelector('.content');if(c)c.scrollTop=0}}
+function rpRf(){rpApp()?(pRefresh(),$('#alayer .sheet')&&rpFiltA()):render()}
+function rpChips(){const S=rpS(),r=rpRole(),x=[];
+ if(S.sede!=='todas')x.push(['sede','todas',RP_SEDES.find(s=>s[0]===S.sede)[1]]);if(S.profe)x.push(['profe','',S.profe]);if(S.act)x.push(['act','',S.act]);if(S.plan)x.push(['plan','',PLANS[S.plan].name]);if(S.cmp!=='prev')x.push(['cmp','prev','vs. 2025']);
+ return x.map(([k,v,l])=>`<button class="adchip on" onclick="rpSet('${k}','${v}')">${esc(l)} ✕</button>`).join('')}
+OWNER.reportes=function(){const S=rpS(),L=rpSecs(),k=rpSec(),D=rpData(),P=D.P,n=rpFiltN(),cur=L.find(x=>x[0]===k)||['','Reportes'];
+ const pick=L.length>1?`<select class="hs-pick rp-pick" aria-label="Reporte" onchange="rpGo(this.value)">${L.map(([v,l])=>`<option value="${v}" ${v===k?'selected':''}>${l}</option>`).join('')}</select>`:`<div class="rp-one">${cur[1]}</div>`;
+ return `<div class="page"><div class="extb"><div class="exrow1"><h1>REPORTES</h1>${pick}
+ <div style="position:relative"><button class="exb fl ${S.f?'on':''}" onclick="event.stopPropagation();rpS().f=!rpS().f;render()">${ic('sliders',16)}<span class="lbl">Filtros</span>${n?`<span class="n">${n}</span>`:''}</button>${S.f?`<div class="hs-pop rp-fpop" onclick="event.stopPropagation()">${rpFiltPop()}</div>`:''}</div>
+ <button class="exb" onclick="rpCsv()" title="Exportar a Excel (CSV)">${ic('copy',15)}<span class="lbl">CSV</span></button>
+ <button class="exb" onclick="rpPdf()" title="Descargar en PDF">${ic('receipt',15)}<span class="lbl">PDF</span></button>
+ ${rpRole()==='dueno'?`<button class="exb ${S.sched?'on':''}" onclick="rpSched()" title="Recibirlo por mail">${ic('clock',15)}<span class="lbl">${S.sched?'Programado':'Programar'}</span></button>`:''}</div>
+ <div class="exchips rp-chips">${RP_PER.map(([v,l])=>`<button class="adchip ${S.per===v?'on':''}" onclick="rpSet('per','${v}')">${l}</button>`).join('')}<button class="adchip ${S.per==='fechas'?'on':''}" onclick="rpSet('per','fechas');rpS().f=true;render()">${S.per==='fechas'?P.lbl:'Fechas'}</button>${rpChips()}</div></div>
+ <div class="rp-ptitle"><b>${cur[1].toUpperCase()}</b> · ${GYM.name} · ${P.lbl}${n?' · '+rpFiltTxt():''} · generado el ${rpDS(rpToday())}</div>
+ <div class="rp-per">${ic('cal',13)} ${P.lbl} <span>· comparado con ${P.plbl}</span></div>
+ <div class="hs-kpis rp-kpis">${D.k.map(x=>`<div class="hs-k" title="${x.t}"><small>${x.l}</small><b>${x.v}</b>${x.d}</div>`).join('')}</div>
+ ${rpLayout(D.b,P)}</div>`};
+function rpFiltTxt(){const S=rpS();return [S.sede!=='todas'?RP_SEDES.find(s=>s[0]===S.sede)[1]:'',S.profe,S.act,S.plan?PLANS[S.plan].name:''].filter(Boolean).join(' · ')}
+document.addEventListener('click',()=>{if(state.rp&&state.rp.f&&!rpApp()&&route().sub==='reportes'){state.rp.f=false;render()}});
+/* ---------- Exportar ---------- */
+function rpCsv(){const D=rpData(),k=rpSec(),L=rpSecs(),cur=(L.find(x=>x[0]===k)||['',''])[1],P=D.P,strip=v=>String(v??'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+ const cell=v=>{v=v&&typeof v==='object'&&'bar' in v?Math.round(v.bar)+' %':strip(v);return /[;"]/.test(v)?`"${v.replace(/"/g,'""')}"`:v},rows=[[`Reporte: ${cur}`],[`${GYM.name} · ${P.lbl}`],...(rpFiltN()?[[`Filtros: ${rpFiltTxt()}`]]:[]),[],['Indicador','Valor'],...D.k.map(x=>[x.l,x.v])];
+ D.b.forEach(b=>{if(b.ty==='table'){rows.push([],[b.t],b.head);b.rows.forEach(r=>rows.push(Array.isArray(r)?r:r.c))}else if(b.ty==='bars'){rows.push([],[b.t]);b.rows.forEach(r=>rows.push([r[0],r[2]??rpN(r[1])]))}else if(b.ty==='list'){rows.push([],[b.t]);b.rows.forEach(r=>rows.push([r.t,r.s]))}else if(b.ty==='cols'&&!b.weeks){rows.push([],[b.t],['Mes',...b.ser.map(s=>s.n)]);for(let i=Math.max(0,P.end-11);i<=P.end;i++)rows.push([`${RP_MES[i%12]} ${2025+Math.floor(i/12)}`,...b.ser.map(s=>b.fmt(s.v[i]))])}});
+ const blob=new Blob(['\ufeff'+rows.map(r=>r.map(cell).join(';')).join('\r\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`reporte-${k}-${P.a}-a-${P.b}.csv`;a.click();aClose();toast('CSV descargado: abre directo en Excel')}
+function rpPdf(){if(rpApp()){aClose();toast('PDF listo: se abre para compartir por WhatsApp o mail');return}rpS().f=false;render();setTimeout(()=>window.print(),60)}
+function rpSchedHtml(app){const S=rpS(),E=S.schedE;const ch=(k,v,l)=>`<button class="${E[k]===v?'on':''}" onclick="rpS().schedE.${k}='${v}';rpSchedRe()">${l}</button>`;
+ return `<div class="rp-sf"><div class="rkf">Cada cuánto</div><div class="${app?'pseg rkseg':'seg rkwseg'}">${ch('fr','sem','Cada lunes')}${ch('fr','mes','El 1° de cada mes')}</div>
+ <div class="rkf">Formato</div><div class="${app?'pseg rkseg':'seg rkwseg'}">${ch('fmt','pdf','PDF')}${ch('fmt','csv','CSV (Excel)')}${ch('fmt','ambos','Los dos')}</div>
+ <div class="rkf">Qué reportes</div><div class="${app?'rkchips':'chipsel'}" style="margin-top:6px">${rpSecs().map(([k,l])=>`<button class="${E.secs.includes(k)?'on':''}" onclick="rpSchedT('${k}')">${l}</button>`).join('')}</div>
+ <label class="rkf">Para<input class="${app?'rksel':'inp'}" value="${esc(E.to)}" oninput="rpS().schedE.to=this.value"></label><p class="rkhint">Separá con comas. Por ejemplo, sumá a tu contador para el CSV de cobranza.</p></div>`}
+function rpSchedRe(){const w=$('#rpSchW');if(w){w.innerHTML=rpSchedHtml(rpApp());hydrateIcons(w)}}
+function rpSchedT(k){const E=rpS().schedE,i=E.secs.indexOf(k);i<0?E.secs.push(k):E.secs.length>1&&E.secs.splice(i,1);rpSchedRe()}
+function rpSched(){const S=rpS();S.schedE=S.sched?JSON.parse(JSON.stringify(S.sched)):{fr:'mes',fmt:'pdf',secs:['resumen','socios','cobranza'],to:'martin@palermosoho.com.ar'};
+ const save=`rpS().sched=rpS().schedE;${rpApp()?'aClose();pRefresh()':'closeLayer();render()'};toast(rpS().sched.fr==='mes'?'Listo: el 1° de cada mes te llega el reporte del mes anterior':'Listo: cada lunes te llega el reporte de la semana')`,off=`rpS().sched=null;${rpApp()?'aClose();pRefresh()':'closeLayer();render()'};toast('Ya no se manda por mail')`;
+ if(rpApp()){aSheet(`<div class="a-h1" style="font-size:20px">Recibirlo por mail</div><div class="a-sub">Con los filtros que tengas puestos</div><div id="rpSchW">${rpSchedHtml(1)}</div><div class="nacts" style="margin-top:14px">${S.sched?`<button class="a-btn out" onclick="${off}">Dejar de mandar</button>`:''}<button class="a-btn" onclick="${save}">GUARDAR</button></div>`);return}
+ openLayer(`<h3 class="disp" style="font-size:26px">RECIBIRLO POR MAIL</h3><p style="color:var(--fg2);font-size:13.5px;margin:2px 0 8px">Te llega solo, con los filtros que tengas puestos.</p><div id="rpSchW">${rpSchedHtml()}</div><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px">${S.sched?`<button class="btn ghost" onclick="${off}">Dejar de mandar</button>`:''}<button class="btn pri" onclick="${save}">Guardar</button></div>`)}
+/* ---------- App (dueño y profe) ---------- */
+P_SCREENS.reportes={t:'Reportes',k:'Reportes en el celular',get h(){return pOwner()?'CÓMO VIENE EL NEGOCIO, EN NÚMEROS':'TUS CLASES, TUS HORAS Y TUS ALUMNOS'},get p(){return pOwner()?'Los mismos reportes de la compu, en el celular: socios, cobranza, asistencia, clases, horas de los profes, máquinas y más. Período y filtros arriba; se comparten en PDF o CSV.':'El profe tiene su propio reporte: cuánto se llenan sus clases, cuántas horas dio (también las que cubrió) y cómo vienen sus alumnos. Se comparte en PDF o CSV.'},li:['El dueño ve todo. El profe ve solo sus clases, sus horas y sus alumnos.','Nutrición y Kinesiología le llegan al dueño solo en números totales: sin nombres ni notas clínicas.','Se pueden programar para que lleguen por mail cada semana o cada mes.']};
+P_JUMPS.splice(P_JUMPS.indexOf('perfil'),0,'reportes');
+function rpBlockApp(b,P,i){const S=rpS(),hd=`<div class="a-lbl rp-al">${b.t}${b.sub?`<small>${b.sub}</small>`:''}</div>`;
+ if(b.ty==='note')return `<p class="rp-anote">${ic('shield',12)} ${b.t}</p>`;
+ if(b.ty==='cols')return `<div class="a-card rp-ac">${hd}${rpCols(b,P,1)}</div>`;
+ if(b.ty==='bars')return `<div class="a-card rp-ac">${hd}${rpBars(b)}</div>`;
+ if(b.ty==='heat')return `<div class="a-card rp-ac">${hd}${rpHeat(b,1)}</div>`;
+ const n=S.more[i]?99:5;
+ if(b.ty==='list')return `<div class="a-card rp-ac">${hd}${b.rows.slice(0,n).map(x=>`<div class="rp-ali" ${x.h?`onclick="${x.h.startsWith('hsOpen')?`go('#${pm()}-historial')`:x.h}"`:''}><span class="ic">${ic(x.i||'info',14)}</span><div><b>${x.t}</b><small>${x.s}</small></div></div>`).join('')}${b.rows.length>n?`<button class="hs-more" onclick="rpS().more[${i}]=1;pRefresh()">Ver ${b.rows.length-n} más</button>`:''}</div>`;
+ if(b.ty==='table'){const R=b.rows.map(r=>Array.isArray(r)?{c:r}:r),hm=b.hm||[];return `<div class="a-card rp-ac">${hd}${R.slice(0,n).map(r=>{const vis=r.c.map((c,j)=>[c,j]).filter(([,j])=>j&&!hm.includes(j)),last=vis.pop();return `<div class="rp-ali" ${r.h?`onclick="${r.h.startsWith('hsOpen')?`state.p.stu=${r.h.match(/\d+/)[0]};go('#${pm()}-historial')`:r.h}"`:''}><div style="flex:1;min-width:0"><b>${r.c[0]}</b><small>${vis.map(([c,j])=>`${b.head[j]}: ${String(rpCell(c)).replace(/<[^>]+>/g,'')}`).join(' · ')}</small></div><span class="v">${last?rpCell(last[0]):''}</span></div>`}).join('')}${R.length>n?`<button class="hs-more" onclick="rpS().more[${i}]=1;pRefresh()">Ver ${R.length-n} más</button>`:''}</div>`}
+ return ''}
+function rpFiltA(){const S=rpS(),r=rpRole(),sel=(k,opts)=>`<select class="rksel" onchange="rpSet('${k}',this.value)">${opts.map(([v,l])=>`<option value="${v}" ${S[k]===v?'selected':''}>${l}</option>`).join('')}</select>`;
+ aSheet(`<div class="a-h1" style="font-size:20px">Filtros</div>
+ <div class="pday">Período</div>${sel('per',[...RP_PER,['fechas','Fechas a elección']])}
+ ${S.per==='fechas'?`<div style="display:flex;gap:6px"><input type="date" class="rksel" value="${S.from}" onchange="rpSet('from',this.value)"><input type="date" class="rksel" value="${S.to}" onchange="rpSet('to',this.value)"></div>`:''}
+ <div class="pday">Comparar con</div>${sel('cmp',[['prev','El período anterior'],['anio','El mismo período de 2025']])}
+ ${r==='dueno'?`<div class="pday">Sede</div>${sel('sede',RP_SEDES.map(([v,l])=>[v,l]))}<div class="pday">Profe</div>${sel('profe',[['','Todos'],...rpCoaches().map(c=>[c,c])])}<div class="pday">Plan</div>${sel('plan',[['','Todos'],...Object.entries(PLANS).map(([k,p])=>[k,p.name])])}`:''}
+ <div class="pday">Actividad</div>${sel('act',[['','Todas'],...[...new Set(CLASSES.map((c,ci)=>cls(ci).name))].map(n=>[n,n])])}
+ <div class="nacts" style="margin-top:14px"><button class="a-btn out" onclick="rpClear()">Limpiar</button><button class="a-btn" onclick="aClose()">LISTO</button></div>`)}
+function rpShareA(){const S=rpS();aSheet(`<div class="a-h1" style="font-size:20px">Compartir el reporte</div><div class="a-sub">${(rpSecs().find(x=>x[0]===rpSec())||['',''])[1]} · ${rpPer().lbl}</div>
+ <div class="a-card a-list">${aIt('receipt','PDF','Para mandar por WhatsApp o mail','rpPdf()')}${aIt('copy','CSV (Excel)','Todas las tablas del reporte','rpCsv()')}${rpRole()==='dueno'?aIt('clock',S.sched?'Programado por mail':'Recibirlo por mail',S.sched?(S.sched.fr==='mes'?'El 1° de cada mes':'Cada lunes'):'Cada semana o cada mes','rpSched()'):''}</div>`)}
+PSCR.reportes=function(){const S=rpS(),L=rpSecs(),k=rpSec(),D=rpData(),P=D.P,n=rpFiltN();
+ return `${pTop('Reportes',`<button class="nbtn" aria-label="Filtros" onclick="rpFiltA()" style="position:relative">${ic('sliders',17)}${n?`<i class="nbad">${n}</i>`:''}</button><button class="nbtn" aria-label="Compartir" onclick="rpShareA()">${ic('share',17)}</button>`)}
+ <div class="nchips rp-asec">${L.map(([v,l])=>`<button class="${v===k?'':'off'}" onclick="rpGo('${v}')">${l}</button>`).join('')}</div>
+ <div class="pseg rp-aper">${RP_PER.map(([v,l])=>`<button class="${S.per===v?'on':''}" onclick="rpSet('per','${v}')">${{mes:'Mes',ant:'Anterior','3m':'3 m',anio:'Año'}[v]}</button>`).join('')}</div>
+ <div class="rp-aplbl">${P.lbl}${n?` · ${rpFiltTxt()||'vs. 2025'}`:''}</div>
+ <div class="rp-akp">${D.k.map(x=>`<div class="a-card"><div class="l">${x.l}</div><div class="v mono">${x.v}</div><div class="d">${x.d||'&nbsp;'}</div></div>`).join('')}</div>
+ ${D.b.map((b,i)=>rpBlockApp(b,P,i)).join('')}<div style="height:14px"></div>`};
+/* ---------- Menú web, visores de inicio y roles ---------- */
+(()=>{NAV.forEach(g=>{const i=g.items.findIndex(x=>x[0]==='reportes');if(i>=0)g.items.splice(i,1)});NAV[0].items.splice(1,0,['reportes','Reportes','chart',{hideFor:['recepcion'],isNew:true}])})();
+function rpWdgKp(){const P=(()=>{const S=rpS(),o=S.per;S.per='mes';const p=rpPer();S.per=o;return p})(),f=RP_BIZ[state.biz],A=RP_D;
+ if(rpRole()==='profe'){const G=rpClsGroups();return [['Clases',rpN(G.reduce((t,g)=>t+g.per,0)*P.wk)],['Horas',rpN(G.reduce((t,g)=>t+g.per*g.min/60,0)*P.wk)],['Ocupación',rpPc(G.length?G.reduce((t,g)=>t+g.oc,0)/G.length:0)]]}
+ return [['Altas',rpN(rpSum(A.alt,P.w)*f)],['Bajas',rpN(rpSum(A.baj,P.w)*f)],['Ingresos',rpM((rpSum(A.cuo,P.w)+(has('POS')?rpSum(A.kio,P.w):0))*f)]]}
+const RP_W={n:'Reportes',d:'Los números del mes y acceso a todos los reportes.'};
+function rpWdgApp(){return aCard(`${ic('chart',14)}Reportes · este mes`,`<div class="rp-wk">${rpWdgKp().map(([l,v])=>`<div><small>${l}</small><b class="mono">${v}</b></div>`).join('')}</div><button class="a-btn out" style="height:38px;font-size:13px;margin-top:10px" onclick="rpS().per='mes';go('#${pm()}-reportes')">Ver reportes</button>`)}
+function rpWdgWeb(){return wCard('REPORTES','Este mes',`<div class="rp-wk w">${rpWdgKp().map(([l,v])=>`<div><small>${l}</small><b class="mono">${v}</b></div>`).join('')}</div>`,`<a class="btn ghost sm" href="#dueno-reportes" onclick="rpS().per='mes'">Ver ${ic('chevr',14)}</a>`)}
+BDK['dueno-app'].w.rp={...RP_W,r:rpWdgApp};BDK['dueno-app'].def.push('rp');
+BDK['profe-app'].w.rp={...RP_W,r:rpWdgApp};BDK['profe-app'].def.push('rp');
+BDK['profe-web'].w.rp={...RP_W,r:rpWdgWeb};BDK['profe-web'].def.push('rp');
+DASH_W.rp={n:'Reportes',d:'Altas, bajas e ingresos del mes, con acceso a todos los reportes.',hide:['recepcion'],r:rpWdgWeb};Object.values(DASH_DEF).forEach(a=>a.push('rp'));
 
 render();
 </script>
