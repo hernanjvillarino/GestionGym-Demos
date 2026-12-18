@@ -6810,7 +6810,7 @@ const SO_SCREENS={
  salir:{t:'Irse de un gym',k:'Cuando cambia de gimnasio',h:'SE VA DEL GYM, SU HISTORIAL SE QUEDA CON ELLA',p:'Al desvincularse, el gimnasio deja de ver su historial y lo nuevo que cargue. Ella se lleva todo lo suyo; el gym guarda solo lo que la ley le pide.',li:['Si se anota en otro gym con CoreFit, el historial aparece ahí, si lo comparte.','Pagos y notas clínicas quedan donde la ley dice.']}};
 const SO_JUMPS=['alta','dni','seguridad','inicio','rutinas','armar','vivo','entrenar','nutricion','kine','progreso','invitacion','cuenta','salir'];
 const SOSCR={
-alta(){return `<div style="text-align:center;padding-top:14px"><div class="so-logo">${ic('dumbbell',26)}</div><div class="a-h1" style="margin-top:10px">Entrená a tu manera</div><div class="a-sub">Tu cuenta y tu historial, gratis y para siempre.</div></div>
+alta(){return `<div style="text-align:center;padding-top:14px"><div class="so-logo">${ic('corefit',30)}</div><div class="a-h1" style="margin-top:10px">Entrená a tu manera</div><div class="a-sub">Tu cuenta y tu historial, gratis y para siempre.</div></div>
  <div style="display:grid;gap:8px;margin-top:16px">${[['Nombre y apellido',SO_ME.n],['Email','sofia.r@correo.com'],['DNI · lo comprueba el primer gimnasio donde te anotes',SO_ME.dni],['Fecha de nacimiento','14/05/1996'],['Clave','••••••••']].map(([l,v])=>`<label class="so-in"><span>${l}</span><input value="${v}" ${l==='Clave'?'type="password"':''}></label>`).join('')}</div>
  <button class="so-lnk" onclick="soS().dniStep=0;go('#solo-dni')">${ic('alert',13)}¿Te dice que tu DNI ya está registrado? Recuperalo</button>
  <div class="so-bot">${ic('shield',16)}<span>Comprobamos que no sos un robot</span><b>${ic('check',14)}</b></div>
