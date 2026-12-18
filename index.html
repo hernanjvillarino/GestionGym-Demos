@@ -6386,6 +6386,365 @@ document.head.insertAdjacentHTML('beforeend',`<style>
  .cf-role{display:none}.cf-pf{grid-template-columns:1fr}.cf-wzo.two,.cf-wzr{grid-template-columns:1fr}.cf-or{flex-wrap:wrap;padding:10px 12px}.cf-or .cf-mt{flex-basis:100%}.cf-osel{max-width:none;width:100%}.cf-sum{flex-wrap:wrap}.cf-adv .lbl{display:none!important}}
 </style>`);
 
+/* ===================== Planes y precios: formas de cobro, planes, precios, a quién se asigna y avisos ===================== */
+Object.assign(IC,{tag:'<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/>',percent:'<line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>'});
+/* formas de cobro: [clave, nombre, ícono, para qué sirve, es exclusivo (un socio tiene uno solo de estos)] */
+const PP_TYPES=[
+ ['mensual','Abono mensual','cal','Cuota fija por mes: pase libre o con límite de veces por semana.',1],
+ ['periodo','Abono por varios meses','refresh','Trimestral, semestral o anual, pagado junto y con descuento.',1],
+ ['clase','Por clase o sesión','ticket','Se paga cada vez que viene.',0],
+ ['packc','Pack de clases','clip','Clases con vencimiento. Cada reserva descuenta una.',1],
+ ['packi','Pack de ingresos al gym','door','Entradas a la sala. Cada paso por el molinete descuenta una.',1],
+ ['pase','Pase diario o semanal','clock','Para quien está de paso: turistas, viajeros, prueba.',0],
+ ['matri','Matrícula','userplus','Cargo único al darse de alta.',0],
+ ['desc','Descuentos y convenios','percent','Se suman a cualquier plan: familiar, estudiante, empresa.',0]];
+const ppT=k=>PP_TYPES.find(t=>t[0]===k);
+const PP_ACTS={GYM:['Sala','Funcional','Crossfit','Spinning','Yoga','Pilates','Zumba'],BOX:['CrossFit','Funcional','Hyrox','Halterofilia','Movilidad'],STUDIO:['Reformer','Pilates mat','Yoga','Spinning','Barre','Stretching'],PT:['Sesión personal','Grupo reducido']};
+const PP_DATA={
+ GYM:()=>[
+  {id:'libre',ty:'mensual',n:'Pase Libre Musculación',p:PLANS.libre.price,lim:0,act:'Sala',s:148,app:1,on:1,pl:'libre'},
+  {id:'tres',ty:'mensual',n:'3 Veces por Semana',p:PLANS.tres.price,lim:3,act:'Sala',s:71,app:1,on:1,pl:'tres'},
+  {id:'func',ty:'mensual',n:'Funcional + Crossfit',p:PLANS.func.price,lim:0,act:'Funcional y Crossfit',s:58,app:1,on:1,pl:'func'},
+  {id:'trim',ty:'periodo',n:'Trimestral Pase Libre',p:PLANS.trim.price,m:3,act:'Sala',s:34,app:1,on:1,pl:'trim'},
+  {id:'anual',ty:'periodo',n:'Anual Pase Libre',p:348000,m:12,act:'Sala',s:9,app:0,on:1},
+  {id:'suelta',ty:'clase',n:'Clase suelta',p:6000,act:'Cualquier clase',s:0,app:1,on:1},
+  {id:'p10',ty:'packi',n:'Pack 10 ingresos',p:32000,cr:10,d:60,act:'Sala',s:14,app:1,on:1},
+  {id:'pase',ty:'pase',n:'Pase diario',p:5000,days:1,act:'Sala y clases',s:0,app:0,on:1},
+  {id:'pase7',ty:'pase',n:'Pase semanal',p:15000,days:7,act:'Sala y clases',s:0,app:0,on:0},
+  {id:'matri',ty:'matri',n:'Matrícula',p:8000,s:0,on:1},
+  {id:'fam',ty:'desc',n:'Familiar (2 o más)',pct:10,s:18,on:1},
+  {id:'est',ty:'desc',n:'Estudiante',pct:15,s:31,on:1},
+  {id:'emp',ty:'desc',n:'Convenio empresa',pct:20,s:12,on:1},
+  {id:'efe',ty:'desc',n:'Pago en efectivo',pct:5,s:0,on:0}],
+ BOX:()=>[
+  {id:'m2',ty:'mensual',n:'Mensual 2 por semana',p:32000,lim:2,act:'CrossFit, Funcional e Hyrox',s:22,app:1,on:1},
+  {id:'m3',ty:'mensual',n:'Mensual 3 por semana',p:40000,lim:3,act:'CrossFit, Funcional e Hyrox',s:41,app:1,on:1},
+  {id:'ml',ty:'mensual',n:'Mensual libre',p:48000,lim:0,act:'Todas las clases',s:27,app:1,on:1},
+  ...PACKS.map((k,i)=>k.cr===1?{id:'pk'+i,ty:'clase',n:'Drop-in · clase suelta',p:k.p,act:'Cualquier clase',s:0,app:1,on:1,pk:i}:{id:'pk'+i,ty:'packc',n:k.n,p:k.p,cr:k.cr,d:k.d,act:'Todas las clases',s:[0,9,17,11,6][i],app:1,on:1,pk:i}),
+  {id:'matri',ty:'matri',n:'Matrícula',p:10000,s:0,on:1},
+  {id:'fam',ty:'desc',n:'Familiar (2 o más)',pct:10,s:8,on:1},
+  {id:'est',ty:'desc',n:'Estudiante',pct:15,s:11,on:1}],
+ STUDIO:()=>[
+  {id:'m1',ty:'mensual',n:'Mensual 1 por semana',p:18000,lim:1,act:'Todas las clases',s:12,app:1,on:1},
+  {id:'m2',ty:'mensual',n:'Mensual 2 por semana',p:30000,lim:2,act:'Todas las clases',s:28,app:1,on:1},
+  ...PACKS.map((k,i)=>k.cr===1?{id:'pk'+i,ty:'clase',n:'Clase suelta',p:k.p,act:'Cualquier clase',s:0,app:1,on:1,pk:i}:{id:'pk'+i,ty:'packc',n:k.n,p:k.p,cr:k.cr,d:k.d,act:'Todas las clases',s:[0,14,22,10,4][i],app:1,on:1,pk:i}),
+  {id:'matri',ty:'matri',n:'Matrícula',p:7000,s:0,on:0},
+  {id:'est',ty:'desc',n:'Estudiante',pct:15,s:6,on:1}],
+ PT:()=>[
+  {id:'ses',ty:'clase',n:'Sesión personal',p:15000,act:'Sesión personal',s:3,app:1,on:1},
+  {id:'p4',ty:'packc',n:'Pack 4 sesiones',p:54000,cr:4,d:30,act:'Sesión personal',s:5,app:1,on:1},
+  {id:'p8',ty:'packc',n:'Pack 8 sesiones',p:100000,cr:8,d:45,act:'Sesión personal',s:4,app:1,on:1},
+  {id:'gr2',ty:'mensual',n:'Grupo reducido 2 por semana',p:45000,lim:2,act:'Grupo reducido',s:6,app:1,on:1},
+  {id:'par',ty:'desc',n:'Entrenan en pareja',pct:15,s:2,on:1}]};
+const PP_GROUPS0=[{id:'est',n:'Estudiantes',s:31},{id:'fam',n:'Familias',s:18},{id:'man',n:'Turno mañana',s:58,x:'Vienen antes de las 10'},{id:'fun',n:'Socios fundadores',s:24,x:'Desde la apertura'},{id:'emp',n:'Convenio Estudio Del Valle',s:2}];
+const PP_HIST0=[{f:'01/07/2026',t:'+12 % a los abonos y packs',n:6,s:318,av:'Aviso 15 días antes por app y WhatsApp'},{f:'01/03/2026',t:'+15 % a todo',n:9,s:301,av:'Aviso 15 días antes por app y WhatsApp'},{f:'02/12/2025',t:'Nuevo plan agregado',n:1,s:0,av:'Aviso a todos los socios por app'}];
+const PP_SINCE=[['ya','Hoy'],['01/01','1 de enero'],['01/02','1 de febrero'],['venc','Al vencer cada cuota']];
+const ppSinceTxt=v=>v==='ya'?'hoy':v==='venc'?'su próximo vencimiento':'el '+v;
+function ppR(){if(!state.ppR)state.ppR=[
+ {id:'precio',i:'tag',n:'Cambio de precio de tu plan',ant:15,aud:'plan',grp:[],keepOut:1,ch:['app','wa'],on:1,s:0,get w(){return this.ant?this.ant+' días antes de que rija el precio nuevo':'Apenas publicás el precio nuevo'},get x(){return ppAudTxt(this)},t:'Hola {nombre}, desde {desde} tu plan {plan} pasa de {precio_actual} a {precio_nuevo}. ¡Gracias por seguir entrenando con nosotros!'},
+ {id:'nuevo',i:'sparkle',n:'Plan o forma de pago nueva',aud:'rel',grp:[],ch:['app'],on:1,s:0,w:'Al activar un plan nuevo',get x(){return ppAudTxt(this)},t:'¡Novedad en {gimnasio}! Sumamos {plan} a {precio_nuevo}. Lo podés contratar desde la app o en recepción.'},
+ {id:'asig',i:'swap',n:'Te asignamos un plan',aud:'who',ch:['app'],on:1,s:0,w:'Cuando le cambiás el plan a un socio o a un grupo',get x(){return ppAudTxt(this)},t:'Hola {nombre}, desde {desde} tu plan es {plan} ({precio_nuevo}). Cualquier duda, escribinos.'},
+ {id:'cong',i:'lock',n:'Termina tu precio congelado',ant:7,aud:'who',ch:['app','mail'],on:1,s:4,get w(){return this.ant+' días antes de que termine'},get x(){return ppAudTxt(this)},t:'Hola {nombre}, {desde} termina tu precio especial de {plan}. Desde ahí pasa a {precio_nuevo}.'},
+ {id:'rec',i:'clock',n:'Recordatorio del aumento',ant:3,aud:'plan',grp:[],ch:['app'],on:0,s:0,get w(){return this.ant+' días antes de que rija'},get x(){return ppAudTxt(this)},t:'Te recordamos que desde {desde} tu plan {plan} cuesta {precio_nuevo}.'}];
+ return state.ppR}
+const ppRule=id=>ppR().find(r=>r.id===id);
+const PP_AUD={precio:[['plan','Todos los que tienen ese plan'],['da','Solo los que pagan con débito automático'],['grp','Solo algunos grupos'],['none','Nadie: aviso yo']],rec:[['plan','Todos los que tienen ese plan'],['grp','Solo algunos grupos'],['none','Nadie']],nuevo:[['all','Todos los socios'],['rel','Los socios de esa actividad'],['grp','Solo algunos grupos'],['none','Nadie: lo anuncio yo']]};
+function ppAudTxt(r){if(r.aud==='who')return r.id==='cong'?'Le llega solo al socio con precio congelado':'Le llega a cada socio al que le cambiás el plan';
+ const g=(r.grp||[]).map(id=>(ppS().grp.find(x=>x.id===id)||{}).n).filter(Boolean);
+ const base={plan:'A todos los que tienen el plan',da:'Solo a los que pagan con débito automático',grp:g.length?'Solo a: '+g.join(', '):'Elegí al menos un grupo',none:'No le llega a nadie: lo avisás vos',all:'A todos los socios',rel:'A los socios de esa actividad'}[r.aud]||'';
+ return base+(r.keepOut&&r.aud!=='none'?' · salvo precio congelado':'')}
+function ppBuild(b){const L=PP_DATA[b]().map(x=>({...x}));
+ const asg={};SOCIOS.forEach((s,i)=>{const ex=L.filter(x=>x.on&&PP_TYPES.find(t=>t[0]===x.ty)[4]);const pl=b==='GYM'?s.plan:ex[i%ex.length].id;asg[s.id]={pl,desc:'',g:[],cong:''}});
+ if(b==='GYM'){Object.assign(asg[2],{desc:'est',g:['est']});Object.assign(asg[10],{desc:'fam',g:['fam']});Object.assign(asg[12],{cong:'31/01'});asg[4].g=['man','fun'];asg[1].g=['fun'];asg[7].g=['man']}
+ else{const d=L.find(x=>x.ty==='desc');if(d){asg[2].desc=d.id;asg[2].g=['est']}asg[12].cong='31/01'}
+ return{L,dr:{},pct:10,scope:'all',rnd:500,since:'01/01',keep:0,asg,grp:PP_GROUPS0.map(g=>({...g,s:b==='GYM'?g.s:Math.max(1,Math.round(g.s/5))})),hist:PP_HIST0.map(h=>({...h,s:b==='GYM'?h.s:Math.round(h.s/4)}))}}
+function ppS(){state.ppB=state.ppB||{};return state.ppB[state.biz]||(state.ppB[state.biz]=ppBuild(state.biz))}
+function ppU(){return state.ppU||(state.ppU={sec:'planes',q:'',ty:'',fpl:'',sel:{},aSec:'planes'})}
+const ppPl=id=>ppS().L.find(x=>x.id===id);
+const ppTypesOn=()=>PP_TYPES.filter(t=>ppS().L.some(x=>x.ty===t[0]&&x.on)||(ppS().tyOn||[]).includes(t[0]));
+const ppSellable=()=>ppS().L.filter(x=>x.on&&x.ty!=='desc');
+function ppTot(){return ppS().L.filter(x=>x.ty!=='desc'&&x.ty!=='matri').reduce((a,x)=>a+x.s,0)||1}
+function ppDet(x){const a=x.act?' · '+x.act:'';return {mensual:(x.lim?x.lim+(x.lim===1?' vez':' veces')+' por semana':'Pase libre')+a,periodo:x.m+' meses'+a,clase:x.act||'Una clase',packc:x.cr+(x.cr===1?' clase':' clases')+' · '+(x.d?'vencen a los '+x.d+' días':'no vencen'),packi:x.cr+' ingresos · '+(x.d?'vencen a los '+x.d+' días':'no vencen'),pase:(x.days===1?'1 día':x.days+' días')+a,matri:'Una vez, al darse de alta',desc:x.pct+' % menos sobre el plan'}[x.ty]||''}
+const ppPer=x=>({mensual:'por mes',periodo:'cada '+x.m+' meses',clase:'cada vez',packc:'el pack',packi:'el pack',pase:'',matri:'una vez'}[x.ty]||'');
+const ppPrice=x=>x.ty==='desc'?x.pct+' %':money(x.p);
+const ppApp=()=>['duenoapp','alumno'].includes(route().mode);
+const ppRO=()=>route().mode==='dueno'&&state.role!=='dueno'&&!cfCan(state.role,'planes','e',(cfViewer(state.role)||{}).id);
+function ppLay(h,wide){if(ppApp())aSheet(`<div class="cj-sh pp-sh">${h}</div>`);else openLayer(`<div class="cj-md pp-md">${h}</div>`,wide?'modal cj-wide':'modal cj-mod')}
+function ppClose(){if(ppApp())aClose();else closeLayer()}
+function ppRf(){const m=route().mode;if(m==='duenoapp'||m==='alumno')(m==='alumno'?aRefresh:pRefresh)();else render()}
+const ppB=(t,f,pri)=>`<button class="${ppApp()?(pri?'a-btn':'a-btn out'):(pri?'btn pri':'btn ghost')}" onclick="${f}">${t}</button>`;
+const ppNum=v=>+(String(v).replace(/[^\d]/g,''))||0;
+const ppPct=(a,b)=>a?Math.round((b-a)/a*1000)/10:0;
+const ppPctTxt=v=>(v>0?'+':v<0?'−':'')+nf.format(Math.abs(v))+' %';
+/* sincroniza con el resto de la muestra: cobrar en caja y cobranzas usan PLANS; el box y el estudio usan PACKS */
+function ppSync(x){if(x.pl&&PLANS[x.pl])PLANS[x.pl].price=x.p;if(x.pk!=null&&PACKS[x.pk])PACKS[x.pk].p=x.p}
+function ppMove(n,to,from){const S=ppS(),t=ppPl(to);if(!t)return;t.s+=n;if(t.ty==='desc'||t.ty==='matri'||!ppT(t.ty)[4])return;
+ if(from){const f=ppPl(from);if(f&&f!==t)f.s=Math.max(0,f.s-n);return}
+ const O=S.L.filter(x=>x!==t&&ppT(x.ty)[4]&&x.s>0),tot=O.reduce((a,x)=>a+x.s,0);let left=n;
+ O.forEach((x,i)=>{const k=i===O.length-1?left:Math.min(x.s,Math.round(n*x.s/tot));x.s=Math.max(0,x.s-k);left-=k})}
+function ppAviso(t,b,aud,n,rule){const S=mgS(),now=new Date();S.A.unshift({id:'pp'+Date.now(),t,b,aud,n,ch:rule.ch.slice(),at:'Hoy '+pad(now.getHours())+':'+pad(now.getMinutes()),rd:0,by:'dueno',auto:1});rule.s+=n}
+
+/* ---------- WEB: página Planes y precios ---------- */
+const PP_SECS=[['planes','Planes'],['precios','Actualizar precios'],['asig','Quién tiene cada plan'],['avisos','Avisos automáticos']];
+OWNER.planes=function(){const U=ppU(),S=ppS(),ro=ppRO(),secs=PP_SECS.filter(s=>!ro||s[0]==='planes');if(!secs.some(s=>s[0]===U.sec))U.sec='planes';
+ const nd=Object.keys(S.dr).filter(k=>ppPl(k)&&S.dr[k]!==ppPl(k).p).length;
+ const ph2={planes:'Buscar plan…',precios:'Buscar plan…',asig:'Buscar socio o DNI…',avisos:''}[U.sec];
+ const right=ro?`<span class="pill gray" style="height:40px;border-radius:12px;padding:0 12px">${ic('lock',13)}Solo ver</span>`:U.sec==='asig'?`<button class="exb pri" onclick="ppAsg({})">${ic('swap',15)}<span class="lbl">Asignar plan</span></button>`:U.sec==='precios'?`<button class="exb pri" onclick="ppReview()" ${nd?'':'disabled'}>${ic('check',15)}<span class="lbl">Publicar${nd?' ('+nd+')':''}</span></button>`:`<button class="exb pri" onclick="ppEdit()">${ic('plus',15)}<span class="lbl">Plan</span></button>`;
+ return `<div class="page pp-page"><div class="extb"><div class="exrow1"><h1>PLANES Y PRECIOS</h1>
+ ${ph2?`<label class="libsearch pp-q">${ic('search',16)}<input value="${esc(U.q)}" placeholder="${ph2}" oninput="ppU().q=this.value;ppRe()"></label>`:'<span style="flex:1"></span>'}
+ ${ro?'':`<button class="exb" onclick="ppTypes()" title="Qué formas de cobro usa tu negocio">${ic('sliders',15)}<span class="lbl">Formas de cobro</span></button>`}${right}</div>
+ <div class="exchips pp-chips">${secs.map(([v,l])=>`<button class="adchip ${U.sec===v?'on':''}" onclick="ppU().sec='${v}';ppU().q='';render()">${l}${v==='precios'&&nd?` <i class="pp-cnt">${nd}</i>`:''}</button>`).join('')}</div></div>
+ <div id="ppBody">${PP_WEB[U.sec]()}</div></div>`};
+function ppRe(){const b=$('#ppBody');if(b){b.innerHTML=PP_WEB[ppU().sec]();hydrateIcons(b)}}
+function ppRow(x,ro){return `<div class="pp-r ${x.on?'':'off'}"><span class="ico">${ic(ppT(x.ty)[2],15)}</span><div class="t" ${ro?'':`onclick="ppEdit('${x.id}')"`}><b>${esc(x.n)}</b><small>${esc(ppDet(x))}</small></div>
+ <span class="pp-ap" title="${x.app?'Se contrata y se paga desde la app':'Solo en recepción'}">${x.app&&x.ty!=='desc'&&x.ty!=='matri'?ic('phone',13):''}</span>
+ <span class="pp-n">${x.ty==='matri'?'':x.s?nf.format(x.s)+(x.s===1?' socio':' socios'):'—'}</span>
+ <span class="pp-pr"><b class="mono">${ppPrice(x)}</b><small>${x.nw?`<em>${money(x.nw)} desde el ${x.since}</em>`:ppPer(x)}</small></span>
+ ${ro?'':`<button class="toggle sm ${x.on?'on':''}" aria-label="${x.on?'Desactivar':'Activar'} ${esc(x.n)}" onclick="ppTog('${x.id}')"></button>`}</div>`}
+const PP_WEB={
+ planes(){const U=ppU(),S=ppS(),q=U.q.trim().toLowerCase(),ro=ppRO(),T=ppTypesOn();if(U.ty&&!T.some(t=>t[0]===U.ty))U.ty='';
+  const off=PP_TYPES.filter(t=>!T.includes(t));
+  const g=T.filter(t=>!U.ty||t[0]===U.ty).map(t=>{const L=S.L.filter(x=>x.ty===t[0]&&(!q||x.n.toLowerCase().includes(q)));if(!L.length)return '';return `<div class="pp-g"><h6>${t[1]}<span>${t[3]}</span></h6><div class="card np">${L.map(x=>ppRow(x,ro)).join('')}</div></div>`}).join('');
+  return `<div class="pp-kp">${cjKp('Socios con plan',nf.format(ppTot()),'activos')}${cjKp('Planes activos',S.L.filter(x=>x.on&&x.ty!=='desc').length,T.filter(t=>t[0]!=='desc').length+' formas de cobro')}${cjKp('Se venden en la app',S.L.filter(x=>x.on&&x.app&&x.ty!=='desc'&&x.ty!=='matri').length,'con Mercado Pago')}${cjKp('Descuentos',S.L.filter(x=>x.on&&x.ty==='desc').length,nf.format(S.L.filter(x=>x.ty==='desc').reduce((a,x)=>a+x.s,0))+' socios')}</div>
+  <div class="pp-tf"><button class="adchip ${U.ty?'':'on'}" onclick="ppU().ty='';ppRe()">Todos</button>${T.map(t=>`<button class="adchip ${U.ty===t[0]?'on':''}" onclick="ppU().ty='${t[0]}';ppRe()">${t[1]}</button>`).join('')}</div>
+  ${g||`<p class="em-empty">${ic('info',15)} Ningún plan con “${esc(U.q)}”.</p>`}
+  ${!ro&&off.length?`<div class="pp-off">${ic('sliders',14)}<span>Formas de cobro que no usás: ${off.map(t=>t[1].toLowerCase()).join(' · ')}.</span><button class="cf-lk" onclick="ppTypes()">Prender</button></div>`:''}
+  ${ro?`<div class="cj-ok">${ic('lock',14)} Recepción ve los planes y los precios para cobrar. Los cambia el dueño.</div>`:''}`},
+ precios(){const S=ppS(),U=ppU(),q=U.q.trim().toLowerCase(),L=S.L.filter(x=>x.on&&x.ty!=='desc'&&(!q||x.n.toLowerCase().includes(q))),T=ppTypesOn().filter(t=>t[0]!=='desc'),ch=ppChanges(),soc=ch.reduce((a,c)=>a+c.x.s,0);
+  return `<div class="pp-mass"><span class="pp-ml">${ic('percent',14)}<span class="pp-mlt">Ajuste masivo</span></span>
+   <label class="pp-in"><input value="${S.pct}" inputmode="decimal" aria-label="Porcentaje" onchange="ppS().pct=+String(this.value).replace(',','.')||0"><i>%</i></label>
+   <select class="hs-pick" aria-label="A qué planes" onchange="ppS().scope=this.value"><option value="all">a todos los planes</option>${T.map(t=>`<option value="${t[0]}" ${S.scope===t[0]?'selected':''}>a ${t[1].toLowerCase()}</option>`).join('')}</select>
+   <select class="hs-pick pp-rnd" aria-label="Redondeo" onchange="ppS().rnd=+this.value">${[[0,'sin redondeo'],[100,'redondeo $ 100'],[500,'redondeo $ 500'],[1000,'redondeo $ 1.000']].map(([v,l])=>`<option value="${v}" ${S.rnd===v?'selected':''}>${l}</option>`).join('')}</select>
+   <button class="btn sm pri" onclick="ppMass()">Aplicar</button><span class="pp-sp"></span>
+   <span class="pp-ml">Rige desde</span><select class="hs-pick" aria-label="Rige desde" onchange="ppS().since=this.value;ppRe()">${PP_SINCE.map(([v,l])=>`<option value="${v}" ${S.since===v?'selected':''}>${l}</option>`).join('')}</select></div>
+  <div class="card np"><table class="tbl hs-tbl cj-tbl pp-tbl"><thead><tr><th>Plan</th><th class="hm">Forma de cobro</th><th class="hm" style="text-align:right">Socios</th><th class="hx" style="text-align:right">Actual</th><th style="text-align:right">Nuevo</th><th class="hx" style="text-align:right">Cambio</th></tr></thead><tbody>
+  ${L.map(x=>{const nv=S.dr[x.id]??x.p,d=ppPct(x.p,nv);return `<tr class="${nv!==x.p?'chg':''}"><td><b style="font-weight:500">${esc(x.n)}</b><div class="cj-sm cj-mo mono">Hoy ${money(x.p)}${nv!==x.p?' · '+ppPctTxt(d):''}</div>${x.nw?`<div class="cj-sm">Programado: ${money(x.nw)} desde el ${x.since}</div>`:''}</td><td class="hm">${ppT(x.ty)[1]}</td><td class="hm mono" style="text-align:right">${x.s||'—'}</td><td class="mono hx" style="text-align:right">${money(x.p)}</td>
+   <td style="text-align:right"><label class="pp-in pp-pin"><i>$</i><input value="${nf.format(nv)}" inputmode="numeric" aria-label="Precio nuevo de ${esc(x.n)}" onfocus="this.select()" onchange="ppDr('${x.id}',this.value)"></label></td>
+   <td class="hx" style="text-align:right">${nv!==x.p?`<span class="pill ${d>0?'warn':'info'}">${ppPctTxt(d)}</span>`:'<span class="cj-sm">—</span>'}</td></tr>`}).join('')}</tbody></table></div>
+  <div class="pp-foot ${ch.length?'on':''}"><div><b>${ch.length?`${ch.length} ${ch.length===1?'plan cambia':'planes cambian'} · ${nf.format(soc)} socios`:'Sin cambios todavía'}</b><small>${ch.length?`Rige desde ${ppSinceTxt(S.since)} · ${ppAvTxt()}`:'Cambiá un precio o usá el ajuste masivo. Nada cambia hasta que publiques.'}</small></div>
+   <select class="hs-pick pp-keep" aria-label="Socios actuales" onchange="ppS().keep=+this.value;ppRe()">${[[0,'Socios actuales: pagan el precio nuevo'],[1,'Socios actuales: 1 mes más al precio viejo'],[2,'Socios actuales: 2 meses más al precio viejo']].map(([v,l])=>`<option value="${v}" ${S.keep===v?'selected':''}>${l}</option>`).join('')}</select>
+   ${ch.length?`<button class="btn ghost" onclick="ppS().dr={};ppRe();render()">Descartar</button><button class="btn pri" onclick="ppReview()">Revisar y publicar</button>`:''}</div>
+  <div class="card pp-hist"><div class="ch"><div><h3>HISTORIAL DE PRECIOS</h3><div class="sub">Cada actualización queda guardada</div></div><div class="r"><button class="btn ghost sm" onclick="toast('Historial de precios exportado a CSV')">${ic('copy',14)}CSV</button></div></div>
+   ${S.hist.map(h=>`<div class="cj-tu" style="cursor:default"><div><b>${esc(h.t)}</b><small>${h.f} · ${h.n} ${h.n===1?'plan':'planes'}${h.s?' · '+nf.format(h.s)+' socios':''} · ${esc(h.av)}</small></div><span class="pill gray mono">${h.f}</span></div>`).join('')}</div>`},
+ asig(){const S=ppS(),U=ppU(),q=U.q.trim().toLowerCase(),sel=Object.keys(U.sel).filter(k=>U.sel[k]),L=SOCIOS.filter(s=>{const a=S.asg[s.id];return (!U.fpl||a.pl===U.fpl||a.desc===U.fpl)&&(!q||(s.name+' '+s.dni).toLowerCase().includes(q))});
+  const pls=S.L.filter(x=>x.on||x.s);
+  return `<div class="pp-af"><select class="hs-pick" aria-label="Filtrar por plan" onchange="ppU().fpl=this.value;ppRe()"><option value="">Todos los planes</option>${pls.map(x=>`<option value="${x.id}" ${U.fpl===x.id?'selected':''}>${esc(x.n)} · ${x.s}</option>`).join('')}</select>
+   <div class="pp-grs"><span class="pp-ml">Grupos</span><button class="adchip" onclick="ppAsg({to:'all'})">Todos · ${nf.format(ppTot())}</button>${S.grp.map(g=>`<button class="adchip" title="${esc(g.x||'')}" onclick="ppAsg({to:'grp',grp:'${g.id}'})">${esc(g.n)} · ${g.s}</button>`).join('')}<button class="adchip pp-dash" onclick="ppGrpNew()">${ic('plus',12)}Grupo</button></div></div>
+  ${sel.length?`<div class="pp-selb"><b>${sel.length} ${sel.length===1?'socio elegido':'socios elegidos'}</b><button class="btn sm pri" onclick="ppAsg({to:'sel'})">${ic('swap',14)}Asignar plan</button><button class="btn sm ghost" onclick="ppAsg({to:'sel',desc:1})">${ic('percent',14)}Descuento</button><button class="btn sm ghost" onclick="ppGrpNew(1)">${ic('users',14)}Armar grupo</button><span style="flex:1"></span><button class="cf-lk" onclick="ppU().sel={};ppRe()">Quitar selección</button></div>`:''}
+  <div class="card np"><table class="tbl hs-tbl cj-tbl pp-tbl"><thead><tr><th style="width:34px"><input type="checkbox" aria-label="Elegir todos" ${L.length&&L.every(s=>U.sel[s.id])?'checked':''} onchange="ppSelAll(this.checked,[${L.map(s=>s.id)}])"></th><th>Socio</th><th class="hx">Plan</th><th style="text-align:right">Paga</th><th class="hm">Descuento</th><th class="hm">Vence</th><th></th></tr></thead><tbody>
+  ${L.map(s=>{const a=S.asg[s.id],x=ppPl(a.pl)||{n:'—',p:0,ty:'mensual'},d=a.desc&&ppPl(a.desc),pay=Math.round(x.p*(1-(d?d.pct:0)/100));return `<tr><td><input type="checkbox" aria-label="Elegir a ${esc(s.name)}" ${U.sel[s.id]?'checked':''} onchange="ppU().sel[${s.id}]=this.checked;ppRe()"></td><td><b style="font-weight:500">${esc(s.name)}</b><div class="cj-sm cj-mo">${esc(x.n)}${a.cong?' · congelado':''}${d?' · '+esc(d.n):''}</div><div class="cj-sm mono hx">${fmtDni(s.dni)}${a.g.length?' · '+a.g.map(id=>esc((S.grp.find(g=>g.id===id)||{}).n||'')).join(', '):''}</div></td>
+   <td class="hx">${esc(x.n)}${a.cong?` <span class="pill info" title="Precio congelado">${ic('lock',10)} hasta ${a.cong}</span>`:''}</td><td class="mono" style="text-align:right">${money(pay)}</td><td class="hm">${d?`<span class="pill gray">${esc(d.n)} · ${d.pct} %</span>`:'<span class="cj-sm">—</span>'}</td><td class="hm mono">${s.vence.slice(0,5)}</td>
+   <td style="text-align:right"><button class="btn ghost sm" aria-label="Cambiar plan de ${esc(s.name)}" onclick="ppAsg({to:'one',who:${s.id}})">${ic('swap',14)}<span class="pp-cl">Cambiar</span></button></td></tr>`}).join('')||`<tr><td colspan="7" class="em-empty">Nadie con esos filtros.</td></tr>`}</tbody></table>
+  <div class="cj-more">Mostrando ${L.length} de ${nf.format(ppTot())} socios (en la muestra hay 12 cargados). El precio que paga cada uno sale del plan, el descuento y si tiene precio congelado.</div></div>`},
+ avisos(){const R=ppR();return `<div class="mg-note">${ic('zap',14)}<span>Salen solos cuando cambia un precio o sumás un plan. Elegís a quién le llega cada uno. También los ves en Mensajes › Automáticos.</span></div>
+  <div class="card np mg-aul">${R.map((r,i)=>`<div class="mg-aur"><span class="mg-avi">${ic(r.i,15)}</span><div class="t" onclick="ppRuleEd('${r.id}')"><b>${r.n}</b><small>${r.w} · ${esc(r.x)}</small></div><span class="mg-chs">${r.ch.map(mgChIc).join('')}</span><span class="dt">${r.on?(r.s?nf.format(r.s)+' enviados':'Prendido'):'Apagado'}</span><button class="toggle ${r.on?'on':''}" aria-label="Prender o apagar ${r.n}" onclick="ppRule('${r.id}').on=ppRule('${r.id}').on?0:1;ppRe();toast(ppRule('${r.id}').on?'Prendido: sale solo':'Apagado')"></button></div>`).join('')}</div>`}};
+function ppChanges(){const S=ppS();return Object.entries(S.dr).map(([k,v])=>({x:ppPl(k),v})).filter(c=>c.x&&c.v!==c.x.p)}
+function ppAvTxt(){const r=ppRule('precio');return r.on&&r.aud!=='none'?`aviso ${r.ant?r.ant+' días antes':'al publicar'} por ${r.ch.map(c=>({app:'app',mail:'mail',wa:'WhatsApp'}[c])).join(' y ')}`:'sin aviso automático'}
+function ppDr(id,v){const S=ppS(),x=ppPl(id),n=ppNum(v);if(!n||n===x.p)delete S.dr[id];else S.dr[id]=n;if(ppApp())pRefresh();else{ppRe();ppHdr()}}
+function ppHdr(){const c=document.querySelector('.pp-chips');if(!c)return;const n=ppChanges().length;const b=[...c.children].find(x=>x.textContent.startsWith('Actualizar'));if(b)b.innerHTML='Actualizar precios'+(n?` <i class="pp-cnt">${n}</i>`:'');const p=document.querySelector('.pp-page .exb.pri');if(p&&ppU().sec==='precios'){p.disabled=!n;p.querySelector('.lbl').textContent='Publicar'+(n?' ('+n+')':'')}}
+function ppMass(){const S=ppS();if(!S.pct){toast('Poné un porcentaje');return}let n=0;S.L.filter(x=>x.on&&x.ty!=='desc'&&(S.scope==='all'||x.ty===S.scope)).forEach(x=>{let v=x.p*(1+S.pct/100);v=S.rnd?Math.round(v/S.rnd)*S.rnd:Math.round(v);if(v!==x.p){S.dr[x.id]=v;n++}});
+ if(ppApp())pRefresh();else{ppRe();ppHdr()}toast(`${ppPctTxt(S.pct)} aplicado a ${n} planes. Revisalos y publicá.`)}
+function ppTog(id){const x=ppPl(id);if(!x.on&&x.s===0&&x.ty!=='desc'&&x.ty!=='matri'){x.on=1;ppNewNotice(x);ppRf();return}x.on=x.on?0:1;ppRf();toast(x.on?'Plan activo: se puede vender':x.s?`Plan pausado: no se vende más. Los ${x.s} socios que lo tienen lo conservan hasta que venza.`:'Plan pausado')}
+function ppSelAll(on,ids){const U=ppU();ids.forEach(i=>U.sel[i]=on);ppRe()}
+function ppNewNotice(x){const r=ppRule('nuevo');if(!r.on||r.aud==='none'||x.ty==='desc'||x.ty==='matri'){toast(`“${x.n}” activo`);return}
+ const n=r.aud==='all'?ppTot():r.aud==='rel'?Math.max(1,Math.round(ppTot()*(x.ty==='mensual'||x.ty==='periodo'?.6:.35))):(r.grp||[]).reduce((a,id)=>a+((ppS().grp.find(g=>g.id===id)||{}).s||0),0);
+ ppAviso(`Novedad: ${x.n}`,`A ${money(x.p)} ${ppPer(x)}. Se contrata desde la app o en recepción.`,r.aud==='all'?'Todos los socios':r.aud==='rel'?'Socios de esa actividad':'Grupos elegidos',n,r);
+ toast(`“${x.n}” activo · aviso automático a ${nf.format(n)} socios`)}
+
+/* ---------- Formas de cobro ---------- */
+function ppTypes(){const S=ppS(),T=ppTypesOn();ppLay(`<h3 class="cj-h">Formas de cobro</h3><p class="cj-p">Prendé las que usa tu negocio. Cada una tiene sus planes, con su precio. Vienen armadas según el tipo de negocio y lo que respondiste en Configuración.</p>
+ <div class="pp-tys">${PP_TYPES.map(t=>{const on=T.includes(t),L=S.L.filter(x=>x.ty===t[0]),s=L.reduce((a,x)=>a+x.s,0);return `<div class="pp-ty ${on?'on':''}"><span class="ico">${ic(t[2],16)}</span><div><b>${t[1]}</b><small>${t[3]}${L.length?` · ${L.length} ${L.length===1?'plan':'planes'}${s?', '+nf.format(s)+' socios':''}`:''}</small></div><button class="toggle sm ${on?'on':''}" aria-label="${t[1]}" onclick="ppTyTog('${t[0]}')"></button></div>`}).join('')}</div>
+ <div class="cj-acts">${ppB('Listo','ppClose()',1)}</div>`)}
+function ppTyTog(k){const S=ppS(),on=ppTypesOn().some(t=>t[0]===k),L=S.L.filter(x=>x.ty===k);S.tyOn=(S.tyOn||[]).filter(x=>x!==k);
+ if(on){L.forEach(x=>x.on=0);const s=L.reduce((a,x)=>a+x.s,0);toast(s?`${ppT(k)[1]}: no se vende más. Los ${s} socios que lo tienen lo conservan hasta que venza.`:`${ppT(k)[1]} apagado`);ppTypes();ppRf();return}
+ if(L.length){L.forEach(x=>x.on=1);toast(`${ppT(k)[1]} prendido con sus ${L.length} planes`);ppTypes();ppRf();L.forEach(x=>{if(!x.s)ppNewNotice(x)});return}
+ S.tyOn.push(k);ppClose();ppRf();toast(`${ppT(k)[1]} prendido: armá el primer plan`);setTimeout(()=>ppEdit(null,k),120)}
+
+/* ---------- Crear y editar un plan ---------- */
+function ppEdit(id,ty){const S=ppS(),x=id?ppPl(id):null,T=ppTypesOn();
+ window._ppE=x?{...x,_id:x.id}:{id:'n'+Date.now(),ty:ty||(ppU().ty&&ppU().ty!=='desc'?ppU().ty:(T[0]||PP_TYPES[0])[0]),n:'',p:0,lim:0,act:PP_ACTS[state.biz][0],cr:8,d:30,m:3,days:1,pct:10,app:1,on:1,s:0};ppEdDraw()}
+function ppEdDraw(){const e=window._ppE,isNew=!e._id,T=ppTypesOn().map(t=>t[0]),acts=PP_ACTS[state.biz],sel=(v,opts,f)=>`<select onchange="${f}">${opts.map(([a,b])=>`<option value="${a}" ${String(v)===String(a)?'selected':''}>${b}</option>`).join('')}</select>`;
+ const f=(l,h)=>`<label class="cj-fl2"><span>${l}</span>${h}</label>`;let spec='';
+ if(e.ty==='mensual')spec=f('Cuántas veces por semana',sel(e.lim,[[0,'Pase libre: todos los días'],[1,'1 vez'],[2,'2 veces'],[3,'3 veces'],[4,'4 veces'],[5,'5 veces']],'_ppE.lim=+this.value'));
+ if(e.ty==='periodo')spec=f('Período',sel(e.m,[[3,'Trimestral · 3 meses'],[6,'Semestral · 6 meses'],[12,'Anual · 12 meses']],'_ppE.m=+this.value;ppEdDraw()'));
+ if(e.ty==='packc'||e.ty==='packi')spec=f(e.ty==='packc'?'Cuántas clases':'Cuántos ingresos',`<input inputmode="numeric" value="${e.cr}" oninput="_ppE.cr=ppNum(this.value)||1">`)+f('Vencen a los',sel(e.d??'',[[30,'30 días'],[45,'45 días'],[60,'60 días'],[90,'90 días'],['','No vencen']],"_ppE.d=this.value?+this.value:null"));
+ if(e.ty==='pase')spec=f('Duración',sel(e.days,[[1,'1 día'],[7,'7 días']],'_ppE.days=+this.value'));
+ const actH=['mensual','periodo','clase','packc','packi','pase'].includes(e.ty)?`<div class="cj-lb">Qué incluye</div><div class="pp-acts">${[...acts,e.ty==='clase'?'Cualquier clase':'Todas las clases'].map(a=>{const on=(e.act||'').split(/, | y /).includes(a)||e.act===a;return `<button class="adchip ${on?'on':''}" onclick="ppAct('${a}')">${a}</button>`}).join('')}</div>`:'';
+ const s=e._id?ppPl(e._id).s:0,chP=e._id&&e.ty!=='desc'&&e.p!==ppPl(e._id).p&&s;
+ ppLay(`<h3 class="cj-h">${isNew?'Plan nuevo':esc(e.n)}</h3><p class="cj-p">${isNew?'Elegí la forma de cobro y completá lo que incluye.':s?`Lo tienen ${nf.format(s)} socios.`:'Todavía no lo tiene nadie.'}</p>
+ <div class="cj-lb">Forma de cobro</div><div class="pp-tsel">${PP_TYPES.filter(t=>T.includes(t[0])||t[0]===e.ty).map(t=>`<button class="${e.ty===t[0]?'on':''}" ${e._id&&s?'disabled':''} onclick="_ppE.ty='${t[0]}';ppEdDraw()">${ic(t[2],13)}${t[1]}</button>`).join('')}<button class="pp-more" onclick="ppClose();ppTypes()">${ic('plus',12)}Otra</button></div>
+ <div class="pp-f2">${f('Nombre',`<input value="${esc(e.n)}" placeholder="${{mensual:'Ej. 3 veces por semana',periodo:'Ej. Trimestral',clase:'Ej. Clase suelta',packc:'Ej. Pack 8 clases',packi:'Ej. Pack 10 ingresos',pase:'Ej. Pase diario',matri:'Matrícula',desc:'Ej. Estudiante'}[e.ty]}" oninput="_ppE.n=this.value">`)}
+ ${e.ty==='desc'?f('Descuento',`<div class="pp-in"><input inputmode="numeric" value="${e.pct}" oninput="_ppE.pct=ppNum(this.value)"><i>%</i></div>`):f('Precio',`<div class="pp-in"><i>$</i><input inputmode="numeric" value="${e.p?nf.format(e.p):''}" placeholder="0" onchange="_ppE.p=ppNum(this.value);ppEdDraw()"></div>`)}</div>
+ ${spec?`<div class="pp-f2">${spec}</div>`:''}${actH}
+ ${chP?`<div class="cj-res warn">Precio nuevo: ${money(e.p)} (${ppPctTxt(ppPct(ppPl(e._id).p,e.p))})<small>Queda en borrador en Actualizar precios, para publicarlo con fecha y aviso a los ${s} socios.</small></div>`:''}
+ ${e.ty!=='desc'&&e.ty!=='matri'?`<label class="cj-chk"><input type="checkbox" ${e.app?'checked':''} onchange="_ppE.app=this.checked?1:0"><div><b>Se contrata desde la app</b><small>El socio lo elige y lo paga con Mercado Pago, sin pasar por recepción.</small></div></label>`:''}
+ ${isNew&&ppRule('nuevo').on&&e.ty!=='desc'&&e.ty!=='matri'?`<div class="cj-tk">${ic('zap',14)}<span>Al guardarlo sale el aviso “Plan nuevo”: ${esc(ppRule('nuevo').x.toLowerCase())}. <a class="cf-lk" onclick="ppClose();ppU().sec='avisos';render()">Cambiar</a></span></div>`:''}
+ <div class="cj-acts">${!isNew&&s===0?ppB('Borrar','ppDel()'):''}${!isNew?ppB('Asignar a socios',`ppSave(1);ppAsg({pl:'${e._id}'})`):''}${ppB('Cancelar','ppClose()')}${ppB(isNew?'Crear plan':'Guardar','ppSave()',1)}</div>`)}
+function ppAct(a){const e=window._ppE,all=['Todas las clases','Cualquier clase'];let L=(e.act||'').split(/, | y /).filter(Boolean);if(all.includes(a))L=[a];else{L=L.filter(x=>!all.includes(x));L.includes(a)?L=L.filter(x=>x!==a):L.push(a)}e.act=L.length>1?L.slice(0,-1).join(', ')+' y '+L[L.length-1]:L[0]||'';ppEdDraw()}
+function ppSave(quiet){const S=ppS(),e=window._ppE;if(!e.n.trim()){toast('Ponele un nombre al plan');return}if(e.ty!=='desc'&&!e.p&&e.ty!=='clase'){toast('Ponele un precio');return}
+ const {_id,...v}=e;if(!_id){S.L.push(v);S.tyOn=(S.tyOn||[]).filter(k=>k!==v.ty);if(!quiet){ppClose();ppRf()}if(v.on)ppNewNotice(v);return}
+ const x=ppPl(_id),np=v.p;Object.assign(x,{...v,p:x.p});if(x.ty!=='desc'&&np!==x.p){if(x.s){S.dr[x.id]=np;if(!quiet){ppClose();ppU().sec=ppApp()?ppU().sec:'precios';if(ppApp())ppU().aSec='precios';ppRf();toast('Precio nuevo en borrador: revisalo y publicalo')}return}x.p=np;ppSync(x)}
+ if(!quiet){ppClose();ppRf();toast('Plan guardado')}}
+function ppDel(){const S=ppS(),e=window._ppE;S.L=S.L.filter(x=>x.id!==e._id);ppClose();ppRf();toast('Plan borrado')}
+
+/* ---------- Revisar y publicar precios ---------- */
+function ppReview(){const S=ppS(),ch=ppChanges();if(!ch.length){toast('No hay precios nuevos para publicar');return}const r=ppRule('precio'),soc=ch.reduce((a,c)=>a+c.x.s,0),cong=Object.values(S.asg).filter(a=>a.cong).length*Math.max(1,Math.round(ppTot()/60));
+ const rec=ppRecips(ch),c0=ch.find(c=>c.x.id==='libre')||ch[0],prv=ppFill(r.t,{plan:c0.x.n,a:c0.x.p,b:c0.v});
+ ppLay(`<h3 class="cj-h">Publicar precios nuevos</h3><p class="cj-p">Rige desde <b>${ppSinceTxt(S.since)}</b>${S.keep?` · los socios actuales siguen ${S.keep===1?'1 mes':'2 meses'} con el precio viejo`:''}.</p>
+ <div class="pp-chl">${ch.map(c=>`<div><span>${esc(c.x.n)}</span><b class="mono">${money(c.x.p)} → ${money(c.v)}</b><i class="pill ${c.v>c.x.p?'warn':'info'}">${ppPctTxt(ppPct(c.x.p,c.v))}</i></div>`).join('')}</div>
+ <div class="cj-gr"><div><small>Socios con estos planes</small><b>${nf.format(soc)}</b></div><div><small>Reciben el aviso</small><b>${r.on?nf.format(rec):'Nadie'}</b><span>${r.on?esc(r.x):'Aviso apagado'}</span></div></div>
+ ${r.on&&r.aud!=='none'?`<div class="mg-fl">Así le llega a Carlos ${r.ch.map(mgChIc).join('')}</div><div class="mg-prv"><div class="mg-b"><p>${esc(prv)}</p><span class="mg-tm">${r.ant&&S.since!=='ya'?'sale '+r.ant+' días antes':'sale al publicar'}</span></div></div>`:`<div class="cj-res warn">No sale ningún aviso<small>Prendé “Cambio de precio de tu plan” en Avisos si querés que les llegue solo.</small></div>`}
+ <div class="cj-ok">${ic('info',14)} Caja, Cobranzas, la app de recepción y la app del alumno toman el precio nuevo ${S.since==='ya'?'desde ahora':'desde '+ppSinceTxt(S.since)}.${cong?' Los que tienen precio congelado lo mantienen hasta su fecha.':''}</div>
+ <div class="cj-acts">${ppB('Volver','ppClose()')}${!ppApp()?ppB('Cambiar a quién le llega',"ppClose();ppRuleEd('precio')"):''}${ppB('Publicar','ppPublish()',1)}</div>`,1)}
+function ppRecips(ch){const r=ppRule('precio');if(!r.on||r.aud==='none')return 0;const soc=ch.reduce((a,c)=>a+c.x.s,0);let n=r.aud==='da'?Math.round(soc*.61):r.aud==='grp'?Math.min(soc,(r.grp||[]).reduce((a,id)=>a+((ppS().grp.find(g=>g.id===id)||{}).s||0),0)):soc;if(r.keepOut)n=Math.max(0,n-Math.round(n*.03));return n}
+function ppFill(t,o){return mgFillVars(t.replace(/\{plan\}/g,o.plan).replace(/\{precio_actual\}/g,money(o.a)).replace(/\{precio_nuevo\}/g,money(o.b)).replace(/\{desde\}/g,o.desde||ppSinceTxt(ppS().since)))}
+function ppPublish(){const S=ppS(),ch=ppChanges(),r=ppRule('precio'),rec=ppRecips(ch),ya=S.since==='ya';
+ ch.forEach(c=>{if(ya){c.x.p=c.v;c.x.nw=null;ppSync(c.x)}else{c.x.nw=c.v;c.x.since=S.since==='venc'?'vencimiento':S.since}});
+ S.hist.unshift({f:ya?'Hoy':S.since==='venc'?'Al vencer':S.since+'/2027',t:ch.length===1?`${ch[0].x.n}: ${money(ch[0].v)}`:`Precios nuevos en ${ch.length} planes`,n:ch.length,s:ch.reduce((a,c)=>a+c.x.s,0),av:rec?`Aviso a ${nf.format(rec)} socios por ${r.ch.map(c=>({app:'app',mail:'mail',wa:'WhatsApp'}[c])).join(' y ')}`:'Sin aviso'});
+ if(rec)ppAviso(`Precios nuevos desde ${ppSinceTxt(S.since)}`,`A cada socio le llega su plan con el precio actual y el nuevo.${S.keep?` Los socios actuales siguen ${S.keep===1?'1 mes':'2 meses'} con el precio viejo.`:''}`,'Socios con planes que cambian',rec,r);
+ S.dr={};ppClose();ppRf();toast(rec?`Publicado · aviso a ${nf.format(rec)} socios`:'Precios publicados')}
+
+/* ---------- Asignar un plan: a un socio, a varios, a un grupo o a todos ---------- */
+function ppAsg(o){const S=ppS(),U=ppU(),pls=ppSellable();const desc=o.desc||(o.pl&&ppPl(o.pl).ty==='desc');
+ window._ppA={pl:o.pl||(desc?(S.L.find(x=>x.on&&x.ty==='desc')||{}).id:(pls.find(x=>x.ty!=='matri')||{}).id),to:o.to||(Object.values(U.sel).some(Boolean)?'sel':'one'),who:o.who||SOCIOS[0].id,grp:o.grp||S.grp[0].id,since:'venc',pr:'lista',pct:10,esp:0,av:ppRule('asig').on?1:0,cong:0};ppAsgDraw()}
+function ppAsgN(){const A=window._ppA,S=ppS(),U=ppU();return A.to==='one'?1:A.to==='sel'?Object.values(U.sel).filter(Boolean).length:A.to==='grp'?(S.grp.find(g=>g.id===A.grp)||{}).s||0:ppTot()}
+function ppAsgDraw(){const A=window._ppA,S=ppS(),U=ppU(),x=ppPl(A.pl)||ppSellable()[0],isD=x&&x.ty==='desc',n=ppAsgN(),nsel=Object.values(U.sel).filter(Boolean).length;
+ const seg=(k,opts)=>`<div class="em-ms pseg cj-seg">${opts.map(([v,l])=>`<button class="${A[k]===v?'on':''}" onclick="_ppA.${k}='${v}';ppAsgDraw()">${l}</button>`).join('')}</div>`;
+ const tos=[['one','Un socio'],...(nsel?[['sel',`Elegidos · ${nsel}`]]:[]),['grp','Un grupo'],['all','Todos']];
+ const pay=x&&!isD?A.pr==='desc'?Math.round(x.p*(1-A.pct/100)):A.pr==='esp'?A.esp:x.p:0;
+ ppLay(`<h3 class="cj-h">Asignar ${isD?'descuento':'plan'}</h3><p class="cj-p">Elegí qué y a quién. ${isD?'El descuento se suma al plan que ya tiene.':'Reemplaza el plan que tenía (un pack o la matrícula se suman).'}</p>
+ <label class="cj-fl2"><span>${isD?'Descuento o convenio':'Plan'}</span><select onchange="_ppA.pl=this.value;ppAsgDraw()">${ppTypesOn().map(t=>{const L=S.L.filter(y=>y.on&&y.ty===t[0]);return L.length?`<optgroup label="${t[1]}">${L.map(y=>`<option value="${y.id}" ${y.id===A.pl?'selected':''}>${esc(y.n)} · ${ppPrice(y)}</option>`).join('')}</optgroup>`:''}).join('')}</select></label>
+ <div class="cj-lb">A quién</div>${seg('to',tos)}
+ ${A.to==='one'?`<label class="cj-fl2"><span>Socio</span><select onchange="_ppA.who=+this.value;ppAsgDraw()">${SOCIOS.map(s=>`<option value="${s.id}" ${s.id===A.who?'selected':''}>${esc(s.name)} · ${esc((ppPl(S.asg[s.id].pl)||{}).n||'')}</option>`).join('')}</select></label>`:A.to==='grp'?`<label class="cj-fl2"><span>Grupo</span><select onchange="_ppA.grp=this.value;ppAsgDraw()">${S.grp.map(g=>`<option value="${g.id}" ${g.id===A.grp?'selected':''}>${esc(g.n)} · ${g.s} socios</option>`).join('')}</select></label>`:''}
+ ${isD?'':`<div class="cj-lb">Desde cuándo</div>${seg('since',[['ya','Ya'],['venc','Al vencer'],['01/01','1 de enero']])}
+ <div class="cj-lb">Precio</div>${seg('pr',[['lista','De lista'],['desc','Descuento'],['esp','Especial']])}
+ ${A.pr==='desc'?`<div class="pp-f2"><label class="cj-fl2"><span>Descuento</span><div class="pp-in"><input inputmode="numeric" value="${A.pct}" onchange="_ppA.pct=ppNum(this.value);ppAsgDraw()"><i>%</i></div></label><label class="cj-fl2"><span>Paga</span><div class="pp-in pp-ro"><i>$</i><input value="${nf.format(pay)}" disabled></div></label></div>`:A.pr==='esp'?`<div class="pp-f2"><label class="cj-fl2"><span>Precio especial</span><div class="pp-in"><i>$</i><input inputmode="numeric" value="${A.esp?nf.format(A.esp):''}" placeholder="${nf.format(x.p)}" onchange="_ppA.esp=ppNum(this.value);ppAsgDraw()"></div></label><label class="cj-fl2"><span>Lista</span><div class="pp-in pp-ro"><i>$</i><input value="${nf.format(x.p)}" disabled></div></label></div>`:''}
+ <label class="cj-chk"><input type="checkbox" ${A.cong?'checked':''} onchange="_ppA.cong=this.checked?1:0"><div><b>Congelar el precio 3 meses</b><small>Aunque actualices los precios, ${n===1?'este socio sigue':'estos socios siguen'} pagando ${money(pay||x.p)} hasta el 31/03. Antes de que termine le llega un aviso.</small></div></label>`}
+ <label class="cj-chk"><input type="checkbox" ${A.av?'checked':''} onchange="_ppA.av=this.checked?1:0"><div><b>Avisarle${n===1?'':'s'} por ${ppRule('asig').ch.map(c=>({app:'app',mail:'mail',wa:'WhatsApp'}[c])).join(' y ')}</b><small>${esc(ppFill(ppRule('asig').t,{plan:x?x.n:'',a:x?x.p:0,b:pay||(x?x.p:0),desde:A.since==='ya'?'hoy':A.since==='venc'?'tu próximo vencimiento':'el 01/01'}))}</small></div></label>
+ <div class="cj-res ok">${isD?esc(x.n)+' · '+x.pct+' %':esc(x.n)+' · '+money(pay)} a ${nf.format(n)} ${n===1?'socio':'socios'}<small>${A.to==='one'?esc((SOCIOS.find(s=>s.id===A.who)||{}).name||''):A.to==='grp'?'Grupo '+esc((S.grp.find(g=>g.id===A.grp)||{}).n||''):A.to==='all'?'Todos los socios activos':'Los socios que elegiste'}${isD?'':' · '+(A.since==='ya'?'desde hoy':A.since==='venc'?'cuando vence la cuota de cada uno':'desde el 01/01')}</small></div>
+ <div class="cj-acts">${ppB('Cancelar','ppClose()')}${ppB('Asignar','ppAsgDo()',1)}</div>`)}
+function ppAsgDo(){const A=window._ppA,S=ppS(),U=ppU(),x=ppPl(A.pl),n=ppAsgN();if(!n){toast('Elegí al menos un socio');return}const isD=x.ty==='desc',addOn=isD||x.ty==='matri'||!ppT(x.ty)[4];
+ const ids=A.to==='one'?[A.who]:A.to==='sel'?Object.keys(U.sel).filter(k=>U.sel[k]).map(Number):A.to==='all'?SOCIOS.map(s=>s.id):SOCIOS.filter(s=>S.asg[s.id].g.includes(A.grp)).map(s=>s.id);
+ if(A.to==='one'||A.to==='sel'){ids.forEach(id=>{const a=S.asg[id];if(isD)a.desc=x.id;else if(!addOn){if(a.pl!==x.id)ppMove(1,x.id,a.pl);a.pl=x.id}if(A.cong)a.cong='31/03'})}
+ else{if(!addOn&&A.to==='all'){S.L.forEach(y=>{if(y!==x&&ppT(y.ty)[4])y.s=0});x.s=n}else if(isD)x.s+=n;else ppMove(n,x.id);ids.forEach(id=>{const a=S.asg[id];if(isD)a.desc=x.id;else if(!addOn)a.pl=x.id;if(A.cong)a.cong='31/03'})}
+ if(A.to==='sel')U.sel={};
+ if(A.av&&ppRule('asig').on){const r=ppRule('asig');ppAviso(isD?`Descuento ${x.n}`:`Tu plan: ${x.n}`,isD?`${x.pct} % menos en tu cuota.`:`Desde ${A.since==='ya'?'hoy':A.since==='venc'?'tu próximo vencimiento':'el 01/01'}.`,A.to==='one'?(SOCIOS.find(s=>s.id===A.who)||{}).name:A.to==='grp'?'Grupo '+(S.grp.find(g=>g.id===A.grp)||{}).n:A.to==='all'?'Todos los socios':'Socios elegidos',n,r)}
+ ppClose();ppRf();toast(`${x.n} asignado a ${nf.format(n)} ${n===1?'socio':'socios'}${A.av&&ppRule('asig').on?' · con aviso':''}`)}
+function ppGrpNew(fromSel){const U=ppU(),n=fromSel?Object.values(U.sel).filter(Boolean).length:0;ppLay(`<h3 class="cj-h">Grupo nuevo</h3><p class="cj-p">${n?`Con los ${n} socios que elegiste.`:'Después sumás socios desde la ficha o eligiéndolos en la lista.'} Sirve para asignar planes, descuentos y mandar avisos solo a ellos.</p>
+ <label class="cj-fl2"><span>Nombre</span><input id="ppGn" placeholder="Ej. Jubilados, Equipo de fútbol, Convenio OSDE"></label>
+ <div class="cj-acts">${ppB('Cancelar','ppClose()')}${ppB('Crear grupo',`ppGrpSave(${n})`,1)}</div>`);setTimeout(()=>{const i=$('#ppGn');if(i)i.focus()},60)}
+function ppGrpSave(n){const v=($('#ppGn')||{}).value||'',S=ppS(),U=ppU();if(!v.trim()){toast('Ponele un nombre');return}const id='g'+Date.now();S.grp.push({id,n:v.trim(),s:n||0});if(n){Object.keys(U.sel).filter(k=>U.sel[k]).forEach(k=>S.asg[k].g.push(id));U.sel={}}ppClose();ppRf();toast(`Grupo “${v.trim()}” creado`)}
+
+/* ---------- Editar un aviso automático ---------- */
+function ppRuleEd(id){const r=ppRule(id),S=ppS(),aud=PP_AUD[id],hl=esc(r.t).replace(/\{[^}]+\}/g,m=>`<span class="mg-var">${m}</span>`),app=ppApp();
+ const prv=ppFill(r.t,{plan:PLANS.libre?ppPl('libre')?.n||'Mensual 3 por semana':'tu plan',a:38000,b:41800,desde:'el 01/01'});
+ ppLay(`<h3 class="cj-h">${ic(r.i,16)} ${r.n}</h3><p class="cj-p">${r.w}</p>
+ ${aud?`<div class="cj-lb">A quién le llega</div><div class="pp-aud">${aud.map(([v,l])=>`<button class="${r.aud===v?'on':''}" onclick="ppRule('${id}').aud='${v}';ppRuleEd('${id}')">${l}</button>`).join('')}</div>
+  ${r.aud==='grp'?`<div class="pp-acts" style="margin-top:8px">${S.grp.map(g=>`<button class="adchip ${(r.grp||[]).includes(g.id)?'on':''}" onclick="ppGrpT('${id}','${g.id}')">${esc(g.n)} · ${g.s}</button>`).join('')}</div>`:''}
+  ${'keepOut' in r&&r.aud!=='none'?`<label class="cj-chk"><input type="checkbox" ${r.keepOut?'checked':''} onchange="ppRule('${id}').keepOut=this.checked?1:0"><div><b>No avisarles a los que tienen precio congelado</b><small>Para ellos no cambia nada hasta que termine su precio especial.</small></div></label>`:''}`:`<div class="cj-tk">${ic('users',14)}<span>${esc(r.x)}</span></div>`}
+ ${'ant' in r?`<label class="cj-fl2"><span>Cuándo sale</span><select onchange="ppRule('${id}').ant=+this.value">${(id==='precio'?[[0,'Apenas publicás'],[7,'7 días antes'],[15,'15 días antes'],[30,'30 días antes']]:[[1,'1 día antes'],[3,'3 días antes'],[7,'7 días antes']]).map(([v,l])=>`<option value="${v}" ${r.ant===v?'selected':''}>${l}</option>`).join('')}</select></label>`:''}
+ <div class="cj-lb">Por dónde</div><div class="mg-tos">${[['app','App','phone'],['mail','Mail','mail'],['wa','WhatsApp','wa']].map(([k,l,i])=>`<button class="${r.ch.includes(k)?'on':''}" onclick="ppCh('${id}','${k}')">${ic(i,13)}${l}</button>`).join('')}</div>
+ <div class="cj-lb">Texto · variables {nombre}, {plan}, {precio_actual}, {precio_nuevo}, {desde}</div><div class="mg-txv">${hl}</div>
+ <div class="cj-lb">Así le llega a Carlos</div><div class="mg-prv"><div class="mg-b"><p>${esc(prv)}</p><span class="mg-tm">09:00</span></div></div>
+ ${r.ch.includes('wa')?`<div class="cj-ok">${ic('info',14)} WhatsApp Business: Meta cobra cada mensaje.</div>`:''}
+ <div class="cj-acts"><span style="flex:1;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)"><button class="toggle sm ${r.on?'on':''}" aria-label="Prendido" onclick="ppRule('${id}').on=ppRule('${id}').on?0:1;ppRuleEd('${id}')"></button>${r.on?'Prendido':'Apagado'}</span>${ppB('Listo',`ppClose();ppRf()`,1)}</div>`)}
+function ppGrpT(id,g){const r=ppRule(id);r.grp=r.grp||[];const i=r.grp.indexOf(g);i>=0?r.grp.splice(i,1):r.grp.push(g);ppRuleEd(id)}
+function ppCh(id,k){const r=ppRule(id),i=r.ch.indexOf(k);if(i>=0){if(r.ch.length>1)r.ch.splice(i,1)}else r.ch.push(k);ppRuleEd(id)}
+
+/* ---------- App del dueño ---------- */
+P_SCREENS.planes={t:'Planes y precios',k:'Precios desde el celular',h:'ACTUALIZÁ LOS PRECIOS EN UN MINUTO',p:'El dueño prende las formas de cobro que usa, arma sus planes y sube los precios con un ajuste masivo. A cada socio le llega su aviso solo.',li:['Ajuste masivo con redondeo: +10 % a todo y listo.','Asigna planes y descuentos a un socio, a un grupo o a todos.','Elige a quién le llega cada aviso automático.']};
+PSCR.planes=function(){const U=ppU(),S=ppS(),k=U.aSec;let b='';
+ if(k==='planes')b=ppTypesOn().map(t=>{const L=S.L.filter(x=>x.ty===t[0]);return L.length?aDay(t[1])+`<div class="a-card" style="padding:4px 12px">${L.map(x=>`<div class="rp-ali pp-ar ${x.on?'':'off'}"><div style="flex:1;min-width:0" onclick="ppEdit('${x.id}')"><b>${esc(x.n)}</b><small>${esc(ppDet(x))}${x.s?' · '+x.s+' socios':''}</small></div><span class="v mono">${ppPrice(x)}${x.nw?`<small style="display:block;color:${C.amber};font-size:10.5px">${money(x.nw)} el ${x.since}</small>`:''}</span><button class="toggle sm ${x.on?'on':''}" aria-label="Activar" onclick="ppTog('${x.id}')"></button></div>`).join('')}</div>`:''}).join('')+`<div class="nacts"><button class="a-btn out" onclick="ppTypes()">${ic('sliders',15)}Formas de cobro</button><button class="a-btn out" onclick="ppAsg({})">${ic('swap',15)}Asignar</button></div>`;
+ else if(k==='precios'){const ch=ppChanges(),L=S.L.filter(x=>x.on&&x.ty!=='desc');b=`<div class="a-card pp-amass"><div class="a-lbl">Ajuste masivo</div><div class="pp-stp"><button onclick="ppS().pct=Math.max(-50,ppS().pct-1);pRefresh()" aria-label="Menos">−</button><b class="mono">${ppPctTxt(S.pct)}</b><button onclick="ppS().pct=ppS().pct+1;pRefresh()" aria-label="Más">+</button></div>
+  <div class="pp-ars"><select onchange="ppS().scope=this.value">${[['all','A todos'],...ppTypesOn().filter(t=>t[0]!=='desc').map(t=>[t[0],t[1]])].map(([v,l])=>`<option value="${v}" ${S.scope===v?'selected':''}>${l}</option>`).join('')}</select><select onchange="ppS().rnd=+this.value">${[[0,'Sin redondeo'],[500,'Redondeo $ 500'],[1000,'Redondeo $ 1.000']].map(([v,l])=>`<option value="${v}" ${S.rnd===v?'selected':''}>${l}</option>`).join('')}</select></div><button class="nmini" style="width:100%;justify-content:center;margin-top:8px;height:38px" onclick="ppMass()">Aplicar</button></div>
+  ${aDay('Precios')}<div class="a-card" style="padding:4px 12px">${L.map(x=>{const nv=S.dr[x.id]??x.p;return `<div class="rp-ali" onclick="ppAPr('${x.id}')"><div style="flex:1;min-width:0"><b>${esc(x.n)}</b><small>${x.s?x.s+' socios':'Sin socios'}${x.nw?' · programado '+money(x.nw):''}</small></div><span class="v mono" style="text-align:right">${nv!==x.p?`<s style="color:${C.dim};font-size:11px">${money(x.p)}</s><br><b style="color:${C.lime}">${money(nv)}</b>`:money(x.p)}</span></div>`}).join('')}</div>
+  <label class="cj-fl2 pp-asince"><span>Rige desde</span><select onchange="ppS().since=this.value">${PP_SINCE.map(([v,l])=>`<option value="${v}" ${S.since===v?'selected':''}>${l}</option>`).join('')}</select></label>
+  ${ch.length?`<div class="nacts"><button class="a-btn out" onclick="ppS().dr={};pRefresh()">Descartar</button><button class="a-btn" onclick="ppReview()">PUBLICAR ${ch.length}</button></div>`:`<div style="color:${C.dim};font-size:12px;margin-top:10px">Tocá un plan para cambiar su precio, o usá el ajuste masivo.</div>`}`}
+ else b=`<div style="color:${C.dim};font-size:12px;margin:10px 2px">Salen solos. Tocá uno para elegir a quién le llega.</div><div class="a-card" style="padding:4px 12px">${ppR().map(r=>`<div class="rp-ali"><div class="ic">${ic(r.i,14)}</div><div style="flex:1;min-width:0" onclick="ppRuleEd('${r.id}')"><b>${r.n}</b><small>${esc(r.x)}</small></div><button class="toggle sm ${r.on?'on':''}" aria-label="Prender" onclick="ppRule('${r.id}').on=ppRule('${r.id}').on?0:1;pRefresh()"></button></div>`).join('')}</div>`;
+ return pTop('Planes y precios',`<button class="nbtn" aria-label="Plan nuevo" onclick="ppEdit()">${ic('plus',17)}</button>`)+`<div class="nchips">${[['planes','Planes'],['precios','Precios'+(ppChanges().length?' · '+ppChanges().length:'')],['avisos','Avisos']].map(([v,l])=>`<button class="${k===v?'':'off'}" onclick="ppU().aSec='${v}';pRefresh()">${l}</button>`).join('')}</div>${b}`};
+function ppAPr(id){const x=ppPl(id),nv=ppS().dr[id]??x.p;aSheet(`<div class="cj-sh pp-sh"><h3 class="cj-h">${esc(x.n)}</h3><p class="cj-p">Precio actual ${money(x.p)}${x.s?' · '+x.s+' socios':''}</p><label class="cj-fl2"><span>Precio nuevo</span><div class="pp-in"><i>$</i><input id="ppAp" inputmode="numeric" value="${nf.format(nv)}" onfocus="this.select()"></div></label><div class="cj-acts">${ppB('Cancelar','aClose()')}${ppB('Listo',`aClose();ppDr('${id}',$('#ppAp').value)`,1)}</div></div>`)}
+P_JUMPS.splice(Math.max(0,P_JUMPS.indexOf('caja')>=0?P_JUMPS.indexOf('caja'):P_JUMPS.indexOf('perfil')),0,'planes');
+{const R=renderProfeStage;renderProfeStage=function(sub){const keep=P_JUMPS.slice(),own=route().mode==='duenoapp';if(!own){const i=P_JUMPS.indexOf('planes');if(i>=0)P_JUMPS.splice(i,1)}if(!own&&sub==='planes')sub='inicio';const h=R(sub);P_JUMPS.length=0;P_JUMPS.push(...keep);return h}}
+{const PP=PSCR.perfil;PSCR.perfil=function(){const h=PP();return pOwner()?h.replace('<div class="a-card a-list">',`<div class="a-card a-list">${aIt('tag','Planes y precios','Formas de cobro, precios y avisos',"go('#duenoapp-planes')")}`):h}}
+
+/* ---------- App y web del alumno: su plan, el aviso de aumento y planes para contratar ---------- */
+function ppMine(){const S=ppS(),a=S.asg[1]||{},x=ppPl(a.pl)||S.L.find(y=>y.on&&y.ty!=='desc');return x}
+{const CU=ASCR.cuota;ASCR.cuota=function(){let h=CU();const x=ppMine();if(!x)return h;
+ if(x.pl!=='libre'){h=h.split(PLANS.libre.name).join(esc(x.n)).split(money(PLANS.libre.price)).join(money(x.p))}
+ const note=x.nw?`<div class="a-card pp-anote"><span style="color:${C.amber}">${ic('tag',18)}</span><div><b>Desde el ${x.since} tu plan pasa a ${money(x.nw)}</b><small>Hoy pagás ${money(x.p)}. Te avisamos con tiempo, como siempre.</small></div></div>`:'';
+ const L=ppSellable().filter(y=>y.app&&y!==x&&y.ty!=='matri');
+ const more=L.length?`<div class="a-row" style="justify-content:space-between;margin:14px 2px 6px"><span class="a-lbl">Otros planes</span><span style="color:${C.dim};font-size:12px">Se pagan desde la app</span></div><div class="a-card" style="padding:4px 12px">${L.map(y=>`<div class="rp-ali" onclick="ppBuy('${y.id}')"><div style="flex:1;min-width:0"><b>${esc(y.n)}</b><small>${esc(ppDet(y))}</small></div><span class="v mono">${money(y.p)}</span></div>`).join('')}</div>`:'';
+ const i=h.indexOf('<div class="a-card a-list"><div class="a-lbl" style="margin-bottom:4px">Historial de pagos');
+ const j=h.indexOf('</div></div>',h.indexOf('Plan actual'));
+ if(j>0)h=h.slice(0,j+12)+note+h.slice(j+12);
+ return i>0?h.replace('<div class="a-card a-list"><div class="a-lbl" style="margin-bottom:4px">Historial de pagos',more+'<div class="a-card a-list"><div class="a-lbl" style="margin-bottom:4px">Historial de pagos'):h+more}}
+function ppBuy(id){const y=ppPl(id);ppLay(`<h3 class="cj-h">${esc(y.n)}</h3><p class="cj-p">${esc(ppDet(y))}</p><div class="cj-gr"><div><small>Precio</small><b>${money(y.p)}</b><span>${ppPer(y)}</span></div><div><small>${y.ty==='packc'||y.ty==='packi'?'Vencimiento':'Empieza'}</small><b>${y.ty==='packc'||y.ty==='packi'?(y.d?y.d+' días':'No vence'):'Hoy'}</b></div></div>
+ <div class="cj-ok">${ic('info',14)} ${ppT(y.ty)[4]&&ppT(ppMine().ty)[4]?'Reemplaza tu plan actual cuando venza.':'Se suma a tu plan actual.'} La factura te llega por WhatsApp.</div>
+ <div class="cj-acts">${ppB('Cancelar','ppClose()')}<button class="a-btn mp" onclick="ppClose();toast('¡Pago aprobado! ${esc(y.n).replace(/'/g,'')} ya está en tu cuenta')">Pagar con Mercado Pago</button></div>`)}
+if(BDK['alumno-web']&&BDK['alumno-web'].w.cuota){const W=BDK['alumno-web'].w.cuota,R0=W.r;W.r=function(){let h=R0.call(this);const x=ppMine();if(x&&x.nw)h=h.replace(/<\/div>\s*$/,`<div class="pp-wnote">${ic('tag',13)} Desde el ${x.since} tu plan pasa a ${money(x.nw)}</div></div>`);return h}}
+
+/* ---------- Conexiones: menú, permisos, Configuración, Mensajes, Cobranzas ---------- */
+(()=>{const ad=NAV.find(g=>g.g==='Administración');const i=ad.items.findIndex(x=>x[0]==='cobros');ad.items.splice(i+1,0,['planes','Planes y precios','tag',{hideFor:['profe','nutri','kine'],isNew:true}])})();
+CF_RES.splice(CF_RES.findIndex(r=>r[0]==='cobros')+1,0,['planes','Planes y precios','','planes','vceba',0,'descuentos y precios especiales']);
+CF_RG[0][1].splice(CF_RG[0][1].indexOf('cobros')+1,0,'planes');
+CF_DEF.recepcion.planes='v';
+if(state.cf){state.cf.perm.recepcion=state.cf.perm.recepcion||{};if(!('planes' in state.cf.perm.recepcion))state.cf.perm.recepcion.planes='v';if(state.cf.perm.enc&&!('planes' in state.cf.perm.enc))state.cf.perm.enc.planes='v'}
+{const F=cfS;cfS=function(){const had=!!state.cf,C=F();if(!had&&C.perm.enc&&!('planes' in C.perm.enc))C.perm.enc.planes='v';return C}}
+/* Configuración: "¿Cómo te pagan?" arma las formas de cobro */
+{const q=CF_Q.find(x=>x.k==='cobro');if(q)q.o.push(['periodo','Abono trimestral o anual',''],['ingresos','Pack de ingresos a la sala',''],['pase','Pase diario o semanal',''])}
+const PP_FROM_CF={cuota:'mensual',packs:'packc',suelta:'clase',periodo:'periodo',ingresos:'packi',pase:'pase'};
+{const A=cfWzApply;cfWzApply=function(){const a=JSON.parse(JSON.stringify(cfS().wz.a));const r=A.apply(this,arguments);const biz=a.biz||state.biz,b0=state.biz;state.biz=biz;const S=ppS(),want=a.cobro.map(c=>PP_FROM_CF[c]).filter(Boolean);
+ Object.values(PP_FROM_CF).forEach(t=>{const L=S.L.filter(x=>x.ty===t);if(want.includes(t)){if(L.length&&!L.some(x=>x.on))L.forEach(x=>x.on=1);else if(!L.length)S.tyOn=[...new Set([...(S.tyOn||[]),t])]}else{L.forEach(x=>{if(!x.s)x.on=0});S.tyOn=(S.tyOn||[]).filter(k=>k!==t)}});state.biz=b0;return r}}
+/* Mensajes › Automáticos muestra los avisos de precios (son los mismos) */
+{const M=mgS;mgS=function(){const S=M();if(!S._pp){S._pp=1;S.R.push(...ppR())}return S}}
+{const F=mgFillVars;mgFillVars=function(t){return F(t.replace(/\{plan\}/g,'Pase Libre Musculación').replace(/\{precio_actual\}/g,money(38000)).replace(/\{precio_nuevo\}/g,money(41800)).replace(/\{desde\}/g,'el 01/01'))}}
+/* Cobranzas: acceso directo */
+{const CB=OWNER.cobros;OWNER.cobros=function(){return CB().replace('<button class="btn pri" onclick="openCobro(2)">',`<a class="btn" href="#dueno-planes">${ic('tag')}Planes y precios</a><button class="btn pri" onclick="openCobro(2)">`)}}
+
+document.head.insertAdjacentHTML('beforeend',`<style>
+.pp-q{flex:1;min-width:0;max-width:24rem}.pp-q input{min-width:0;width:100%}
+.pp-chips{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.pp-chips::-webkit-scrollbar{display:none}.pp-chips .adchip{flex:none;gap:5px}
+.pp-cnt{font-style:normal;background:var(--primary);color:#0B0B0F;border-radius:8px;padding:0 6px;font-size:11px;line-height:16px}
+.pp-page .exb[disabled]{opacity:.45;cursor:default}
+.pp-kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}.pp-kp .hs-k i{display:block;margin:0}
+.pp-tf{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px}.pp-tf::-webkit-scrollbar{display:none}.pp-tf .adchip{flex:none}
+.pp-g{margin-bottom:12px}.pp-g h6{display:flex;align-items:baseline;gap:10px;margin:0 0 6px 2px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}.pp-g h6 span{text-transform:none;letter-spacing:0;font-weight:400;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-r{display:grid;grid-template-columns:28px minmax(0,1fr) 20px 90px 160px 34px;gap:10px;align-items:center;min-height:50px;padding:5px 14px;border-bottom:1px solid var(--line)}.pp-r:last-child{border-bottom:0}.pp-r:hover{background:rgba(255,255,255,.02)}
+.pp-r .ico{width:28px;height:28px;border-radius:8px;background:var(--field);display:grid;place-items:center;color:var(--fg2)}.pp-r .t{min-width:0;cursor:pointer}.pp-r .t b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pp-r .t small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-r .pp-ap{color:var(--muted);display:grid;place-items:center}.pp-r .pp-n{font-size:12.5px;color:var(--fg2);text-align:right;white-space:nowrap}.pp-r .pp-pr{text-align:right;min-width:0}.pp-r .pp-pr b{display:block;font-size:14.5px}.pp-r .pp-pr small{display:block;font-size:11px;color:var(--muted);white-space:nowrap}.pp-r .pp-pr em{font-style:normal;color:var(--warning)}
+.pp-r.off .t,.pp-r.off .pp-pr,.pp-r.off .pp-n{opacity:.45}
+.pp-off{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);padding:4px 2px}.pp-off>span{flex:1;min-width:0}.pp-off svg{flex:none}
+.pp-mass{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:10px}.pp-mass .hs-pick{width:auto;height:34px;font-size:13px;flex:none}.pp-ml{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--fg2);font-weight:600;white-space:nowrap}.pp-sp{flex:1}
+.pp-in{display:inline-flex;align-items:center;gap:4px;height:34px;border:1px solid var(--line2);border-radius:9px;background:var(--field);padding:0 8px;width:84px}.pp-in input{background:none;border:0;color:var(--fg);font:inherit;font-family:var(--mono);font-size:13.5px;width:100%;min-width:0;outline:0;text-align:right;height:100%;padding:0}.pp-in i{font-style:normal;color:var(--muted);font-size:12.5px}
+.cj-fl2 .pp-in{width:100%;height:40px;border-radius:10px}.cj-fl2 .pp-in input{text-align:left;border:0!important;background:none!important;height:100%!important;padding:0!important}.pp-ro{opacity:.6}
+.pp-pin{width:118px}.pp-tbl tr.chg td{background:rgba(200,241,53,.035)}.pp-tbl td{vertical-align:middle}.pp-tbl .pill{font-family:var(--sans)}
+.pp-foot{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.pp-foot.on{border-color:rgba(200,241,53,.4);box-shadow:0 -8px 24px rgba(0,0,0,.35)}.pp-foot>div{flex:1;min-width:14rem}.pp-foot b{display:block;font-size:14px}.pp-foot small{display:block;font-size:12px;color:var(--muted)}.pp-foot .hs-pick{width:auto;height:36px;font-size:13px;flex:none}.pp-foot .btn{height:38px}
+.pp-hist{padding-bottom:4px}
+.pp-af{display:flex;gap:8px;align-items:center;margin-bottom:10px;min-width:0}.pp-af>.hs-pick{width:auto;height:36px;font-size:13px;flex:none;max-width:16rem}.pp-grs{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1}.pp-grs::-webkit-scrollbar{display:none}.pp-grs .adchip{flex:none}.pp-dash{border-style:dashed;gap:4px}
+.pp-selb{display:flex;align-items:center;gap:8px;padding:8px 12px;margin-bottom:10px;border:1px solid rgba(200,241,53,.4);background:rgba(200,241,53,.06);border-radius:12px;flex-wrap:wrap}.pp-selb b{font-size:13.5px;margin-right:4px}
+.pp-tbl input[type=checkbox]{accent-color:var(--primary);width:16px;height:16px}
+.pp-tys{display:grid;gap:6px}.pp-ty{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--line2);border-radius:12px}.pp-ty.on{border-color:rgba(200,241,53,.35)}.pp-ty>div{flex:1;min-width:0}.pp-ty b{display:block;font-size:13.5px}.pp-ty small{display:block;font-size:12px;color:var(--muted);line-height:1.35}.pp-ty .ico{width:30px;height:30px;border-radius:9px;background:var(--field);display:grid;place-items:center;color:var(--fg2);flex:none}.pp-ty.on .ico{color:var(--primary)}
+.pp-tsel,.pp-aud{display:flex;flex-wrap:wrap;gap:6px}.pp-tsel button,.pp-aud button{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:9px;border:1px solid var(--line2);font-size:12.5px;font-weight:600;color:var(--fg2)}.pp-tsel button.on,.pp-aud button.on{border-color:rgba(200,241,53,.55);background:rgba(200,241,53,.1);color:var(--primary)}.pp-tsel button[disabled]:not(.on){opacity:.4}.pp-more{border-style:dashed!important}
+.pp-f2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:0 10px}.pp-acts{display:flex;flex-wrap:wrap;gap:6px}
+.pp-chl{display:grid;gap:4px;margin-bottom:10px;max-height:34vh;overflow:auto}.pp-chl>div{display:grid;grid-template-columns:minmax(0,1fr) auto 64px;gap:10px;align-items:center;font-size:13px;padding:6px 10px;border-radius:9px;background:var(--field)}.pp-chl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pp-chl .pill{font-style:normal;font-size:11px;padding:2px 7px;justify-self:end}
+.pp-md .mg-prv,.pp-sh .mg-prv{margin-top:4px}.pp-md .mg-fl{display:flex;gap:6px;align-items:center;margin-top:10px}
+.pp-wnote{display:flex;gap:6px;align-items:center;margin-top:10px;font-size:12px;color:var(--warning)}
+/* app */
+.pp-sh .pp-tsel button,.pp-sh .pp-aud button{border-color:#3F3F46;color:#A1A1AA}.pp-sh .pp-tsel button.on,.pp-sh .pp-aud button.on{color:var(--primary);border-color:rgba(200,241,53,.55)}.pp-sh .pp-in{background:#0B0B0F;border-color:#27272A}.pp-sh .pp-in input{color:#FAFAFA}.pp-sh .pp-ty{border-color:#27272A}.pp-sh .pp-ty b{color:#FAFAFA}.pp-sh .pp-chl>div{background:#0B0B0F;color:#E4E4E7}.pp-sh .pp-f2{grid-template-columns:1fr}.pp-sh .adchip{border-color:#3F3F46}.pp-sh .cj-res small{color:#A1A1AA}
+.pp-ar{gap:8px}.pp-ar.off b,.pp-ar.off .v{opacity:.45}.pp-ar .v{font-size:13px;color:#FAFAFA;text-align:right;white-space:nowrap}
+.pp-amass{padding:12px 14px}.pp-stp{display:flex;align-items:center;justify-content:space-between;margin-top:8px}.pp-stp button{width:44px;height:38px;border-radius:10px;border:1px solid #3F3F46;color:#FAFAFA;font-size:20px}.pp-stp b{font-size:24px;color:#FAFAFA}
+.pp-ars{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.pp-ars select,.pp-asince select{height:36px;border-radius:10px;background:#0B0B0F;border:1px solid #27272A;color:#FAFAFA;font:inherit;font-size:12.5px;padding:0 8px;width:100%}
+.pp-asince{margin-top:12px}.pp-asince>span{color:#71717A}
+.pp-anote{display:flex;gap:10px;align-items:center;border-color:rgba(245,158,11,.35)!important}.pp-anote b{display:block;color:#FAFAFA;font-size:13.5px}.pp-anote small{display:block;color:#A1A1AA;font-size:12px;margin-top:2px}
+@media(max-width:1100px){.pp-kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.pp-page .exb .lbl{display:none}.pp-page .exb.pri .lbl{display:inline}.pp-tbl .hm{display:none}.pp-r{grid-template-columns:28px minmax(0,1fr) 72px 104px 34px}.pp-r .pp-ap{display:none}}
+@media(max-width:640px){.pp-page .exb.pri .lbl{display:none}.pp-kp{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.pp-kp .hs-k{padding:6px 9px}.pp-kp .hs-k b{font-size:15px}.pp-kp .hs-k small{font-size:10px}
+ .pp-r{grid-template-columns:minmax(0,1fr) auto 34px;padding:6px 10px;gap:8px}.pp-r .ico,.pp-r .pp-n{display:none}.pp-g h6 span{display:none}
+ .pp-mass{gap:6px}.pp-mass .pp-sp{display:block;flex-basis:100%;height:0}.pp-mass .hs-pick{flex:1 1 40%;min-width:0}.pp-mass .pp-rnd{display:none}.pp-mass .pp-in{width:72px}
+ .pp-tbl td,.pp-tbl th{padding:7px 6px;font-size:12.5px}.pp-tbl .hx{display:none}.pp-page .card.np{overflow-x:auto}.pp-pin{width:104px}.pp-foot>div{min-width:100%}.pp-foot .hs-pick{flex:1 1 100%;min-width:0}.pp-foot .btn{flex:1}.pp-mlt{display:none}.pp-cl{display:none}.pp-tbl .btn.sm{padding:0 8px}
+ .pp-md .cj-seg button{font-size:12px;padding:0 4px}
+ .pp-af{flex-wrap:wrap}.pp-af>.hs-pick{flex:1;max-width:none}.pp-grs{flex-basis:100%}.pp-grs .pp-ml{display:none}.pp-f2{grid-template-columns:1fr}.pp-chl>div{grid-template-columns:minmax(0,1fr) auto}.pp-chl .pill{display:none}}
+</style>`);
 
 /* ============ Cuenta personal gratis (2026-12-18): el alumno autodidacta y un historial que lo acompaña de gym en gym ============
    Una cuenta por persona. El historial es del usuario; cada gym donde se anota lo ve mientras dure el vínculo y solo lo que él elige.
