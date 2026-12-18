@@ -7073,6 +7073,89 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 @media(max-width:760px){.so-wcols{grid-template-columns:1fr}.so-lv{grid-template-columns:1fr}.so-tbl th:first-child,.so-tbl td:first-child{display:none}.so-tbl input{width:48px}.so-winv{flex-wrap:wrap}.so-winv .btn{width:100%;justify-content:center}}
 </style>`);
 
+
+/* ============ Cuenta gratis con la MISMA estructura que la app del alumno (Hernan 2026-12-18) + ficha del gym en el perfil ============ */
+const SO_TABS=[['inicio','Inicio','home'],['rutina','Mi Rutina','clip'],['salud','Salud','heart'],['progreso','Progreso','trend'],['cuenta','Perfil','user']];
+SO_SCREENS.rutina={t:'Mi Rutina',k:'Igual que en el gimnasio',h:'LA MISMA PANTALLA QUE USA EL ALUMNO DEL GYM',p:'Mi Rutina, Modo Vivo, Salud, Progreso y Perfil están en el mismo lugar y se ven igual que en la app del alumno de un gimnasio. Cuando se anote en uno, ya conoce la app.',li:['Arriba: sus otras rutinas y el editor.','Lo único que cambia: no tiene Clases ni cuota hasta que se anota en un gym.']};
+SO_SCREENS.vivo={t:'Modo Vivo',k:'Igual que en el gimnasio',h:'EL MISMO MODO VIVO DEL ALUMNO',p:'Un ejercicio por pantalla, botones grandes, “SERIE HECHA” y el descanso sugerido: idéntico al de la app del alumno del gimnasio.',li:['Por defecto anota kilos y repeticiones.','En Perfil puede activar el Modo RIR (avanzado).','Funciona sin señal y todo queda en su historial.']};
+SO_SCREENS.rutinas={...SO_SCREENS.rutinas,t:'Mis rutinas'};
+SO_SCREENS.cuenta={...SO_SCREENS.cuenta,t:'Perfil'};
+SO_JUMPS.length=0;SO_JUMPS.push('alta','dni','seguridad','inicio','rutina','vivo','rutinas','armar','nutricion','kine','progreso','invitacion','cuenta','salir');
+/* pantallas del alumno, con lo propio de la cuenta gratis */
+function soA(k){const a=state.a;if(['rutina','progreso'].includes(k)){a.tab=k;a.screen=null}else a.screen=k;let h=ASCR[k]();
+ if(k==='rutina')h=h.replace(`<div class="a-h1">Mi Rutina</div><div class="a-sub">${ROUTINE.name} · ${ROUTINE.coach}</div>`,`<div class="ntop"><div class="a-h1" style="margin:0">Mi Rutina</div><span style="flex:1"></span><button class="nbtn" aria-label="Mis rutinas" onclick="go('#solo-rutinas')">${ic('list',17)}</button><button class="nbtn" aria-label="Editar la rutina" onclick="soS().rut=0;soS().draft=0;go('#solo-armar')">${ic('edit',17)}</button></div><div class="a-sub">${ROUTINE.name} · armada por vos</div>`).replace(/<button class="a-btn sec"[^>]*>[\s\S]*?Escanear QR de una máquina<\/button>/,'').replace('Adaptada por tu lesión de hombro','Marcaste tu hombro para cuidar').replace(/Bloque de recuperación · \d+ de \d+ sesiones/,'Tus ejercicios del hombro');
+ if(k==='progreso'){const c=soSrcCount();h+=`<div class="a-card"><div class="a-lbl">Dónde entrenaste (9 meses)</div><div class="so-where">${Object.entries(c).map(([n,v])=>`<div><span class="so-src ${n==='Box Norte'?'bn':''}">${n==='Por su cuenta'?'Por tu cuenta':n}</span><b class="mono">${v}</b></div>`).join('')}</div><div style="color:${C.dim};font-size:11.5px;margin-top:8px">Tu historial es tuyo: te acompaña si cambiás de gimnasio.</div></div>`}
+ return h}
+SOSCR.rutina=()=>soA('rutina');SOSCR.vivo=()=>soA('vivo');SOSCR.progreso=()=>soA('progreso');
+const SO_AGO=aGo;aGo=function(k){if(route().mode==='solo'){const m={perfil:'cuenta',lesiones:'kine',salud:'kine',inicio:'inicio',clases:'inicio',cuota:'cuenta'};if(k==='vivo')state.a.live=state.a.live||null;go('#solo-'+(m[k]||k))}else SO_AGO(k)};
+const SO_ASC=aScreen;aScreen=function(k){if(route().mode!=='solo')return SO_ASC(k);return (SOSCR[k]||(()=>soA(k)))()};
+/* Inicio con el mismo encabezado y las mismas tarjetas del alumno */
+SOSCR.inicio=function(){const S=soS(),dn=Object.keys(S.meals).length,kd=Object.keys(S.kdone).length;
+ return `<div class="ntop"><div class="a-h1" style="margin:0">Hola, Sofía 👋</div><span style="flex:1"></span><button class="nbtn" aria-label="Avisos" onclick="soBell()">${ic('bell',18)}${S.inv&&!S.linked?'<i class="ndot"></i>':''}</button><button class="nbtn" aria-label="Personalizar" onclick="toast('Elegís qué ver en tu inicio y en qué orden, igual que en la app del gym')">${ic('sliders',18)}</button></div><div class="a-sub">${TODAY.label}</div>
+ ${S.inv&&!S.linked?`<div class="a-card so-inv" onclick="go('#solo-invitacion')"><div class="a-row"><div class="so-gav">${ini(SO_GYM())}</div><div style="flex:1;min-width:0"><b>${SO_GYM()} te sumó como socia</b><small>Vinculá tu cuenta y tu historial aparece en el gym. Vos elegís qué ve.</small></div>${ic('chevr',16)}</div></div>`:''}
+ ${BDK['alumno-app'].w.hoy.r()}
+ ${BDK['alumno-app'].w.racha.r()}
+ <div class="a-card a-list">${aIt('heart',`Ejercicios del hombro: ${kd} de ${SO_KEX.length}`,`Dolor de hoy ${S.pain}/10 · bajando`,"go('#solo-kine')",C.sky)}${aIt('apple',`Comidas de hoy: ${dn} de 4`,'Próxima: merienda · yogur con granola',"go('#solo-nutricion')",C.lime)}</div>
+ ${BDK['alumno-app'].w.progreso.r()}`};
+/* Salud y Perfil con la cabecera del alumno */
+const SO_SAL=soSalud;soSalud=function(sec){return SO_SAL(sec).replace(/^<div class="ntop">[\s\S]*?>SR<\/button><\/div>/,'').replace(/(<div class="pseg"[\s\S]*?<\/button><\/div>)/,`$1<div class="a-h1" style="margin-top:10px">${sec==='nut'?'Nutrición':'Kinesiología'}</div><div class="a-sub">${sec==='nut'?'Tu plan de comidas, armado por vos':'Tu recuperación, cargada por vos'}</div>`)};
+const SO_CTA=SOSCR.cuenta;SOSCR.cuenta=function(){const S=soS();let h=SO_CTA();
+ h=h.replace(/^<div class="ntop">[\s\S]*?<\/button><\/div>/,'');
+ h=h.replace(/<div class="a-row" style="margin-top:10px;gap:12px">[\s\S]*?Cuenta gratis<\/span><\/div><\/div>/,`<div style="display:flex;gap:14px;align-items:center;margin-top:6px"><div class="av lime" style="width:58px;height:58px;font-size:20px">SR</div><div><div style="font-size:20px;font-weight:800;color:#FAFAFA">${SO_ME.n}</div><div class="a-sub">DNI ${SO_ME.dni} · ${S.linked?SO_GYM():'Cuenta gratis'}</div><div style="color:${C.green};font-size:11.5px">${ic('checkc',12)} Mail verificado · DNI verificado ${S.ren?'con RENAPER':'en Box Norte'}</div></div></div>`);
+ h=h.replace(/<div class="pday">Cómo entrenás<\/div>[\s\S]*?<div class="pday">Mis datos<\/div>/,`<div class="a-card"><div class="a-row"><div style="flex:1"><b style="color:#FAFAFA;font-size:14px">Modo RIR</b><div style="color:${C.muted};font-size:12px;line-height:1.4;margin-top:2px">Además de kilos y repes, anotás cuántas repeticiones te quedaban en cada serie. Recomendado si sos avanzado o buscás progresar.</div></div><button class="toggle ${S.rir?'on':''}" aria-label="Modo RIR" onclick="soS().rir=!soS().rir;render();toast(soS().rir?'Modo RIR activado: lo vas a ver en Modo Vivo':'Modo simple: solo kilos y repeticiones')"></button></div><div style="font-size:11.5px;color:${C.dim};margin-top:8px">Por defecto: solo kilos y repeticiones.</div></div><div class="pday">Mis datos</div>`);
+ return h};
+/* el estado del Modo RIR de Sofía no pisa el de Carlos */
+function soRirSwap(mode){if(mode==='solo'){if(state._aRir==null)state._aRir=state.a.rir;state.a.rir=!!soS().rir}else if(state._aRir!=null){state.a.rir=state._aRir;state._aRir=null}}
+/* escenario: mismas pestañas y barra que el alumno; el Modo Vivo va a pantalla completa */
+renderSoloStage=function(sub){const cur=SO_SCREENS[sub]?sub:'inicio',sc=SO_SCREENS[cur];
+ const tab={rutinas:'rutina',armar:'rutina',vivo:'rutina',entrenar:'rutina',nutricion:'salud',kine:'salud',invitacion:'cuenta',salir:'cuenta',dni:'cuenta',seguridad:'cuenta'}[cur]||cur;
+ const noTab=cur==='alta'||cur==='vivo'||(cur==='dni'&&soS().dniMode!=='ver');
+ return `<div class="stage"><div class="explain"><div class="kicker">${sc.k}</div><h2>${sc.h}</h2><p>${sc.p}</p><ul>${sc.li.map(l=>`<li>${ic('checkc')}${l}</li>`).join('')}</ul></div>
+ <div class="phone"><div class="scr"><div class="island"></div><div class="sbar"><span>17:20</span><span class="icons">${ic('wifi',15)}<span class="bat"><i></i></span></span></div><div class="view" id="aview">${SOSCR[cur]()}</div>
+ ${noTab?'':`<nav class="tabbar">${SO_TABS.map(([k,l,i])=>`<button class="${tab===k?'on':''}" onclick="go('#solo-${k==='salud'?(soS().sec==='kin'?'kine':'nutricion'):k}')">${ic(i)}${l}</button>`).join('')}</nav>`}<div class="homebar"></div><div id="alayer"></div></div></div>
+ <div class="jump"><h6>Recorrido · cuenta gratis</h6>${SO_JUMPS.map((k,i)=>`<button class="${cur===k?'on':''}" onclick="${k==='vivo'?'state.a.live=null;':''}go('#solo-${k}')"><span class="n">${pad(i+1)}</span>${SO_SCREENS[k].t}</button>`).join('')}
+ <div class="note" style="margin-top:10px">${ic('info',16)}<div>Misma distribución que la app del alumno del gimnasio: cuando Sofía se anote en uno, ya conoce las pantallas. Datos ficticios.</div></div></div></div>`};
+const SO_R2=render;render=function(){const {mode,sub}=route();soRirSwap(mode);if(mode==='alumno'&&sub==='migym')state.a.tab='perfil';SO_R2();if(mode==='solo'&&typeof aAfter==='function')aAfter()};
+
+/* ---------- Alumno: sin ocupación en vivo en el inicio; ficha del gym desde el perfil ---------- */
+(()=>{const d=BDK['alumno-app'].def,i=d.indexOf('ocupacion');if(i>=0)d.splice(i,1);delete BDK['alumno-app'].w.ocupacion;if(BDK['alumno-web']){const dw=BDK['alumno-web'].def,j=dw.indexOf('ocupacion');if(j>=0)dw.splice(j,1);delete BDK['alumno-web'].w.ocupacion}
+ if(A_SCREENS.inicio)A_SCREENS.inicio.li=A_SCREENS.inicio.li.filter(l=>!/Ocupación/.test(l)).concat(['La ocupación del gym ya no está acá: se ve en Perfil, tocando su gimnasio.'])})();
+function gfS(){return state.gf||(state.gf={dir:'Honduras 4850, Palermo',wa:'11 5555-0101',occ:true,cls:true,h:[['Lunes a viernes','07:00','23:00'],['Sábados','09:00','18:00'],['Domingos y feriados','','']],note:'El 24 y 31/12 cerramos a las 18:00.'})}
+A_SCREENS.migym={t:'Mi gimnasio',k:'Desde su perfil',h:'HORARIOS, CLASES Y OCUPACIÓN DE SU GYM',p:'La ocupación en vivo salió del inicio: ahora está en la ficha de su gimnasio, con los horarios y las clases de hoy. Todo lo carga y lo edita el dueño.',li:['Se abre desde Perfil, tocando su gimnasio.','El dueño elige qué mostrar en Configuración › Ficha del gym.']};
+ASCR.migym=function(){const G=gfS(),occ=G.occ?aPiece(A_OLD_INICIO(),'<div class="a-card"><div class="a-row" style="justify-content:space-between"><span class="a-lbl" style="display:flex;gap:6px;align-items:center;color:'+C.green,'<div class="a-card" style="border-color:rgba(200,241,53,.25)'):'';
+ const L=G.cls?aCls().filter(c=>c.day==='hoy'&&c.h>='17:20').slice(0,5):[];
+ return `<div class="ntop"><button class="nbtn" aria-label="Volver" onclick="aGo('perfil')">${ic('chevl',18)}</button><div class="a-h1" style="margin:0">${GYM.name}</div></div>
+ <div class="a-card"><div class="a-row" style="justify-content:space-between"><div><b style="color:#FAFAFA">Abierto ahora</b><div style="color:${C.muted};font-size:12px">Hoy hasta las ${G.h[0][2]} h · ${esc(G.dir)}</div></div><span class="pill ok" style="font-size:11px"><span class="dot"></span>Abierto</span></div>
+ <div class="nacts"><button class="a-btn out" onclick="toast('Abre el mapa')">${ic('pin',14)}Cómo llegar</button><button class="a-btn out" onclick="toast('Abre WhatsApp con recepción')">${ic('msg',14)}Recepción</button></div></div>
+ ${occ}
+ <div class="pday">Horarios</div><div class="a-card" style="padding:4px 14px">${G.h.map(([d,a,b])=>`<div class="gf-hr"><span>${d}</span><b class="mono">${a?a+' a '+b:'Cerrado'}</b></div>`).join('')}${G.note?`<div style="color:${C.amber};font-size:12px;padding:8px 0 10px">${ic('info',12)} ${esc(G.note)}</div>`:''}</div>
+ ${G.cls&&has('CLASSES')?`<div class="pday">Clases de hoy</div><div class="a-card" style="padding:4px 14px">${L.length?L.map(c=>`<div class="gf-hr"><span><b class="mono" style="color:#FAFAFA">${c.h}</b> ${dn(c.t)}</span><small>${c.c}</small></div>`).join(''):`<div style="color:${C.muted};font-size:13px;padding:10px 0">No quedan clases hoy.</div>`}</div><button class="a-btn out" style="margin-top:10px;height:42px" onclick="aGo('clases')">${ic('cal',15)}Ver y reservar clases</button>`:''}
+ <div style="color:${C.dim};font-size:11.5px;margin-top:12px">Datos que carga el gimnasio.</div>`};
+const GF_PERF=ASCR.perfil;ASCR.perfil=function(){const h=GF_PERF(),k='<div class="a-card" style="display:flex;gap:12px;align-items:center" onclick="aGo(\'cuota\')">',i=h.indexOf(k);
+ const card=`<div class="a-card" style="display:flex;gap:12px;align-items:center;cursor:pointer" onclick="aGo('migym')"><div class="so-gav">${ini(GYM.name)}</div><div style="flex:1;min-width:0"><b style="color:#FAFAFA">${GYM.name}</b><div style="color:${C.muted};font-size:12px">Mi gimnasio · horarios, clases y ocupación en vivo</div></div><span style="color:${C.green};font-size:11.5px;font-weight:700;display:flex;gap:4px;align-items:center"><span class="dot" style="background:${C.green}"></span>${gfS().occ?'Poco lleno':'Abierto'}</span>${ic('chevr',16)}</div>`;
+ return i<0?card+h:h.slice(0,i)+card+h.slice(i)};
+/* Web del alumno: la ficha en Mi cuenta */
+if(typeof WSCR!=='undefined'&&WSCR.cuenta){const GF_WC=WSCR.cuenta;WSCR.cuenta=function(){const G=gfS();return GF_WC()+`<div class="wblk" style="padding:18px 0 8px">Mi gimnasio</div><div class="wgrid">${wCard(GYM.name.toUpperCase(),esc(G.dir),`<div class="list">${G.h.map(([d,a,b])=>wRow(wIc('clock'),d,a?a+' a '+b:'Cerrado')).join('')}</div>${G.note?`<p style="color:var(--warning);font-size:13px;margin-top:8px">${esc(G.note)}</p>`:''}`)}${G.occ?wCard('OCUPACIÓN EN VIVO','Desde el molinete',`<div><b class="mono" style="font-size:30px">28</b> <span style="color:var(--muted)">entrenando ahora</span><div style="color:var(--success);font-size:12.5px;font-weight:600;margin-top:4px">Poco concurrido · momento ideal</div></div>`):''}</div>`}}
+/* Dueño: Configuración › Ficha del gym */
+CF_SECS.splice(2,0,['ficha','Ficha del gym']);
+const GF_OPT=cfOptBody;cfOptBody=function(){if(cfS().sec!=='ficha')return GF_OPT();const G=gfS();
+ const sw=(on,h,l)=>`<button class="toggle ${on?'on':''}" aria-label="${l}" onclick="${h}"></button>`;
+ return `<div class="gf-grid"><div class="card"><div class="glbl">Datos y horarios</div>
+ <label class="wfld"><span>Dirección</span><input value="${esc(G.dir)}" onchange="gfS().dir=this.value"></label><label class="wfld"><span>WhatsApp de recepción</span><input value="${esc(G.wa)}" onchange="gfS().wa=this.value"></label>
+ <div class="gf-hed">${G.h.map(([d,a,b],i)=>`<div class="gf-row"><span>${d}</span><input class="mono" value="${a}" placeholder="Cerrado" onchange="gfS().h[${i}][1]=this.value"><span class="m">a</span><input class="mono" value="${b}" placeholder="–" onchange="gfS().h[${i}][2]=this.value"></div>`).join('')}</div>
+ <label class="wfld"><span>Aviso (feriados, cierres)</span><input value="${esc(G.note)}" onchange="gfS().note=this.value"></label></div>
+ <div class="card"><div class="glbl">Qué ven los alumnos en la ficha</div>
+ <div class="gf-sw"><div><b>Ocupación en vivo</b><small>Cuánta gente hay ahora y las horas más llenas, desde el molinete.</small></div>${sw(G.occ,"gfS().occ=!gfS().occ;render()",'Ocupación en vivo')}</div>
+ <div class="gf-sw"><div><b>Clases de hoy</b><small>Las que quedan en el día, con acceso a reservar.</small></div>${sw(G.cls,"gfS().cls=!gfS().cls;render()",'Clases de hoy')}</div>
+ <div class="note" style="margin-top:12px">${ic('phone',16)}<div>Los alumnos la abren desde su Perfil, tocando el gimnasio. La ocupación ya no está en el inicio de la app.</div></div>
+ <div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="btn pri" onclick="toast('Ficha guardada: los alumnos ya la ven así')">${ic('check',15)}Guardar</button></div></div></div>`};
+document.head.insertAdjacentHTML('beforeend',`<style>
+.gf-hr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-top:1px solid rgba(255,255,255,.07);font-size:13px;color:#E4E4E7}.gf-hr:first-child{border-top:0}.gf-hr small{color:#71717A;font-size:12px}.gf-hr b{color:#FAFAFA;font-size:13px}
+.gf-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:start}.gf-hed{margin-top:12px;display:grid;gap:6px}.gf-row{display:grid;grid-template-columns:1fr 84px 16px 84px;gap:6px;align-items:center;font-size:13px}.gf-row input{height:36px;border-radius:9px;background:var(--field);border:1px solid var(--line2);color:var(--fg);text-align:center;min-width:0}.gf-row .m{color:var(--muted);text-align:center}
+.gf-sw{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}.gf-sw:first-of-type{border-top:0}.gf-sw b{display:block;font-size:14px}.gf-sw small{display:block;color:var(--muted);font-size:12.5px}
+@media(max-width:900px){.gf-grid{grid-template-columns:1fr}}
+</style>`);
+
 render();
 </script>
 </body>
