@@ -1,4 +1,4 @@
-# Muestra de GestionGym
+# Muestra de CoreFit
 
 Hay **un solo link** con la última muestra:
 
