@@ -7156,6 +7156,152 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 @media(max-width:900px){.gf-grid{grid-template-columns:1fr}}
 </style>`);
 
+/* ============ Cuenta gratis: buscador de gimnasios cercanos + sueño y actividades (Hernan 2026-12-18) ============ */
+SO_CATS.splice(3,0,['hab','Sueño y actividades','moon','Horas de sueño, cómo te despertaste y lo que hacés fuera del gym (caminar, correr, fútbol…).',0,'el profe y el nutricionista']);
+const SO_CMD={vest:'Vestuarios',duch:'Duchas',lock:'Lockers',est:'Estacionamiento',wifi:'Wi-Fi',aire:'Aire acondicionado',bar:'Bar y kiosco',acc:'Accesible',bici:'Guardabicis',toal:'Toallas'};
+const SO_SRV={sala:'Sala de musculación',cls:'Clases grupales',vivo:'Rutina en la app con Modo Vivo',nut:'Nutricionista',kin:'Kinesiología',pt:'Personal trainer',wod:'WOD del día',rank:'Rankings',prueba:'Clase de prueba gratis'};
+function soDir(){const G=gfS();return [
+ {k:'ps',n:SO_GYM(),t:'Gimnasio',b:'Palermo',d:0.6,r:4.7,nr:214,from:38000,open:true,hasta:G.h[0][2],dir:G.dir,occ:'Poco lleno',
+  plans:[['Pase libre','$ 48.000','por mes · sala y clases'],['3 veces por semana','$ 38.000','por mes · sala'],['Trimestral pase libre','$ 129.000','10 % menos'],['Pase diario','$ 6.000','sala por un día']],
+  cls:[['18:00','Funcional','6 lugares'],['19:00','Spinning','2 lugares'],['19:30','Pilates mat','Completa'],['20:00','Funcional','9 lugares']],
+  maq:['Rack de sentadilla × 4','Prensa 45°','Poleas dobles × 3','Mancuernas hasta 50 kg','Cintas × 10','Bicis de spinning × 20','Remo ergómetro × 4','Smith'],
+  cmd:['vest','duch','lock','wifi','aire','bar','acc'],srv:['sala','cls','vivo','nut','kin','prueba','rank'],
+  pro:[['Laura Gómez','Fuerza e hipertrofia',4.9],['Diego Paz','Funcional y spinning',4.8],['Valeria Pérez','Nutricionista · M.N. 7731',4.9]],
+  rev:[['Julieta M.',5,'Muy limpio y los profes te corrigen la técnica. La app con la rutina es un golazo.','hace 3 días',''],['Tomás R.',4,'Equipamiento muy bueno. De 19 a 20 h se llena bastante.','hace 1 semana','Gracias Tomás: sumamos 2 racks nuevos en enero.'],['Carla S.',5,'La nutri y el profe trabajan juntos, se nota.','hace 2 semanas','']],
+  cat:[['Limpieza',4.8],['Profes',4.9],['Equipamiento',4.6],['Ambiente',4.7],['Precio',4.2]]},
+ {k:'al',n:'Alma Pilates',t:'Estudio',b:'Palermo',d:1.2,r:4.9,nr:96,from:32000,open:true,hasta:'21:00',dir:'Gurruchaga 1730',
+  plans:[['Pack 8 clases','$ 42.000','vence en 30 días'],['Pack 4 clases','$ 24.000','vence en 30 días'],['Clase suelta','$ 7.500','']],
+  cls:[['18:30','Pilates reformer','1 lugar'],['19:30','Pilates reformer','Completa'],['20:30','Yoga','5 lugares']],
+  maq:['Reformer × 8','Cadillac × 2','Chair × 4'],cmd:['vest','duch','wifi','aire','toal'],srv:['cls','prueba'],
+  pro:[['Paula Iturbe','Pilates reformer',5.0],['Ana Ríos','Yoga',4.9]],
+  rev:[['Mora G.',5,'Grupos chicos, te corrigen todo el tiempo.','hace 5 días',''],['Lucía P.',5,'Reservo desde la app y listo.','hace 3 semanas','']],
+  cat:[['Limpieza',5.0],['Profes',5.0],['Equipamiento',4.8],['Ambiente',4.9],['Precio',4.1]]},
+ {k:'ci',n:'Ciclo Spinning',t:'Estudio',b:'Villa Crespo',d:1.8,r:4.5,nr:61,from:28000,open:true,hasta:'22:00',dir:'Thames 520',
+  plans:[['Libre spinning','$ 36.000','por mes'],['Pack 8 clases','$ 28.000','vence en 30 días']],
+  cls:[['19:00','Spinning','4 lugares'],['20:00','Spinning','12 lugares']],
+  maq:['Bicis de spinning × 30'],cmd:['vest','duch','lock','aire'],srv:['cls','rank'],
+  pro:[['Fede Luna','Spinning',4.6]],
+  rev:[['Nico A.',5,'Muy buena música y energía.','hace 2 días',''],['Sol V.',3,'Faltan duchas en hora pico.','hace 1 mes','Estamos sumando 2 duchas en febrero.']],
+  cat:[['Limpieza',4.3],['Profes',4.8],['Equipamiento',4.5],['Ambiente',4.8],['Precio',4.4]]},
+ {k:'bn',n:'Box Norte',t:'Box',b:'Colegiales',d:2.1,r:4.8,nr:132,from:45000,open:true,hasta:'22:00',dir:'Conde 980',was:true,
+  plans:[['Libre CrossFit','$ 55.000','por mes'],['3 veces por semana','$ 45.000','por mes'],['Open box','$ 30.000','sin clase guiada']],
+  cls:[['18:00','CrossFit','3 lugares'],['19:00','Hyrox','Completa'],['20:00','CrossFit','7 lugares']],
+  maq:['Racks × 10','Barras olímpicas × 20','Remo ergómetro × 6','Assault bike × 6','SkiErg × 4','Wall balls y kettlebells'],cmd:['vest','duch','bici','wifi'],srv:['cls','wod','vivo','rank','prueba'],
+  pro:[['Coach Nico','CrossFit y halterofilia',4.9],['Coach Flor','Hyrox',4.8]],
+  rev:[['Sofía R.',5,'Estuve 4 meses: buena comunidad y el coach te arma la fuerza aparte.','sep 2026',''],['Juan C.',4,'Mucha gente en el horario de las 19.','hace 2 semanas','']],
+  cat:[['Limpieza',4.5],['Profes',5.0],['Equipamiento',4.9],['Ambiente',5.0],['Precio',4.0]]},
+ {k:'hi',n:'Hierro Gym',t:'Gimnasio',b:'Villa Crespo',d:2.4,r:4.3,nr:188,from:26000,open:true,hasta:'23:00',dir:'Corrientes 5210',
+  plans:[['Pase libre','$ 32.000','por mes'],['Pase mañana','$ 26.000','de 7 a 14 h']],
+  cls:[],maq:['Racks × 6','Prensa','Poleas × 4','Mancuernas hasta 60 kg','Cintas × 8'],cmd:['vest','duch','lock','est'],srv:['sala','vivo','kin'],
+  pro:[['Mati Ortega','Musculación',4.4]],
+  rev:[['Leo B.',4,'Barato y con buenas máquinas.','hace 1 semana',''],['Vicky T.',4,'Muy útil el kinesiólogo adentro.','hace 1 mes','']],
+  cat:[['Limpieza',4.0],['Profes',4.3],['Equipamiento',4.6],['Ambiente',4.1],['Precio',4.8]]},
+ {k:'pt',n:'Martín Sosa PT',t:'Personal trainer',b:'Parque Las Heras y a domicilio',d:1.5,r:5.0,nr:27,from:60000,open:true,hasta:'21:00',dir:'Parque Las Heras',
+  plans:[['2 veces por semana','$ 60.000','por mes · grupos de hasta 4'],['Personalizado','$ 15.000','por clase']],
+  cls:[['18:30','Funcional al aire libre','2 lugares']],maq:['Kettlebells, bandas y TRX (los lleva él)'],cmd:[],srv:['pt','vivo','prueba'],
+  pro:[['Martín Sosa','Funcional y running',5.0]],
+  rev:[['Agus F.',5,'Te sigue los avances en la app semana a semana.','hace 4 días','']],
+  cat:[['Profes',5.0],['Ambiente',5.0],['Precio',4.5]]}]}
+function soF(){const S=soS();return S.f||(S.f={q:'',t:'',o:'d',gk:null,gt:'planes',req:{}})}
+function soDirList(){const F=soF(),q=F.q.trim().toLowerCase();let L=soDir().filter(g=>(!F.t||g.t===F.t)&&(!q||(g.n+' '+g.b+' '+g.t+' '+g.cls.map(c=>c[1]).join(' ')).toLowerCase().includes(q)));
+ return L.sort((a,b)=>F.o==='r'?b.r-a.r:F.o==='p'?a.from-b.from:a.d-b.d)}
+const soStars=(r,s=12)=>`<span class="so-st" style="font-size:${s}px">${'★'.repeat(Math.round(r))}<i>${'★'.repeat(5-Math.round(r))}</i></span>`;
+const soN=v=>v.toFixed(1).replace('.',',');const soMoney=v=>'$ '+v.toLocaleString('es-AR');
+function soQ(v){soF().q=v;clearTimeout(window._soQT);window._soQT=setTimeout(()=>{render();const i=document.querySelector('.so-q input');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},250)}
+/* --- App: buscador --- */
+SO_SCREENS.gyms={t:'Buscar gimnasios',k:'Desde su perfil',h:'GIMNASIOS CERCA, CON TODO A LA VISTA',p:'Busca gimnasios, boxes, estudios y personal trainers con GestionGym cerca suyo. Ve precios, clases, máquinas, comodidades, profes y lo que opinan los alumnos, tal como lo cargó cada dueño.',li:['Ordena por cercanía, valoración o precio.','Solo aparecen los negocios que eligieron estar en el buscador.','Las opiniones son de alumnos que entrenaron ahí de verdad.']};
+SO_SCREENS.gym={t:'Ficha de un gimnasio',k:'Antes de anotarse',h:'PLANES, CLASES, LUGAR, PROFES Y OPINIONES',p:'La ficha pública que arma el dueño desde Configuración. Puede pedir una clase de prueba o avisar que quiere anotarse: el gym recibe solo su nombre y cómo contactarla.',li:['Al anotarse, su historial se vincula con su permiso.','Su cuenta y su historial no se muestran a nadie del gym antes de vincularse.']};
+SO_SCREENS.sueno={t:'Sueño y actividades',k:'Todo su historial',h:'SUEÑO Y ACTIVIDADES TAMBIÉN QUEDAN EN SU HISTORIAL',p:'Carga a qué hora se acostó y se levantó, cómo se despertó, y lo que hace fuera del gym: caminar, correr, fútbol, pádel… Con la duración y el esfuerzo estima las calorías.',li:['Las mismas pantallas que usa el alumno paciente de nutrición.','Si se vincula a un gym, decide si lo comparte (de entrada no).']};
+{const i=SO_JUMPS.indexOf('progreso');SO_JUMPS.splice(i+1,0,'sueno');const j=SO_JUMPS.indexOf('cuenta');SO_JUMPS.splice(j+1,0,'gyms','gym')}
+function soGymCardDir(g){const F=soF();return `<div class="a-card so-dg" onclick="soF().gk='${g.k}';soF().gt='planes';go('#solo-gym')"><div class="a-row" style="gap:10px;align-items:flex-start"><div class="so-gav ${g.was?'ex':''}">${ini(g.n)}</div><div style="flex:1;min-width:0"><b>${esc(g.n)}</b><small>${g.t} · ${esc(g.b)} · <span class="mono">${String(g.d).replace('.',',')} km</span></small><div class="so-dr">${soStars(g.r)}<b class="mono">${soN(g.r)}</b><small>(${g.nr})</small><span class="so-dot"></span><small>desde <b style="color:#FAFAFA">${soMoney(g.from)}</b></small></div></div>${ic('chevr',16)}</div>
+ <div class="so-tags">${g.srv.slice(0,3).map(s=>`<span>${SO_SRV[s]}</span>`).join('')}${g.was?'<span class="was">Ya entrenaste acá</span>':''}${F.req[g.k]?'<span class="ok">Pedido enviado</span>':''}</div></div>`}
+SOSCR.gyms=function(){const F=soF(),L=soDirList();
+ return `<div class="ntop"><button class="nbtn" aria-label="Volver" onclick="go('#solo-cuenta')">${ic('chevl',18)}</button><div class="a-h1" style="margin:0">Gimnasios cerca</div><span style="flex:1"></span><button class="nbtn" aria-label="Ver en el mapa" onclick="toast('Mapa con los gimnasios de la zona')">${ic('pin',17)}</button></div>
+ <div class="a-sub">${ic('pin',11)} Cerca de Palermo · <span style="color:${C.lime};cursor:pointer" onclick="toast('Usamos tu ubicación solo mientras buscás. No se guarda.')">usar mi ubicación</span></div>
+ <div class="nline"><label class="psearch so-q" style="flex:1">${ic('search',16)}<input value="${esc(F.q)}" placeholder="Nombre, barrio o clase…" oninput="soQ(this.value)"></label><button class="nbtn sq" aria-label="Ordenar" onclick="soF().o={d:'r',r:'p',p:'d'}[soF().o];render();toast('Ordenado por '+{d:'cercanía',r:'valoración',p:'precio'}[soF().o])">${ic('sliders',17)}</button></div>
+ <div class="so-chips">${[['','Todos'],['Gimnasio','Gyms'],['Box','Boxes'],['Estudio','Estudios'],['Personal trainer','PT']].map(([v,l])=>`<button class="adchip ${F.t===v?'on':''}" onclick="soF().t='${v}';render()">${l}</button>`).join('')}</div><div class="so-ord" style="margin:6px 2px 0;text-align:right">Orden: ${{d:'más cerca',r:'mejor valorados',p:'más baratos'}[F.o]}</div>
+ ${L.length?L.map(soGymCardDir).join(''):`<div class="a-card" style="color:${C.muted};font-size:13px">No encontramos gimnasios con esa búsqueda.</div>`}
+ <div style="color:${C.dim};font-size:11.5px;margin:10px 2px">Solo aparecen los negocios con GestionGym que eligieron estar en el buscador. Datos que carga cada dueño.</div>`};
+function soGymBody(g,web){const F=soF(),t=F.gt;
+ const tabs=[['planes','Planes'],['clases','Clases'],['lugar','Lugar'],['equipo','Profes'],['opiniones','Opiniones']];
+ const seg=web?`<div class="tabs" style="margin:0 0 12px">${tabs.map(([k,l])=>`<button class="${t===k?'on':''}" onclick="soF().gt='${k}';render()">${l}${k==='opiniones'?' · '+g.nr:''}</button>`).join('')}</div>`:`<div class="so-chips" style="margin-top:12px">${tabs.map(([k,l])=>`<button class="adchip ${t===k?'on':''}" onclick="soF().gt='${k}';render()">${l}</button>`).join('')}</div>`;
+ const row=(a,b,c)=>`<div class="gf-hr"><span>${a}${c?`<small style="display:block">${c}</small>`:''}</span><b>${b}</b></div>`;
+ let body='';
+ if(t==='planes')body=`<div class="a-card so-pc">${g.plans.map(([n,p,d])=>row(esc(n),`<span class="mono">${p}</span>`,d)).join('')}</div><div class="so-fine">Precios que publica el gimnasio. Formas de pago: efectivo, transferencia, débito automático y Mercado Pago.</div>`;
+ if(t==='clases')body=g.cls.length?`<div class="a-card so-pc">${g.cls.map(([h,n,c])=>row(`<b class="mono" style="color:#FAFAFA">${h}</b> ${n}`,`<small style="color:${c==='Completa'?C.amber:C.muted}">${c}</small>`)).join('')}</div><div class="so-fine">Clases de hoy. Para reservar tenés que ser socia.</div>`:`<div class="a-card" style="color:${C.muted};font-size:13px">Este gimnasio no tiene clases grupales: es sala de musculación con rutina.</div>`;
+ if(t==='lugar')body=`<div class="so-h6">Máquinas y equipamiento</div><div class="so-tags big">${g.maq.map(m=>`<span>${esc(m)}</span>`).join('')}</div>
+  ${g.cmd.length?`<div class="so-h6">Comodidades</div><div class="so-tags big">${g.cmd.map(c=>`<span>${ic('check',11)} ${SO_CMD[c]}</span>`).join('')}</div>`:''}
+  <div class="so-h6">Servicios</div><div class="so-tags big">${g.srv.map(s=>`<span class="${['nut','kin'].includes(s)?'h':''}">${SO_SRV[s]}</span>`).join('')}</div>
+  <div class="so-h6">Horarios</div><div class="a-card so-pc">${(g.k==='ps'?gfS().h:[['Lunes a viernes','07:00',g.hasta],['Sábados','09:00','14:00']]).map(([d,a,b])=>row(d,`<span class="mono">${a?a+' a '+b:'Cerrado'}</span>`)).join('')}</div>`;
+ if(t==='equipo')body=`<div class="a-card a-list">${g.pro.map(([n,e,r])=>`<div class="it"><div class="av" style="width:34px;height:34px;font-size:12px">${ini(n)}</div><div style="flex:1;min-width:0"><b>${esc(n)}</b><small>${esc(e)}</small></div><span class="so-dr" style="margin:0">${soStars(r,11)}<b class="mono">${soN(r)}</b></span></div>`).join('')}</div>`;
+ if(t==='opiniones')body=`<div class="a-card"><div class="a-row" style="gap:14px;align-items:center"><div style="text-align:center"><div class="mono" style="font-size:34px;font-weight:800;color:#FAFAFA;line-height:1">${soN(g.r)}</div>${soStars(g.r,11)}<div style="color:${C.muted};font-size:11px">${g.nr} opiniones</div></div><div style="flex:1;display:grid;gap:5px">${g.cat.map(([c,v])=>`<div class="so-cb"><span>${c}</span><i><b style="width:${v/5*100}%"></b></i><small class="mono">${soN(v)}</small></div>`).join('')}</div></div></div>
+  ${g.rev.map(([n,s,tx,d,rp])=>`<div class="a-card so-rv"><div class="a-row" style="gap:8px"><b>${esc(n)}</b>${soStars(s,11)}<span style="flex:1"></span><small>${d}</small></div><p>${esc(tx)}</p><small class="v">${ic('checkc',11)} Entrenó ahí · verificado</small>${rp?`<div class="so-rp"><b>Respuesta del gimnasio</b>${esc(rp)}</div>`:''}</div>`).join('')}
+  <div class="so-fine">Solo opinan alumnos que fueron socios (con asistencias). Una opinión por persona, se puede editar. El dueño responde, pero no puede borrarlas.</div>${g.was?`<button class="a-btn out" style="margin-top:8px;height:40px" onclick="toast('Dejás tu opinión de ${esc(g.n)}: estrellas por categoría y un comentario')">${ic('edit',14)}Opinar sobre ${esc(g.n)}</button>`:''}`;
+ return seg+body}
+SOSCR.gym=function(){const F=soF(),g=soDir().find(x=>x.k===F.gk)||soDir()[0],sent=F.req[g.k];
+ return `<div class="ntop"><button class="nbtn" aria-label="Volver" onclick="go('#solo-gyms')">${ic('chevl',18)}</button><div class="a-h1" style="margin:0;font-size:22px">${esc(g.n)}</div></div>
+ <div class="a-card"><div class="a-row" style="justify-content:space-between;gap:8px"><div style="min-width:0"><div style="color:${C.muted};font-size:12px">${g.t} · ${esc(g.dir)} · <span class="mono">${String(g.d).replace('.',',')} km</span></div><div class="so-dr">${soStars(g.r)}<b class="mono">${soN(g.r)}</b><small>(${g.nr})</small></div></div><span class="pill ok" style="font-size:11px;flex:none"><span class="dot"></span>Abierto</span></div>
+ ${g.occ?`<div style="color:${C.green};font-size:12px;margin-top:6px">${ic('activity',12)} Ahora: ${g.occ.toLowerCase()} · hasta las ${g.hasta} h</div>`:`<div style="color:${C.muted};font-size:12px;margin-top:6px">Hoy hasta las ${g.hasta} h</div>`}
+ <div class="nacts"><button class="a-btn ${sent?'out':''}" onclick="${sent?"toast('Ya le avisaste. Te escriben por la app')":`soReq('${g.k}')`}">${sent?ic('check',14)+'Pedido enviado':g.srv.includes('prueba')?ic('ticket',14)+'Clase de prueba':ic('userplus',14)+'Quiero anotarme'}</button><button class="a-btn out" onclick="toast('Abre el mapa')">${ic('pin',14)}Cómo llegar</button></div></div>
+ ${soGymBody(g,0)}`};
+function soReq(k){const g=soDir().find(x=>x.k===k);aSheet(`<div class="a-h1" style="font-size:20px">${g.srv.includes('prueba')?'Pedir clase de prueba':'Quiero anotarme'}</div><div class="a-sub">${esc(g.n)}</div>
+ <div class="a-card a-list" style="margin-top:10px">${aIt('user','Le llega: Sofía Rinaldi','y que te contacten por la app','',C.lime)}${aIt('lock','No le llega tu historial','Se comparte recién cuando te anotás y aceptás la invitación','',C.sky)}</div>
+ <button class="a-btn" style="margin-top:12px" onclick="soF().req['${k}']=1;aClose();render();toast('Listo: ${esc(g.n)} te escribe por la app')">ENVIAR</button><button class="a-btn sec" style="margin-top:8px" onclick="aClose()">Cancelar</button>`)}
+/* Perfil: acceso al buscador */
+const SO_CTA3=SOSCR.cuenta;SOSCR.cuenta=function(){return SO_CTA3().replace('<div class="pday">Mis gimnasios</div>',`<div class="pday">Mis gimnasios</div><div class="a-card so-find" onclick="go('#solo-gyms')"><div class="so-gav">${ic('search',17)}</div><div style="flex:1;min-width:0"><b>Buscar gimnasios cerca</b><small>Precios, clases, máquinas, profes y opiniones</small></div>${ic('chevr',16)}</div>`)};
+/* --- Sueño y actividades: mismas pantallas que el paciente de nutrición, guardadas en la cuenta gratis --- */
+function soS2(){const S=soS();if(!S.sleep){S.sleep=[['Anoche','00:10','07:30',4],['Dom 14','01:00','09:20',4],['Sáb 13','01:40','09:30',3],['Vie 12','23:50','07:00',3],['Jue 11','23:30','06:55',4],['Mié 10','00:20','07:00',2],['Mar 09','23:45','07:05',4]];
+ S.acts=[{d:'Ayer',k:'cam',min:45,dist:3.8,e:3},{d:'Dom 14',k:'pad',min:90,e:7},{d:'Sáb 13',k:'run',min:28,dist:4.6,e:7},{d:'Jue 11',k:'yoga',min:50,e:3}];S.wkg=61.4}return S}
+const SO_NUS2=nuS2;nuS2=function(){const m=route().mode;return (m==='solo'||m==='soloweb')?soS2():SO_NUS2()};
+const SO_NUOPEN=nuOpen;nuOpen=function(h,web){const m=route().mode;if(m==='solo'||m==='soloweb')h=h.replace('Anoche. Lo ve tu nutricionista junto con tu plan.','Anoche. Queda en tu historial: es tuyo.').replace('Lo que hiciste además del gym. Tu nutricionista lo usa para ajustar el plan.','Lo que hiciste además de tus rutinas. Queda en tu historial.');SO_NUOPEN(h,web)};
+function soHabBlocks(web){const S=soS2(),[am,aq]=nuSleepAvg(S.sleep),L=S.sleep[0],w=web?1:0,tm=S.acts.reduce((x,a)=>x+a.min,0),tk=S.acts.reduce((x,a)=>x+nuKcalAct(a,S.wkg),0);
+ const sleep=`<div class="nu-sl"><div><small>${L[0]}</small><b>${nuHs(nuHm(L[1],L[2]))}</b><span>${L[1]} → ${L[2]} · ${L[3]}/5 ${NU_Q[L[3]].toLowerCase()}</span></div>${nuSleepBars(S.sleep,40)}</div><div class="nu-ls" style="margin:6px 0 0">Promedio 7 noches: ${nuHs(am)} · al despertar ${aq}/5</div>`;
+ if(web)return `<div class="wgrid" style="margin-top:14px">${wCard('SUEÑO','Últimas 7 noches',sleep,`<button class="btn ghost sm" onclick="nuSleepSheet(1)">Cargar</button>`)}${wCard('ACTIVIDADES',`${tm} min en la semana · ≈ ${tk} kcal`,nuActRows(S.acts.slice(0,4),S.wkg,1),`<button class="btn ghost sm" onclick="window._nuA=null;nuActSheet(1)">+ Actividad</button>`)}</div>`;
+ return `<div class="a-card" style="padding:12px 14px"><div class="a-row" style="justify-content:space-between"><span class="a-lbl">${ic('moon',13)} Sueño</span><button class="nu-lk" onclick="nuSleepSheet()">Cargar</button></div><div style="margin-top:8px">${sleep}</div></div>
+ <div class="a-card" style="padding:12px 14px"><div class="a-row" style="justify-content:space-between"><span class="a-lbl">${ic('activity',13)} Actividades</span><button class="nu-lk" onclick="window._nuA=null;nuActSheet()">+ Actividad</button></div><div style="margin:4px -2px 0">${nuActRows(S.acts.slice(0,3),S.wkg)}</div><div class="nu-ls" style="margin:6px 0 0">${tm} min en la semana fuera de tus rutinas · ≈ ${tk} kcal</div></div>`}
+SOSCR.sueno=function(){return `<div class="ntop"><button class="nbtn" aria-label="Volver" onclick="go('#solo-progreso')">${ic('chevl',18)}</button><div class="a-h1" style="margin:0">Sueño y actividades</div></div><div class="a-sub">Todo queda en tu historial</div>${soHabBlocks(0)}`};
+/* en Salud › Nutrición (como el alumno paciente), en Progreso y en el Inicio */
+const SO_SAL3=soSalud;soSalud=function(sec){const h=SO_SAL3(sec);return sec==='nut'?h+`<div class="pday">Sueño y actividades</div>`+soHabBlocks(0):h};
+const SO_PRO3=SOSCR.progreso;SOSCR.progreso=function(){const S=soS2(),[am]=nuSleepAvg(S.sleep),tm=S.acts.reduce((x,a)=>x+a.min,0);return SO_PRO3()+`<div class="a-card so-find" onclick="go('#solo-sueno')"><div class="so-gav">${ic('moon',17)}</div><div style="flex:1;min-width:0"><b>Sueño y actividades</b><small>Dormís ${nuHs(am)} de promedio · ${tm} min de actividad esta semana</small></div>${ic('chevr',16)}</div>`};
+const SO_INI3=SOSCR.inicio;SOSCR.inicio=function(){const S=soS2(),L=S.sleep[0],pr=BDK['alumno-app'].w.progreso.r(),h=SO_INI3(),i=h.lastIndexOf(pr);const c=`<div class="a-card a-list">${aIt('moon',`Anoche dormiste ${nuHs(nuHm(L[1],L[2]))}`,'Sueño y actividades: cargá lo de hoy',"go('#solo-sueno')",'#A78BFA')}</div>`;return i<0?h+c:h.slice(0,i)+c+h.slice(i)};
+/* --- Web: pestaña Gimnasios y sueño/actividades en Progreso --- */
+{const R=renderSoloStage;renderSoloStage=function(sub){let h=R(sub);const t={gyms:'cuenta',gym:'cuenta',sueno:'progreso'}[sub];if(t)h=h.replace(`<button class="" onclick="go('#solo-${t}')">`,`<button class="on" onclick="go('#solo-${t}')">`);return h}}
+SOW_TABS.splice(SOW_TABS.length-1,0,['gimnasios','Buscar gimnasios']);
+SOW.gimnasios=function(){const F=soF(),L=soDirList(),g=L.find(x=>x.k===F.gk)||L[0];
+ return `<div class="so-wh"><div><h1 class="wh1">GIMNASIOS CERCA</h1><p class="wsub">${ic('pin',12)} Cerca de Palermo · solo negocios con GestionGym que eligieron aparecer.</p></div></div>
+ <div class="so-wbar"><label class="wsrch so-q">${ic('search',15)}<input value="${esc(F.q)}" placeholder="Nombre, barrio o clase…" oninput="soQ(this.value)"></label>${[['','Todos'],['Gimnasio','Gyms'],['Box','Boxes'],['Estudio','Estudios'],['Personal trainer','PT']].map(([v,l])=>`<button class="adchip ${F.t===v?'on':''}" onclick="soF().t='${v}';render()">${l}</button>`).join('')}<span style="flex:1"></span><select class="so-sel" onchange="soF().o=this.value;render()">${[['d','Más cerca'],['r','Mejor valorados'],['p','Más baratos']].map(([v,l])=>`<option value="${v}" ${F.o===v?'selected':''}>${l}</option>`).join('')}</select></div>
+ <div class="so-wcols gy"><div class="so-wlist">${L.map(x=>`<div class="${g&&x.k===g.k?'on':''}" onclick="soF().gk='${x.k}';render()">${soGymCardDir(x).replace(/onclick="[^"]*go\('#solo-gym'\)"/,'')}</div>`).join('')||'<div class="card" style="color:var(--muted)">Sin resultados.</div>'}</div>
+ ${g?`<div class="card so-wg"><div style="display:flex;gap:12px;align-items:center"><div class="so-gav">${ini(g.n)}</div><div style="flex:1;min-width:0"><h3 style="font-size:20px">${esc(g.n)}</h3><small style="color:var(--muted)">${g.t} · ${esc(g.dir)} · ${String(g.d).replace('.',',')} km · hasta las ${g.hasta} h</small></div><button class="btn ${F.req[g.k]?'':'pri'}" onclick="soF().req['${g.k}']=1;render();toast('Listo: ${esc(g.n)} te escribe por la app. No le llega tu historial.')">${F.req[g.k]?ic('check',15)+'Pedido enviado':g.srv.includes('prueba')?ic('ticket',15)+'Clase de prueba':ic('userplus',15)+'Quiero anotarme'}</button></div><div style="margin-top:12px">${soGymBody(g,1)}</div></div>`:''}</div>`};
+const SOW_PRO3=SOW.progreso;SOW.progreso=function(){return SOW_PRO3()+`<div class="wblk" style="padding:18px 0 0">Sueño y actividades</div>${soHabBlocks(1)}`};
+document.head.insertAdjacentHTML('beforeend',`<style>
+.so-dg{cursor:pointer;padding:12px 14px}.so-dg b{color:#FAFAFA;font-size:14.5px}.so-dg small{color:#A1A1AA;font-size:12px}.so-dg>.a-row>div>small{display:block;margin-top:1px}
+.so-dr{display:flex;gap:5px;align-items:center;margin-top:4px;flex-wrap:nowrap;white-space:nowrap}.so-dr b{font-size:12.5px;color:#FAFAFA}.so-dr small{color:#71717A;font-size:11.5px}.so-dot{width:3px;height:3px;border-radius:50%;background:#52525B}
+.so-st{color:#FACC15;letter-spacing:1px;line-height:1}.so-st i{color:#3F3F46;font-style:normal}
+.so-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.so-tags span{font-size:11px;padding:3px 8px;border-radius:999px;background:#18181B;border:1px solid #27272A;color:#A1A1AA;display:inline-flex;gap:3px;align-items:center}.so-tags span.was{color:#A78BFA;border-color:rgba(167,139,250,.35)}.so-tags span.ok{color:#22C55E;border-color:rgba(34,197,94,.35)}.so-tags span.h{color:#38BDF8;border-color:rgba(56,189,248,.35)}.so-tags.big span{font-size:12px;padding:5px 10px;color:#E4E4E7}
+.so-chips{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px 0 2px}.so-chips::-webkit-scrollbar{display:none}.so-chips .adchip{flex:none;padding:0 9px}.so-ord{margin-left:auto;color:#71717A;font-size:11px;flex:none;white-space:nowrap}
+.so-h6{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#71717A;font-weight:700;margin:14px 2px 0}
+.so-pc{padding:4px 14px}.so-fine{color:#71717A;font-size:11.5px;margin:8px 2px;line-height:1.4}
+.so-cb{display:grid;grid-template-columns:78px 1fr 26px;gap:6px;align-items:center;font-size:11.5px;color:#A1A1AA}.so-cb i{height:5px;border-radius:3px;background:#27272A;overflow:hidden;display:block}.so-cb i b{display:block;height:100%;background:#FACC15;border-radius:3px}.so-cb small{color:#E4E4E7;text-align:right}
+.so-rv{padding:12px 14px}.so-rv b{color:#FAFAFA;font-size:13px}.so-rv small{color:#71717A;font-size:11px}.so-rv p{color:#D4D4D8;font-size:13px;line-height:1.45;margin:6px 0}.so-rv .v{color:#22C55E;display:flex;gap:4px;align-items:center}.so-rp{margin-top:8px;padding:8px 10px;border-left:2px solid var(--primary);background:rgba(200,241,53,.05);border-radius:0 8px 8px 0;color:#D4D4D8;font-size:12.5px}.so-rp b{display:block;font-size:11.5px;color:var(--primary);margin-bottom:2px}
+.so-find{display:flex;gap:12px;align-items:center;cursor:pointer}.so-find b{color:#FAFAFA;font-size:14px;display:block}.so-find small{color:#A1A1AA;font-size:12px}
+.so-wbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.so-wbar .wsrch{display:flex;gap:8px;align-items:center;height:36px;padding:0 12px;border-radius:10px;background:var(--field);border:1px solid var(--line2);width:280px;color:var(--muted)}.so-wbar .wsrch input{flex:1;background:none;border:0;color:var(--fg);font:inherit;outline:0;min-width:0}
+.so-sel{width:auto !important;flex:none;height:32px;border-radius:9px;background:var(--field);border:1px solid var(--line2);color:var(--fg);font:inherit;font-size:13px;padding:0 8px}
+.so-wcols.gy{display:grid;grid-template-columns:minmax(280px,1fr) 1.5fr;gap:14px;align-items:start}.so-wlist{display:grid;gap:8px}.so-wlist>div{border-radius:16px;border:1px solid transparent;cursor:pointer}.so-wlist>div.on{border-color:rgba(200,241,53,.5)}.so-wlist .a-card{margin:0}
+.so-wg .a-card{background:var(--card2,#121216)}.so-wg .so-h6{color:var(--muted)}
+@media(max-width:900px){.so-wcols.gy{grid-template-columns:1fr}.so-wbar .wsrch{width:100%}}
+</style>`);
+/* Dueño: perfil público en el buscador (Configuración › Ficha del gym) */
+function gfP(){const G=gfS();return G.pub||(G.pub={on:true,plans:true,cls:true,maq:true,pro:true,prueba:true,cmd:['vest','duch','lock','wifi','aire','bar','acc']})}
+const GF_OPT2=cfOptBody;cfOptBody=function(){const h=GF_OPT2();if(cfS().sec!=='ficha')return h;const P=gfP(),g=soDir()[0];
+ const sw=(k,l,d)=>`<div class="gf-sw"><div><b>${l}</b><small>${d}</small></div><button class="toggle ${P[k]?'on':''}" aria-label="${l}" onclick="gfP().${k}=!gfP().${k};render()"></button></div>`;
+ return h+`<div class="card" style="margin-top:14px"><div style="display:flex;gap:12px;align-items:center;justify-content:space-between"><div><div class="glbl">Perfil público en el buscador</div><small style="color:var(--muted);font-size:12.5px">Lo ven las personas con cuenta gratis que buscan gimnasios cerca. Hoy: ${soN(g.r)} ★ con ${g.nr} opiniones.</small></div><button class="toggle ${P.on?'on':''}" aria-label="Aparecer en el buscador" onclick="gfP().on=!gfP().on;render()"></button></div>
+ ${P.on?`<div class="gf-grid" style="margin-top:6px"><div>${sw('plans','Planes y precios','Los que cargaste en Planes y precios.')}${sw('cls','Clases y horarios','Las clases de hoy, con lugares libres.')}${sw('maq','Máquinas','Las de Máquinas, agrupadas.')}${sw('pro','Profes','Nombre, especialidad y su valoración.')}${sw('prueba','Clase de prueba gratis','Te llega el pedido con su nombre y contacto.')}</div>
+ <div><div class="glbl" style="margin-top:12px">Comodidades</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${Object.entries(SO_CMD).map(([k,l])=>`<button class="adchip ${P.cmd.includes(k)?'on':''}" onclick="const c=gfP().cmd,i=c.indexOf('${k}');i<0?c.push('${k}'):c.splice(i,1);render()">${l}</button>`).join('')}</div>
+ <div class="note" style="margin-top:14px">${ic('info',16)}<div>Las opiniones las dejan solo alumnos que fueron socios. Podés responderlas, pero no borrarlas ni ocultarlas: así el buscador es confiable para todos.</div></div></div></div>`:`<p style="color:var(--muted);font-size:13px;margin-top:10px">Tu gimnasio no aparece en el buscador. Tus socios siguen viendo la ficha desde su perfil.</p>`}</div>`};
+
+const SO_DIR0=soDir;soDir=function(){const P=gfP();return SO_DIR0().filter(g=>g.k!=='ps'||P.on).map(g=>g.k!=='ps'?g:{...g,plans:P.plans?g.plans:[],cls:P.cls?g.cls:[],maq:P.maq?g.maq:[],pro:P.pro?g.pro:[],cmd:P.cmd.slice(),srv:g.srv.filter(x=>x!=='prueba'||P.prueba)})};
+const SO_GB0=soGymBody;soGymBody=function(g,web){const t=soF().gt,emp={planes:!g.plans.length,equipo:!g.pro.length}[t];if(emp){const h=SO_GB0({...g,plans:[['','',''] ],pro:[['','',0]]},web);return h.slice(0,h.indexOf('</div>',h.indexOf(web?'class="tabs"':'class="so-chips"'))+6)+`<div class="a-card" style="color:${C.muted};font-size:13px">El gimnasio no publica esta información.</div>`}return SO_GB0(g,web)};
+
 render();
 </script>
 </body>
